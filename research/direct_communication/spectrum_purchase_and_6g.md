@@ -2,6 +2,8 @@
 
 *Research date: June 2026. Communications research-wiki effort (shared library).*
 
+**Correction 2026-11-16 (the Iridium review's fix list, A4; a dated note, the text below unchanged):** the SpaceX-EchoStar pairing. The ~$17B buys EchoStar's AWS-4 (40 MHz) and H-block (10 MHz), 50 MHz; the unpaired AWS-3 (15 MHz) is ~$2.6B more, ~$19.6B for ~65 MHz in all (SpaceX's S-1 as Recon Analytics reports it, 2026-05-28; the deal announcements of September and November 2025 that `../competitors/starlink_v3_v4_spectrum_incorporation.md` Section 4.2 cites). The ~$1.03 per MHz-POP is $17B over 50 MHz, which implies ~330M POPs; at this note's ~342M POPs the $17B is ~$0.99, and the whole deal ~$0.88 (COMM-240). The secondary range (~$0.65 to ~$1.03) stands. The FCC approved the transfers on 2026-05-12 (DA 26-471), and the deal had not closed as of 2026-11-16: the licences pass to SpaceX at step two, on or about 2027-11-30 (DA 25-917; DA 26-471, para. 12). Where this note pairs ~$17B with ~65 MHz (the Summary, Section 2.2's table and Section 3.2), read ~$17B for 50 MHz or ~$19.6B for ~65 MHz.
+
 **Builds on / does not duplicate:**
 - [`spectrum_fundamentals_economics.md`](spectrum_fundamentals_economics.md): what spectrum is and why it is scarce, the speed-vs-connections tradeoff, the low/mid/mmWave tiers, the per-MHz-POP **auction** prices (US C-band ~$0.94, Auction 110 ~$0.72, AWS-3 ~$2.72 paired, mmWave near a floor; Europe mid-band ~EUR 0.08 to 0.36), who holds which US tier, and the verdict that buying terrestrial cellular spectrum outright is closed to a new entrant. This doc does **not** re-derive those auction prices; it **uses** them to answer a new question.
 - [`spectrum_generations_and_availability.md`](spectrum_generations_and_availability.md): what a "generation" is, refarming/DSS, the FR3 / 7 to 15 GHz "golden band" and WRC-27 study bands at a high level, and the SCS partner/lease model (AST on AT&T/Verizon 850 MHz, Starlink on T-Mobile PCS G-block). This doc does **not** repeat the SCS mechanics or the generation definitions.
@@ -100,7 +102,7 @@ Spectrum licenses can be bought, sold, and leased post-auction, subject to FCC a
 |---|---|---|---|---|---|
 | **UScellular sale (Dec 2024)** | AT&T <- UScellular | 1,250M MHz-POPs of 3.45 GHz + 331M MHz-POPs of 700 MHz B/C (1,581M total) | $1.018B | **~$0.65** [DERIVED] | done |
 | **UScellular sale (2024)** | Verizon <- UScellular | 663M MHz-POPs of 850 MHz | ~$1B | **~$1.5** [DERIVED, low-band premium] | done |
-| **EchoStar D2D (2025-26)** | SpaceX <- EchoStar | ~65 MHz nationwide (AWS-4 + H-block + AWS-3), ~342M POPs | ~$17B | **~$1.03** [FACT, single-source on decimal] | approved May 2026 |
+| **EchoStar D2D (2025-26)** | SpaceX <- EchoStar | ~65 MHz nationwide (AWS-4 + H-block + AWS-3), ~342M POPs | ~$17B (for 50 MHz; ~$19.6B for ~65 MHz: corrected 2026-11-16, see the note at the top) | **~$1.03** [FACT, single-source on decimal] | approved May 2026 |
 
 Sources: AT&T deal [RCR Wireless](https://www.rcrwireless.com/20241108/carriers/att-uscellular-spectrum) ($1.018B / 1,581M MHz-POPs = $0.644); Verizon deal [Light Reading - Verizon snapping up spectrum](https://www.lightreading.com/5g/verizon-keeps-snapping-up-spectrum-and-small-carriers); EchoStar implied ~$1.03/MHz-POP [SDxCentral - SpaceX grabs EchoStar spectrum](https://www.sdxcentral.com/news/spacex-grabs-more-echostar-spectrum/), [DCD - SpaceX EchoStar $17B](https://www.datacenterdynamics.com/en/news/spacex-acquires-echostars-aws-4-and-h-block-spectrum-for-17bn/) (deal value double-sourced; the per-MHz-POP decimal is single-source and should be treated as ESTIMATE).
 
@@ -146,7 +148,7 @@ This is the headline computation the prior docs set up but never performed: take
 ### 3.2 What the number means
 
 - **Spectrum-only.** This is the price of the *licenses alone*, before satellites, ground stations, network, or operations. It is the entry ticket, not the build.
-- **It dwarfs the SpaceX EchoStar buy.** SpaceX paid ~$17B for ~65 MHz over the US *only*. A 100 MHz US-plus-Europe position is ~$33B+; a 200 MHz one ~$65B+. Even the largest private spectrum buy in history bought a fraction of a "competitive national-plus" position over two continents.
+- **It dwarfs the SpaceX EchoStar buy.** SpaceX paid ~$17B for ~65 MHz over the US *only* (corrected 2026-11-16: ~$17B for 50 MHz, ~$19.6B for ~65 MHz, approved and not closed; see the note at the top). A 100 MHz US-plus-Europe position is ~$33B+; a 200 MHz one ~$65B+. Even the largest private spectrum buy in history bought a fraction of a "competitive national-plus" position over two continents.
 - **It confirms the prior verdict with numbers attached.** [`spectrum_fundamentals_economics.md`](spectrum_fundamentals_economics.md) concluded "buying terrestrial spectrum outright is not a realistic path" and "the last greenfield slice cost $81B." This doc pins it: **a competitive US-plus-Europe spectrum position is a ~$30B to ~$90B line item, spectrum-only**, which is why every realistic entrant (AST, Starlink) leases under SCS instead.
 - **Europe is the cheaper half** (~EUR 0.19 vs US ~$0.94 mid-band), so a Europe-weighted strategy lowers the bill, but Europe is also 27+ separate national auctions, not one.
 

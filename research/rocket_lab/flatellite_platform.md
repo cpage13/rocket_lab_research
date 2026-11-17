@@ -175,6 +175,7 @@ A clean volume-bound count needs the Flatellite **stowed volume per satellite**,
 - **Deployment intent:** Rocket Lab states it aims to **deploy Flatellite constellations starting mid-2026**, with multi-launch Neutron agreements signed (including a confidential multi-launch commercial-constellation deal). [FACT for the stated intent; gated by Neutron's first flight, targeted Q4 2026] (COMM-266)
 - **First Flatellite on orbit:** **No public record of a Flatellite having flown** as of June 2026; no first-flight date or on-orbit demonstration has been announced. The deploy-from-mid-2026 intent depends on Neutron, which has not yet flown (maiden flight targeted Q4 2026). [UNKNOWN / not yet flown] (COMM-267)
 - **Production rate:** Rocket Lab says "high volumes" / "mass manufacture" but has **NOT published a satellites-per-month or per-unit build-time figure**. [UNKNOWN] (COMM-268)
+- **As of 2026-11-16 (a dated note, the Iridium review's fix list, A7 minor 11):** the deployment intent "starting mid-2026" and Neutron's first flight "targeted Q4 2026" above are statements of June 2026, not re-checked here. The fairing, mass and per-launch figures of Sections 4 and 5 are superseded by COMM-711 to COMM-713 ([`flatellite_panel_and_stack.md`](flatellite_panel_and_stack.md)), as their pointers say.
 
 (Per the project's cadence rule: any Neutron launch cadence used downstream is a ramp that reaches ~90/year only in 2036, never a flat 90; Flatellite deployment is gated by that ramp and by Neutron first flight.)
 

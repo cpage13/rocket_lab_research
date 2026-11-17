@@ -109,8 +109,9 @@ terminal, and $3 and $6 for the two IoT classes.
 
 - **The fleet.** In this case every Neutron launch carries these satellites.
   Neutron's launch rate ramps up to 90 a year by FY2036. Each satellite lasts
-  five years. Nothing is sold until 340 satellites are flying, enough for
-  continuous coverage where people live (the coverage floor). The fleet passes
+  five years. Nothing is sold until 340 satellites are flying, enough to cover
+  95 percent of the band where people live at every instant (the coverage
+  floor). The fleet passes
   that in FY2031, with 528 satellites. By FY2036 it flies 4,288.
 - **Two cases, never added.** The product case is what the network would
   sell. The table above is its typical market: each customer response at the
@@ -129,15 +130,16 @@ terminal, and $3 and $6 for the two IoT classes.
   Phones and voice need a phone chip that speaks this band, so they are a
   later, separate model.
 - **Room to grow.** Through FY2036 the launch rate, not the spectrum, limits
-  the fleet. For the small terminal, adding satellites keeps adding capacity
-  until about 19,995 satellites (its saturation number).
+  the fleet. For the small terminal, adding satellites keeps adding capacity,
+  more slowly: by about 19,995 satellites a 1 percent bigger fleet adds less
+  than 0.1 percent more (its saturation number).
 - **Never added.** The two cases never add. Neither do the two applications:
   both use the same 301 Neutron launches through FY2036, each as if it had
   them all.
 
 The full case, with every number traced:
 
-- [communications/conclusion.md](communications/conclusion.md): the verdict, both cases side by side, IoT's room, and the plan by date.
+- [communications/conclusion.md](communications/conclusion.md): the verdict, both cases side by side, IoT's room, and the fleet by year.
 - [communications/assumptions.md](communications/assumptions.md): every dial of both models with its source class, including the all-in deployment posture.
 - [communications/design.md](communications/design.md): the model-family structure, the saturation curve, and the promotion flow.
 - [`models/iridium/default.json`](communications/models/iridium/default.json) and [`models/product_case/default.json`](communications/models/product_case/default.json): the two cases' promoted artifacts.

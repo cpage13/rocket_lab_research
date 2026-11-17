@@ -49,7 +49,7 @@ equality tripwire still see the defaults.
 | Dial | Default | Source status | Source |
 |---|---|---|---|
 | Exclusive spectrum | 8.0 MHz | `scenario` on a sourced basis | `COMM-611`: 1616 to 1626.5 MHz is a 10.5 MHz span, 7.775 MHz exclusive plus 0.95 MHz shared with Globalstar; 7.775 rounded up to 8.0, stated in code. The Big LEO split is confirmed at `COMM-656`. The curve is computed at 8 MHz: another width is refused at run until the saturation command computes a curve for it. |
-| Coordinated spectrum | 10.5 MHz, a conclusions note | `sourced_estimate`, contingent | Same `COMM-611` span. Authorized today is 7.775 plus 0.95 shared; the full 10.5 depends on the live FCC petition over the Globalstar sliver. Not a setting the curve runs: its linear note is about 31 percent more people and class revenue (10.5 / 8 = 1.3125), the fleet and its cost unmoved. |
+| The full span | 10.5 MHz, a conclusions note | `sourced_estimate`, refused | Same `COMM-611` span: the satellites tune 1616 to 1626.5 MHz, and the US authorizes 8.725 MHz of it (7.775 exclusive plus 0.95 shared). Iridium's request for the full span was refused by the FCC on 2026-04-23 (DA 26-398); no review of that part found as of 2026-11-16 (`COMM-657`). Not a setting the curve runs: its linear note is about 31 percent more people and class revenue (10.5 / 8 = 1.3125), the fleet and its cost unmoved. |
 | Panel | 15.4 m^2 | `derived_estimate` | `COMM-711`: the Flatellite body Rocket Lab drew, at most 15.4 m^2, a chamfered near-square about 4.1 by 4.0 m, sized to Neutron's 4.79 m usable lower band; 14.0 to 15.4 m^2 with clearance. The investor's approved default (2026-10-03). |
 | The curve's reference panel | 25 m^2 | `scenario` (the computation basis) | The curve is computed at a 25 m^2 reference panel and scaled linearly by the panel factor, 15.4 / 25 = 0.616, on people, useful beams, capacity and maximum use, never on the saturation numbers, the ocean factor or satellites per launch (ADR 005). Not a satellite that flies. |
 | Satellites per launch | 16 | `derived_estimate` | `COMM-713`: 16 Flatellites a launch with the Neutron block upgrade assumed from the first launch (an assumed +15 to +30 percent lift, the envelope unchanged). `COMM-712`: 15 without it, the mass-bound count today. |
@@ -63,7 +63,7 @@ equality tripwire still see the defaults.
 | Satellite build cost | 1.0 million dollars | `scenario`, investor-flat | Investor simplification 2026-07-09, a deliberately flat cost model. Scenario override in `iridium.yaml`, deliberately diverging from the shared config default of 1.05 (untouched); in-band, just below that prior dial and the Starlink V3 hardware anchor of about 1.2 million dollars (`COMM-080`, the consolidated unit-cost trajectory row; a projection, hardware-cost analogy only). |
 | Launch cost (flat) | 13.0 million dollars per launch | `scenario`, investor-flat | Investor simplification 2026-07-09: both cadence anchors of the shared log-linear curve set equal in `iridium.yaml`, so the launch cost is flat at every cadence (no stepped pricing as launches scale). In-band, just below the shared curve's grounded 13.5 high-cadence floor; the shared-spine default curve (25.0 to 13.5) is untouched. |
 | Satellite lifetime | 5 years | `scenario` | The corpus Starlink operating-life lineage (`COMM-088`, the ~5-year depreciation and replacement treadmill). |
-| Coverage floor | 340 satellites | `scenario` on a computed basis | The project coverage simulation's 95 percent column reads 341 at 450 km and a 25 degree mask, investor-rounded to 340; inside `COMM-216`'s 290 to 960 floor band. Honest bounds (2026-07-14 audit): a fuller integer-phasing search finds 320 passing the same stored geographic metric, while the saved 341 case is the robust one under equal-area weighting; the metric is geographic, not population-weighted, so 340 is a supported conservative scenario and the exact floor is an engineering decision. It gates every sale: nothing is sold in a year whose living fleet is below it, and IoT's capacity is null there. |
+| Coverage floor | 340 satellites | `scenario` on a computed basis | The project coverage simulation's 95 percent column (`COMM-727`) reads 341 at 450 km and a 25 degree mask, investor-rounded to 340; the analytic note's band at 550 km (`COMM-216`, 290 at a 10 degree mask to 960 at 25) is a stricter, 100 percent measure and reads higher at this orbit. Honest bounds (2026-07-14 audit): a fuller integer-phasing search finds 320 passing the same stored geographic metric, while the saved 341 case is the robust one under equal-area weighting; the metric is geographic, not population-weighted, so 340 is a supported conservative scenario and the exact floor is an engineering decision. It gates every sale: nothing is sold in a year whose living fleet is below it, and IoT's capacity is null there. |
 | Orbit (altitude, inclination) | about 450 km, 53 degrees | `derived_estimate` (Part 7 physics loop) | The coverage-of-people choice: 53 degrees covers the latitudes holding about 99.6 percent of population and needs about 10 percent fewer satellites than polar (341 vs 375); the four couplings (path loss, coverage economy, spectrum saturation, the sun-angle power floor) favor about 450 km, robustly on the link budget and latency. Supports the 340-satellite floor as a conservative scenario (not a solved optimum; see the coverage-floor row); the promoted artifact carries the orbit as a labeled scenario block with the bounds attached (since schema iridium-v4). |
 | Saturation numbers | per class, from the curve | `derived_estimate` | The fleet at which a class's elasticity of capacity first falls under 0.10 on the curve: the small terminal 19,995 satellites; the mounted terminal not reached by 55,407 (the last fleet the curve's rows measure it at); the phone class 20,652 (its band points 10,223 to 21,613, the 48-beam point not reached). Each is a spectrum bound reported beside the launch cadence, never a build target or a cap (ADR 005); `COMM-413` to `COMM-416` own the mechanism (overlapping co-channel beams interfere rather than add). |
 | Operations cost | 0.0 dollars per year | `scenario`, investor-instructed | A line to research and add later, stated in every model output rather than silently omitted. |
@@ -211,7 +211,7 @@ and passes the floor later.
 | 32 | Launch-cost curve: 25.0 to 13.5 million dollars, log-linear over 5 to 100 launches per year; the iridium scenario overrides it FLAT at 13.0 (both cost anchors set equal, investor simplification 2026-07-09; the shared-spine default curve untouched) | shared spine, scenario-flattened |
 | 33 | Satellite lifetime, the five-year cohort cliff | 5 years |
 | 34 | The purpose-built L-band satellite is priced investor-flat at 1.0 million dollars, 16 to a launch on the 15.4 m^2 panel; its cost-equivalence to the cellular family's satellite is asserted, not argued | carried |
-| 35 | The 10.5 MHz depends on winning the live FCC coordination (authorized today: 7.775 plus 0.95 shared) | contingent |
+| 35 | The full 10.5 MHz span was refused by the FCC on 2026-04-23 (DA 26-398); no review of that part found as of 2026-11-16 (authorized today in the US: 7.775 plus 0.95 shared) | refused |
 | 36 | Deployment is the full cadence from 2026, not deal-timed (close mid-2027) | a shape, not a dated plan |
 | 37 | No spares, no launch failures, no satellite failures inside the five-year life | perfect fleet |
 | 38 | The equality tripwire in its new form: an Iridium run and a cellular run whose fleet target the horizon never reaches share the fleet-and-cost record whole, and that record's values are frozen | tripwire |
@@ -272,9 +272,10 @@ These values are read from the promoted JSON, not external facts. All are
 - **Another panel.** People scale with the panel's area: 14.0 m^2, the panel
   with clearance (`COMM-711`), gives about 0.909 times. Below the reference
   panel every class carries at least what this gives.
-- **The coordinated 10.5 MHz.** About 31 percent more people and class revenue
-  (10.5 / 8 = 1.3125); the fleet and its cost unmoved; the curve is computed at
-  8 MHz.
+- **The full 10.5 MHz span.** Refused by the FCC on 2026-04-23 (DA 26-398); no
+  review of that part found as of 2026-11-16. If it were ever authorized, about
+  31 percent more people and class revenue (10.5 / 8 = 1.3125); the fleet and
+  its cost unmoved; the curve is computed at 8 MHz.
 - **IoT at $4 and $8, the investor's earlier prices.** A side run of the
   product case's command: the pick holds, and the central market's revenue is
   the same (13,156.2 million dollars at 88.2 percent in FY2036); the devices
@@ -284,12 +285,13 @@ These values are read from the promoted JSON, not external facts. All are
 ## Catalog Status
 
 The catalog reconciliation is complete: `research/SOURCE_INDEX.md` carries
-every claim block these models cite, end to end through `COMM-726` (the
+every claim block these models cite, end to end through `COMM-727` (the
 spectrum fundamentals, Iridium acquisition, band designations, Iridium
 capacity and modernization, the device gate, and MSS spectrum expansion were
 indexed as Waves 8 and 9 on 2026-07-08; the panel, the launch counts and the
 saturation module's inputs, `COMM-711` to `COMM-721`, landed 2026-10-05; the
-product case's five rows, `COMM-722` to `COMM-726`, on 2026-10-13). The only
+product case's five rows, `COMM-722` to `COMM-726`, on 2026-10-13; the coverage
+simulation's row, `COMM-727`, on 2026-11-16). The only
 gaps in the id space are the documented reserved-unused ranges:
 `COMM-191..196`, `COMM-366..370`, `COMM-379..385`, `COMM-440..480`,
 `COMM-513..520`, `COMM-575..600`, and `COMM-677..685`.

@@ -337,11 +337,12 @@ it is the first of the reported fleets. The floor is the quality-link
 case (a 25 degree elevation mask over
 the populated mid-latitude band, +/-55 deg, at 95% coverage, ~450 km, ~53 deg
 inclined). Backed by the project coverage simulation (populated band, 450 km, 25 deg
-mask, 95% = 341 sats, investor-rounded to 340; the coverage-floor row of
-communications/assumptions.md carries the result and its honest bounds) and the
-corpus (COMM-209 / COMM-216 / COMM-217 from leo_constellation_coverage_minimums; the
-DTC coverage-geography band COMM-386..COMM-405). 340 sits inside the analytic ~290 to
-960 global-band floor (COMM-216) and the sim's populated-band 95% figure. The
+mask, 95% = 341 sats, investor-rounded to 340; its record is COMM-727, and the
+coverage-floor row of communications/assumptions.md carries the result and its honest
+bounds) and the corpus (COMM-209 / COMM-216 / COMM-217 from
+leo_constellation_coverage_minimums; the DTC coverage-geography band COMM-386..COMM-405).
+The analytic note's band at 550 km (COMM-216, ~290 at a 10 deg mask to ~960 at 25 deg) is
+a stricter, 100% streets-of-coverage measure and reads higher at this orbit. The
 ELEVATION MASK is the physical dial: raising the mask or lowering altitude roughly
 doubles to triples the floor (COMM-217). CONFIGURABLE on a cellular config."""
 

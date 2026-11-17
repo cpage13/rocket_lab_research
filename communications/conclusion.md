@@ -60,8 +60,10 @@ The answer, in short:
   and in the typical market they use less than a third of the room: 31.4
   percent of the uplink off-peak.
 
-The plan by date. Each satellite lives five years, so the fleet flying is the
-last five years' launches, 16 satellites to a launch:
+The fleet by year, a shape and not a dated plan: the ramp is a scenario (14
+launches in FY2031, 90 in FY2036), not Rocket Lab guidance. Each satellite
+lives five years, so the fleet flying is the last five years' launches, 16
+satellites to a launch:
 
 | Year | Neutron launches that year | Satellites flying | The fleet's cost a year |
 |---|---|---|---|
@@ -133,10 +135,10 @@ bandwidth is the width held: it sets capacity.
 |---|---|---|
 | Exclusive (1618.725 to 1626.5 MHz) | 7.775 MHz | Owned outright; the model holds 8.0 (COMM-611) |
 | Shared with Globalstar | 0.95 MHz | Usable today under coordination |
-| Full coordinated span (1616 to 1626.5 MHz) | 10.5 MHz | Contingent upside: a live FCC dispute (Rocket Lab versus Amazon after both deals close) |
+| The full span the satellites tune (1616 to 1626.5 MHz) | 10.5 MHz | Refused by the FCC on 2026-04-23 (DA 26-398); no review of that part found as of 2026-11-16 (COMM-657) |
 
-Winning the full 10.5 MHz would raise people and each class's revenue by about
-31 percent (10.5 / 8 = 1.3125). The fleet and its cost would not move. The
+The full 10.5 MHz, if it were ever authorized, would raise people and each
+class's revenue by about 31 percent (10.5 / 8 = 1.3125). The fleet and its cost would not move. The
 saturation curve is computed at 8 MHz, so this is a linear note, not a model
 run.
 
@@ -274,7 +276,8 @@ given the whole room, so the two never add:
 
 Access attempts bind minimal-packet IoT. Payload binds data IoT. Below the
 340-satellite coverage floor the model publishes no capacity, since IoT needs
-continuous coverage.
+the floor's coverage (95 percent of the band where people live, at every
+instant).
 
 **What the market would buy: the product case.** The product case sells IoT at
 its own, heavier usage (768 messages a day for minimal-packet IoT and 13 bursts
@@ -310,7 +313,7 @@ The orbit is the model's own: about **450 kilometers at 53 degrees**
 inclination, chosen because people live at mid-latitudes. The covered band
 holds roughly 99.6 percent of the world's population, and the project's
 coverage simulation needs about 10 percent fewer satellites there than a polar
-fleet (341 versus 375 at the 95 percent threshold and a 25 degree mask). The
+fleet (341 versus 375 at the 95 percent threshold and a 25 degree mask, COMM-727). The
 honest bounds on that simulation: a fuller phasing search finds 320 satellites
 passing the same stored geographic metric, the saved 341 case is the robust
 one under equal-area weighting, and the metric is geographic rather than
@@ -544,8 +547,8 @@ against 50 percent.
 ### Government
 
 Government is left out of revenue. For scale, Iridium's U.S. Space Force EMSS
-contract is $738.5M over seven years (signed September 2019): about $107M a
-year, stepping to $110.5M in its final year (COMM-619). It is named so a
+contract is $738.5M over seven years (signed September 2019): about $105.5M a
+year on average, stepping to $110.5M in its final year (COMM-619). It is named so a
 reader can extrapolate. IoT and government are never added.
 
 ### The Structural Read
@@ -577,8 +580,9 @@ the link effect of another panel is not modeled.
 
 - **IoT over oceans and empty land.** IoT's room counts only the beams over
   places people live.
-- **The coordinated 10.5 MHz.** About 31 percent more people and class
-  revenue, the fleet and its cost unmoved.
+- **The full 10.5 MHz span.** Refused by the FCC on 2026-04-23 (DA 26-398); no
+  review of that part found as of 2026-11-16. If it were ever authorized: about
+  31 percent more people and class revenue, the fleet and its cost unmoved.
 - **Phones and voice.** A later, separate model, once a phone chip speaks the
   band.
 - **Government.** Left out of revenue; the EMSS contract is named above.
@@ -591,7 +595,8 @@ would settle at 7,200 beyond the horizon, still far below the small terminal's
 saturation number (19,995). Sold to one terminal class alone at full price,
 an added satellite stops paying from about 5,402 satellites (the mounted
 terminal) and about 6,006 (the small terminal), so each terminal's runway at
-full price ends there. IoT's room keeps growing with the fleet, and in the
+full price ends there. The 7,200 steady state is past both, so its last
+satellites would not pay for a terminal class alone. IoT's room keeps growing with the fleet, and in the
 typical market the product case uses less than a third of it in FY2036 (31.4
 percent of the uplink off-peak).
 
@@ -632,8 +637,10 @@ percent of the uplink off-peak).
 - **Another panel.** People scale with the panel's area: 14.0 m^2, the panel
   with clearance (COMM-711), gives about 0.909 times. Below the reference panel
   every class carries at least what this gives.
-- **The coordinated 10.5 MHz.** About 31 percent more people and class revenue
-  (10.5 / 8 = 1.3125); the fleet and its cost unmoved.
+- **The full 10.5 MHz span.** Refused by the FCC on 2026-04-23 (DA 26-398); no
+  review of that part found as of 2026-11-16. If it were ever authorized, about
+  31 percent more people and class revenue (10.5 / 8 = 1.3125); the fleet and
+  its cost unmoved.
 - **IoT at $4 and $8, the investor's earlier prices.** The pick holds, and the
   typical market's revenue is the same ($13,156.2M at 88.2 percent in FY2036):
   the devices fall to three quarters (138,668,001 minimal-packet and 39,065,332

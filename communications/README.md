@@ -32,8 +32,10 @@ case: the most Iridium's owned 8 MHz of L-band can carry on a Neutron-launched
 next-generation fleet at the full launch cadence. It sells every seat each
 people class's fleet carries: the small terminal, the mounted terminal, and a
 phone class that waits on a phone chip for the band. It publishes IoT's room and
-each IoT class's capacity beside them, never a count sold. The coordinated
-10.5 MHz (COMM-611) is a linear note in the conclusion, not a run. Rocket Lab's
+each IoT class's capacity beside them, never a count sold. The full 10.5 MHz
+span (COMM-611), refused by the FCC on 2026-04-23 (DA 26-398; no review of
+that part found as of 2026-11-16), is a linear note in the conclusion, not a
+run. Rocket Lab's
 acquisition of Iridium makes this the incumbent-modernization question.
 
 Beside it is **the product case**: what that network would sell at the
