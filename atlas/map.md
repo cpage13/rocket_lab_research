@@ -83,6 +83,7 @@ read the resume point it names: it holds what is decided but not built.
   - `.agent/other/wiki_rklb_runway/` (local): how many years Rocket Lab could fund itself at its current burn if Neutron slips, with and without Iridium, beside Astra's burn. Answer (closed 2026-10-14, on filings to 2026-06-30): not like Astra; Rocket Lab burns about half its revenue where Astra burned 24 to 29 times its revenue, and its cash covers about 6.4 years of today's burn with Neutron earning nothing (7.0 to 8.5 after the Iridium close). Start at its LIBRARY.md.
   - `.agent/other/wiki_terminal_uplink/` (local): what upload speed the small and mounted terminals get on the modeled network, and whether the upload side carries every seat the download sizes. Answer: see its front page's Status (open). Start at its LIBRARY.md.
   - `.agent/other/wiki_spectrum_market/` (local): who holds the spectrum a satellite communications business can use beyond Iridium's L-band (the MSS, cellular and broadband lanes, in the US and abroad), how each holder uses it and what it is worth, what is planned, and what could become available to Rocket Lab. Answer: see its front page's Status (open). Start at its LIBRARY.md.
+  - `.agent/other/wiki_iridium_services/` (local): what services Iridium sells and how each works (what it carries, to which devices, on what frequency, with what bandwidth and data rate), above all Iridium NTN Direct, which Iridium activated on 2026-11-17. Answer: see its front page's Status (open). Start at its LIBRARY.md.
 
 ## How the pieces connect
 
