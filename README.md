@@ -29,9 +29,10 @@ and what that network would sell. Start with
 artifacts are under `communications/models/`. The two applications' headlines
 never add: each runs as if it had the shared launch ramp to itself.
 
-Beside them, a feasibility study asks what Electron, the rocket Rocket Lab
-flies today, becomes at 100 to 400 launches a year
-([below](#electron-at-scale-a-feasibility-study)).
+## Launch Services
+
+[Electron at Scale](#electron-at-scale-a-feasibility-study) studies launch
+economics at 100 to 400 flights a year. [Model and tables](electron/README.md).
 
 ## Data Center
 
@@ -156,40 +157,52 @@ year, with demand assumed, does its price per kilogram come down to where
 SpaceX's rideshare price is now? No application in this repository flies on
 Electron; this is a study of Electron's own launch business.
 
-On the investor's settings (the cost of building a rocket falling 15% with
-each doubling of rockets built, a $1.5M floor under each rocket's hardware,
-$100M a year of fixed costs at 200 and 400 launches a year, against today's
-$39M), each rate read after ten years at that rate, beside today's 24, in
-2026 dollars:
+Electron's small size lends itself to a repeatable production line. Steady
+volume makes it worthwhile to automate more assembly and test steps, buy
+parts in larger batches, and add stations or duplicate a line. Amortization
+spreads the fixed cost of factories, pads, and crews over more flights.
+Wright's law captures the gains from experience as more rockets are built.
+[Electron production research](research/rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md#3-the-factory)
 
-| Launches a year | Cost a launch | Price per kg to LEO, today's margin | Price per kg to SSO, today's margin |
+Each scenario shows what happens after ten years at that launch rate, beside
+today's pace of 24 a year. The cost of building a rocket falls 15% each time
+the total built doubles, down to $1.5M. The model uses $39M a year in fixed
+costs today and $100M at 200 or 400 flights a year. The prices below assume
+Rocket Lab passes the savings on and keeps about 44% of the selling price
+after paying to build and launch the rocket. All figures are in 2026 dollars.
+
+| Launches a year | Rocket Lab's cost per launch | Customer price per kg to LEO | Customer price per kg to SSO |
 |---|---|---|---|
 | 24 (today) | $4.90M | $31,503 to $32,870 | $43,500 |
 | 100 | $2.45M | $15,780 to $16,464 | $21,789 |
 | 200 | $2.10M | $13,527 to $14,114 | $18,678 |
 | 400 | $1.75M | $11,251 to $11,739 | $15,536 |
 
-LEO here is a 500 km orbit at 45 degrees, where Electron carries an estimated
-265 to 276 kg (hence the ranges), set against SpaceX's Bandwagon rideshare at
-that inclination; SSO is a 500 km sun-synchronous orbit, where it carries
-200 kg, set against SpaceX's Transporter rideshare. Both sold at $7,000 a
-kilogram in 2026 (Bandwagon's 2026 price on one source; its 2025 price was
-$6,000).
+- **About $3M for a whole launch.** At 400 flights a year, the model puts
+  the price of a dedicated Electron at about $3M. With roughly 270 kg on
+  board, that's about $11,000 per kg to low Earth orbit. The whole flight
+  costs the customer the same with a lighter payload, so the price per kg
+  goes up. Rocket Lab's own cost is $1.75M per flight, or about $6,500 per kg
+  at 270 kg. Scale narrows the price gap with rideshare. The premium buys a
+  dedicated flight to the customer's orbit on their schedule.
+- **Scale can turn into margin.** If Rocket Lab keeps charging $8.7M a
+  launch, its margin after $80.5M a year in overhead and R&D rises from
+  5.1% today to about 78% at 400 flights a year. On launch costs alone, it
+  rises from 43.7% to about 80%. With demand assumed, after ten years at
+  400 launches a year Electron brings in $3.48B a year at that price, with
+  about $2.7B in profit after overhead and R&D. At about $3M per launch,
+  annual revenue is $1.24B.
+- **The dedicated market holds.** Dedicated launch contracts already run
+  past 2028, with the furthest to 2031. The market case assumes SpaceX uses
+  Starship mainly for its own missions, with limited room for small-satellite
+  customers. A regular Starship rideshare service could change prices and
+  availability.
 
-- **The cost comes near; the price does not.** At 400 a year, with the rocket
-  full, Electron's cost per kilogram comes to about the rideshare price to LEO
-  and 1.25 times it to SSO. At today's margin the price comes to 1.6 to 1.7 times the rideshare
-  price to LEO and 2.2 times to SSO, down from 4.5 to 4.7 and 6.2 times today.
-- **Scale can turn into margin.** Held at today's average price, $8.7M a
-  launch, the margin with R&D and overhead charged ($80.5M a year at every
-  rate) rises from 5.1% today
-  to about 78% at 400 a year; on the launch cost alone, from 43.7% to about
-  80%. With demand assumed, after ten years at 400 launches a year Electron
-  brings in $3.48B a year at that price, about $2.7B of it profit with R&D and
-  overhead charged. With the savings passed on at today's margin instead, it
-  brings in $1.24B a year.
-- **The dedicated market holds** for buyers who need their own orbit and their
-  own schedule; their contracts already run past 2028, the furthest to 2031.
+The table compares two orbits at 500 km. Electron carries an estimated 265 to
+276 kg to low Earth orbit (LEO) at 45 degrees and 200 kg to sun-synchronous
+orbit (SSO). SpaceX's 2026 Transporter benchmark is $7,000 per kg to SSO. The
+$7,000 estimate for Bandwagon to LEO comes from one source. Its 2025 price was
+$6,000 per kg.
 
 The full case, every number traced to its script or an `ELE` claim ID:
 
@@ -197,8 +210,7 @@ The full case, every number traced to its script or an `ELE` claim ID:
 - [electron/tables.md](electron/tables.md): the tables, each row as its script prints it; [electron/README.md](electron/README.md) says how to re-run them.
 - [research/rocket_lab/electron/scale/README.md](research/rocket_lab/electron/scale/README.md): the research behind it; [research/vision/electron_thesis.md](research/vision/electron_thesis.md): the investor's hypothesis and how the evidence revised it.
 
-These are ballpark figures on the investor's stated settings, not Rocket Lab
-guidance or a forecast of demand.
+These are ballpark estimates for the launch rates modeled above.
 
 ## Repository Map
 
