@@ -1,0 +1,68 @@
+Electron bottom up: materials, the battery, and where the hardware readings sit; 2026-12-08
+Ranges carry each bracketed input; $ are US dollars of their source's date (2025 to 2026).
+
+1. Mass budget (kg)
+  first-stage propellant = 13,000 - dry - 2,000 - payload: 9,200 to 9,800
+  propellant a launch: 11,200 to 11,800
+  propellant share of liftoff: 86.2% to 90.8%
+  ten Rutherfords: 350, 35% to 23% of the dry mass
+  check: first-stage mass flow 58.6 to 67.6 kg/s over 145 to 157 s implies 179 to 206 kN at 311 s,
+    between the 162 kN and 224.3 kN Wikipedia gives for the nine engines
+  check: 2,000 kg over 300 to 388 s is 17.3 to 22.4 kN at 343 s, against 25.8 kN rated;
+    at full thrust 300 to 388 s would burn 2,301 to 2,976 kg (the guide's 2,000 is 'approximately')
+
+2. Propellant ($ a launch)
+  all of it at the lowest LOX price to all of it at the highest RP-1 price: $2,240 to $27,140
+  (no mixture ratio is published in the sources fetched, so the bracket spans both extremes)
+
+3. The battery: energy the pumps draw (delivered; the packs store more)
+  first stage: 0.666 MW (nine engines' shaft power) to 1.0 MW (the battery's stated capability) for 145 to 157 s: 26.8 to 43.6 kWh
+  second stage: 74 to 111 kW for 300 to 388 s: 6.2 to 12.0 kWh
+  total: 33 to 56 kWh; C-rate on the first stage: about 15C to 37C (a high-power cell)
+  cost of that energy at each price:
+    LFP cell, BNEF 2026              $    58/kWh   $   1,914 to $   3,224
+    BEV cell, BNEF 2026              $    78/kWh   $   2,573 to $   4,336
+    pack average, BNEF 2026          $   117/kWh   $   3,860 to $   6,504
+    North American pack, BNEF 2026   $   145/kWh   $   4,784 to $   8,060
+    high-drain 21700 cell, bulk      $   324/kWh   $  10,700 to $  18,028
+  to cost $1M the cells would need $17,990 to $30,311 a kWh
+  mass of that energy at 138 to 270 Wh/kg: 122 to 403 kg (stored capacity and packaging add to it)
+
+4. Structure and the engines' feedstock
+  dry mass less engines, fairing, kick stage and battery: 163 to 944 kg (structure, tanks, avionics, valves, pressurization)
+  all of it as carbon fibre at $32.7 to $41.9/kg: $5,337 to $39,546 (fibre only)
+  to cost $1M that mass would need $1,060/kg, 25 times the fibre price
+  the ten engines' 350 kg as printing powder at $50 to $260/kg: $17,500 to $91,000 (an upper bound of the metal: not every part is printed)
+
+5. The raw-commodity floor (materials alone)
+  propellant + cells + fibre + powder: $26,990 to $175,714
+  share of today's whole variable ($3.23M to $4.32M): 0.6% to 5.4%
+  everything else (conversion labor, machine time, bought parts, avionics, test and per-launch
+  operations) is 95% to 99% of today's variable, and no source prices it
+
+6. Today's whole variable per kilogram of dry rocket ($/kg)
+  dry kg     $3.23M     $4.32M
+   1,000      3,230      4,320
+   1,300      2,485      3,323
+   1,500      2,153      2,880
+  reading 1: $750 to $1,400/kg; reading 2: $1,800 to $3,100/kg
+  per-launch operations inside the variable [ESTIMATE, analogues]: 35% (small launchers, 2004); 22% (an analyst's Falcon 9 marginal, $13.74M)
+  hardware alone at a 15% to 35% operations share: $2.10M to $3.67M; at 1,300 kg $1,615 to $2,825/kg
+
+7. S1's four pairs (M4's nominal frontier), the whole variable at each volume, $M, and the band it lands in
+  pair                          600 built                 1,100                 2,100                 4,100
+  $  14M,  20%         2.43 R2 low half      2.00 R1               1.62 R1               1.31 R1           
+  $  24M,  15%         2.56 R2 low half      2.22 R1-R2 gap        1.91 R1               1.63 R1           
+  $  30M,  10%         2.78 R2 low half      2.54 R2 low half      2.30 R1-R2 gap        2.08 R1-R2 gap    
+  $  40M,   5%         2.83 R2 low half      2.70 R2 low half      2.58 R2 low half      2.45 R2 low half  
+  R1 = reading 1 ($1.0M to $2.0M); R2 = reading 2 ($2.3M to $4.0M), its low half to lint 1's $3.0M edge
+  today ($3.23M to $4.32M) already sits in reading 2; its upper half (above $3.0M) is where Electron is now,
+  not where it stops
+  at 4,100 built: 3 of 4 pairs inside lint 1's $1.0M to $2.3M; every pair under its $3.0M edge
+
+Checks
+  [ok] first-stage implied thrust lies between the two published figures
+  [ok] the battery stays under 2% of $1M at the high-drain bulk price
+  [ok] materials stay under 10% of today's variable
+  [ok] at 4,100 built three pairs land in $1.0M to $2.3M and all four under $3.0M
+  4 checks, 0 failed

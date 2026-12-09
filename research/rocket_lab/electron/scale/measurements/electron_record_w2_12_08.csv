@@ -1,0 +1,31 @@
+period,kind,start_cum,launches,haste,ls_revenue_k,ls_cost_k,one_off_k,rl_rev_per_launch_m,rl_cost_per_launch_m,built,source_b,source_a,notes
+FY2020,FY,10,7,0,33085,45872,,5.5,6.5,8,baseline s2 s3b (FY2022 10-K segment note; cost is revenue less gross profit as in M1),FY2021 and FY2022 10-K MD&A,built: FY2021 and FY2022 10-Ks (approximately eight)
+FY2021,FY,17,6,0,38971,53827,,8.1,9.2,8,baseline s2 s3b (FY2022 10-K; cost as in M1),FY2021 FY2022 and FY2023 10-K MD&A,cost per launch up on stock compensation and lower absorption (COVID-19)
+FY2022,FY,23,9,0,60686,67640,,6.7,7.5,12,baseline; FY2023 and FY2024 10-K MD&A (cost as in M1),FY2022 FY2023 and FY2024 10-K MD&A,
+FY2023,FY,32,10,1,71894,63827,6200,7.1,7.0,11,FY2025 10-K segment note (R104),FY2023 FY2024 and FY2025 10-K MD&A,one_off: the measure excludes a 2.1M retention credit and a 4.1M contract-loss provision release
+FY2024,FY,42,16,2,125376,90786,,7.8,5.7,14,FY2025 10-K segment note (R104),FY2024 and FY2025 10-K MD&A,
+FY2025,FY,58,21,3,199042,117772,,8.5,4.8,24,FY2025 10-K segment note (R104),FY2025 10-K MD&A,built: Q3 2026 and Q1 2026 10-Qs
+9M_2026,9M,79,18,3,161323,95241,,8.7,4.9,17,Q3 2026 10-Q segment note (R76),Q3 2026 10-Q MD&A,built: Q3 2026 10-Q
+Q1_2022,Q,23,1,0,6576,7344,,,,,Q1 2023 10-Q segment detail (R74),,launch log: flight 24
+Q2_2022,Q,24,3,0,19109,21421,,,,,Q2 2023 10-Q segment detail (R77),,launch log: flights 25 to 27
+H1_2022,H1,23,4,0,25685,28765,,,,,Q2 2023 10-Q segment detail (R77),,Q2 2023 10-Q MD&A: four launch missions in H1 2022
+Q3_2022,Q,27,3,0,22983,23818,,,,,Q3 2023 10-Q segment detail (R78),,Q3 2023 10-Q MD&A: three launch missions
+9M_2022,9M,23,7,0,48668,52583,,,,,Q3 2023 10-Q segment detail (R78),,Q3 2023 10-Q MD&A: seven launch missions
+Q1_2023,Q,32,3,0,19621,20379,,,,,Q1 2023 and Q1 2024 10-Q segment detail (R74; R76),,launch log: flights 33 to 35
+Q2_2023,Q,35,3,1,22495,17454,4100,,,,Q2 2023 and Q2 2024 10-Q segment detail (R77; R73),,one_off: Q2 2023 10-Q MD&A: release of a 4.1M provision for contract losses; HASTE flight 38
+H1_2023,H1,32,6,1,42116,37833,4100,,,,Q2 2023 and Q2 2024 10-Q segment detail (R77; R73),,Q2 2023 10-Q MD&A: six launch missions in H1 2023
+Q3_2023,Q,38,3,0,21316,15531,2100,,,,Q3 2023 10-Q segment detail (R78),,one_off: the 2.1M retention credit is in 9M 2023 and not in H1 2023 (derived); flight 41 failed
+9M_2023,9M,32,9,1,63432,53364,6200,,,,Q3 2023 10-Q segment detail (R78),,Q3 2023 10-Q MD&A: nine launch missions; both one-offs
+Q1_2024,Q,42,4,0,32719,24312,,8.2,6.1,,Q1 2024 10-Q segment detail (R76),Q1 2025 10-Q MD&A,launch log: flights 43 to 46
+Q2_2024,Q,46,4,0,29357,21586,,7.1,5.4,,Q2 2024 10-Q segment detail (R73),Q2 2025 10-Q MD&A,launch log: flights 47 to 50
+H1_2024,H1,42,8,0,62076,45898,,7.7,5.7,,Q2 2024 10-Q segment detail (R73),Q2 2025 10-Q MD&A,Q2 2025 10-Q MD&A: eight launch missions in H1 2024
+Q3_2024,Q,50,3,0,21000,15000,,7.0,5.0,,Q3 2024 10-Q MD&A (stated to 0.1M),Q3 2025 10-Q MD&A,Q3 2025 10-Q MD&A: three launch missions
+9M_2024,9M,42,11,0,83000,60900,,7.5,5.5,,Q3 2024 10-Q MD&A (stated to 0.1M),Q3 2025 10-Q MD&A,Q3 2024 10-Q MD&A: 11 launch missions
+Q1_2025,Q,58,5,0,35592,28375,,7.1,5.7,6,Q1 2026 10-Q segment table (M1),Q1 2025 and Q1 2026 10-Q MD&A,built: Q1 2025 10-Q
+Q2_2025,Q,63,5,0,46646,32426,,7.9,5.0,6,Q2 2026 10-Q (M1; cost is 9M less Q1 less Q3),Q2 2025 10-Q MD&A,built: H1 2025 12 (Q2 2025 10-Q) less Q1
+H1_2025,H1,58,10,0,82238,60801,,7.5,5.3,12,M1,Q2 2025 10-Q MD&A,
+Q3_2025,Q,68,4,2,40921,17163,,10.1,5.9,5,Q3 2026 10-Q segment note (M1),Q3 2025 10-Q MD&A,built: 9M 2025 17 (Q3 2025 10-Q) less H1; HASTE flights 71 and 72
+9M_2025,9M,58,14,2,123159,77964,,8.2,5.5,17,Q3 2026 10-Q segment note (M1),Q3 2025 10-Q MD&A,
+Q1_2026,Q,79,6,1,63663,35440,,9.3,5.4,5,Q1 2026 10-Q segment table (M1),Q1 2026 10-Q MD&A,built: Q1 2026 10-Q (approximately five)
+Q2_2026,Q,85,6,2,44586,25476,,9.1,4.4,6,Q2 2026 10-Q (M1; cost is 9M less Q1 less Q3),Q2 2026 10-Q MD&A,built: H1 2026 about 11 (Q2 2026 10-Q) less Q1
+Q3_2026,Q,91,6,0,53074,34325,,7.8,5.0,6,Q3 2026 10-Q segment note (R76; M1),Q3 2026 10-Q MD&A,built: 9M 2026 17 less H1 about 11

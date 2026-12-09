@@ -1,0 +1,125 @@
+Launch price benchmark, 2029 to 2035 (document 07). Money in US dollars.
+Rates: CNY 6.6701 a dollar, $1.0841 a euro, Rs 92.97 a dollar (Federal Reserve H.10, 2026-12-04).
+
+1. SpaceX rideshare, dated anchors (no projection)
+   late 2019                  SSO                          $5,000/kg  [FACT]  Teslarati 2022-10-19; MEXC 2026-06-10 (document 04, section 1)
+   Oct 2022                   SSO                          $5,500/kg; block $275,000 for 50 kg  [FACT]  Teslarati 2022-10-19; New Space Economy 2026-02-27 (market analysis)
+   Mar 2023                   SSO                          $6,500/kg  [FACT-SS]  Payload 2023-03-01 ('from $5,500 per kg to $6,500 per kg')
+   through 2024               SSO                          $6,000/kg; block $300,000 for 50 kg  [FACT]  Via Satellite 2024-08-21; New Space Economy 2026-02-27 (market analysis)
+   early 2025                 mid-inclination (Bandwagon)  $6,000/kg; block $300,000 for 50 kg  [FACT]  New Space Economy 2026-02-27; Next Spaceflight, Bandwagon-4 listing
+   Nov 2025 (Transporter-15)  SSO                          $6,500/kg; block $325,000 for 50 kg  [FACT]  New Space Economy 2026-01-09 and 2026-02-27
+   2026                       SSO                          $7,000/kg; block $350,000 for 50 kg  [FACT]  New Space Economy 2026-02-27; Orbital Intel (to 2026-10-02); SpaceNexus
+   2026                       mid-inclination (Bandwagon)  $7,000/kg  [FACT-SS]  SpaceNexus (others: mid-inclination 'not published')
+   2027                       SSO                          $7,500/kg  [FACT]  SpaceNexus (checked 2026-10-11); Advanced Television 2026-11-24 (excerpt)
+   late 2019 to 2027: x1.50; 2024 to 2027: $6,000, $6,500, $7,000, $7,500 (steps of $500)
+   Mar 2023's $6,500 stands against 2024's $6,000: unsettled
+   2028: flights continue on existing manifests; price not found [UNKNOWN]
+   2029 to 2035: bookings reported closed past late 2028, SpaceX silent; no price [UNKNOWN]
+   a lone satellite to SSO, 2027 ($7,500/kg; the block ASSUMED 50 x $7,500, not published)
+        10 kg:    $375,000 = $37,500/kg
+        50 kg:    $375,000 = $7,500/kg
+       100 kg:    $750,000 = $7,500/kg
+       200 kg:  $1,500,000 = $7,500/kg
+
+2. Aggregators: the chartered rocket's price over the mass sold (before margin)
+   Falcon 9 at $74M: full to SSO (13,000 kg est.) $5,692/kg; full to LEO (17,500 kg est.) $4,229/kg
+   mass to sell to match $7,000/kg: 10,571 kg (81% of the SSO estimate, 60% of the LEO)
+   mass to sell to match $7,500/kg: 9,867 kg (76% of the SSO estimate, 56% of the LEO)
+   Neutron at $70M: full to LEO (13,000 kg) $5,385/kg; full to SSO (8,500 to 10,500 kg est.) $6,667 to $8,235/kg, central $7,368
+   Kinetica-2 (China, medium): CNY 30,000/kg = $4,498/kg at the rate (SCMP's own conversion: $4,350)
+   Stoke Nova Block 2: 15,000 kg to LEO; price [UNKNOWN]. RIDE holds 1,000 kg on Waymaker-1 (the SSO flight); price [UNKNOWN]
+   aggregators' prices: none published; SEOPS: likely more than SpaceX-run rideshares [FACT-SS]
+
+3. Dedicated launchers: price a launch over the payload (full rocket), and a lone satellite
+   SSO figures are like for like where an altitude is given; LEO figures are maxima as published
+   Electron (US/NZ; Western small launchers flying), flying: 101 flights to 2026-11-27
+      price $8.7M (NewSpace Index lists $7.5M) = $8,700,000; revenue per launch on the maker's own measures [FACT]
+      SSO $43,500/kg (200 kg, 500 km [FACT])
+      a lone satellite buying the whole rocket (at $8,700,000): 50 kg $174,000/kg, 100 kg $87,000/kg, 200 kg $43,500/kg
+   Firefly Alpha (US; Western small launchers flying), flying: 7 flights, 3 successes; last 2026-03-12
+      price $15M to $17.6M (NewSpace Index: $15M) = $15,000,000 to $17,600,000; published price [FACT]
+      SSO $23,810 to $27,937/kg (630 kg, 500 km [FACT-SS]); LEO $14,563 to $17,087/kg (1,030 kg, altitude not stated)
+      a lone satellite buying the whole rocket (at $17,600,000): 50 kg $352,000/kg, 100 kg $176,000/kg, 200 kg $88,000/kg
+   Isar Spectrum (DE; Western small launchers flying), reached orbit 2026-09-05; first commercial NET 2026-11-26
+      price $10M (the FT, via NewSpace Index) = $10,000,000; a third-party index's price [FACT-SS]
+      SSO $14,286/kg (700 kg, SSO [FACT]); LEO $10,000/kg (1,000 kg, LEO [FACT])
+      a lone satellite buying the whole rocket (at $10,000,000): 50 kg $200,000/kg, 100 kg $100,000/kg, 200 kg $50,000/kg
+   RFA One (DE/UK; Western small launchers not yet in service), not flown; first flight slipped into 2027
+      price EUR 3M (2021 announcement); $3.6M (NewSpace Index) = $3,252,300 to $3,600,000; a target price, rocket not yet in service [FACT-SS]
+      SSO $6,505 to $7,200/kg (500 kg, 500 km (ESA, Aug 2026; the index); Wikipedia's 1,300 kg disagrees); LEO $2,033 to $2,250/kg (1,600 kg, altitude not stated)
+      a lone satellite buying the whole rocket (at $3,600,000): 50 kg $72,000/kg, 100 kg $36,000/kg, 200 kg $18,000/kg
+   Astra Rocket 4 (US; Western small launchers not yet in service), not flown; NET Q1 2027
+      price $5M (NewSpace Index) = $5,000,000; a target price, rocket not yet in service [FACT-SS]
+      SSO $14,286/kg (350 kg, 500 km [FACT-SS]); LEO $9,091/kg (550 kg, 300 km [FACT-SS])
+      a lone satellite buying the whole rocket (at $5,000,000): 50 kg $100,000/kg, 100 kg $50,000/kg, 200 kg $25,000/kg
+   Gilmour Eris (AU; Western small launchers not yet in service), 1 flight, failed 2025-07-29 (UTC); second NET Q1 2027
+      price $7M (NewSpace Index) = $7,000,000; a target price, rocket not yet in service [FACT-SS]
+      SSO $32,558/kg (215 kg, the index's figure, orbit not named); LEO $23,333/kg (300 kg, Block 1, altitude not stated)
+      a lone satellite buying the whole rocket (at $7,000,000): 50 kg $140,000/kg, 100 kg $70,000/kg, 200 kg $35,000/kg
+   Ceres-1 (CN; Chinese small launchers flying), flying: 24 launches, 22 successes; last 2026-10-21
+      price $4.5M (Wikipedia; NewSpace Index) = $4,500,000; published price [FACT]
+      SSO $15,000/kg (300 kg, 500 km [FACT-SS]); LEO $11,250/kg (400 kg, LEO [FACT-SS])
+      a lone satellite buying the whole rocket (at $4,500,000): 50 kg $90,000/kg, 100 kg $45,000/kg, 200 kg $22,500/kg
+   SSLV (IN; India's SSLV), 3 flights, 2 successes; last 2024-08-16; moving to HAL
+      price $4.2M (NewSpace Index) = $4,200,000; a third-party index's price [FACT-SS]
+      SSO $14,000/kg (300 kg, SSO [FACT-SS]); LEO $8,400/kg (500 kg, 500 km, 35 to 55 degrees [FACT-SS])
+      a lone satellite buying the whole rocket (at $4,200,000): 50 kg $84,000/kg, 100 kg $42,000/kg, 200 kg $21,000/kg
+   Vega-C (EU; medium rockets sold whole (not a small satellite's ride alone)), flying: 8 launches, 7 successes; last 2026-09-15
+      price EUR 48M (2022) = $52,036,800; published price [FACT-SS]
+      SSO $23,127/kg (2,250 kg, 500 km polar [FACT-SS])
+   PSLV (dedicated) (IN; medium rockets sold whole (not a small satellite's ride alone)), stage failures on PSLV-C61 and C62 (Wikipedia; its last flights 2025-05-18 and 2026-01-12)
+      price Rs 130 to 200 crore (Wikipedia; in its 2026 terms $18M to $27M) = $13,983,005 to $21,512,316; a cost, not a price [FACT-SS]
+      SSO $7,990 to $12,293/kg (1,750 kg, 620 km, XL [FACT-SS]); LEO $3,680 to $5,661/kg (3,800 kg, 200 km, 30 degrees, XL)
+   SSLV's expected manufacturing cost, Rs 30 to 35 crore: $3,226,847 to $3,764,655, $10,756 to $12,549/kg SSO
+   Kinetica-1 (CN), flying: 17 launches, 16 successes; last 2026-12-01: CNY 50,000/kg stated cost (Oct 2025) = $7,496/kg (Yicai's own conversion: $6,900); orbit not given, in no range
+   China, rocket unnamed (a satellite maker, Aug 2025): CNY 150,000/kg = $22,488/kg (Yicai's own conversion: $20,900)
+   no price found: PLD Miura 5 (540 kg SSO; inaugural flight still pending on 2026-11-18)
+   no price found: MaiaSpace Maia (500 kg SSO per Wikipedia, 1,500 kg per the index; first launch April 2027 reported)
+   no price found: Zhuque-2E (1,500 kg SSO per the infobox; 10 launches, 8 successes; last 2026-10-14)
+   no price found: Stoke Nova Block 2 (15 t to LEO, reusable; flying from 2029, SEOPS rideshare)
+   no price found: Neutron rideshare (none announced; Neutron's manifest 'toward full capacity through the end of the decade')
+
+4. Rideshare with a tug
+   Launcher Orbiter, all-in with the ride (historical; no longer on Launcher's site): $8,000 to $25,000/kg
+   Momentus: 'roughly $15,000 per kg' (scope not stated); Vigoride Extended 2020: $4,800,000 for 300 kg LEO to GTO = $16,000/kg
+   a lone satellite, 2027 ride ($7,500/kg, block assumed) plus a tug:
+        50 kg: Orbiter list $400,000 to $1,250,000; Momentus as all-in $750,000; ride + Momentus $1,125,000 ($22,500/kg)
+       100 kg: Orbiter list $800,000 to $2,500,000; Momentus as all-in $1,500,000; ride + Momentus $2,250,000 ($22,500/kg)
+       200 kg: Orbiter list $1,600,000 to $5,000,000; Momentus as all-in $3,000,000; ride + Momentus $4,500,000 ($22,500/kg)
+   D-Orbit, Exotrail, Impulse: no price published [UNKNOWN]; tugs ride on rideshare
+
+5. The benchmark, a kilogram, by kind of ride (anchors 2025 to 2027; 2029 to 2035 beside them)
+   SSO, SpaceX rideshare:          $7,000 (2026) to $7,500 (2027); 2029 to 2035 [UNKNOWN], reported closed
+   SSO, aggregator:                none published; above SpaceX's past prices (SEOPS); the rocket alone, full: Falcon 9 $5,692, Neutron $6,667 to $8,235
+   SSO, dedicated, Western small launchers flying: $14,286 to $43,500
+   SSO, dedicated, Chinese small launchers flying: $15,000
+   SSO, dedicated, India's SSLV: $14,000
+   SSO, dedicated, Western small launchers not yet in service: $6,505 to $32,558
+   SSO, dedicated, Kinetica-1's stated cost (orbit not given): $7,496
+   SSO, medium rocket sold whole, Vega-C: $23,127 (published price)
+   SSO, medium rocket sold whole, PSLV (dedicated): $7,990 to $12,293 (a cost, not a price)
+   SSO, rideshare with a tug:      $8,000 to $25,000 (historical list); 2029 to 2035 [UNKNOWN], rides on rideshare
+   mid-inclination LEO, SpaceX:    $6,000 (2025 entry) to $7,000 (2026, one source); 2029 to 2035 [UNKNOWN]
+   mid-inclination LEO, aggregator: none published (SEOPS's mid-inclination flight, 2028, on the Falcon 9 bought for Darkstar-1; Stoke Nova from 2029); the rocket alone, full: Falcon 9 $4,229, Neutron $5,385
+   mid-inclination LEO, dedicated, Western small launchers flying (published maxima, orbits differ): $10,000 to $17,087
+   mid-inclination LEO, dedicated, Chinese small launchers flying (published maxima, orbits differ): $11,250
+   mid-inclination LEO, dedicated, India's SSLV (published maxima, orbits differ): $8,400
+   mid-inclination LEO, dedicated, Western small launchers not yet in service (published maxima, orbits differ): $2,033 to $23,333
+   mid-inclination LEO, rideshare with a tug: the same list as SSO (it names no orbit)
+
+6. Electron against the benchmark (200 kg SSO; a working 500 km LEO, not the 300 kg)
+   today, $8.7M: SSO $43,500/kg; LEO at 39 degrees (270 to 282 kg) $30,851 to $32,222/kg; at 45 degrees (265 to 276 kg) $31,522 to $32,830/kg
+   document 04's $29,000/kg LEO divides by 300 kg: $29,000/kg
+   today over SpaceX SSO rideshare: x6.21 (2026), x5.80 (2027)
+   today over Bandwagon: x4.50 to x5.47 (45 degree payload over $7,000 and $6,000)
+   at scale, central, today's margin: $20,646 to $26,944/kg SSO
+      over SpaceX SSO rideshare: x2.75 to x3.85
+      over Western small launchers flying ($14,286 to $43,500): x0.47 to x1.89
+      over Western small launchers not yet in service ($6,505 to $32,558): x0.63 to x4.14
+      over Chinese small launchers flying ($15,000): x1.38 to x1.80
+      over Kinetica-1's stated cost ($7,496, orbit not given): x2.75 to x3.59
+   at scale, LEO (M6, 39 degrees): $14,618 to $19,957/kg; over Bandwagon's last prices ($7,000 and $6,000): x2.09 to x3.33
+   M6 gives today's LEO as $30,801 to $32,219/kg on unrounded masses; the difference from the line above is rounding
+      over Falcon 9 full to SSO ($5,692): x3.63 to x4.73
+
+checks: 15, failed: 0

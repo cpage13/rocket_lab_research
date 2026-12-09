@@ -1,0 +1,17 @@
+period,kind,end_date,ls_revenue_k,ls_cost_k,ls_gross_profit_k,launches,haste,built_approx,rl_rev_per_launch_m,rl_cost_per_launch_m,rev_text_m,cost_text_m,source,notes
+FY2020,FY,2020-12-31,33085,,-12787,7,0,,,,,,baseline s2 s3b s6 (FY2022 10-K),cost is revenue less gross profit; count: launched seven vehicles in 2020
+FY2021,FY,2021-12-31,38971,,-14856,6,0,,,,,,baseline s2 s3b s6 (FY2022 10-K),cost is revenue less gross profit; count: six vehicles in 2021
+FY2022,FY,2022-12-31,60686,,-6954,9,0,12,6.7,7.5,60.7,67.6,baseline; FY2024 10-K MD&A,text: FY2023 revenue 71.9 up 11.2 and cost 63.8 down 3.8
+FY2023,FY,2023-12-31,71894,,8067,10,1,11,7.1,7.0,71.9,63.8,baseline; FY2024 and FY2025 10-K MD&A,HASTE: launch log flight 38; RL cost per launch excludes 2.1 and 4.1 one-off credits
+FY2024,FY,2024-12-31,125376,,34590,16,2,14,7.8,5.7,125.4,90.8,baseline; FY2024 and FY2025 10-K MD&A,HASTE: launch log flights 55 and 57
+FY2025,FY,2025-12-31,199042,,81270,21,3,24,8.5,4.8,199.0,117.8,baseline; FY2025 10-K MD&A,HASTE: launch log flights 71 and 72 and 75
+Q1_2025,Q,2025-03-31,35592,28375,7217,5,0,,7.1,5.7,,,Q1 2026 10-Q segment table and MD&A,HASTE: none in the launch log's table
+Q2_2025,Q,2025-06-30,46646,,,5,0,,7.9,5.0,,,Q2 2026 10-Q recognition table (39256 + 7390) and MD&A,all five point-in-time
+H1_2025,H1,2025-06-30,82238,,,10,0,,7.5,5.3,,,Q2 2026 10-Q recognition table (74731 + 7507) and MD&A,
+Q3_2025,Q,2025-09-30,40921,17163,23758,4,2,,10.1,5.9,,,Q3 2026 10-Q segment note (R76) and MD&A,two of four were HASTE (flights 71 and 72; 72 is 2025-10-01 00:28 UTC)
+9M_2025,9M,2025-09-30,123159,77964,45195,14,2,,8.2,5.5,,,Q3 2026 10-Q segment note (R76) and MD&A,
+Q1_2026,Q,2026-03-31,63663,35440,28223,6,1,,9.3,5.4,63.7,35.4,Q1 2026 10-Q segment table and MD&A,HASTE: launch log flight 82 (2026-02-28)
+Q2_2026,Q,2026-06-30,44586,,,6,2,,9.1,4.4,44.6,25.5,Q2 2026 10-Q recognition table (37703 + 6883) and MD&A,two of six were HASTE (flights 86 and 89)
+H1_2026,H1,2026-06-30,108249,,,12,3,11,9.2,4.9,108.2,60.9,Q2 2026 10-Q recognition table (93268 + 14981) and MD&A,
+Q3_2026,Q,2026-09-30,53074,34325,18749,6,0,,7.8,5.0,53.1,34.3,Q3 2026 10-Q segment note (R76) and MD&A,six point-in-time missions (HASTE is booked over time)
+9M_2026,9M,2026-09-30,161323,95241,66082,18,3,,8.7,4.9,161.3,95.2,Q3 2026 10-Q segment note (R76) and MD&A,

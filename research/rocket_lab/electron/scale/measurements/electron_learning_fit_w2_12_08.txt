@@ -1,0 +1,462 @@
+Electron's record refit, wave 2 (document 05): the fixed pool against the learning rate
+cost per launch = F / n + V0 * N^b; learning = 1 - 2^b; n launches a year; N cumulative launches at mid-period
+Series (a): Rocket Lab's measures (MD&A); series (b): Launch Services' cost of revenue over launches, one-off
+credits added back (Q2 2023 $4.1M, Q3 2023 $2.1M) as the measure excludes them; the two are never mixed.
+
+The quarters ($M; Q4 rows are the year less its nine months, Q4 measures implied from rounded values)
+  period    launches  HASTE  start N  revenue  cost (b)  (b)/launch  adjusted  (a) rev  (a) cost  built
+  Q1_2022        1      0       23    6.576    7.344       7.34      7.34        -        -      -
+  Q2_2022        3      0       24   19.109   21.421       7.14      7.14        -        -      -
+  Q3_2022        3      0       27   22.983   23.818       7.94      7.94        -        -      -
+  Q4_2022        2      0       30   12.018   15.057       7.53      7.53        -        -      -
+  Q1_2023        3      0       32   19.621   20.379       6.79      6.79        -        -      -
+  Q2_2023        3      1       35   22.495   17.454       5.82      7.18        -        -      -
+  Q3_2023        3      0       38   21.316   15.531       5.18      5.88        -        -      -
+  Q4_2023        1      0       41    8.462   10.463      10.46     10.46        -        -      -
+  Q1_2024        4      0       42   32.719   24.312       6.08      6.08     8.20     6.10      -
+  Q2_2024        4      0       46   29.357   21.586       5.40      5.40     7.10     5.40      -
+  Q3_2024        3      0       50   21.000   15.000       5.00      5.00     7.00     5.00      -
+  Q4_2024        5      2       53   42.376   29.886       5.98      5.98     8.46     6.14      -
+  Q1_2025        5      0       58   35.592   28.375       5.67      5.67     7.10     5.70      6
+  Q2_2025        5      0       63   46.646   32.426       6.49      6.49     7.90     5.00      6
+  Q3_2025        4      2       68   40.921   17.163       4.29      4.29    10.10     5.90      5
+  Q4_2025        7      1       72   75.883   39.808       5.69      5.69     9.10     3.40      7
+  Q1_2026        6      1       79   63.663   35.440       5.91      5.91     9.30     5.40      5
+  Q2_2026        6      2       85   44.586   25.476       4.25      4.25     9.10     4.40      6
+  Q3_2026        6      0       91   53.074   34.325       5.72      5.72     7.80     5.00      6
+  Q4_2024 implied cost a launch 6.14, rounding bounds 5.87 to 6.41; revenue a launch 8.46
+  Q4_2025 implied cost a launch 3.40, rounding bounds 3.15 to 3.65; revenue a launch 9.10
+
+A. Series (a), years FY2022 to 9M 2026 (M4's block B points)
+  M4's points, fitted in dollars here
+  period      launches/yr   mid N   cost $M/launch
+  FY2022            9.0     27.5         7.50
+  FY2023           10.0     37.0         7.00
+  FY2024           16.0     50.0         5.70
+  FY2025           21.0     68.5         4.80
+  9M_2026          24.0     88.0         4.90
+  F $M/yr   learning   progress    R^2      SSE    V0 * N^b at the first and last point ($M)
+     0.0     25.7%     0.743    0.944    0.333    7.59 to 4.61
+     5.0     24.1%     0.759    0.954    0.273    7.02 to 4.42
+    10.0     22.2%     0.778    0.963    0.220    6.44 to 4.23
+    14.0     20.5%     0.795    0.969    0.184    5.98 to 4.07
+    20.0     17.3%     0.827    0.977    0.139    5.30 to 3.85
+    24.0     14.8%     0.852    0.981    0.116    4.84 to 3.70
+    30.0     10.1%     0.899    0.985    0.090    4.16 to 3.48
+    40.0     -1.8%     1.018    0.988    0.074    3.03 to 3.12
+    50.0    -24.1%     1.241    0.983    0.099    1.94 to 2.78
+    60.0    -77.8%     1.778    0.962    0.226    0.94 to 2.47
+  least squares, unweighted: best F = 39.5, learning -1.0%, R^2 0.988;
+    95% profile interval F = 10.5 to 59.5 (learning 22.0% to -73.5%); pools of 67.5 or more leave a variable cost at or below zero
+  least squares, weighted by launches: best F = 42.5, learning -5.6%, R^2 0.982;
+    95% profile interval F = 8.5 to 62.0 (learning 22.8% to -86.5%); pools of 67.5 or more leave a variable cost at or below zero
+
+B. Series (a), years FY2020 to 9M 2026
+  adds 2020 and 2021 (FY2021 and FY2022 10-Ks); 2021 carries the merger's stock pay and COVID-19
+  period      launches/yr   mid N   cost $M/launch
+  FY2020            7.0     13.5         6.50
+  FY2021            6.0     20.0         9.20
+  FY2022            9.0     27.5         7.50
+  FY2023           10.0     37.0         7.00
+  FY2024           16.0     50.0         5.70
+  FY2025           21.0     68.5         4.80
+  9M_2026          24.0     88.0         4.90
+  F $M/yr   learning   progress    R^2      SSE    V0 * N^b at the first and last point ($M)
+     0.0     15.3%     0.847    0.499    7.328    8.17 to 5.22
+     5.0     13.4%     0.866    0.574    6.235    7.35 to 4.98
+    10.0     11.1%     0.889    0.640    5.262    6.54 to 4.75
+    14.0      8.9%     0.911    0.688    4.571    5.89 to 4.57
+    20.0      4.9%     0.951    0.748    3.685    4.93 to 4.31
+    24.0      1.4%     0.986    0.781    3.197    4.29 to 4.13
+    30.0     -5.4%     1.054    0.820    2.628    3.36 to 3.88
+    40.0    -25.1%     1.251    0.849    2.210    1.91 to 3.50
+    50.0   (a variable cost at or below zero at some point: the pool is too large)
+    60.0   (a variable cost at or below zero at some point: the pool is too large)
+  least squares, unweighted: best F = 40.0, learning -25.1%, R^2 0.849;
+    95% profile interval F = 16.0 to 45.0 (learning 7.7% to -42.8%); pools of 45.5 or more leave a variable cost at or below zero
+  least squares, weighted by launches: best F = 39.0, learning -18.0%, R^2 0.872;
+    95% profile interval F = 13.0 to 45.0 (learning 11.5% to -35.3%); pools of 45.5 or more leave a variable cost at or below zero
+
+B2. Series (a), years FY2022 to 9M 2026, n = vehicles built a year
+  builds 12, 11, 14, 24 and 22.7 (9M 2026's 17 a year's rate) carry the pool in place of launches
+  period      launches/yr   mid N   cost $M/launch
+  FY2022           12.0     27.5         7.50
+  FY2023           11.0     37.0         7.00
+  FY2024           14.0     50.0         5.70
+  FY2025           24.0     68.5         4.80
+  9M_2026          22.7     88.0         4.90
+  F $M/yr   learning   progress    R^2      SSE    V0 * N^b at the first and last point ($M)
+     0.0     25.7%     0.743    0.944    0.333    7.59 to 4.61
+     5.0     25.1%     0.749    0.955    0.271    7.13 to 4.39
+    10.0     24.4%     0.756    0.961    0.231    6.66 to 4.17
+    14.0     23.7%     0.763    0.964    0.215    6.28 to 3.99
+    20.0     22.5%     0.775    0.964    0.216    5.72 to 3.73
+    24.0     21.6%     0.784    0.961    0.234    5.35 to 3.55
+    30.0     20.0%     0.800    0.952    0.286    4.79 to 3.29
+    40.0     16.1%     0.839    0.927    0.438    3.85 to 2.86
+    50.0      9.6%     0.904    0.889    0.665    2.90 to 2.45
+    60.0     -3.6%     1.036    0.842    0.946    1.94 to 2.06
+  least squares, unweighted: best F = 16.5, learning 23.3%, R^2 0.965;
+    95% profile interval F = 0.0 to 48.0 (learning 25.7% to 11.2%); pools of 77.0 or more leave a variable cost at or below zero
+  least squares, weighted by launches: best F = 18.0, learning 22.3%, R^2 0.953;
+    95% profile interval F = 0.0 to 55.0 (learning 25.8% to -1.7%); pools of 77.0 or more leave a variable cost at or below zero
+
+B3. Series (a), years FY2020 to 9M 2026, n = vehicles built a year
+  adds 2020 and 2021 (about eight built in each)
+  period      launches/yr   mid N   cost $M/launch
+  FY2020            8.0     13.5         6.50
+  FY2021            8.0     20.0         9.20
+  FY2022           12.0     27.5         7.50
+  FY2023           11.0     37.0         7.00
+  FY2024           14.0     50.0         5.70
+  FY2025           24.0     68.5         4.80
+  9M_2026          22.7     88.0         4.90
+  F $M/yr   learning   progress    R^2      SSE    V0 * N^b at the first and last point ($M)
+     0.0     15.3%     0.847    0.499    7.328    8.17 to 5.22
+     5.0     14.1%     0.859    0.532    6.844    7.51 to 4.98
+    10.0     12.7%     0.873    0.562    6.406    6.85 to 4.75
+    14.0     11.4%     0.886    0.584    6.090    6.33 to 4.56
+    20.0      9.1%     0.909    0.612    5.675    5.54 to 4.28
+    24.0      7.3%     0.927    0.628    5.439    5.03 to 4.10
+    30.0      3.9%     0.961    0.648    5.151    4.26 to 3.82
+    40.0     -4.4%     1.044    0.667    4.868    3.00 to 3.37
+    50.0    -19.3%     1.193    0.664    4.911    1.82 to 2.93
+    60.0   (a variable cost at or below zero at some point: the pool is too large)
+  least squares, unweighted: best F = 44.0, learning -9.2%, R^2 0.669;
+    95% profile interval F = 0.0 to 51.5 (learning 15.3% to -22.6%); pools of 52.0 or more leave a variable cost at or below zero
+  least squares, weighted by launches: best F = 41.5, learning -3.8%, R^2 0.750;
+    95% profile interval F = 0.0 to 51.5 (learning 17.2% to -19.9%); pools of 52.0 or more leave a variable cost at or below zero
+
+C. Series (a), quarters Q1 2024 to Q3 2026
+  Rocket Lab's quarterly measures (2025 and 2026 10-Qs), Q4 2024 and Q4 2025 implied
+  period      launches/yr   mid N   cost $M/launch
+  Q1_2024          16.0     44.0         6.10
+  Q2_2024          16.0     48.0         5.40
+  Q3_2024          12.0     51.5         5.00
+  Q4_2024          20.0     55.5         6.14  (implied)
+  Q1_2025          20.0     60.5         5.70
+  Q2_2025          20.0     65.5         5.00
+  Q3_2025          16.0     70.0         5.90
+  Q4_2025          28.0     75.5         3.40  (implied)
+  Q1_2026          24.0     82.0         5.40
+  Q2_2026          24.0     88.0         4.40
+  Q3_2026          24.0     94.0         5.00
+  F $M/yr   learning   progress    R^2      SSE    V0 * N^b at the first and last point ($M)
+     0.0     19.4%     0.806    0.260    4.814    5.88 to 4.64
+     5.0     18.2%     0.818    0.267    4.771    5.53 to 4.44
+    10.0     16.7%     0.833    0.267    4.774    5.19 to 4.25
+    14.0     15.4%     0.846    0.261    4.809    4.91 to 4.09
+    20.0     13.1%     0.869    0.245    4.916    4.50 to 3.86
+    24.0     11.3%     0.887    0.228    5.024    4.22 to 3.70
+    30.0      8.2%     0.918    0.195    5.241    3.81 to 3.47
+    40.0      1.2%     0.988    0.117    5.747    3.13 to 3.09
+    50.0     -9.7%     1.097    0.011    6.435    2.45 to 2.71
+    60.0   (a variable cost at or below zero at some point: the pool is too large)
+  least squares, unweighted: best F = 7.0, learning 17.6%, R^2 0.268;
+    95% profile interval F = 0.0 to 57.0 (learning 19.4% to -21.5%); pools of 60.0 or more leave a variable cost at or below zero
+  least squares, weighted by launches: best F = 22.5, learning 15.5%, R^2 0.316;
+    95% profile interval F = 0.0 to 59.5 (learning 21.7% to -14.4%); pools of 60.0 or more leave a variable cost at or below zero
+
+D. Series (a), quarters as stated (Q4s left out)
+  nine stated quarters
+  period      launches/yr   mid N   cost $M/launch
+  Q1_2024          16.0     44.0         6.10
+  Q2_2024          16.0     48.0         5.40
+  Q3_2024          12.0     51.5         5.00
+  Q1_2025          20.0     60.5         5.70
+  Q2_2025          20.0     65.5         5.00
+  Q3_2025          16.0     70.0         5.90
+  Q1_2026          24.0     82.0         5.40
+  Q2_2026          24.0     88.0         4.40
+  Q3_2026          24.0     94.0         5.00
+  F $M/yr   learning   progress    R^2      SSE    V0 * N^b at the first and last point ($M)
+     0.0     12.7%     0.873    0.286    1.611    5.74 to 4.94
+     5.0     11.0%     0.890    0.247    1.698    5.38 to 4.74
+    10.0      9.1%     0.909    0.194    1.818    5.03 to 4.53
+    14.0      7.4%     0.926    0.141    1.938    4.75 to 4.37
+    20.0      4.3%     0.957    0.043    2.159    4.33 to 4.12
+    24.0      2.0%     0.980   -0.034    2.332    4.04 to 3.96
+    30.0     -2.3%     1.023   -0.167    2.633    3.62 to 3.71
+    40.0    -12.0%     1.120   -0.436    3.238    2.92 to 3.31
+    50.0    -27.7%     1.277   -0.762    3.974    2.23 to 2.91
+    60.0   (a variable cost at or below zero at some point: the pool is too large)
+  least squares, unweighted: best F = 0.0 (at the scan's edge), learning 12.7%, R^2 0.286;
+    95% profile interval F = 0.0 to 30.0 (learning 12.7% to -2.3%); pools of 60.0 or more leave a variable cost at or below zero
+  least squares, weighted by launches: best F = 0.0 (at the scan's edge), learning 14.0%, R^2 0.342;
+    95% profile interval F = 0.0 to 37.0 (learning 14.0% to -4.5%); pools of 60.0 or more leave a variable cost at or below zero
+
+E. Series (b), quarters Q1 2022 to Q4 2024, one-offs added back
+  before over-time HASTE booking grew (2025 on); 2022 and 2023 have no quarterly measure
+  period      launches/yr   mid N   cost $M/launch
+  Q1_2022           4.0     23.5         7.34
+  Q2_2022          12.0     25.5         7.14
+  Q3_2022          12.0     28.5         7.94
+  Q4_2022           8.0     31.0         7.53  (implied)
+  Q1_2023          12.0     33.5         6.79
+  Q2_2023          12.0     36.5         7.18
+  Q3_2023          12.0     39.5         5.88
+  Q4_2023           4.0     41.5        10.46  (implied)
+  Q1_2024          16.0     44.0         6.08
+  Q2_2024          16.0     48.0         5.40
+  Q3_2024          12.0     51.5         5.00
+  Q4_2024          20.0     55.5         5.98  (implied)
+  F $M/yr   learning   progress    R^2      SSE    V0 * N^b at the first and last point ($M)
+     0.0     18.9%     0.811    0.170   19.066    7.88 to 6.08
+     5.0     15.9%     0.841    0.381   14.217    7.10 to 5.72
+    10.0     12.3%     0.877    0.498   11.524    6.32 to 5.37
+    14.0      8.9%     0.911    0.524   10.927    5.71 to 5.09
+    20.0      2.3%     0.977    0.450   12.639    4.80 to 4.66
+    24.0     -3.4%     1.034    0.324   15.531    4.20 to 4.38
+    30.0   (a variable cost at or below zero at some point: the pool is too large)
+    40.0   (a variable cost at or below zero at some point: the pool is too large)
+    50.0   (a variable cost at or below zero at some point: the pool is too large)
+    60.0   (a variable cost at or below zero at some point: the pool is too large)
+  least squares, unweighted: best F = 13.5, learning 9.3%, R^2 0.524;
+    95% profile interval F = 3.5 to 24.0 (learning 16.9% to -3.4%); pools of 29.4 or more leave a variable cost at or below zero
+  least squares, weighted by launches: best F = 11.5, learning 19.8%, R^2 0.567;
+    95% profile interval F = 0.0 to 23.0 (learning 24.2% to 13.1%); pools of 29.4 or more leave a variable cost at or below zero
+
+F. Series (b), quarters Q1 2022 to Q3 2026, one-offs added back
+  all 19 quarters; from 2025 HASTE's over-time booking moves cost between quarters
+  period      launches/yr   mid N   cost $M/launch
+  Q1_2022           4.0     23.5         7.34
+  Q2_2022          12.0     25.5         7.14
+  Q3_2022          12.0     28.5         7.94
+  Q4_2022           8.0     31.0         7.53  (implied)
+  Q1_2023          12.0     33.5         6.79
+  Q2_2023          12.0     36.5         7.18
+  Q3_2023          12.0     39.5         5.88
+  Q4_2023           4.0     41.5        10.46  (implied)
+  Q1_2024          16.0     44.0         6.08
+  Q2_2024          16.0     48.0         5.40
+  Q3_2024          12.0     51.5         5.00
+  Q4_2024          20.0     55.5         5.98  (implied)
+  Q1_2025          20.0     60.5         5.67
+  Q2_2025          20.0     65.5         6.49
+  Q3_2025          16.0     70.0         4.29
+  Q4_2025          28.0     75.5         5.69  (implied)
+  Q1_2026          24.0     82.0         5.91
+  Q2_2026          24.0     88.0         4.25
+  Q3_2026          24.0     94.0         5.72
+  F $M/yr   learning   progress    R^2      SSE    V0 * N^b at the first and last point ($M)
+     0.0     19.7%     0.803    0.370   23.109    7.91 to 5.09
+     5.0     16.8%     0.832    0.497   18.450    7.13 to 4.93
+    10.0     13.4%     0.866    0.564   15.976    6.36 to 4.77
+    14.0     10.1%     0.899    0.575   15.576    5.75 to 4.64
+    20.0      4.1%     0.959    0.519   17.626    4.85 to 4.46
+    24.0     -1.0%     1.010    0.434   20.776    4.26 to 4.34
+    30.0   (a variable cost at or below zero at some point: the pool is too large)
+    40.0   (a variable cost at or below zero at some point: the pool is too large)
+    50.0   (a variable cost at or below zero at some point: the pool is too large)
+    60.0   (a variable cost at or below zero at some point: the pool is too large)
+  least squares, unweighted: best F = 13.0, learning 11.0%, R^2 0.576;
+    95% profile interval F = 4.0 to 22.0 (learning 17.5% to 1.7%); pools of 29.4 or more leave a variable cost at or below zero
+  least squares, weighted by launches: best F = 9.5, learning 14.5%, R^2 0.509;
+    95% profile interval F = 0.0 to 22.5 (learning 18.7% to 6.2%); pools of 29.4 or more leave a variable cost at or below zero
+
+E2. Series (b), as E without Q4 2023 (one launch, after the September 2023 failure)
+  how much E's pool rests on that one quarter
+  period      launches/yr   mid N   cost $M/launch
+  Q1_2022           4.0     23.5         7.34
+  Q2_2022          12.0     25.5         7.14
+  Q3_2022          12.0     28.5         7.94
+  Q4_2022           8.0     31.0         7.53  (implied)
+  Q1_2023          12.0     33.5         6.79
+  Q2_2023          12.0     36.5         7.18
+  Q3_2023          12.0     39.5         5.88
+  Q1_2024          16.0     44.0         6.08
+  Q2_2024          16.0     48.0         5.40
+  Q3_2024          12.0     51.5         5.00
+  Q4_2024          20.0     55.5         5.98  (implied)
+  F $M/yr   learning   progress    R^2      SSE    V0 * N^b at the first and last point ($M)
+     0.0     25.0%     0.750    0.701    2.712    7.84 to 5.49
+     5.0     21.2%     0.788    0.580    3.805    7.06 to 5.25
+    10.0     16.5%     0.835    0.371    5.704    6.28 to 5.02
+    14.0     12.1%     0.879    0.137    7.817    5.67 to 4.83
+    20.0      3.8%     0.962   -0.325   12.008    4.78 to 4.55
+    24.0     -3.1%     1.031   -0.711   15.508    4.20 to 4.36
+    30.0   (a variable cost at or below zero at some point: the pool is too large)
+    40.0   (a variable cost at or below zero at some point: the pool is too large)
+    50.0   (a variable cost at or below zero at some point: the pool is too large)
+    60.0   (a variable cost at or below zero at some point: the pool is too large)
+  least squares, unweighted: best F = 0.0 (at the scan's edge), learning 25.0%, R^2 0.701;
+    95% profile interval F = 0.0 to 5.5 (learning 25.0% to 20.7%); pools of 29.4 or more leave a variable cost at or below zero
+  least squares, weighted by launches: best F = 0.0 (at the scan's edge), learning 25.7%, R^2 0.700;
+    95% profile interval F = 0.0 to 8.5 (learning 25.7% to 22.1%); pools of 29.4 or more leave a variable cost at or below zero
+
+G. The pool from launches' swings inside each year alone (a level for each year carries learning)
+  series (a), 2024 to 2026, Q4s implied: F = 15.4 $M a year, standard error 27.9, 95% interval -50.5 to 81.3 (11 points, 3 years, 7 degrees of freedom)
+  series (a), 2024 to 2026, stated quarters only: F = -14.8 $M a year, standard error 27.5, 95% interval -85.5 to 55.9 (9 points, 3 years, 5 degrees of freedom)
+  series (b), 2022 to 2024, one-offs added back: F = 11.0 $M a year, standard error 5.1, 95% interval -0.7 to 22.7 (12 points, 3 years, 8 degrees of freedom)
+  series (b), 2022 to 2026, one-offs added back: F = 10.5 $M a year, standard error 4.9, 95% interval -0.2 to 21.1 (19 points, 5 years, 13 degrees of freedom)
+  series (b), 2022 to 2024, without Q4 2023: F = -2.1 $M a year, standard error 3.8, 95% interval -11.0 to 6.9 (11 points, 3 years, 7 degrees of freedom)
+  series (b), 2022 to 2024, without Q1 2022 and Q4 2023 (both one-launch quarters): F = -10.2 $M a year, standard error 13.2, 95% interval -42.5 to 22.1 (10 points, 3 years, 6 degrees of freedom)
+
+Electron's share of operating costs: each rule [ESTIMATE, its rule stated; the investor sets it]
+  Launch Services' share of Rocket Lab's revenue and of its cost of revenue, and the operating costs
+  period      LS/revenue  LS/cost of rev   R&D $M   SG&A $M   launches
+  FY2022          28.8%           n/a      65.2      89.0        9
+  FY2023          29.4%         33.0%     119.1     110.3       10
+  FY2024          28.7%         28.4%     174.4     131.6       16
+  FY2025          33.1%         29.8%     270.7     165.3       21
+  9M_2026         23.0%         21.1%     261.3     182.5       18
+
+  Electron's operating costs a year ($M), a launch ($M) and the full-cost margin, by period:
+  the margin on Rocket Lab's measures, (revenue - cost - share) / revenue a launch, and on the
+  segment totals, (segment gross profit - share) / segment revenue
+  R1: by revenue, R&D and SG&A (Neutron's R&D in)
+    FY2022        44.3 $M    4.93 a launch   measures -85.5%   segment -84.5%
+    FY2023        67.4 $M    6.74 a launch   measures -93.5%   segment -82.5%
+    FY2024        87.9 $M    5.50 a launch   measures -43.5%   segment -42.5%
+    FY2025       144.2 $M    6.87 a launch   measures -37.3%   segment -31.6%
+    9M_2026      102.0 $M    5.66 a launch   measures -21.4%   segment -22.2%
+  R2: by revenue, SG&A only (all R&D out)
+    FY2022        25.6 $M    2.85 a launch   measures -54.4%   segment -53.7%
+    FY2023        32.4 $M    3.24 a launch   measures -44.2%   segment -33.9%
+    FY2024        37.8 $M    2.36 a launch   measures  -3.4%   segment  -2.6%
+    FY2025        54.7 $M    2.60 a launch   measures  12.9%   segment  13.4%
+    9M_2026       41.9 $M    2.33 a launch   measures  16.9%   segment  15.0%
+  R3: by revenue, SG&A, plus the pre-Neutron R&D, $19.1M a year
+    FY2022        44.7 $M    4.97 a launch   measures -86.1%   segment -85.2%
+    FY2023        51.6 $M    5.16 a launch   measures -71.2%   segment -60.5%
+    FY2024        57.0 $M    3.56 a launch   measures -18.7%   segment -17.8%
+    FY2025        73.8 $M    3.52 a launch   measures   2.2%   segment   3.7%
+    9M_2026       56.3 $M    3.13 a launch   measures   7.7%   segment   6.1%
+  R4: by cost of revenue, R&D and SG&A
+    FY2022     n/a (company cost of revenue not read)
+    FY2023        75.8 $M    7.58 a launch   measures -105.3%   segment -94.2%
+    FY2024        86.8 $M    5.42 a launch   measures -42.6%   segment -41.6%
+    FY2025       130.1 $M    6.20 a launch   measures -29.4%   segment -24.5%
+    9M_2026       93.7 $M    5.21 a launch   measures -16.2%   segment -17.1%
+  R5: by cost of revenue, SG&A only
+    FY2022     n/a (company cost of revenue not read)
+    FY2023        36.4 $M    3.64 a launch   measures -49.9%   segment -39.5%
+    FY2024        37.3 $M    2.33 a launch   measures  -3.0%   segment  -2.2%
+    FY2025        49.3 $M    2.35 a launch   measures  15.9%   segment  16.0%
+    9M_2026       38.5 $M    2.14 a launch   measures  19.1%   segment  17.1%
+
+  At scale: 9M 2026's pools a year (x 4/3), held in dollars as the cadence grows (amortization);
+  price held at $8.7M, or the measures' margin held at 43.7% (the price falls with cost); cost a launch from M6's central pair, 10 to 5 years
+  rule   pool $M/yr   a launch at 24 / 100 / 200 / 400 a year   margin today   100/yr held price   400/yr held price   100/yr held margin   400/yr held margin
+  R1       135.9    5.66 / 1.36 / 0.68 / 0.34          -21.4%      46.3% to 49.2%      66.8% to 69.3%      18.7% to 20.5%       35.5% to 36.2%
+  R2        55.9    2.33 / 0.56 / 0.28 / 0.14           16.9%      55.5% to 58.4%      69.1% to 71.6%      33.4% to 34.2%       40.3% to 40.6%
+  R3        75.0    3.13 / 0.75 / 0.38 / 0.19            7.7%      53.3% to 56.2%      68.5% to 71.1%      29.9% to 30.9%       39.1% to 39.5%
+  R4       124.9    5.21 / 1.25 / 0.62 / 0.31          -16.2%      47.6% to 50.5%      67.1% to 69.6%      20.7% to 22.4%       36.1% to 36.8%
+  R5        51.4    2.14 / 0.51 / 0.26 / 0.13           19.1%      56.0% to 58.9%      69.2% to 71.7%      34.2% to 34.9%       40.6% to 40.8%
+
+  Across M6's four pairs (held price): the full-cost margin at 100 and 400 a year
+  rule   100/yr               400/yr
+  R1   44.9% to 56.7%     63.6% to 76.0%
+  R2   54.2% to 65.9%     65.9% to 78.3%
+  R3   51.9% to 63.7%     65.3% to 77.7%
+  R4   46.2% to 57.9%     63.9% to 76.3%
+  R5   54.7% to 66.4%     66.0% to 78.4%
+
+  No-leverage variant: SG&A at its 9M 2026 share of revenue (26.0%) of the price at every cadence,
+  each rule's R&D part held in dollars; price held at $8.7M (central pair, 10 to 5 years)
+  rule   SG&A a launch   R&D a launch at 100 / 400   100/yr          400/yr
+  R1         2.26      0.80 / 0.20               26.8% to 29.6%   42.4% to 44.9%
+  R2         2.26      0.00 / 0.00               36.0% to 38.8%   44.7% to 47.2%
+  R3         2.26      0.19 / 0.05               33.8% to 36.6%   44.2% to 46.7%
+  R4         2.26      0.74 / 0.18               27.5% to 30.4%   42.6% to 45.1%
+  R5         2.26      0.00 / 0.00               36.0% to 38.8%   44.7% to 47.2%
+  By headcount: no rule; Rocket Lab gives only its total (over 2,600 full-time employees at
+  2025-12-31, FY2025 10-K), no split by segment or function [UNKNOWN].
+
+The CFO's nut, 24 HASTE launches a year at $9.5M, read three ways ($M a year) [ESTIMATE]
+  (i) all fixed costs = 24 x (price - variable), variable 4.40 (document 03's slope): 122
+  (i) all fixed costs = 24 x (price - variable), variable 4.90 (document 03's slope): 110
+  (i) all fixed costs = 24 x (price - variable), variable 3.23 (M4's): 150
+  (i) all fixed costs = 24 x (price - variable), variable 4.32 (M4's): 124
+  (ii) gross profit of 24 HASTE launches at a 41.0% gross margin, what is left for operating costs: 93; HASTE's cost a launch 5.61
+  (ii) gross profit of 24 HASTE launches at a 43.7% gross margin, what is left for operating costs: 100; HASTE's cost a launch 5.35
+  (ii) gross profit of 24 HASTE launches at a 45.0% gross margin, what is left for operating costs: 103; HASTE's cost a launch 5.23
+  (ii) gross profit of 24 HASTE launches at a 50.0% gross margin, what is left for operating costs: 114; HASTE's cost a launch 4.75
+  (iii) the pool 24 launches absorb at a 45% target gross margin gives no size of its own: with M4's variable (4.9 - F / 24) it returns the pool assumed plus 7.8 (circular)
+  (iii) the pool 24 launches absorb at a 50% target gross margin gives no size of its own: with M4's variable (4.9 - F / 24) it returns the pool assumed plus -3.6 (circular)
+
+Checks
+  ok   2022 revenue: Q1 + Q2 = H1 ($K): expected 25685.000, found 25685.000
+  ok   2022 cost: Q1 + Q2 = H1 ($K): expected 28765.000, found 28765.000
+  ok   2022 launches: Q1 + Q2 = H1: expected 4.000, found 4.000
+  ok   2022 revenue: H1 + Q3 = 9M ($K; 2024 to $0.1M): expected 48668.000, found 48668.000
+  ok   2022 cost: H1 + Q3 = 9M ($K; 2024 to $0.1M): expected 52583.000, found 52583.000
+  ok   2022 launches: H1 + Q3 = 9M: expected 7.000, found 7.000
+  ok   2022 HASTE: Q1 + Q2 + Q3 = 9M: expected 0.000, found 0.000
+  ok   2022 one-offs: H1 + Q3 = 9M ($K): expected 0.000, found 0.000
+  ok   2023 revenue: Q1 + Q2 = H1 ($K): expected 42116.000, found 42116.000
+  ok   2023 cost: Q1 + Q2 = H1 ($K): expected 37833.000, found 37833.000
+  ok   2023 launches: Q1 + Q2 = H1: expected 6.000, found 6.000
+  ok   2023 revenue: H1 + Q3 = 9M ($K; 2024 to $0.1M): expected 63432.000, found 63432.000
+  ok   2023 cost: H1 + Q3 = 9M ($K; 2024 to $0.1M): expected 53364.000, found 53364.000
+  ok   2023 launches: H1 + Q3 = 9M: expected 9.000, found 9.000
+  ok   2023 HASTE: Q1 + Q2 + Q3 = 9M: expected 1.000, found 1.000
+  ok   2023 one-offs: H1 + Q3 = 9M ($K): expected 6200.000, found 6200.000
+  ok   2024 revenue: Q1 + Q2 = H1 ($K): expected 62076.000, found 62076.000
+  ok   2024 cost: Q1 + Q2 = H1 ($K): expected 45898.000, found 45898.000
+  ok   2024 launches: Q1 + Q2 = H1: expected 8.000, found 8.000
+  ok   2024 revenue: H1 + Q3 = 9M ($K; 2024 to $0.1M): expected 83000.000, found 83076.000
+  ok   2024 cost: H1 + Q3 = 9M ($K; 2024 to $0.1M): expected 60900.000, found 60898.000
+  ok   2024 launches: H1 + Q3 = 9M: expected 11.000, found 11.000
+  ok   2024 HASTE: Q1 + Q2 + Q3 = 9M: expected 0.000, found 0.000
+  ok   2024 one-offs: H1 + Q3 = 9M ($K): expected 0.000, found 0.000
+  ok   2025 revenue: Q1 + Q2 = H1 ($K): expected 82238.000, found 82238.000
+  ok   2025 cost: Q1 + Q2 = H1 ($K): expected 60801.000, found 60801.000
+  ok   2025 launches: Q1 + Q2 = H1: expected 10.000, found 10.000
+  ok   2025 revenue: H1 + Q3 = 9M ($K; 2024 to $0.1M): expected 123159.000, found 123159.000
+  ok   2025 cost: H1 + Q3 = 9M ($K; 2024 to $0.1M): expected 77964.000, found 77964.000
+  ok   2025 launches: H1 + Q3 = 9M: expected 14.000, found 14.000
+  ok   2025 HASTE: Q1 + Q2 + Q3 = 9M: expected 2.000, found 2.000
+  ok   2025 one-offs: H1 + Q3 = 9M ($K): expected 0.000, found 0.000
+  ok   2026 revenue: Q1 + Q2 + Q3 = 9M ($K): expected 161323.000, found 161323.000
+  ok   2026 cost: Q1 + Q2 + Q3 = 9M ($K): expected 95241.000, found 95241.000
+  ok   2026 launches: Q1 + Q2 + Q3 = 9M: expected 18.000, found 18.000
+  ok   2026 HASTE: Q1 + Q2 + Q3 = 9M: expected 3.000, found 3.000
+  ok   cumulative: end of Q1_2022 = start of Q2_2022: expected 24.000, found 24.000
+  ok   cumulative: end of Q2_2022 = start of Q3_2022: expected 27.000, found 27.000
+  ok   cumulative: end of Q3_2022 = start of Q4_2022: expected 30.000, found 30.000
+  ok   cumulative: end of Q4_2022 = start of Q1_2023: expected 32.000, found 32.000
+  ok   cumulative: end of Q1_2023 = start of Q2_2023: expected 35.000, found 35.000
+  ok   cumulative: end of Q2_2023 = start of Q3_2023: expected 38.000, found 38.000
+  ok   cumulative: end of Q3_2023 = start of Q4_2023: expected 41.000, found 41.000
+  ok   cumulative: end of Q4_2023 = start of Q1_2024: expected 42.000, found 42.000
+  ok   cumulative: end of Q1_2024 = start of Q2_2024: expected 46.000, found 46.000
+  ok   cumulative: end of Q2_2024 = start of Q3_2024: expected 50.000, found 50.000
+  ok   cumulative: end of Q3_2024 = start of Q4_2024: expected 53.000, found 53.000
+  ok   cumulative: end of Q4_2024 = start of Q1_2025: expected 58.000, found 58.000
+  ok   cumulative: end of Q1_2025 = start of Q2_2025: expected 63.000, found 63.000
+  ok   cumulative: end of Q2_2025 = start of Q3_2025: expected 68.000, found 68.000
+  ok   cumulative: end of Q3_2025 = start of Q4_2025: expected 72.000, found 72.000
+  ok   cumulative: end of Q4_2025 = start of Q1_2026: expected 79.000, found 79.000
+  ok   cumulative: end of Q1_2026 = start of Q2_2026: expected 85.000, found 85.000
+  ok   cumulative: end of Q2_2026 = start of Q3_2026: expected 91.000, found 91.000
+  ok   cumulative: end of FY2020 = start of FY2021: expected 17.000, found 17.000
+  ok   cumulative: end of FY2021 = start of FY2022: expected 23.000, found 23.000
+  ok   cumulative: end of FY2022 = start of FY2023: expected 32.000, found 32.000
+  ok   cumulative: end of FY2023 = start of FY2024: expected 42.000, found 42.000
+  ok   cumulative: end of FY2024 = start of FY2025: expected 58.000, found 58.000
+  ok   cumulative: end of FY2025 = start of 9M_2026: expected 79.000, found 79.000
+  ok   Q1 2022 starts where FY2022 starts: expected 23.000, found 23.000
+  ok   cumulative at 2025-12-31 = the 10-K's 75 successes + 4 failures: expected 79.000, found 79.000
+  ok   cumulative at 2026-09-30 = the launch log's flight 97: expected 97.000, found 97.000
+  ok   H1_2024 rl_rev: launch-weighted quarters ($M): expected 7.700, found 7.650
+  ok   H1_2024 rl_cost: launch-weighted quarters ($M): expected 5.700, found 5.750
+  ok   9M_2024 rl_rev: launch-weighted quarters ($M): expected 7.500, found 7.473
+  ok   9M_2024 rl_cost: launch-weighted quarters ($M): expected 5.500, found 5.545
+  ok   H1_2025 rl_rev: launch-weighted quarters ($M): expected 7.500, found 7.500
+  ok   H1_2025 rl_cost: launch-weighted quarters ($M): expected 5.300, found 5.350
+  ok   9M_2025 rl_rev: launch-weighted quarters ($M): expected 8.200, found 8.243
+  ok   9M_2025 rl_cost: launch-weighted quarters ($M): expected 5.500, found 5.507
+  ok   9M_2026 rl_rev: launch-weighted quarters ($M): expected 8.700, found 8.733
+  ok   9M_2026 rl_cost: launch-weighted quarters ($M): expected 4.900, found 4.933
+  ok   FY2023 segment cost a launch with the one-offs added back = the measure ($M): expected 7.000, found 7.003
+  ok   Q4 2025 implied cost a launch = document 01's ($M): expected 3.400, found 3.400
+  ok   M4 block B reproduced by its log method at F = 0 (learning %): expected 25.300, found 25.300
+  ok   M4 block B reproduced by its log method at F = 5 (learning %): expected 23.700, found 23.700
+  ok   M4 block B reproduced by its log method at F = 10 (learning %): expected 21.800, found 21.800
+  ok   M4 block B reproduced by its log method at F = 14 (learning %): expected 20.100, found 20.100
+  ok   M4 block B reproduced by its log method at F = 20 (learning %): expected 17.000, found 17.000
+  ok   M4 block B reproduced by its log method at F = 24 (learning %): expected 14.600, found 14.600
+  ok   M4 block B reproduced by its log method at F = 30 (learning %): expected 9.900, found 9.900
+  ok   M4 block B reproduced by its log method at F = 40 (learning %): expected -1.700, found -1.700
+83 checks, 0 failed

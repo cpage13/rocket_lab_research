@@ -29,6 +29,10 @@ and what that network would sell. Start with
 artifacts are under `communications/models/`. The two applications' headlines
 never add: each runs as if it had the shared launch ramp to itself.
 
+Beside them, a feasibility study asks what Electron, the rocket Rocket Lab
+flies today, becomes at 100 to 400 launches a year
+([below](#electron-at-scale-a-feasibility-study)).
+
 ## Data Center
 
 The first application is a Neutron-launched orbital AI-inference data center.
@@ -144,6 +148,53 @@ The full case, with every number traced:
 - [communications/design.md](communications/design.md): the model-family structure, the saturation curve, and the promotion flow.
 - [`models/iridium/default.json`](communications/models/iridium/default.json) and [`models/product_case/default.json`](communications/models/product_case/default.json): the two cases' promoted artifacts.
 
+## Electron At Scale: A Feasibility Study
+
+Electron is the rocket Rocket Lab flies today. The investor asked what it
+becomes taken to its limits: built and launched at 100, then 200 to 400 a
+year, with demand assumed, does its price per kilogram come down to where
+SpaceX's rideshare is now? No application in this repository flies on
+Electron; this is a study of Electron's own launch business.
+
+On the investor's settings (the cost of building a rocket falling 15% with
+each doubling of rockets built, a $1.5M floor under each rocket's hardware,
+$100M a year of fixed costs at 200 and 400 launches a year), each rate read
+after ten years at that rate:
+
+| Launches a year | Cost a launch | Price per kg to LEO, today's margin | Price per kg to SSO, today's margin |
+|---|---|---|---|
+| 24 (today) | $4.90M | $31,503 to $32,870 | $43,500 |
+| 100 | $2.45M | $15,780 to $16,464 | $21,789 |
+| 200 | $2.10M | $13,527 to $14,114 | $18,678 |
+| 400 | $1.75M | $11,251 to $11,739 | $15,536 |
+
+LEO here is a 500 km orbit at 45 degrees, the inclination of SpaceX's
+Bandwagon rideshare; SSO is a 500 km sun-synchronous orbit, set against its
+Transporter rideshare. Both sold at $7,000 a kilogram in 2026 (Bandwagon's
+2026 price on one source; its 2025 price was $6,000).
+
+- **The cost comes near; the price does not.** At 400 a year Electron's cost
+  per kilogram comes to about the rideshare price to LEO and 1.25 times it to
+  SSO. At today's margin the price stays at 1.6 to 1.7 times rideshare to LEO
+  and 2.2 times to SSO, down from 4.5 to 4.7 and 6.2 times today.
+- **Scale can turn into margin.** Held at today's $8.7M price, the margin with
+  R&D and overhead charged rises from 5.1% today to about 78% at 400 a year;
+  on the launch cost alone, from 43.7% to about 80%. With demand assumed, 400
+  launches a year at that price bring in $3.48B a year, about $2.7B of it
+  profit: about half of what the larger market studies forecast for the whole
+  small-launch market in 2034 and 2035.
+- **The dedicated market holds** for buyers who need their own orbit and their
+  own schedule; their contracts already run past 2028, the furthest to 2031.
+
+The full case, every number traced to its script or an `ELE` claim ID:
+
+- [electron/conclusion.md](electron/conclusion.md): the verdict, why the cost falls, the market, the limits and the upside.
+- [electron/tables.md](electron/tables.md): the tables, each row as its script prints it; [electron/README.md](electron/README.md) says how to re-run them.
+- [research/rocket_lab/electron/scale/README.md](research/rocket_lab/electron/scale/README.md): the research behind it; [research/vision/electron_thesis.md](research/vision/electron_thesis.md): the investor's hypothesis and how the evidence revised it.
+
+These are ballpark figures on the investor's stated settings, not Rocket Lab
+guidance or a forecast of demand.
+
 ## Repository Map
 
 ```text
@@ -151,6 +202,7 @@ rklb_space_data_center/
 ├── README.md            # this file: the program and its applications
 ├── data_center/         # the data-center application (conclusion, structural case, guide, models)
 ├── communications/      # the communications application (conclusion, assumptions, design, promoted artifacts)
+├── electron/            # the Electron study (conclusion, tables, the scripts that make them)
 ├── research/            # shared evidence wiki and source ledger
 ├── code/                # the model engine (rklb-value)
 ├── atlas/               # the agent map: pieces, flows, invariants (start at AGENTS.md)
@@ -190,8 +242,8 @@ command, a long run, is in [communications/README.md](communications/README.md).
 ## Disclaimer
 
 This is an independent research project with **no affiliation with, sponsorship
-by, or endorsement from Rocket Lab**. "Rocket Lab" and "Neutron" name the
-real-world company and vehicle the analysis reasons about; all trademarks belong
+by, or endorsement from Rocket Lab**. "Rocket Lab", "Neutron" and "Electron"
+name the real-world company and vehicles the analysis reasons about; all trademarks belong
 to their respective owners.
 
 Nothing here is a Rocket Lab plan, guidance, or official figure. The numbers are

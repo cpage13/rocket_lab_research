@@ -34,6 +34,7 @@ mission, rules and goals; each piece has its own page in `atlas/pieces/`.
 | Shared core | `code/src/common/` | [shared-core](pieces/shared-core.md) |
 | Promotion | the publishing commands, the gate, the writer, the promoted JSON | [promotion](pieces/promotion.md) |
 | Conclusions | each application's verdict and its public documents | [conclusions](pieces/conclusions.md) |
+| Electron study | `electron/` and `research/rocket_lab/electron/scale/`: Electron's own launch prices at 24 to 400 launches a year, apart from the applications | [electron-study](pieces/electron-study.md) |
 
 ## Reading trails by task
 
@@ -70,6 +71,10 @@ read the resume point it names: it holds what is decided but not built.
   `communications/README.md`, `communications/assumptions.md`,
   `communications/conclusion.md`, `communications/design.md`), which tell
   both built models, the engineering case and the product case.
+- **Work on the Electron study:** the electron-study page, then
+  `electron/README.md`, `electron/conclusion.md` and `electron/tables.md`;
+  its research starts at `research/rocket_lab/electron/scale/README.md`, and
+  its claims are the `ELE-*` rows of `research/SOURCE_INDEX.md`.
 - **Touch shared code:** the shared-core page; the frozen baselines of the
   data center, the Iridium model and the product case (its regeneration
   test) must hold.
@@ -84,6 +89,7 @@ read the resume point it names: it holds what is decided but not built.
   - `.agent/other/wiki_terminal_uplink/` (local): what upload speed the small and mounted terminals get on the modeled network, and whether the upload side carries every seat the download sizes. Answer: see its front page's Status (open). Start at its LIBRARY.md.
   - `.agent/other/wiki_spectrum_market/` (local): who holds the spectrum a satellite communications business can use beyond Iridium's L-band (the MSS, cellular and broadband lanes, in the US and abroad), how each holder uses it and what it is worth, what is planned, and what could become available to Rocket Lab. Answer: see its front page's Status (open). Start at its LIBRARY.md.
   - `.agent/other/wiki_iridium_services/` (local): what services Iridium sells and how each works (what it carries, to which devices, on what frequency, with what bandwidth and data rate), above all Iridium NTN Direct, which Iridium activated on 2026-11-17. Answer: see its front page's Status (open). Start at its LIBRARY.md.
+  - `.agent/other/feasibility_electron_scale/` (local): the working records (its ledger, charges, lint and validation reports) of the Electron study, which asks whether Electron at 100 to 400 launches a year brings its price a kilogram down to SpaceX's rideshare price; the study itself is in the repository, its research in `research/rocket_lab/electron/scale/` and its tables and conclusion in `electron/`. Answer: see `electron/conclusion.md`. Start at the electron-study page.
 
 ## How the pieces connect
 
@@ -117,6 +123,12 @@ then the product case, which reads that artifact:
       --product-case command-->  communications/models/product_case/default.json
 
 .agent/other/ research (local) --validated, investor's go--> research/
+
+the Electron study, apart from the applications:
+  research/rocket_lab/electron/scale/ (its evidence and the launch record)
+      --the tier arithmetic, then the tables script (electron/measurements/)-->
+  electron/tables.md (the script's rows), then electron/conclusion.md,
+  reviewed by hand against them
 ```
 
 | Edge | What crosses |
@@ -133,6 +145,7 @@ then the product case, which reads that artifact:
 | promoted JSON to conclusions | a person reviews the JSON and edits the prose; nothing is generated (ADR 001) |
 | research wiki to conclusions | public prose cites claim IDs and human labels (the Source rules on the conclusions page) |
 | local research to research wiki | validated findings (a separate seat re-checked the sources and recomputed the numbers), read by the investor, moved on their go (the research page's rule 8) |
+| research wiki to the Electron study | the launch record the tier arithmetic reads (`research/rocket_lab/electron/scale/measurements/electron_launch_series_12_08.csv`) and the `ELE-*` claim IDs its conclusion cites; nothing crosses to or from the applications' models |
 
 ## The flows
 
@@ -205,6 +218,9 @@ a communications family's steps.
   `meta`, `assumptions`; schema `product-case-v1`); every numeric leaf under
   `headline.years` is a provenance cell, except each year's `year` index;
   its four classes side by side, never added.
+- `electron/tables.md` and `electron/conclusion.md`: the Electron study's
+  tables, each row as its tables script prints it (`electron/measurements/`),
+  and its verdict, reviewed against them; the study has no promoted JSON.
 - The conclusions and public documents, reviewed against these.
 
 Each artifact states its schema version (`metadata.schema_version`; the
@@ -387,11 +403,18 @@ Iridium artifact's `provenance.schema_version`; the curve's top-level
   (`test_round_3s_four_and_eight_grid_is_reproduced`,
   `test_round_3s_three_and_six_grid_is_reproduced`), and its published
   numbers by its regeneration test.
+- The Electron study's tables come from its scripts: each of its
+  measurements re-runs on its committed inputs to its committed output, and
+  the tables page prints the tables script's rows as the script prints them
+  (`test_every_electron_measurement_reruns_to_its_committed_output`,
+  `test_the_electron_tables_page_prints_the_tables_scripts_rows`).
 - No em-dashes in the files `code/tests/test_no_em_dashes.py` covers: the
   code, tests and scenarios, the promoted JSON, the root documents
   (`CLAUDE.md` among them), every document under `atlas/`, `docs/`,
-  `data_center/` and `communications/`, and the research front door and
-  ledgers; not the research write-ups.
+  `data_center/` and `communications/`, the research front door and
+  ledgers, and every file of the Electron study (`electron/`,
+  `research/rocket_lab/electron/scale/` and its thesis); not the other
+  research write-ups.
 - Every link, path, module, entry point, `jq` field, test, claim ID and
   code name the charter, the glossary, the atlas and the ADRs spell
   resolves on the tree (a code name is a word of the code, never of a
@@ -420,7 +443,8 @@ Iridium artifact's `provenance.schema_version`; the curve's top-level
   schemas and query examples, promotion and conclusion stability, the
   ground anchor and parity warnings, the saturation curve and its drift,
   the Iridium run on it, the product case's run on the Iridium artifact,
-  and the test command's four gates (charter, Project rules). The guards
+  the Electron study's scripts and tables page, and the test command's four
+  gates (charter, Project rules). The guards
   check their own file lists, so they cannot pass vacuously (the em-dash
   guard and the documents guard fail on a missing path;
   `test_comms_src_files_discovered`). Tests anchor every path

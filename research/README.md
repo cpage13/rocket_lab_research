@@ -2,10 +2,12 @@
 
 The `research/` directory is the research-wiki source base for both of the
 repository's applications on Neutron: the Rocket Lab orbital AI-inference data
-center and communications (the Iridium model). It contains source notes,
-reasoning, synthesis, peer review, historical debates, and open questions. It
-does not contain generated model output or the current conclusions; those live
-under `data_center/` and `communications/`.
+center and communications (the Iridium model); and for the Electron study,
+apart from them. It contains source notes, reasoning, synthesis, peer review,
+historical debates, open questions, and the Electron study's research
+measurements (scripts with their outputs). It does not contain generated model
+output or the current conclusions; those live under `data_center/`,
+`communications/` and `electron/`.
 
 ## Navigation
 
@@ -26,6 +28,15 @@ under `data_center/` and `communications/`.
   model's saturation module are `rocket_lab/flatellite_panel_and_stack.md`
   (the panel and satellites per launch) and
   `direct_communication/iridium_saturation_module.md`.
+- The Electron study (2026-12-08), a feasibility study apart from the two
+  applications, asks whether Electron at about 100, then 200 to 400 launches a
+  year brings its price a kilogram down to SpaceX's rideshare price, and whether
+  a market for dedicated Electron launches lasts. Its research lives in
+  `rocket_lab/electron/scale/` (start at `rocket_lab/electron/scale/README.md`),
+  with its own `ELE-*` claim IDs in `SOURCE_INDEX.md`; its thesis is
+  `vision/electron_thesis.md`. Its conclusion and its tables, with the two
+  scripts that make them, live outside `research/`, in the repository's
+  `electron/` folder.
 
 Model inputs should link back to source IDs, source documents, or research docs
 when possible. If a value is only a scenario choice, the model and public docs

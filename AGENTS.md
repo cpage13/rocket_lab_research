@@ -129,6 +129,7 @@ treatment on the same spine, and no agent needs the repository explained twice.
 - [Shared core](atlas/pieces/shared-core.md): `code/src/common/`, the cadence spine, cells, file boundary, commands.
 - [Promotion](atlas/pieces/promotion.md): the commands, gate and writer that publish the promoted JSON.
 - [Conclusions](atlas/pieces/conclusions.md): each application's verdict and public documents, reviewed by hand.
+- [Electron study](atlas/pieces/electron-study.md): `electron/` and `research/rocket_lab/electron/scale/`, Electron's own launch prices at 24 to 400 launches a year, a feasibility study apart from the applications (none flies on Electron).
 
 Core flow: a research claim sets an assumption (a dial, or a stated ledger
 row); a model run makes promoted JSON (the product case's run reads the

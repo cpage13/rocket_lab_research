@@ -2,12 +2,15 @@
 
 **Maturity.** Stable discipline; the prose is reviewed by hand whenever a
 default changes. Checked against `main` at 5449106 with its documents,
-2026-10-14.
+2026-10-14; its Electron study lines against the working tree at e19bb39,
+2026-12-08.
 
 **Role.** Each application's feasibility verdict and the public documents
-around it: static prose a person writes against the promoted JSON, never
-generated (ADR 001). A conclusion answers its application's thesis (the
-research-wiki page) with the model's all-in numbers.
+around it, and the Electron study's verdict: static prose a person writes
+against the promoted JSON (the Electron study's, against its scripts'
+outputs: it has no model and no promoted JSON), never generated (ADR 001). A
+conclusion answers its thesis (the research-wiki page) with the model's
+all-in numbers (the Electron study's, with its tables).
 
 **Serves.** Objective 5 (the public story) and objective 2 (every number
 cites the promoted JSON, a claim ID or an investor-set dial).
@@ -32,11 +35,15 @@ output-anchor sections of both assumptions ledgers.
 | `README.md` * | the public front page for both applications |
 | `data_center/README.md` *, `communications/README.md` | front pages and reading paths |
 | `data_center/CURRENT_STATE.md` *, `communications/CURRENT_STATE.md` * | short handoffs |
+| `electron/conclusion.md` | the Electron study's verdict: Electron's price a kilogram at 24 to 400 launches a year against SpaceX's rideshare, both orbits and both pricing settings side by side; unmarked, since it quotes its tables, not a model, and the stale check below reviews it |
+| `electron/tables.md` | the tables that conclusion picks from, each row as its script prints it |
+| `electron/README.md` | the Electron folder's front page: where to start and how to re-run the scripts |
 | `rocket_lab_primer.md` | a one-page catch-up on Rocket Lab and its rockets, linked from the README; it quotes Neutron's published figures (the research page, Open) and names the communications application |
 
 **Rules.**
 - **Source Snapshot.** Each conclusion carries a Source Snapshot section
-  naming the scenario and promoted JSON it was reviewed against.
+  naming the scenario and promoted JSON it was reviewed against (the
+  Electron study's, the scripts' outputs).
 - **Stale check.** A conclusion is stale until reviewed when its scenario,
   its promoted JSON, a claim ID or status it cites, or code that changes
   default semantics has changed; update it deliberately, or label it stale
@@ -44,7 +51,9 @@ output-anchor sections of both assumptions ledgers.
   `git diff -- data_center/models/space/default.json data_center/models/ground/default.json data_center/conclusion.md`;
   communications: the same over `communications/models/iridium/default.json`,
   `communications/models/product_case/default.json` and
-  `communications/conclusion.md`.
+  `communications/conclusion.md`; the Electron study: the same over
+  `electron/measurements/`, `electron/tables.md` and
+  `electron/conclusion.md`.
 - **Source rules.** A model output cites its promoted JSON path and, in
   public prose, its claim ID. A scenario or source assumption cites its
   claim ID and the source ledger or research path. A derived
@@ -94,6 +103,12 @@ Quality bar; these add the claim boundaries:
   never averaged (ADR 006); the engineering and product cases stand side by
   side, never added (ADR 012), and IoT and government are never added (ADR
   011).
+- Electron: demand is assumed, never forecast; both orbits side by side
+  (SSO against Transporter, the 45-degree LEO against Bandwagon) and both
+  pricing settings side by side (the margin held, the price held), never
+  added; no application flies on Electron. Its conclusion keeps the
+  structure above except the plan by date, since it reads each launch rate
+  after ten years at that rate, in no calendar year.
 
 **Terms.** feasibility study, margin, device class, the three lanes,
 investor-set (see `CONTEXT.md`).
@@ -103,14 +118,17 @@ reviewed against its promoted JSON and has the structural case and the
 AI-1 comparison beside it; the communications one was rewritten against the
 Iridium artifact (`iridium-v7`) and the product case's (`product-case-v1`),
 the two cases side by side (2026-10-13), and names all three promoted files
-in its Source Snapshot.
+in its Source Snapshot. The Electron study's is reviewed against its scripts'
+outputs and names them in its Source Snapshot.
 
 **Open.** Nothing open on this page: the product case's artifact the
 communications documents cite is promoted (stamp 2026-10-13), and their links
 to it resolve.
 
 **Tests.** The em-dash guard covers every `*.md` in `data_center/`,
-`communications/` and `docs/`, and the root documents;
+`communications/` and `docs/`, every file in `electron/`, and the root
+documents; `code/tests/test_electron_measurements.py` checks that the
+Electron tables page's table lines are its script's rows, in its order;
 `code/tests/data_center/test_cli_promote.py` checks that promotion leaves
 `data_center/conclusion.md` untouched. Missed: no test checks the numbers,
 links or claim IDs the prose cites.

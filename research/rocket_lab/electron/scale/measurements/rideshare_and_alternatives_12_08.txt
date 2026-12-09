@@ -1,0 +1,95 @@
+1. SpaceX rideshare to SSO
+   price per kg by date, and the block's own rate
+   late 2019                  extra mass $5,000/kg; 50 kg block at n/a
+   Oct 2022                   extra mass $5,500/kg; 50 kg block at $5,500/kg
+   Mar 2023 (Payload)         extra mass $6,500/kg; 50 kg block at n/a
+   undated page copy          extra mass $6,000/kg; 50 kg block at $6,000/kg
+   Transporter-15, Nov 2025   extra mass $6,500/kg; 50 kg block at $6,500/kg
+   2026                       extra mass $7,000/kg; 50 kg block at $7,000/kg
+   2027 (reported)            extra mass $7,500/kg; 50 kg block at n/a
+   late 2019 to 2026 (dated points): x1.40, 4.9% a year over 7 years
+   Mar 2023 to Nov 2025: the dated points both read $6,500; the undated $6,000 copy is unsettled
+   what a satellite pays, 2026 ($350k block + $7,000/kg)
+        10 kg:    $350,000  = $35,000/kg
+        50 kg:    $350,000  = $7,000/kg
+       100 kg:    $700,000  = $7,000/kg
+       150 kg:  $1,050,000  = $7,000/kg
+       200 kg:  $1,400,000  = $7,000/kg
+       300 kg:  $2,100,000  = $7,000/kg
+   2027, ASSUMING the block scales to 50 kg x $7,500 = $375,000 (not published)
+        10 kg:    $375,000  = $37,500/kg
+        50 kg:    $375,000  = $7,500/kg
+       100 kg:    $750,000  = $7,500/kg
+       150 kg:  $1,125,000  = $7,500/kg
+       200 kg:  $1,500,000  = $7,500/kg
+       300 kg:  $2,250,000  = $7,500/kg
+
+2. Falcon 9 dedicated, per kg
+   GTO, booster recovered (5,500 kg; the price's basis)   list $13,455/kg; internal (est.) $2,727/kg
+   LEO, booster reused (17,500 kg, estimate)              list $4,229/kg; internal (est.) $857/kg
+   SSO, booster reused (13,000 kg, estimate)              list $5,692/kg; internal (est.) $1,154/kg
+   LEO, expendable max (22,800 kg; not what $74M buys)    list $3,246/kg; internal (est.) $658/kg
+   rideshare 2026 over dedicated Falcon 9 to SSO: x1.23
+
+3. What a tug's delta-v buys, from a 500 km circular drop-off
+   orbital speed at 500 km: 7.613 km/s
+   inclination change  1 deg:    133 m/s
+   inclination change  3 deg:    399 m/s
+   inclination change  5 deg:    664 m/s
+   inclination change 10 deg:   1327 m/s
+   inclination change 30 deg:   3941 m/s
+     500 m/s buys an inclination change of 3.76 deg
+    1000 m/s buys an inclination change of 7.53 deg
+   altitude 500 to 600 km (Hohmann): 55 m/s
+   altitude 500 to 800 km (Hohmann): 161 m/s
+   altitude 500 to 1000 km (Hohmann): 262 m/s
+   SSO inclination at 500 km: 97.40 deg
+   1 hour of LTAN by a direct burn: plane angle 14.87 deg, 1971 m/s
+   1 hour of LTAN by drifting 100 km lower: 0.0518 deg/day, 289 days, about 112 m/s down and back
+   1 hour of LTAN by drifting 200 km lower: 0.1072 deg/day, 140 days, about 226 m/s down and back
+
+3b. One small satellite to its own orbit: rideshare + tug against a dedicated Electron
+   Electron at $8,700,000: $29,000/kg LEO full, $43,500/kg SSO full
+   Electron range $7,500,000 to $9,500,000: $37,500 to $47,500/kg SSO full
+   Mira: $14,000,000 a vehicle, a purchase for demonstrations, not a ride price; launch inclusion unknown
+     50 kg: rideshare alone $350,000; rideshare + Orbiter-class tug $400,000 to $1,250,000; Electron $8,700,000 ($174,000/kg); Electron over tug x7.0 to x21.8
+    100 kg: rideshare alone $700,000; rideshare + Orbiter-class tug $800,000 to $2,500,000; Electron $8,700,000 ($87,000/kg); Electron over tug x3.5 to x10.9
+    200 kg: rideshare alone $1,400,000; rideshare + Orbiter-class tug $1,600,000 to $5,000,000; Electron $8,700,000 ($43,500/kg); Electron over tug x1.7 to x5.4
+
+4. Small launchers per kg (full rocket)
+   Electron (01's measure) SSO $43,500 to $43,500/kg; LEO $29,000 to $29,000/kg (price, revenue per launch, 9M 2026)
+   Firefly Alpha          SSO $23,810 to $27,937/kg; LEO $14,563 to $17,087/kg (price, Wikipedia infobox)
+   Ceres-1                SSO $15,000 to $15,000/kg; LEO $11,250 to $11,250/kg (price, Wikipedia infobox)
+   SSLV                   SSO $10,667 to $12,333/kg; LEO $6,400 to $7,400/kg (expected manufacturing COST, not a price)
+
+5. Starship's 2026 Starlink V3 deployments
+   in orbit (flights 14, 15): 52; on Flight 13, pre-orbital: 20
+
+6. Starlink's share of Falcon launches
+   2024                  89 of 134 = 66.4%  (Falcon family; 132 Falcon 9 + 2 Falcon Heavy); others 45
+   2024, Falcon 9 only   89 of 132 = 67.4%  (both Falcon Heavy flights were non-Starlink); others 43
+   2025                 123 of 165 = 74.5%  (Falcon 9); others 42
+   2026 to Aug 22        76 of  99 = 76.8%  (Falcon 9); others 23
+   Kuiper launches bought before 2026-12-03: 111 to 123 (options counted)
+     Falcon 9 13 (10.6% to 11.7%); New Glenn 27 to 39 (24.3% to 31.7%)
+     plus the 2026-12-03 Blue Origin contract: 120 launches; then 231 to 243 in all
+
+7. Electron's customers: every orbital flight in 2025 and 2026 (to flight 101)
+   2025: 18 orbital + 3 HASTE = 21 launches; orbital commercial 16, government or agency 2; Synspective + iQPS 7 (39%)
+     iQPS 6, BlackSky 3, Kineis 2, OroraTech 1, HawkEye 360 1, EchoStar 1, E-Space 1, Synspective 1, JAXA 1, U.S. Space Force 1
+     HASTE customers: Unknown, Unknown, DIU
+   2026: 19 orbital + 3 HASTE = 22 launches; orbital commercial 15, government or agency 4; Synspective + iQPS 11 (58%)
+     Synspective 7, iQPS 4, BlackSky 2, Open Cosmos 1, KAIST 1, ESA 1, JAXA 1, Space Systems Command 1, HawkEye 360 1
+     HASTE customers: DIU and Hypersonix, Unknown, Unknown
+   launch backlog Q3 2026: 117 missions, 16 Neutron, so 101 Electron and HASTE
+   HASTE block buy: $190M / 20 = $9,500,000 a flight (repository, electron_specs § 7)
+   GMI's 2025 market x Rocket Lab's share: $154,874,000
+   GMI 2026 to 2035 check: 430M x 1.122^9 = $1,211,725,278 (stated 1.16B)
+   Market Intelo 2025 to 2034 implied rate: 15.1% (stated 14.2%)
+
+A5. The earlier analysis: Electron's top-tier price against rideshare, same orbit
+   $1,600,000: LEO $5,333/kg, SSO $8,000/kg; SSO over rideshare 2026 x1.14, 2027 x1.07
+   $2,490,000: LEO $8,300/kg, SSO $12,450/kg; SSO over rideshare 2026 x1.78, 2027 x1.66
+   $2,700,000: LEO $9,000/kg, SSO $13,500/kg; SSO over rideshare 2026 x1.93, 2027 x1.80
+   (the earlier analysis set $8,300/kg LEO, i.e. about $2.49M, against $6,500/kg SSO)
+   its own ratio: x1.28; same orbit (SSO) at 2026 rideshare: x1.78

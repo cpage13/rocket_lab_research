@@ -1,0 +1,84 @@
+# Tables from M13, on the investor's settings (pair $39M, 15%; floor $1.5M; pool $100M; 10 years)
+
+1. Cost and price a launch (price at today's 43.7% margin)
+
+| Launches a year | Cost | Price |
+|---|---|---|
+| 24 (today) | $4.90M | $8.70M |
+| 100 | $2.45M | $4.36M |
+| 200 | $2.10M | $3.74M |
+| 400 | $1.75M | $3.11M |
+
+2. Cost per kilogram (cost over the payload)
+
+| Launches a year | To a 500 km LEO at Bandwagon's 45 degrees (265 to 276 kg) | To SSO (200 kg) |
+|---|---|---|
+| 24 (today) | $17,743 to $18,513 | $24,500 |
+| 100 | $8,872 to $9,256 | $12,250 |
+| 200 | $7,604 to $7,934 | $10,500 |
+| 400 | $6,337 to $6,612 | $8,750 |
+
+3. Price per kilogram, both orbits (M13 section 6.1)
+
+| Launches a year | To a 500 km LEO at Bandwagon's 45 degrees (265 to 276 kg) | To SSO (200 kg) |
+|---|---|---|
+| 24 (today) | $31,503 to $32,870 | $43,500 |
+| 100 | $15,780 to $16,464 | $21,789 |
+| 200 | $13,527 to $14,114 | $18,678 |
+| 400 | $11,251 to $11,739 | $15,536 |
+
+4. Times SpaceX's rideshare ($/kg over $7,000)
+
+| Launches a year | To a 500 km LEO at Bandwagon's 45 degrees (265 to 276 kg), against Bandwagon | To SSO, against Transporter |
+|---|---|---|
+| 24 (today) | 4.50 to 4.70 | 6.21 |
+| 100 | 2.25 to 2.35 | 3.11 |
+| 200 | 1.93 to 2.02 | 2.67 |
+| 400 | 1.61 to 1.68 | 2.22 |
+
+5. The margin with the price held at $8.7M
+
+| Launches a year | On Rocket Lab's launch cost (M13 § 6.1) | With R&D and overhead (rule R3, in 2026 dollars; M13 § 9) |
+|---|---|---|
+| 24 (today) | 43.7% | 5.1% |
+| 100 | 71.8% | 62.5% |
+| 200 | 75.8% | 71.2% |
+| 400 | 79.9% | 77.6% |
+
+6. Beside the investor's earlier analysis (400 a year for his 200-to-400 tier)
+
+| | His earlier analysis | This study |
+|---|---|---|
+| Cost a launch, 100 a year | $2.5M to $2.7M | $2.45M |
+| Cost a launch, 400 a year | $1.0M to $1.5M | $1.75M |
+| Price per kg to SSO, 400 a year | $12,500 (39% margin) | $15,536 (43.7%) |
+| Price per kg to LEO, 400 a year | $8,300 (on 300 kg) | $11,251 to $11,739 (on 265 to 276 kg, at Bandwagon's 45 degrees) |
+
+At 100 a year on the whole $100M pool (the rule gives $58.8M; M13 § 3), after 10 years: cost $2.87M, price $5.09M; $25,448/kg to SSO (3.64 times rideshare) and $18,430 to $19,229/kg to the 45-degree LEO (2.63 to 2.75 times); with the price held, 67.1% on launch cost and 57.8% with R&D and overhead (rule R3, in 2026 dollars).
+
+SSO's penalty: 200 kg against 265 to 276 kg is 24% to 28% less payload; SSO's $/kg is 1.32 to 1.38 times LEO's.
+
+Checks
+  ok   M13 6.1 row (24, 0) found once
+  ok   M13 6.1 row (24, 5) found once
+  ok   M13 6.1 row (24, 10) found once
+  ok   M13 6.1 row (100, 5) found once
+  ok   M13 6.1 row (100, 10) found once
+  ok   M13 6.1 row (200, 5) found once
+  ok   M13 6.1 row (200, 10) found once
+  ok   M13 6.1 row (400, 5) found once
+  ok   M13 6.1 row (400, 10) found once
+  ok   M13 section 1's 45-degree LEO payload found once
+  ok   M13 section 3's 100-a-year row on the whole $100M pool found once
+  ok   24 (today): M13 section 9's cost equals section 6.1's
+  ok   24 (today): M13's x26 equals $/kg SSO over $7,000
+  ok   100: M13 section 9's cost equals section 6.1's
+  ok   100: M13's x26 equals $/kg SSO over $7,000
+  ok   200: M13 section 9's cost equals section 6.1's
+  ok   200: M13's x26 equals $/kg SSO over $7,000
+  ok   400: M13 section 9's cost equals section 6.1's
+  ok   400: M13's x26 equals $/kg SSO over $7,000
+  ok   today: $4.90M cost and $8.70M price (doc 01's measures)
+  ok   the whole-pool line: its x equals $/kg SSO over $7,000
+  ok   the whole-pool line: its LEO x equals $/kg LEO over $7,000
+22 checks, 0 failed

@@ -3,7 +3,10 @@
 This is the catalog for the `research/` corpus. It is intentionally
 research-only: it catalogs files that live under `research/` and does not
 catalog model-run summaries, promoted model JSON, code outputs, archived
-model reports, or current-state handoffs.
+model reports, or current-state handoffs. A research measurement (a script
+under `research/` that transcribes or computes a document's figures, with its
+output and its CSV input, as the Electron study's are) is research, and is
+catalogued with the document it serves.
 
 For status, stale/superseded notes, stakeholder input, and open questions, read
 [RESEARCH_TRACKER.md](RESEARCH_TRACKER.md). For the evolving belief record, read
@@ -47,6 +50,14 @@ The other source docs sit under `economics/` (the `comms_*` market and deploymen
 (terrestrial interconnect), and `competitors/` (the Falcon 9 cadence ramp, the Starlink
 platforms).
 
+For the Electron study (2026-12-08), Electron's own launch prices at 24 to 400 launches a year against SpaceX's
+rideshare price, apart from the two applications, start with its front page,
+[rocket_lab/electron/scale/README.md](rocket_lab/electron/scale/README.md), then its thesis,
+[vision/electron_thesis.md](vision/electron_thesis.md), then the wave 2 synthesis,
+[rocket_lab/electron/scale/synthesis/wave_2_synthesis.md](rocket_lab/electron/scale/synthesis/wave_2_synthesis.md),
+then the documents behind a claim (Electron At Scale, below); its conclusion and tables live outside
+`research/`, in the repository's `electron/` folder.
+
 ---
 
 ## Complete Research Catalog
@@ -61,6 +72,7 @@ platforms).
 | [SOURCE_INDEX.md](SOURCE_INDEX.md) | Claim-level hard-number source ledger (`RLDC-*` rows current to the promoted default as of 2026-09-24). | Whether a number is `certified`, `sourced_estimate`, `derived_estimate`, `projection`, `extrapolation`, `scenario`, `placeholder`, or `stale`. |
 | [vision/initial_thesis.md](vision/initial_thesis.md) | Versioned thesis. | The belief history and current research/output boundary. |
 | [vision/comms_thesis.md](vision/comms_thesis.md) | Communications thesis, Revisions 1 to 5a (Revision 5a, 2026-11-16: the Iridium review's corrections, the belief unchanged; belief records for waves 1 to 4; Revision 5, 2026-10-14, records waves 5 to 9 and the built models). | The starting belief record for the comms track: working hypotheses (diminishing returns past baseline broadband; space as a possible step change gated on economics and new use cases; laser high-bandwidth but weather-limited and possibly fiber-dependent; security as a differentiator) and the open questions that test them. No verdict; built on the comms baseline synthesis. |
+| [vision/electron_thesis.md](vision/electron_thesis.md) | The Electron study's thesis, the investor's hypothesis (Revision 0, 2026-12-08) with a revision after each wave and each correction pass: Revisions 1 and 1a (wave 1; lint 1's corrections) and 2 and 2a (wave 2; the validation's corrections). | The belief record of the Electron study, at Revision 2 (after wave 2, 2026-12-08 15:48) and Revision 2a (the validation's corrections, 2026-12-08 18:11): read in 2026 dollars, a full rocket costs about $2.45M to $2.74M a launch at 100 a year and $1.75M to $2.37M at 200 to 400 a year after 5 to 10 years, the floor setting it at 400 a year; per kilogram to SSO at today's margin 2.2 to 3.1 times 2026 rideshare after 10 years (2.2 to 3.5 across 5 to 10 years; corrected 2026-12-08, lint 2 fix a7), never parity, inside the dedicated launchers' range; scale shows up as a full-cost margin (5.1% today on the middle rule; 62.5% at 100 a year and 77.6% at 400 with the price held; corrected 2026-12-08, validation: R3's anchor in 2026 dollars, the LEO at Bandwagon's 45 degrees, the 100-a-year pool stated); the market holds for buyers of their own plane and for HASTE, concentrated in two radar operators; no hard wall. The verdict is the conclusion's (`electron/conclusion.md`). |
 | [direct_communication/README.md](direct_communication/README.md) | Communications workstream front door. | The adjacent Rocket Lab communications thesis and its scope. |
 
 ### AI Hardware
@@ -240,6 +252,37 @@ platforms).
 | [rocket_lab/iridium_acquisition.md](rocket_lab/iridium_acquisition.md) | The Rocket Lab-Iridium acquisition (announced June 29, 2026), verified: the deal terms, Iridium as an asset (constellation, spectrum, business, services), and the factual hooks and non-hooks for the cellular thesis; comms wave 9, no verdict. | Rocket Lab agreed to acquire Iridium for ~$8.0B enterprise value ($54.00/share cash-and-stock, ~24% premium, close ~mid-2027 pending FCC transfer-of-control and other approvals). Iridium is a profitable LEO satcom operator: 66-satellite Iridium NEXT with a Ka cross-link mesh and pole-to-pole coverage, a globally coordinated L-band MSS allocation (1616-1626.5 MHz), FY2025 revenue $871.7M at a 56.8% OEBITDA margin, and 2.537M billable subscribers (mostly IoT). Owning it hands RKLB a constellation, owned spectrum, ground, ~2.5M customers, and an NB-IoT NTN foothold at ~$8.0B (versus the corpus's ~$32-90B spectrum-only cost for an owned cellular position), but NOT cellular low-band, partner-MNO spectrum, or broadband-to-unmodified-phone capability: Iridium's L-band MSS is not the cellular band a phone uses. Owns COMM-601..624. Corrected 2026-11-16 (the Iridium review, A2, A4 and A7; a dated note at its top): 8.725 MHz authorized in the US; the cross-link range unresolved; design life 12.5 to 17.5 years; 14 spares in orbit; EMSS about $105.5M a year on average; Certus 704 kbps; the deal's statuses re-dated (HSR expired 2026-08-12, stockholders approved 2026-09-24, the FCC review under way, close expected by mid-2027); NTN Direct re-dated. |
 | [rocket_lab/iridium_lband_capacity_and_modernization.md](rocket_lab/iridium_lband_capacity_and_modernization.md) | The capacity-physics layer for the Iridium max-outcome model: Iridium NEXT as built, when it needs replacing, how capacity scales if the same 8-10.5 MHz flies on a modern digital-beamforming satellite, the regulatory constraints on a larger fleet, and the narrowband headroom (comms wave 9, no verdict). | Iridium NEXT is capacity-small by 1990s design (~2.6 Mbps voice payload per satellite, ~174 Mbps fleet, device-full but bit-empty on 2M low-duty IoT), and its ~17.5-year life (a 2024 extension) means replacement is needed by ~2035, the natural Neutron hook. The core result: the SAME ~8 MHz of owned L-band on a modern large-aperture digital-beamforming satellite rises roughly three orders of magnitude to ~1.6-4.8 Gbps/sat (central ~2.9), because more, smaller beams reuse the fixed MHz many more times (spatial reuse is the multiplier, not raw bandwidth). Video-grade subscribers scale linearly with held MHz (~3,000 subs/sat/MHz), giving ~8M subscribers at 340 satellites, ~24M at 1,000, ~48M at 2,000 on 8 MHz; narrowband headroom is effectively unlimited (billions of devices). Regulatory: same-band replacement has direct precedent, but a much larger fleet or a different altitude opens PFD and coordination questions, and the held MHz (~8 vs 10.5 vs expanded) is a live FCC dispute (Iridium vs Globalstar). Owns COMM-635..660. Dated pointer (2026-10-12): the ~1.6-4.8 Gbps a satellite and the subscribers at 340 to 2,000 satellites rest on a flat ~25 m2-class panel, which does not fit Neutron (COMM-711: a flat Flatellite body in a full-height stack is at most 15.4 m2); the Iridium model now reads the saturation curve at a 25 m2 reference panel scaled linearly to the 15.4 m2 panel (ADR 005). Corrected 2026-11-16 (the Iridium review, A1, A2 and A7; a dated note at its top): the 1.6 GHz petition was dismissed on 2026-04-23 (DA 26-398); the held width is 8.725 MHz in the US (10.5 MHz the span tuned); the ceiling is 88.2 Mbps, not ~86; the circuit counts are secondary reads. |
 
+### Electron At Scale (a feasibility study)
+
+Electron's own launch prices, apart from the two applications: with demand assumed, does Electron at about 100, then 200 to 400 launches a year bring its price a kilogram down to SpaceX's rideshare price to the same orbit, and does a market for dedicated Electron launches last? Start at its front page, [rocket_lab/electron/scale/README.md](rocket_lab/electron/scale/README.md), then its thesis, [vision/electron_thesis.md](vision/electron_thesis.md). Its documents cite each other by number (01 to 09, S1 and S2, M1 to M12), given in each row below; its tier arithmetic (M13, `electron/measurements/tier_arithmetic_w2_12_08.py`) and its tables script (M14, `electron/measurements/tables_12_08.py`) live outside this catalog, beside its tables and conclusion in `electron/`.
+
+| File | What it is | Key takeaway |
+|---|---|---|
+| [rocket_lab/electron/scale/README.md](rocket_lab/electron/scale/README.md) | The Electron study's research front page. | The question, where the answer is (`electron/conclusion.md`), what each folder holds, the order to read, how the research was checked, how to cite it and how to re-run a measurement. |
+| [rocket_lab/electron/scale/economics/01_electron_economics_2020_2026.md](rocket_lab/electron/scale/economics/01_electron_economics_2020_2026.md) | Document 01: Electron's revenue and cost per launch, FY2020 to Q3 2026, from the 10-Ks and 10-Qs; what the cost line holds; the earlier analysis's figures checked; Neutron; reuse. | Rocket Lab's own cost per launch: $7.5M (2022), $7.0M (2023), $5.7M (2024), $4.8M (2025), $4.9M (9M 2026, flat at a 24-a-year pace, FY2025 leaning on an implied Q4 of about $3.4M); revenue per launch $6.7M to $8.7M; segment 9M 2026 $8.96M and $5.29M a launch. The earlier analysis's $8.7M, $4.9M, $7.8M, $5.0M and $5.5M are these measures, exact; its 44% is their spread (segment 41.0%); its $8.0M is unsourced. One Electron every 8 working days (about 32 a year, November 2026; the same rate as 02's 11 to 13 calendar days in February, S1 § 8 (d); corrected 2026-12-08, lint 1 fix 6); a line's pace at a moment: the filings count about 17 built in 9M 2026, a 22.7-a-year pace (documents 05 § 7 and 08; S2 § 9 (d); corrected 2026-12-08, lint 2 fix a11); 101 flights and 97 successes at 2026-11-27, HASTE included (orbital 92 and 88). Cost of revenues: materials, labor, overhead, freight, depreciation, revenue-related stock pay; R&D and SG&A unallocated. Neutron no earlier than 2027, $70M base price on several contracts; Electron reuse paused since May 2025. Confidence high. |
+| [rocket_lab/electron/scale/economics/05_electron_full_cost_and_record.md](rocket_lab/electron/scale/economics/05_electron_full_cost_and_record.md) | Document 05: Electron's full-cost margin (its share of R&D and SG&A under each allocation rule), the fixed pool from the quarters Q1 2022 to Q3 2026, and its record (2020 and 2021, builds, the launch log, LC-2). | No filing allocates R&D or SG&A to segments; under five rules Electron's share of operating costs is $51M to $136M a year, $2.1M to $5.7M a launch today. The full-cost margin on the measures: -21% to +19% today (+8% on the middle rule on its anchor in 2020 dollars, +5% in 2026 dollars, document 05 § 1.3, corrected 2026-12-08, validation; -22% to +17% on the segment totals). On M6's nominal central: 46% to 59% at 100 a year and 67% to 72% at 400 with the pools and price held; 27% to 39% and 42% to 47% if SG&A stays 26% of revenue; 19% to 35% and 36% to 41% with the margin held. On S2's deflated central (M13 § 9): 52.9% to 65.9% and 74.8% to 78.4%; 33.3% to 45.8% and 50.4% to 53.9%; 12.5% to 33.1% and 32.7% to 39.8% (corrected 2026-12-08, lint 2 fix a2). The CFO's nut, in full context, is a gross-margin remark (45 to 50 points at 24 launches a year), not a size of operating costs. The quarters give a period-booked pool of about $13M a year (95%: $3.5M to $24M), resting on Q4 2023; learning does not separate from the pool (the yearly frontier stands: 20.5% a doubling at $14M, 10.1% at $30M; 16% to 26% on builds). Rocket Lab's measures for 2020 and 2021: $6.5M and $9.2M a launch; builds 8, 8, 12, 11, 14 and 24 a year (2020 to 2025), 17 in 9M 2026; Launch Services backlog $1,848.3M; the launch log's tables hold 101 flights (its introduction one ahead); LC-2 has flown 4 orbital and 9 HASTE flights; the FY2025 10-K licenses a Wallops pad for 8 missions a year. Confidence medium. |
+| [rocket_lab/electron/scale/cost_curve/02_learning_rate_and_floor.md](rocket_lab/electron/scale/cost_curve/02_learning_rate_and_floor.md) | Document 02: How fast Electron's cost falls with rockets built (Wright's law), and where it stops (the floor). | Learning 5 to 15% a cumulative doubling, central 10% (document 06 states its dollars: about 5% to 15% nominal, 10% to 20% in 2026 dollars; S2 § 9 (a)), on three fighter programs (9 to 15% over 135 to 554 units); no measured rocket, engine, missile or satellite slope was fetchable (all PDFs). The floor is open: Electron's hardware at hundreds a year is about $1.0M to $2.0M on missiles and Falcon 9's booster, or $2.3M to $3.3M (to $4.0M only on the unverified $12M) on Falcon 9's upper stage, the one expendable stage built near this cadence (the caveats lean to it); raw materials are tens of thousands of dollars. Rutherfords: 100 built by July 2019, the 1,000th in May 2026; an Electron every 11 to 13 calendar days (February 2026); the 100th flight 2026-11-14. Corrects the earlier analysis: Bessemer's 2014 "$1M to build" was a pre-flight plan for a 100 kg design; the low-cost FAMM missiles weigh about 200 kg; its propellant estimate is high. Confidence medium-low on learning, low on the floor. Corrected 2026-12-08, lint 1: today's cost rules out reading 2's upper half, and the two readings are points at their own volumes (S1 § 8 (a)); the 101st flight is dated 2026-11-27 (UTC). Corrected 2026-12-08, lint 2 fix a8: the learning bracket's dollars. |
+| [rocket_lab/electron/scale/cost_curve/06_build_cost_and_measured_slopes.md](rocket_lab/electron/scale/cost_curve/06_build_cost_and_measured_slopes.md) | Document 06: What an Electron costs to build, bottom up, and the learning slopes HTML sources can reach. | Materials are $27k to $176k a rocket, 0.6% to 5.4% of today's $3.23M to $4.32M variable cost; nothing public prices the other 95% to 99%; Rutherford's unit cost [UNKNOWN]. Both hardware readings hold at their own volumes: today Electron runs $2,485 to $3,323/kg at 1,300 kg, inside or above reading 2; at 4,100 built three of S1's four pairs land in $1.0M to $2.3M, so lint 1's range stands. Slopes a cumulative doubling: Falcon 9's upper stage 3 to 12% nominal, 11 to 20% real (mixed cost bases, the rate rising in step); the V-2 12 to 15% over about 150 to 6,000; JASSM's budget per missile flat nominal, 15 to 18% real (a budget trend, not learning); Hellfire II 2% from learning and 15% a doubling of the annual rate (mostly the fixed pool). For the synthesis, the dollar basis: M4 fits nominal costs while M2 and M6 project in 2026 dollars; in 2026 dollars Electron's record reads 20.8% a doubling at S1's $30M pool (9.9% nominal), its best pool $40M at 14.3%, and the variable at 4,100 built $1.04M to $1.41M against S1's central $2.08M (the New Zealand dollar's moves not taken out). Also: a launch provider's fixed share 25 to 44% at low rates (Electron's 12 to 34% inside it); burn times 145 to 157 s and 300 to 388 s; Wikipedia's "369 flown" a typo for 469. Confidence high on materials, counts and burn times, medium on the readings test, medium-low on the slopes. |
+| [rocket_lab/electron/scale/pads_and_orbits/03_pads_fixed_pool_and_payload_by_orbit.md](rocket_lab/electron/scale/pads_and_orbits/03_pads_fixed_pool_and_payload_by_orbit.md) | Document 03: What Electron's pads, the fixed pool and a new pad cost and carry; Electron's payload by orbit from the best pad; whether a pad in Alaska is coming. | Alaska yes: LC-4 at Kodiak, two pads, the first due January 2027, a HASTE first flight in 2027, orbital use possible but unannounced. Licences, not pads, bind: LC-1 120 a year, LC-2 12, Kodiak 9 (36 asked): at most about 132 today and about 141 once LC-4 flies (shared allowances) (corrected 2026-12-08, lint 2 fix a3: the FY2025 10-K licenses LC-2 for 8, so 128 today, 137 once LC-4 flies and 164 with Kodiak's 36; document 08, § 1.6; S2 § 9 (c)), so 200 to 400 a year needs more licensed sites (about 50 to 60 a year a pad: 4 to 8 pads; corrected 2026-12-08, lint 1 fix 6). A site costs about $20M (LC-2). Fixed pool tens of $M a year: $0.15M to $0.75M a launch at 200 to 400 (the earlier analysis: $0.1M to $0.2M). Best-pad SSO about 200 kg to 500 km, Mahia already direct; the 300 to 200 kg drop is the orbit (70 to 82% the Earth's spin, 18 to 30% altitude), the site's share about nil; the 300 kg is likely a 180 km perigee maximum, not a working orbit. Confidence high on Alaska, licences and physics, low to medium on the pool. |
+| [rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md](rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md) | Document 08: What 200 to 400 Electron launches a year take: the licences, the sites and what each adds to the fixed pool, the factory, the Rutherford supply chain. | No hard limit holds Electron far below 200 a year, and no rule caps launches a year: each site's consent or environmental review sets the number, raised in 7 days at Mahia and pending more than 7 years at Kodiak. The licensed ceiling is 128 a year today, 137 once LC-4 flies and 164 if Kodiak's 36 is approved (the FY2025 10-K licenses LC-2 for 8 a year, not 12), Mahia 94% of it. Two window-scoped limits: New Zealand's permitted debris total of 1,000 launches (reached during 2034 at 120 a year) and Mahia's lease (ends 2036-11-30 at the latest). 200 a year takes about 4 pads, 1 to 2 new licensed sites, 4 lines and 2,000 Rutherfords a year; 400 a year, 7 to 8 pads, 3 to 8 sites, 8 lines and 4,000 (the shortest same-pad interval flown, 6.9 days, is about 53 a pad a year). A site costs about $10M to $20M to build and $3M to $10M a year to run, range fees, upkeep and insurance unpublished. The factory built about 17 Electrons in 9M 2026 (22.7 a year) on a line built for 52; the chief executive: more volume is "just duplicating an additional factory lines". No named wall in the supply chain. Confidence high on licences and filings, medium on what scale needs, low on running costs (corrected 2026-12-08, lint 2: the debris total reached during 2034 at 120 a year, M7 now counting the years from 2027) |
+| [rocket_lab/electron/scale/market/04_rideshare_competition_and_demand.md](rocket_lab/electron/scale/market/04_rideshare_competition_and_demand.md) | Document 04: What Electron is measured against (rideshare by orbit, Falcon 9, rideshare plus a tug, other launchers, Starship) and whether its market lasts (captive capacity, demand). | Red flag, toward the thesis: SpaceX reportedly stopped taking Transporter and Bandwagon bookings past late 2028 (Satnews, Bloomberg Law, Fortune; no SpaceX statement) and is winding Falcon 9 down for commercial customers; Starship has no rideshare service or price. Transporter: $350k for 50 kg plus $7,000/kg (2026), up 40% from $5,000 in 2019, $7,500 reported for 2027; Bandwagon unpublished. Falcon 9 $74M list (about $4,230/kg LEO, $5,690 SSO). Rideshare plus a tug 1.7 to 22 times cheaper than an $8.7M Electron (01's measure) for 50 to 200 kg where a tug reaches, but 500 m/s buys 3.8 degrees and an hour of SSO local time takes 140 to 289 days. Starlink: 89 of 132 Falcon 9 launches (2024), 123 of 165 (2025), 76 of 99 (2026 to Aug 22). Kuiper 111 to 123 launches plus 120 from Blue Origin. launch backlog 117 missions (101 Electron and HASTE); Synspective and iQPS flew 58% of 2026's orbital launches. On one orbit, the earlier analysis's 1.28x of rideshare is 1.78x (1.66x on 2027's price). Later, document 07: 2027's $7,500 on two publishers [FACT]; the freeze on five reports, three fetched, still no SpaceX statement; Bandwagon $6,000 in 2025; the tug list behind "1.7 to 22 times" (Launcher's Orbiter) no longer on sale (S2 § 10 items 2, 3 and 5). Confidence high on 2026 prices and the 2025 share, medium on tugs, 2027 and the freeze (corrected 2026-12-08, lint 1 fixes 6 and 7: the $8.7M basis, the backlog's Electron share; lint 2 fix a12: document 07's later findings) |
+| [rocket_lab/electron/scale/market/07_launch_prices_2029_2035.md](rocket_lab/electron/scale/market/07_launch_prices_2029_2035.md) | Document 07: What a small satellite will pay a kilogram to reach SSO and a mid-inclination LEO in 2029 to 2035, by kind of ride; what replaces Transporter and Bandwagon. | No price past 2027 is published anywhere. SpaceX's rideshare to SSO ran $6,000 (2024), $6,500 (2025), $7,000 (2026) and $7,500 (2027, now two publishers); the freeze past 2028 rests on five reports (three fetched) and no SpaceX statement, while one site found its storefront still selling and its user's guide v11 (2026-08-15) with no cutoff. Replacing it: aggregators' chartered rockets (Exolaunch's two Falcon 9s, late 2027 and 2028; SEOPS's Waymaker-1 to SSO and a mid-inclination flight in 2028, Stoke's Nova Block 2 from 2029, five Isar Spectrums 2028 to 2030), prices unpublished, SEOPS saying they will cost more than SpaceX's; no Starship rideshare offer; no Neutron rideshare announced, its manifest near full to the decade's end. The benchmark to SSO: SpaceX $7,000 to $7,500/kg, 2029 to 2035 [UNKNOWN]; a chartered rocket filled, $5,692 (Falcon 9) to $8,235 (Neutron) a kilogram before the aggregator's margin; dedicated launchers flying, $14,286 to $43,500 (Western), Ceres-1 $15,000, SSLV $14,000; rideshare with a tug, $8,000 to $25,000 (a list no longer on sale). To a mid-inclination LEO: Bandwagon $6,000 (2025) to $7,000 (2026, one source); a filled Falcon 9 $4,229/kg, a filled Neutron $5,385/kg. SpaceX's S-1 and prospectus (2026) mention Starship and rideshare but exceed the fetch tool's 10 MB limit: unread. Confidence medium on the anchors, high on the arithmetic. |
+| [rocket_lab/electron/scale/market/09_dedicated_market_after_2028.md](rocket_lab/electron/scale/market/09_dedicated_market_after_2028.md) | Document 09: Whether a market for dedicated Electron launches lasts past 2028 (A6), as evidence, not a forecast: the backlog and prices over time, who buys one plane at a time and why, defense responsive launch, the big rockets' captive capacity, the market studies. | No red flag; two sharpenings: commercial dedicated demand is concentrated (Synspective and iQPS flew 58% of 2026's orbital launches and hold about 43 of the backlog's 101 Electron and HASTE launches; Synspective's 20 more run 2028 to 2031), and HASTE, sold whole, becomes about a quarter of 2027's launches, which no price per kilogram measures. The buyers' stated reasons (a plane, a launch period, precise insertion, replenishment) survive a cheap rideshare: Starship flew only Starlink in 2026, and a tug reaches about 3.8 degrees. They pay about 12 times a 2026 rideshare at their 100 kg satellites (about 8 to 15), not document 04 § 7's and S1's "at least about 6" (a floor at 200 kg). The launch backlog rose from $248.3M (2023) to $1,848.3M (2026-09-30, 51.7% of the whole). No new Electron price is published (the CFO: increases "across Electron and HASTE"); HASTE's as signed rose from $9.5M to $14.8M or more. Falcon 9 flew Starlink on 67.4% (2024), 74.5% (2025) and at least 63.3% (2026) of its launches; half of Neutron for Rocket Lab (Beck, an aim). TacRS: $86M requested for FY2027; the NRO's last Electron mission in 2024. BIS's $471.5M (2025) to $7,053.1M (2035) counts rockets up to 2,200 kg; GMI's 42.2% share fits BIS's base. Confidence medium (corrected 2026-12-08, lint 2 fixes a14 and d6: the multiple's spread, the 6's source) |
+| [rocket_lab/electron/scale/synthesis/wave_1_synthesis.md](rocket_lab/electron/scale/synthesis/wave_1_synthesis.md) | S1, the wave 1 synthesis: Wave 1 (documents 01 to 04, M1 to M5): bottom line, enablers, walls A1 to A7, the six conflicts reconciled, the tier arithmetic (M6), the next wave, Revision 1 proposed. | The cost leg holds in order of magnitude (central $3.1M to $3.3M at 100 a year, $2.3M to $3.0M at 200 to 400, after 5 to 10 years); per-kilogram parity with rideshare to SSO does not (about 3 to 4 times at today's margin; parity needs $1.4M); price held, scale turns into margin (61 to 80%); the market leg strengthens (rideshare rising and reported closed past 2028); no hard wall; A5 a soft wall for parity, A1, A6, A7 soft risks, A2 unresolved (superseded by S2, 2026-12-08, lint 2 fix a5: the figures above are the nominal central's, now the conservative reading; the market leg holds rather than strengthens; licences 128, 137 and 164; S2 § 9) |
+| [rocket_lab/electron/scale/synthesis/wave_2_synthesis.md](rocket_lab/electron/scale/synthesis/wave_2_synthesis.md) | S2, the wave 2 synthesis: Wave 2 (documents 05 to 09, M7 to M12) read with wave 1 and lint 1: bottom line, enablers, walls A1 to A7, unresolved numbers, the strawman, a converge verdict per assumption, the inputs the investor sets with their ranges, Revision 2 proposed, ten conflicts reconciled ((a) to (j)), the tier arithmetic (M13), 33 items for lint 2. | No red flag. Read in 2026 dollars (the deflated record: about 15% a doubling on a $39M pool, where its two fits meet), a full rocket costs $2.45M to $2.74M a launch at 100 a year and $1.75M to $2.37M at 200 to 400 after 5 to 10 years, 17% to 27% below S1's central; at 400 a year the floor sets the cost ($1.62M to $2.55M across a $1.0M to $2.3M floor). Per kilogram to SSO at today's 43.7% margin: 3.11, 2.67 and 2.22 times 2026 rideshare at 100, 200 and 400 a year after 10 years, never parity (1.46 at the limit), inside the dedicated launchers' range. Full-cost margin on the middle rule: 5.1% today; with the price held 62.5% (100 a year) and 77.6% (400), 43.0% and 53.2% if SG&A grows with revenue; with the margin held 25.2% and 37.2% (corrected 2026-12-08, validation: R3's anchor in 2026 dollars; S2's note at its top lists every moved number, the LEO at 400 a year among them). A6 holds on contracts past 2028, concentrated in two radar operators; no hard wall; no wave 3: the research is ready for the investor's inputs (corrected 2026-12-08, lint 2 fix a13: the confidence line dropped; S2 states none). Its author's confidence, given outside S2: high on the arithmetic, medium on the dollar basis and the market, medium-low on the floor and the pool at scale. |
+| [rocket_lab/electron/scale/measurements/electron_launch_series_12_08.py](rocket_lab/electron/scale/measurements/electron_launch_series_12_08.py), its output [electron_launch_series_12_08.txt](rocket_lab/electron/scale/measurements/electron_launch_series_12_08.txt) and its input [electron_launch_series_12_08.csv](rocket_lab/electron/scale/measurements/electron_launch_series_12_08.csv) | M1: Launch Services revenue, cost and launches by period, FY2020 to 9M 2026, per launch and cumulative (document 01). | the per-launch series above, 46 checks, 0 failed; re-run byte-identical. |
+| [rocket_lab/electron/scale/measurements/wright_law_sensitivity_12_08.py](rocket_lab/electron/scale/measurements/wright_law_sensitivity_12_08.py), its output [wright_law_sensitivity_12_08.txt](rocket_lab/electron/scale/measurements/wright_law_sensitivity_12_08.txt) | M2: The variable-cost factor under Wright's law from about 100 Electrons built, at 100, 200 and 400 a year for 5 and 10 years, learning 5 to 25% a doubling (document 02). | 2.58 to 5.36 doublings; on the earlier analysis's unverified $3.2M, 400 a year for 10 years gives $1.82M at 10%, $1.34M at 15%, $0.97M at 20%; its $0.9M low end follows from none of its own rates; re-run byte-identical (its date line reads 27 Nov 2026, UTC: lint 1 fix 9) |
+| [rocket_lab/electron/scale/measurements/earth_rotation_by_latitude_12_08.py](rocket_lab/electron/scale/measurements/earth_rotation_by_latitude_12_08.py), its output [earth_rotation_by_latitude_12_08.txt](rocket_lab/electron/scale/measurements/earth_rotation_by_latitude_12_08.txt) | M3: The Earth's surface speed by latitude, its component along a due-east launch and against a 97.4 degree SSO (document 03). | equator 465.1, Mahia 360.6, Wallops 367.8, Kodiak 250.9, Andøya 166.3 m/s; an SSO launch gives up about 60 m/s from any latitude (465.1 x cos 97.4 degrees), so a pad's latitude barely moves SSO payload; re-run byte-identical. |
+| [rocket_lab/electron/scale/measurements/electron_learning_fit_12_08.py](rocket_lab/electron/scale/measurements/electron_learning_fit_12_08.py), its output [electron_learning_fit_12_08.txt](rocket_lab/electron/scale/measurements/electron_learning_fit_12_08.txt) | M4: Electron's own learning rate: Rocket Lab's cost per launch fitted as a fixed pool over the year's launches plus a variable cost on Wright's law, at fixed pools of $0M to $40M a year. Reads M1's CSV. | at the $14M to $24M pool document 03 found, 19 to 25% a doubling on FY2022 to FY2025 (R squared 0.96 to 0.97) and 15 to 20% with 9M 2026's flat point; the pool and the rate trade against each other (a $30M pool gives 10 to 14%, $40M about none), so the series alone cannot fix both; the grid's least-squares best is $30M on the full years and the $40M edge, with no learning, with 9M 2026; the segment-cost series from FY2020 is too noisy to read (R squared 0.00 to 0.69 across the pools, the learning negative past $20M; corrected 2026-12-08, lint 1 fix 6). Cumulative counts match M1's checks (58, 79, 97) |
+| [rocket_lab/electron/scale/measurements/rideshare_and_alternatives_12_08.py](rocket_lab/electron/scale/measurements/rideshare_and_alternatives_12_08.py), its output [rideshare_and_alternatives_12_08.txt](rocket_lab/electron/scale/measurements/rideshare_and_alternatives_12_08.txt) | M5: Rideshare, Falcon 9 and tug prices per kilogram, shares and the orbit-matched comparison (document 04). | the figures in document 04's row; re-run at $8.7M, document 01's measure (corrected 2026-12-08, lint 1 fix 7: 1.7 to 22 times); its tug list, Launcher's Orbiter, no longer on sale (document 07, "Against the wiki", item 5; corrected 2026-12-08, lint 2 fix a12) |
+| [rocket_lab/electron/scale/measurements/tier_arithmetic_w1_12_08.py](rocket_lab/electron/scale/measurements/tier_arithmetic_w1_12_08.py), its output [tier_arithmetic_w1_12_08.txt](rocket_lab/electron/scale/measurements/tier_arithmetic_w1_12_08.txt) | M6: Cost, both prices and price per kilogram (LEO and SSO, beside rideshare) at 24, 100, 200 and 400 a year, after 5 and 10 years at each rate, over four readings of the pool and the learning rate and two floors. | central at 400 a year after 10 years: cost $2.33M, price $4.13M at today's margin, $20,646/kg to SSO (2.95 times $7,000; corrected 2026-12-08, lint 1 fix 6), margin 73% at today's price; best corner $1.46M; 29 checks, 0 failed; re-run byte-identical. |
+| [rocket_lab/electron/scale/measurements/cadence_requirements_12_08.py](rocket_lab/electron/scale/measurements/cadence_requirements_12_08.py), its output [cadence_requirements_12_08.txt](rocket_lab/electron/scale/measurements/cadence_requirements_12_08.txt) | M7: What 200 and 400 a year need: the licensed ceiling, pad intervals, sites, the debris total, Mahia's fees, lines, engines, composites and a site's cost (document 08). | the ceiling at 128, 137 and 164 a year; about 4 pads, 4 lines and 2,000 Rutherfords a year at 200, 7 to 8 pads, 8 lines and 4,000 at 400; 7 checks, 0 failed; re-run byte-identical (corrected 2026-12-08, lint 2 fix a18 (a): the debris years counted from 2027; output lines 26 to 28 moved; re-run byte-identical) |
+| [rocket_lab/electron/scale/measurements/launch_price_benchmark_12_08.py](rocket_lab/electron/scale/measurements/launch_price_benchmark_12_08.py), its output [launch_price_benchmark_12_08.txt](rocket_lab/electron/scale/measurements/launch_price_benchmark_12_08.txt) | M8: The price a kilogram by kind of ride, to SSO and to a mid-inclination LEO, with Electron set against it (document 07). | the ranges in document 07's row; 15 checks, 0 failed; re-run byte-identical. |
+| [rocket_lab/electron/scale/measurements/learning_slopes_html_12_08.py](rocket_lab/electron/scale/measurements/learning_slopes_html_12_08.py), its output [learning_slopes_html_12_08.txt](rocket_lab/electron/scale/measurements/learning_slopes_html_12_08.txt) | M9: Learning slopes from HTML series (Falcon 9's upper stage, the V-2, JASSM, Hellfire II), nominal and real, and M4's model in 2026 dollars (document 06). Reads M1's CSV. | the slopes in document 06's row; M4's model in 2026 dollars, 20.8% a doubling at a $30M pool and its best pool $40M at 14.3%; 6 checks, 0 failed; re-run byte-identical. |
+| [rocket_lab/electron/scale/measurements/electron_bottom_up_12_08.py](rocket_lab/electron/scale/measurements/electron_bottom_up_12_08.py), its output [electron_bottom_up_12_08.txt](rocket_lab/electron/scale/measurements/electron_bottom_up_12_08.txt) | M10: Electron's stage masses, its battery (33 to 56 kWh), its materials and the floor readings test (document 06). | materials $27k to $176k a rocket; the readings test as in document 06's row; 4 checks, 0 failed; re-run byte-identical. |
+| [rocket_lab/electron/scale/measurements/electron_learning_fit_w2_12_08.py](rocket_lab/electron/scale/measurements/electron_learning_fit_w2_12_08.py), its output [electron_learning_fit_w2_12_08.txt](rocket_lab/electron/scale/measurements/electron_learning_fit_w2_12_08.txt) and its input [electron_record_w2_12_08.csv](rocket_lab/electron/scale/measurements/electron_record_w2_12_08.csv) | M11: The fixed pool against the learning rate on every filing point (the quarters Q1 2022 to Q3 2026, the years from 2020, builds as a base), M4 reproduced, and the full-cost margin under each allocation rule (document 05). | the quarters' period-booked pool about $13M a year (95%: $3.5M to $24M); learning does not separate from it (20.5% a doubling at $14M, 10.1% at $30M; 16% to 26% on builds); the full-cost margins in document 05's row; 83 checks, 0 failed; re-run byte-identical. |
+| [rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.py](rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.py), its output [dedicated_market_evidence_12_08.txt](rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.txt) | M12: The launch backlog by period and its share, revenue per launch as flown beside prices as signed, the Q3 2026 bookings, dedicated Electron against rideshare at the buyers' stated masses, the big rockets' captive shares, two repeat customers' remaining launches, TacRS's budget and the market studies' scopes (document 09). | the figures in document 09's row; 17 checks, 0 failed; re-run byte-identical. |
+
 ### Strategy
 
 | File | What it is | Key takeaway |
@@ -311,8 +354,9 @@ central, and high trajectories.
 **Neutron**: Rocket Lab's reusable medium-lift rocket; the assumed launcher for
 the data-center node.
 
-**Electron**: Rocket Lab's operational small-lift rocket; context only for this
-data-center thesis.
+**Electron**: Rocket Lab's operational small-lift rocket; context only for the
+data-center thesis, and the subject of the Electron study
+([rocket_lab/electron/scale/README.md](rocket_lab/electron/scale/README.md)).
 
 **SSO**: Sun-synchronous orbit. Dawn-dusk SSO is the enabling orbit because it
 reduces eclipse and battery burden.
@@ -520,3 +564,449 @@ plate held by rods, as Starlink's stacks are held by tension rods on Falcon 9, s
 adapter height is spent (0 m, an ESTIMATE by analogy; Rocket Lab has published no
 Neutron flat-stack dispenser). It is the base behind COMM-713's 16 a launch; a
 Lightband adapter (0.0533 m) gives 15 and an ESPA ring (0.61 m) 14.
+
+The Electron study's words (Electron At Scale, above). Its documents cite each
+other by number: 01 to 09, the syntheses S1 and S2 and the measurements M1 to
+M12, all under `rocket_lab/electron/scale/`, and the tier arithmetic M13 and the
+tables script M14, in the repository's `electron/measurements/`; "the earlier
+analysis" is the investor's own, before the study.
+
+**Amortization**: a fixed cost spread over the units that use it; here, the
+year's fixed pool divided by the year's launches.
+
+**Fixed pool**: the costs that do not grow with each launch (pads, range,
+factory, standing crews), paid by the year.
+
+**Wright's law**: unit cost falls by a constant share each time the cumulative
+number of units built doubles.
+
+**Progress ratio, learning rate**: the cost after a doubling over the cost
+before (0.85), and its complement, the share saved per doubling (15%).
+
+**The floor (Electron's cost)**: the cost below which a launch cannot go:
+materials, testing, and the reliability an orbital rocket must carry. Three
+layers (document 02): the raw-commodity floor (materials alone; $27,000 to
+$176,000 a rocket, document 06), the hardware floor (the rocket as built at
+volume: materials, bought parts, labor, acceptance test) and the all-in floor
+(hardware plus per-launch operations and the fixed pool's share; the thesis's
+A2).
+
+**Fixed-cost absorption**: Rocket Lab's own term for spreading the launch
+program's fixed costs over more launches: amortization.
+
+**Unit curve, cumulative-average curve**: a learning curve as the cost of the
+Nth unit, or as the average over all N; a cost per launch follows the unit
+curve.
+
+**Total unit cost, labor hours**: what a learning rate measures: the whole unit,
+or touch labor alone, which learns faster.
+
+**Rate effect, organizational forgetting**: cost falling with the yearly
+production rate, apart from Wright's cumulative learning; experience that fades
+with time or a production gap.
+
+**Unit flyaway cost**: one aircraft as delivered, without support or
+development; the fighter study's measure.
+
+**Acceptance test**: the firing every flight Rutherford passes (200 seconds with
+restarts). **Rosie the Robot**: Rocket Lab's robotic cell that machines an
+Electron's composite parts in about 12 hours.
+
+**BVP**: Bessemer Venture Partners, whose 2014 memo made the case for investing
+in Rocket Lab.
+
+**JASSM-ER, FAMM, Barracuda-500, ETV**: Lockheed Martin's cruise missile (about
+1,200 kg, hundreds a year); the Air Force's Family of Affordable Mass Munitions
+(low-cost cruise missiles by the thousand from FY2027); Anduril's entry (about
+200 kg); the Enterprise Test Vehicle effort ($150,000 a round as its bulk
+target).
+
+**Tier 1, 2, 3 (the earlier Electron analysis)**: the earlier analysis's launch
+rates (about 24, 100, and 200 to 400 launches a year).
+
+**The measures' margin**: (revenue per launch less cost per launch) over revenue
+per launch on Rocket Lab's measures, 43.7% in 9M 2026; it leaves out R&D and
+SG&A, so it is not the charter's margin (Rocket Lab's reported segment gross
+profit, 41.0%, is quoted under that name).
+
+**Full-cost margin**: the charter's margin: revenue less the full cost, R&D and
+SG&A included; for Electron it needs a share of operating costs no filing
+allocates (the investor's to set).
+
+**The frontier**: the learning rate Electron's record reads at each fixed pool,
+the pool and the rate trading against each other (M4's method; M13 § 2.2).
+
+**The four readings (pairs)**: the splits of today's $4.9M on M4's frontier,
+each a fixed pool inside cost of revenue and a learning rate: $14M and 20%, $24M
+and 15%, $30M and 10% (S1's central, now the nominal central), $40M and 5%.
+
+**The analogue pairs, the deflated central, the nominal central**: on the record
+deflated to 2026 dollars, the frontier's pools at the analogues' rates: $45M and
+10%, $39M and 15% (the deflated central, S2's) and $32M and 20%, beside the
+record's fast end, $14M and 27.2%; the nominal central is S1's $30M and 10%, the
+conservative reading (M13 § 2.5; S2 § 9 (a)).
+
+**The reference floor, the at-scale pool, the knee**: the tier arithmetic's
+middle settings: a $1.5M floor under the variable cost (reading 1's middle), a
+$100M a year pool at 200 to 400 a year ($60M to $150M), and 52 a year, where
+today's factory and pads stop and the pool starts to grow.
+
+**The best corner (S1's, on the nominal pairs)**: every input at its favorable
+end at once ($14M and 20%, a $1.0M floor, a $60M pool): $1.46M a launch at 400 a
+year after 10 years.
+
+**The best-case route**: S2's: 400 a year from 2027 for ten years at the
+analogues' top (20% on $32M), a $1.0M floor and a $60M pool: $1.23M a launch
+(M13 § 8).
+
+**Reading 1, reading 2**: the floor's two analogue readings of Electron's
+hardware at hundreds a year, $1.0M to $2.0M (missiles, Falcon 9's booster) and
+$2.3M to $3.3M (Falcon 9's upper stage; to $4.0M only on the unverified $12M);
+points at their own volumes (S1 § 8 (a)).
+
+**Parity (Electron against rideshare)**: Electron's price per kilogram equal to
+rideshare's to the same orbit (200 kg to a 500 km SSO against Transporter): a
+$1.40M price at 2026's $7,000/kg.
+
+**The price Electron is set against**: SpaceX's rideshare to SSO at its last
+published price (the thesis's "where Falcon is right now"), or, past 2028, an
+aggregator's seat, a dedicated small launcher or what dedicated buyers pay;
+which one is the investor's (S2 § 7, input 7).
+
+**Allocation rule (R1 to R5), pre-Neutron R&D anchor**: how a share of Rocket
+Lab's operating costs is charged to Electron: by revenue or by cost of revenue,
+with R&D in, out, or at the pre-Neutron level (Rocket Lab's whole R&D in FY2020,
+$19.1M in 2020 dollars, $24.6M in 2026 dollars) (document 05).
+
+**The middle rule (R3)**: the allocation rule charging Electron its revenue
+share of SG&A plus the pre-Neutron R&D, $24.6M a year in 2026 dollars; the
+middle of the five rules today (5.1% on the measures; 7.7% on its anchor in 2020
+dollars, document 05's tables' basis; corrected 2026-12-08, validation).
+
+**No-leverage variant**: SG&A charged at its current share of revenue at every
+cadence, in place of held dollars.
+
+**Margin held, price held**: the two pricing settings at scale: today's 43.7%
+margin on the measures kept (the price falls with cost), or today's $8.7M price
+kept (the margin rises).
+
+**Period-booked pool, absorbed overhead, build basis**: the part of the fixed
+pool booked to a quarter whatever its launches; fixed factory overhead loaded
+into each vehicle at the build rate and costed when it launches; absorption
+spread over vehicles built in place of launches.
+
+**Profile interval, within-year estimate**: the pools whose fit lies within a
+chi-squared margin of the best (about a 95% range); the pool from launches'
+swings inside each year.
+
+**Target margins (Rocket Lab's), the nut**: 45 to 50 points of gross margin,
+which Rocket Lab ties to about 24 launches a year; the CFO's "covers the nut"
+names that volume, not a business's fixed costs a year (document 05, § 1.2; S2 §
+9 (b)).
+
+**ASC 280, ASU 2023-07, BOM**: the US segment reporting rules and their 2023
+update (Rocket Lab's segment notes give revenue, cost of revenue and gross
+profit only); a bill of materials.
+
+**Form 425, 424B3, Vector Acquisition Corporation**: the SEC forms for merger
+communications and a final prospectus (here, the 2021 merger's); the
+special-purpose company that merged with Rocket Lab in August 2021.
+
+**Nominal, real (2026 dollars), CPI-U**: dollars of their own year, or deflated
+to 2026 by the US consumer price index for all urban consumers.
+
+**Rate slope, rate doubling**: the cost change when the annual production rate
+doubles, apart from cumulative learning.
+
+**Gross weapon system unit cost, production lot**: a budget line's total over
+its quantity, support and production engineering included (above flyaway cost);
+one year's contracted batch of a missile.
+
+**MYP, EOQ, CAPE**: multiyear procurement; economic order quantity (buying parts
+in batches); the Pentagon's Cost Assessment and Program Evaluation office.
+
+**EELV, ELC, ELS**: the Evolved Expendable Launch Vehicle program; its Launch
+Capability contract (the fixed costs); its Launch Services contract (the
+hardware).
+
+**TRANSCOST-type model**: a launch-vehicle cost model from mass, learning
+factors and man-years; its learning factor is a convention, not a measurement.
+
+**Hellfire II; V-2, Mittelwerk**: a US Army air-to-ground missile built by the
+thousand; Germany's liquid-fuelled ballistic missile of 1944 to 1945, and the
+underground factory that built most of them.
+
+**HVB, battery hot swap**: Electron's lithium polymer pump battery packs (the
+second stage flies three and drops two when spent); the switch to the last pack,
+near T+6:24 to 6:35.
+
+**MECO, SES, SECO**: main engine cut-off (the first stage), second engine start,
+second engine cut-off.
+
+**C-rate**: a battery's discharge power over its energy (1C empties it in an
+hour); Electron's first stage runs about 15C to 37C.
+
+**Rutherford**: Electron's 3D-printed engine, driven by electric pumps; nine on
+the first stage, one on the second.
+
+**Kick stage, Curie**: Electron's optional third stage and its engine, for
+precise orbit placement.
+
+**HASTE**: Electron flown suborbitally, for hypersonic tests.
+
+**LC-1, LC-2, LC-3, LC-4**: Rocket Lab's launch complexes: Mahia (New Zealand;
+Electron, pads A and B), Wallops (Virginia; Electron), Wallops (Neutron), Kodiak
+(Alaska; Electron and HASTE, two pads, being built).
+
+**PSCA**: the Pacific Spaceport Complex - Alaska on Kodiak Island, owned by the
+Alaska Aerospace Corporation (AAC).
+
+**GHOST**: Global Hypersonic and Orbital Spaceport Technology, Rocket Lab's
+launch site packed in shipping containers.
+
+**Wallops, MARS, Virginia Space**: NASA's Wallops Flight Facility; the
+Mid-Atlantic Regional Spaceport on it; the state body that runs it. WISE EA:
+NASA's Wallops Island Southern Expansion assessment (18 to 52 launches a year
+proposed; not issued as of December 2026, document 08).
+
+**Launch allowance**: the most launches a year a site's licence, consent or
+environmental approval permits.
+
+**Andøya, SaxaVord, Esrange**: high-latitude small-launch sites in Norway,
+Shetland and Sweden.
+
+**Pad recycle time, notice to launch**: the shortest time a pad allows between
+two launches (unpublished); a customer's order to fly (VICTUS HAZE's record was
+measured from it).
+
+**Standing crew, campaign crew**: staff kept at a site all year; staff added for
+one launch.
+
+**Range control**: the safety and tracking a launch range provides; Rocket Lab
+runs its own at LC-1.
+
+**Resource consent, RMA**: a New Zealand council's permission for a land use,
+under the Resource Management Act; Mahia's (2015) carries the 120 launches a
+year.
+
+**OSHAA**: New Zealand's Outer Space and High-altitude Activities Act 2017, with
+its launch licence (a vehicle), facility licence (a site) and payload permit
+(each payload).
+
+**The EEZ debris rule, marine consent**: New Zealand's permitted-activity rule
+letting launches drop debris in its exclusive economic zone, now 1,000 launches
+in all (the debris total); past it, a fully notified marine consent for each
+launch.
+
+**The pads setting, window-scoped**: the investor's "We will put the pads where
+they need to be": the setting that carries each limit found (licences, the
+debris total, Mahia's lease, lines) as a limit for a window, never a property of
+the system (S2 § 7, input 8).
+
+**The bilateral treaty**: the US and New Zealand technology safeguards agreement
+that lets US launch technology fly from LC-1.
+
+**Part 450, vehicle operator licence**: the FAA's launch and reentry licensing
+rule (14 CFR Part 450) and the licence it grants.
+
+**NEPA; EA, EIS, PEIS, FONSI**: the US environmental law the FAA and NASA follow
+before licensing or expanding, and its documents: an environmental assessment,
+an environmental impact statement (a programmatic one covers a whole site), a
+finding of no significant impact; smaller actions take a written re-evaluation
+or a categorical exclusion.
+
+**Maximum probable loss (MPL)**: the FAA's estimate of the third-party loss a
+licensee must insure against, set licence by licence.
+
+**VCSFA, Launch Support Fee**: the Virginia Commercial Space Flight Authority
+(Virginia Space) and its per-mission fee for LC-2's range and support.
+
+**Tawapata South, Onenui Station, launch fee, option land**: the Māori
+incorporation that leases Mahia's site to Rocket Lab, and its station; the
+lease's per-lift-off fee; land the lease lets Rocket Lab take later.
+
+**Same-pad interval**: the time between two launches from one pad (the shortest
+flown, 6 d 21 h 17 min).
+
+**A line (factory)**: one Electron production line, built for 52 a year (an
+Electron a week).
+
+**DMLS, laser powder bed fusion; EOS, Nikon SLM Solutions, Renishaw; Carpenter
+Technology**: the metal printing that makes Rutherford's chamber, injectors,
+pumps and valves; the printers' makers; the powder supplier.
+
+**Maramarua (Kopako Industrial Reserve)**: Rocket Lab's engine and stage test
+site in New Zealand.
+
+**RFA, RFA One**: Rocket Factory Augsburg and its small rocket, to fly from
+SaxaVord.
+
+**Waymaker, Darkstar**: SEOPS's rideshare programs on rockets it charters (to
+LEO and SSO; to GTO). **Exo-1, Exo-2**: Exolaunch's two chartered Falcon 9
+rideshare missions. **Starfall**: a return-to-Earth microgravity service, whose
+whole-bay Starship mission with Exolaunch is set for 2029.
+
+**Nova Block 2**: Stoke Space's fully reusable medium rocket, designed for 15 t
+to LEO, expected from 2029.
+
+**Portal Space Systems, Maverick Space Systems, RIDE**: a US spacecraft maker
+that bought a whole Falcon 9 for 2028; the integrator reselling its spare
+volume; a French mission-management firm holding 1,000 kg on Waymaker-1.
+
+**Rideshare Payload User's Guide**: SpaceX's technical guide for rideshare
+payloads (v11, 2026-08-15).
+
+**S-1, 424B4, EDGAR full-text search**: an SEC registration statement; a final
+prospectus; the SEC's search over filings' text.
+
+**VADR**: NASA's Venture-class Acquisition of Dedicated and Rideshare launch
+contract. **NewSpace Index**: Erik Kulu's online database of small launchers and
+constellations.
+
+**Kinetica-1 (Lijian-1), Zhuque-2E, Vega E, SSMS**: CAS Space's small rocket;
+LandSpace's enhanced Zhuque-2; Avio's next Vega; Vega's Small Spacecraft Mission
+Service, its rideshare dispenser.
+
+**Full rocket, lone satellite, the rocket alone; break-even mass**: a rocket's
+price over its full payload; one satellite paying the whole price; a chartered
+rocket's price over the mass sold, before an aggregator's margin; the mass an
+aggregator must sell to match a price a kilogram.
+
+**LEO**: low Earth orbit; a sun-synchronous orbit (SSO) is a near-polar LEO
+(about 97 to 98 degrees) whose plane keeps the same angle to the Sun.
+
+**Dogleg, direct launch, launch azimuth**: a turn in a rocket's climb, so it
+avoids flying over land, which costs payload; a launch straight into the target
+plane; the compass heading a rocket flies at launch.
+
+**The swing, insertion gap, exchange ratio**: the Earth's spin a due-east launch
+gains less what an SSO launch gives up; the extra speed SSO needs at insertion;
+kilograms of payload per metre a second.
+
+**Hohmann transfer**: the two-burn move between two circular orbits.
+
+**Transporter, Bandwagon, Twilight**: SpaceX's rideshare series on Falcon 9: to
+SSO; to a mid-inclination LEO (about 45 degrees); to dawn-dusk orbits (from
+January 2026). **The block**: rideshare's minimum purchase, the first 50 kg
+($350,000 in 2026). **Rideshare Plate**: SpaceX's flat dispenser (2022).
+
+**Aggregator, integrator, wholesale rideshare**: firms that buy rideshare slots
+or whole rockets and resell them (Exolaunch, SEOPS); SpaceX selling rideshare
+capacity to them instead of running the missions (reported November 2026).
+**Capabilities and Services**: SpaceX's price sheet.
+
+**The freeze**: SpaceX's reported stop to Transporter and Bandwagon bookings
+past late 2028: five reports, no SpaceX statement (document 07, § 1.2).
+
+**ION, Mira, Helios, Orbiter, Spacevan, Vigoride**: orbital transfer vehicles of
+D-Orbit, Impulse Space (and its high-energy kick stage), Launcher (part of Vast
+since 2023), Exotrail and Momentus.
+
+**Delta-v, RAAN, LTAN, J2 drift**: the change in velocity a manoeuvre needs; an
+orbit plane's right ascension of the ascending node; for an SSO, the local time
+it crosses the equator northbound (one hour is 15 degrees of RAAN); the slow
+turning of a plane by Earth's oblateness, which a tug uses to shift a plane in
+months instead of by a burn.
+
+**Starlink V3, Starshield, Amazon Leo**: SpaceX's third-generation Starlink,
+flat-packed for Starship; SpaceX's government satellite platform; the new name
+of Amazon's Project Kuiper.
+
+**New Glenn, Vulcan, Ariane 6, Atlas V**: the heavy and medium rockets of Blue
+Origin, ULA, Arianespace and ULA.
+
+**Victus Haze, Victus SALO, TacRS**: US Space Force tactically responsive space
+missions and the program behind them.
+
+**Space tug, orbital transfer vehicle**: a carrier that takes satellites from a
+rideshare's drop-off to their own orbits.
+
+**Launch Services, cost of revenue**: Rocket Lab's launch segment, and what it
+reports as the cost of the launches it sold: materials, labor, overhead,
+freight, depreciation and revenue-related stock pay; R&D and SG&A sit outside.
+
+**Revenue per launch, cost per launch (Rocket Lab's measures)**: the average
+contract price of the period's launches, however booked; the actual cost of the
+vehicles flown plus all the period's costs, however booked (the MD&A's).
+
+**Launch missions completed**: Rocket Lab's count, HASTE included; the one that
+ties to Launch Services revenue.
+
+**Point-in-time, over-time recognition**: revenue booked at the launch (orbital
+Electron) or as the work is done (HASTE).
+
+**Other launch revenue**: Launch Services revenue that is not a launch (studies,
+contract terminations).
+
+**Segment note, MD&A, R page, CODM**: the filing note with each segment's
+revenue, cost and gross profit; Management's Discussion and Analysis, which
+carries the per-launch measures; the SEC's rendering of one table of a filing;
+the chief operating decision maker, whose review defines the segments.
+
+**Non-GAAP gross profit (Rocket Lab's)**: gross profit with stock pay,
+acquired-intangible amortization and one-off items added back.
+
+**Launch site assets**: Rocket Lab's balance-sheet class for its launch sites,
+$26.9M gross at 2026-09-30.
+
+**Backlog (Rocket Lab's)**: the contracted value of work not yet done,
+unexercised options excluded.
+
+**Synspective**: a Japanese radar-satellite operator, a repeat Electron
+customer: 20 more launches signed 2026-09-30 for 2028 to 2031, 47 in all.
+
+**Launch backlog**: the launch services part of Rocket Lab's backlog, in dollars
+(Electron, HASTE and Neutron), and in missions as the call counts it.
+
+**Revenue per launch as flown, price as signed**: Rocket Lab's measure,
+averaging the launches flown in a period at prices signed earlier; a price a
+launch from a contract's value over its launches, at signing.
+
+**iQPS, BlackSky**: a Japanese radar-satellite operator (36 satellites, three in
+each of 12 orbits), on Electron alone since 2025; an imaging-satellite operator,
+17 Electron launches since 2019.
+
+**StriX, QPS-SAR, Gen-3**: Synspective's and iQPS's radar satellites (about 100
+kg); BlackSky's third-generation imaging satellite.
+
+**Victus Nox, Sol, Surgo, Diem**: the Space Force's other TacRS demonstrations,
+beside Victus Haze and SALO (above).
+
+**Reconciliation funding**: money added by a budget reconciliation law, here
+most of TacRS's FY2026 total.
+
+**RSLP**: Space Systems Command's Rocket Systems Launch Program, which awarded
+the $266M suborbital contract.
+
+**MACH-TB**: the Multi-Service Advanced Capability Hypersonic Test Bed, the
+defense program behind most HASTE flights (Leidos, Kratos).
+
+**RASR**: the NRO's Rapid Acquisition of a Small Rocket, its model for buying
+Electron launches.
+
+**NROL, USSF missions**: the NRO's and the Space Force's numbered launches;
+Starshield satellites fly on them.
+
+**DIU, Hypersonix, DART AE, Dynetics, Leidos, Kratos**: the Defense Innovation
+Unit; an Australian hypersonics firm and its scramjet vehicle; three defense
+contractors flying or buying HASTE.
+
+**Drifting orbit**: a mid-inclination plane (35 to 45 degrees here) whose
+orientation turns over time, unlike an SSO's.
+
+**Pioneer, Puma, Jackal**: Rocket Lab's spacecraft and True Anomaly's, the two
+Victus Haze vehicles.
+
+**RAISE-4, Epsilon-S**: JAXA's technology demonstration satellite; JAXA's small
+solid rocket, whose second-stage motor problems moved RAISE-4 to Electron.
+
+**Celeste, NeonSat, Aspera, LOXSAT**: ESA's navigation pathfinders; KAIST's
+Earth observation satellites; a NASA astrophysics smallsat; Eta Space's
+cryogenic fluid demonstration.
+
+**BIS Research, GMI, Market Intelo, GII**: market research firms; GII resells
+BIS's report and lists its summary.
+
+**Project Suncatcher, EnduroSat, Superbird-9, FLEX**: Google's planned orbital
+computing mission on New Glenn; a small-satellite maker with New Glenn launches;
+SKY Perfect JSAT's satellite on Starship; a lunar rover with customer payloads.

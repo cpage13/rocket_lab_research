@@ -1,0 +1,301 @@
+Tier arithmetic, wave 1 synthesis: Electron at 24, 100, 200 and 400 launches a year
+Per launch, $M unless stated. 'After Y years' means Y years at that rate from the end of 2026; the
+timing, the learning rate, the floor and the pricing setting are the investor's to set.
+Documents, by path from the repository's root:
+  doc 01 = research/rocket_lab/electron/scale/economics/01_electron_economics_2020_2026.md
+  doc 02 = research/rocket_lab/electron/scale/cost_curve/02_learning_rate_and_floor.md
+  doc 03 = research/rocket_lab/electron/scale/pads_and_orbits/03_pads_fixed_pool_and_payload_by_orbit.md
+  doc 04 = research/rocket_lab/electron/scale/market/04_rideshare_competition_and_demand.md
+  M2, M3, M4, M5 = research/rocket_lab/electron/scale/measurements/ wright_law_sensitivity, earth_rotation_by_latitude,
+    electron_learning_fit and rideshare_and_alternatives, each _12_08.txt
+
+1. Inputs, each with its source and tag
+   today's cost per launch      $4.9M  Rocket Lab's measure, 9M 2026 [FACT] (doc 01, Key figures)
+   today's revenue per launch   $8.7M  Rocket Lab's measure, 9M 2026 [FACT] (doc 01, Key figures)
+   today's margin               43.7%  (8.7 - 4.9) / 8.7 on the measures [DERIVED] (doc 01, section 3);
+                                       Rocket Lab's reported segment gross profit is 41.0% of revenue;
+                                       neither is a full-cost margin (R&D and SG&A sit outside: doc 01, section 2)
+   today's cadence              24/yr  18 launches in 9M 2026 x 12 / 9 [DERIVED] (doc 01)
+   rockets built, end of 2026   100  M2's base [DERIVED] (doc 02, section 6); the $4.9M was measured at
+                                       about 88 built (M4), so anchoring it at 100 leaves every result 2 to 4% high
+   pool today P0, learning L    the four pairs below, on M4's frontier [DERIVED]; L is the investor's to set
+   the knee                     52/yr  factory and three pads carry it [FACT-SS] (doc 03, section 2.5)
+   pool at 200 to 400/yr        $60M / $100M / $150M a year [ESTIMATE] (doc 03, section 3.6), held flat
+   pool at 100/yr               linear from P0 at 52/yr to the at-scale pool at 200/yr [DERIVED: this synthesis's rule]
+   floor under the variable     $1.0M to $4.0M, doc 02's two readings at 1,300 kg [ESTIMATE] (doc 02, section 3.3);
+                                       the investor's to set
+   payload, 500 km SSO          200 kg  [FACT] (doc 03, section 4.1)
+   payload, 500 km LEO          270 to 282 kg  a circle at 39 degrees, due east from Mahia [DERIVED on ESTIMATE]
+                                       from M3 (doc 03, section 4.4); the 300 kg headline is likely a 180 km perigee maximum
+   rideshare to SSO             $7,000/kg (2026) [FACT]; $7,500/kg (2027) [FACT-SS] (doc 04, section 1);
+                                       past late 2028 [UNKNOWN]: bookings reported closed (doc 04, section 1)
+   rideshare to LEO             [UNKNOWN]: Bandwagon publishes no price (doc 04, section 1)
+   a whole Falcon 9             $74M list [FACT]; 17,500 kg LEO and 13,000 kg SSO reused [ESTIMATE] (doc 04, section 2)
+
+   The four pairs: each reproduces today's $4.9M and Electron's FY2022 to 9M 2026 record (M4)
+   pair          P0/24 $M   V0 $M   M4 reads at this pool             basis
+   $14M, 20%        0.58     4.32   20.1% (FY22-FY25: 24.7%)          doc 03 section 3.2's lowest line ($14.2M); doc 02's optimistic edge
+   $24M, 15%        1.00     3.90   14.6% (FY22-FY25: 19.1%)          doc 03 section 3.2's highest line ($23.6M); doc 02's ceiling
+   $30M, 10%        1.25     3.65   9.9% (FY22-FY25: 14.4%)           M4's grid best on FY2022-FY2025 (not a measured pool); doc 02's central
+   $40M, 5%         1.67     3.23   -1.7% (FY22-FY25: 2.3%)           the earlier analysis's split, unsourced; 5% is doc 02's analogue low
+
+2. The pool a year and its share a launch ($M), by pair, at the central at-scale pool ($100M)
+   pair           24/yr          100/yr         200/yr         400/yr
+   $14M, 20%       14.0 (0.58)    41.9 (0.42)   100.0 (0.50)   100.0 (0.25)
+   $24M, 15%       24.0 (1.00)    48.6 (0.49)   100.0 (0.50)   100.0 (0.25)
+   $30M, 10%       30.0 (1.25)    52.7 (0.53)   100.0 (0.50)   100.0 (0.25)
+   $40M, 5%        40.0 (1.67)    59.5 (0.59)   100.0 (0.50)   100.0 (0.25)
+   the share a launch at the low and high at-scale pools ($60M, $150M):
+     200/yr: 0.30 to 0.75
+     400/yr: 0.15 to 0.38
+     100/yr, pair $14M, 20%: 0.29 to 0.58
+     100/yr, pair $40M, 5%: 0.46 to 0.76
+
+3. Cost per launch ($M) by pair, at the reference floor $1.5M (reading 1's middle) and the central pool
+   'f' marks a floor that binds; the variable is Wright's law from 100 built, never below the floor
+   pair         cadence, years  built   pool/launch  Wright  variable   cost
+   $14M, 20%      24/yr,  0 y     100        0.58    4.32     4.32     4.90
+   $14M, 20%      24/yr,  5 y     220        0.58    3.35     3.35     3.93
+   $14M, 20%      24/yr, 10 y     340        0.58    2.91     2.91     3.49
+   $14M, 20%     100/yr,  5 y     600        0.42    2.42     2.42     2.84
+   $14M, 20%     100/yr, 10 y    1100        0.42    1.99     1.99     2.41
+   $14M, 20%     200/yr,  5 y    1100        0.50    1.99     1.99     2.49
+   $14M, 20%     200/yr, 10 y    2100        0.50    1.62     1.62     2.12
+   $14M, 20%     400/yr,  5 y    2100        0.25    1.62     1.62     1.87
+   $14M, 20%     400/yr, 10 y    4100        0.25    1.31     1.50f    1.75
+
+   $24M, 15%      24/yr,  0 y     100        1.00    3.90     3.90     4.90
+   $24M, 15%      24/yr,  5 y     220        1.00    3.24     3.24     4.24
+   $24M, 15%      24/yr, 10 y     340        1.00    2.93     2.93     3.93
+   $24M, 15%     100/yr,  5 y     600        0.49    2.56     2.56     3.05
+   $24M, 15%     100/yr, 10 y    1100        0.49    2.22     2.22     2.71
+   $24M, 15%     200/yr,  5 y    1100        0.50    2.22     2.22     2.72
+   $24M, 15%     200/yr, 10 y    2100        0.50    1.91     1.91     2.41
+   $24M, 15%     400/yr,  5 y    2100        0.25    1.91     1.91     2.16
+   $24M, 15%     400/yr, 10 y    4100        0.25    1.63     1.63     1.88
+
+   $30M, 10%      24/yr,  0 y     100        1.25    3.65     3.65     4.90
+   $30M, 10%      24/yr,  5 y     220        1.25    3.24     3.24     4.49
+   $30M, 10%      24/yr, 10 y     340        1.25    3.03     3.03     4.28
+   $30M, 10%     100/yr,  5 y     600        0.53    2.78     2.78     3.31
+   $30M, 10%     100/yr, 10 y    1100        0.53    2.54     2.54     3.06
+   $30M, 10%     200/yr,  5 y    1100        0.50    2.54     2.54     3.04
+   $30M, 10%     200/yr, 10 y    2100        0.50    2.30     2.30     2.80
+   $30M, 10%     400/yr,  5 y    2100        0.25    2.30     2.30     2.55
+   $30M, 10%     400/yr, 10 y    4100        0.25    2.08     2.08     2.33
+
+   $40M, 5%       24/yr,  0 y     100        1.67    3.23     3.23     4.90
+   $40M, 5%       24/yr,  5 y     220        1.67    3.05     3.05     4.72
+   $40M, 5%       24/yr, 10 y     340        1.67    2.95     2.95     4.62
+   $40M, 5%      100/yr,  5 y     600        0.59    2.83     2.83     3.43
+   $40M, 5%      100/yr, 10 y    1100        0.59    2.71     2.71     3.30
+   $40M, 5%      200/yr,  5 y    1100        0.50    2.71     2.71     3.21
+   $40M, 5%      200/yr, 10 y    2100        0.50    2.58     2.58     3.08
+   $40M, 5%      400/yr,  5 y    2100        0.25    2.58     2.58     2.83
+   $40M, 5%      400/yr, 10 y    4100        0.25    2.46     2.46     2.71
+
+4. The floor crossed with the pairs: cost per launch ($M) at the central pool
+   'w' Wright's law sets the variable; 'f' the floor binds; 'ruled out' marks a floor above the pair's
+   whole variable cost today (V0), which today's $4.9M already contradicts as a floor
+   floor $1.0M: reading 1 low: the low-cost missile target, about $750/kg
+   floor $1.5M: reading 1 middle: JASSM-ER $1.1M-$1.8M, Falcon 9 booster $1.5M
+   floor $2.0M: reading 1 high
+   floor $2.3M: reading 2 low: Falcon 9 upper stage at $1,800/kg
+   floor $3.0M: reading 2 middle
+   floor $4.0M: reading 2 high: Falcon 9 upper stage at $3,100/kg
+   at  100/yr,  5 y
+   pair          $1.0M      $1.5M      $2.0M      $2.3M      $3.0M      $4.0M    
+   $14M, 20%         2.84w      2.84w      2.84w      2.84w      3.42f      4.42f
+   $24M, 15%         3.05w      3.05w      3.05w      3.05w      3.49f  ruled out
+   $30M, 10%         3.31w      3.31w      3.31w      3.31w      3.53f  ruled out
+   $40M, 5%          3.43w      3.43w      3.43w      3.43w      3.59f  ruled out
+   at  100/yr, 10 y
+   pair          $1.0M      $1.5M      $2.0M      $2.3M      $3.0M      $4.0M    
+   $14M, 20%         2.41w      2.41w      2.42f      2.72f      3.42f      4.42f
+   $24M, 15%         2.71w      2.71w      2.71w      2.79f      3.49f  ruled out
+   $30M, 10%         3.06w      3.06w      3.06w      3.06w      3.53f  ruled out
+   $40M, 5%          3.30w      3.30w      3.30w      3.30w      3.59f  ruled out
+   at  200/yr,  5 y
+   pair          $1.0M      $1.5M      $2.0M      $2.3M      $3.0M      $4.0M    
+   $14M, 20%         2.49w      2.49w      2.50f      2.80f      3.50f      4.50f
+   $24M, 15%         2.72w      2.72w      2.72w      2.80f      3.50f  ruled out
+   $30M, 10%         3.04w      3.04w      3.04w      3.04w      3.50f  ruled out
+   $40M, 5%          3.21w      3.21w      3.21w      3.21w      3.50f  ruled out
+   at  200/yr, 10 y
+   pair          $1.0M      $1.5M      $2.0M      $2.3M      $3.0M      $4.0M    
+   $14M, 20%         2.12w      2.12w      2.50f      2.80f      3.50f      4.50f
+   $24M, 15%         2.41w      2.41w      2.50f      2.80f      3.50f  ruled out
+   $30M, 10%         2.80w      2.80w      2.80w      2.80f      3.50f  ruled out
+   $40M, 5%          3.08w      3.08w      3.08w      3.08w      3.50f  ruled out
+   at  400/yr,  5 y
+   pair          $1.0M      $1.5M      $2.0M      $2.3M      $3.0M      $4.0M    
+   $14M, 20%         1.87w      1.87w      2.25f      2.55f      3.25f      4.25f
+   $24M, 15%         2.16w      2.16w      2.25f      2.55f      3.25f  ruled out
+   $30M, 10%         2.55w      2.55w      2.55w      2.55f      3.25f  ruled out
+   $40M, 5%          2.83w      2.83w      2.83w      2.83w      3.25f  ruled out
+   at  400/yr, 10 y
+   pair          $1.0M      $1.5M      $2.0M      $2.3M      $3.0M      $4.0M    
+   $14M, 20%         1.56w      1.75f      2.25f      2.55f      3.25f      4.25f
+   $24M, 15%         1.88w      1.88w      2.25f      2.55f      3.25f  ruled out
+   $30M, 10%         2.33w      2.33w      2.33w      2.55f      3.25f  ruled out
+   $40M, 5%          2.71w      2.71w      2.71w      2.71w      3.25f  ruled out
+
+5. Prices, at the reference floor $1.5M and the central pool; a full rocket
+   margin held: price = cost / (1 - 0.4368); price held: $8.7M, the margin rising
+   x26, x27: Electron's $/kg to SSO over rideshare to SSO in 2026 and 2027; the benchmark at
+   these horizons (2031 to 2036) is [UNKNOWN]; rideshare to LEO is [UNKNOWN]
+   pair         cadence, years   cost  price  $/kg SSO   x26   x27    $/kg LEO      price held: margin
+   $14M, 20%      24/yr,  0 y   4.90   8.70    43,500  6.21  5.80  30,801-32,219    43.7%
+   $14M, 20%      24/yr,  5 y   3.93   6.98    34,909  4.99  4.65  24,718-25,856    54.8%
+   $14M, 20%      24/yr, 10 y   3.49   6.20    31,022  4.43  4.14  21,965-22,976    59.8%
+   $14M, 20%     100/yr,  5 y   2.84   5.05    25,243  3.61  3.37  17,874-18,697    67.3%
+   $14M, 20%     100/yr, 10 y   2.41   4.29    21,428  3.06  2.86  15,172-15,871    72.3%
+   $14M, 20%     200/yr,  5 y   2.49   4.43    22,148  3.16  2.95  15,682-16,404    71.3%
+   $14M, 20%     200/yr, 10 y   2.12   3.76    18,820  2.69  2.51  13,325-13,939    75.6%
+   $14M, 20%     400/yr,  5 y   1.87   3.32    16,600  2.37  2.21  11,754-12,295    78.5%
+   $14M, 20%     400/yr, 10 y   1.75   3.11    15,536  2.22  2.07  11,000-11,507    79.9%
+
+   $24M, 15%      24/yr,  0 y   4.90   8.70    43,500  6.21  5.80  30,801-32,219    43.7%
+   $24M, 15%      24/yr,  5 y   4.24   7.53    37,656  5.38  5.02  26,663-27,890    51.2%
+   $24M, 15%      24/yr, 10 y   3.93   6.97    34,864  4.98  4.65  24,686-25,822    54.9%
+   $24M, 15%     100/yr,  5 y   3.05   5.41    27,065  3.87  3.61  19,164-20,046    65.0%
+   $24M, 15%     100/yr, 10 y   2.71   4.81    24,052  3.44  3.21  17,030-17,814    68.9%
+   $24M, 15%     200/yr,  5 y   2.72   4.83    24,172  3.45  3.22  17,115-17,903    68.7%
+   $24M, 15%     200/yr, 10 y   2.41   4.28    21,396  3.06  2.85  15,149-15,847    72.3%
+   $24M, 15%     400/yr,  5 y   2.16   3.84    19,176  2.74  2.56  13,578-14,203    75.2%
+   $24M, 15%     400/yr, 10 y   1.88   3.34    16,714  2.39  2.23  11,835-12,380    78.4%
+
+   $30M, 10%      24/yr,  0 y   4.90   8.70    43,500  6.21  5.80  30,801-32,219    43.7%
+   $30M, 10%      24/yr,  5 y   4.49   7.97    39,840  5.69  5.31  28,209-29,508    48.4%
+   $30M, 10%      24/yr, 10 y   4.28   7.60    38,000  5.43  5.07  26,906-28,145    50.8%
+   $30M, 10%     100/yr,  5 y   3.31   5.87    29,356  4.19  3.91  20,786-21,743    62.0%
+   $30M, 10%     100/yr, 10 y   3.06   5.44    27,184  3.88  3.62  19,248-20,134    64.8%
+   $30M, 10%     200/yr,  5 y   3.04   5.39    26,944  3.85  3.59  19,078-19,957    65.1%
+   $30M, 10%     200/yr, 10 y   2.80   4.97    24,838  3.55  3.31  17,587-18,396    67.8%
+   $30M, 10%     400/yr,  5 y   2.55   4.52    22,618  3.23  3.02  16,015-16,752    70.7%
+   $30M, 10%     400/yr, 10 y   2.33   4.13    20,646  2.95  2.75  14,618-15,291    73.3%
+
+   $40M, 5%       24/yr,  0 y   4.90   8.70    43,500  6.21  5.80  30,801-32,219    43.7%
+   $40M, 5%       24/yr,  5 y   4.72   8.37    41,873  5.98  5.58  29,649-31,014    45.8%
+   $40M, 5%       24/yr, 10 y   4.62   8.20    41,015  5.86  5.47  29,041-30,378    46.9%
+   $40M, 5%      100/yr,  5 y   3.43   6.08    30,418  4.35  4.06  21,538-22,529    60.6%
+   $40M, 5%      100/yr, 10 y   3.30   5.86    29,316  4.19  3.91  20,757-21,713    62.0%
+   $40M, 5%      200/yr,  5 y   3.21   5.70    28,476  4.07  3.80  20,163-21,091    63.1%
+   $40M, 5%      200/yr, 10 y   3.08   5.47    27,353  3.91  3.65  19,367-20,259    64.6%
+   $40M, 5%      400/yr,  5 y   2.83   5.03    25,133  3.59  3.35  17,796-18,615    67.5%
+   $40M, 5%      400/yr, 10 y   2.71   4.81    24,026  3.43  3.20  17,012-17,795    68.9%
+
+   price held at every cadence: $43,500/kg to SSO, x6.21 on 2026 rideshare; $30,801-32,219/kg to LEO
+   a whole Falcon 9 for scale: $4,229/kg LEO, $5,692/kg SSO (a whole rocket, not rideshare)
+
+6. Any cost to its price and its price per kilogram to SSO (margin held), and the parity lines
+   cost $M   price $M   $/kg SSO   x2026   x2027   price held: margin
+      1.00       1.78      8,878    1.27    1.18      88.5%
+      1.25       2.22     11,097    1.59    1.48      85.6%
+      1.50       2.66     13,316    1.90    1.78      82.8%
+      1.75       3.11     15,536    2.22    2.07      79.9%
+      2.00       3.55     17,755    2.54    2.37      77.0%
+      2.50       4.44     22,194    3.17    2.96      71.3%
+      3.00       5.33     26,633    3.80    3.55      65.5%
+      3.50       6.21     31,071    4.44    4.14      59.8%
+      4.00       7.10     35,510    5.07    4.73      54.0%
+      4.90       8.70     43,500    6.21    5.80      43.7%
+   to match rideshare per kg to SSO, the price must be $/kg x 200 kg; the cost that allows it:
+     1x 2026 rideshare: price $1.40M; cost $0.79M at today's margin, $1.40M at zero margin
+     2x 2026 rideshare: price $2.80M; cost $1.58M at today's margin, $2.80M at zero margin
+     1x 2027 rideshare: price $1.50M; cost $0.84M at today's margin, $1.50M at zero margin
+     2x 2027 rideshare: price $3.00M; cost $1.69M at today's margin, $3.00M at zero margin
+   the horizon: the best corner (pair $14M, 20%, floor $1.0M, pool $60M) at 400/yr, past 10 years
+     meets 2026 rideshare per kg at zero margin at 4,698 built, 11.5 years at 400/yr (variable $1.25M, above the $1.0M floor)
+     meets 2027 rideshare per kg at zero margin at 3,699 built, 9.0 years at 400/yr (variable $1.35M, above the $1.0M floor)
+     at today's margin no horizon reaches parity: the $1.0M floor alone prices at $8,878/kg, x1.27; with the $60M pool at 400/yr the limit is $1.15M, $10,209/kg, x1.46 (2026)
+
+7. Sensitivities around the central pair ($30M, 10%), floor $1.5M
+   the at-scale pool, 400/yr after 10 y: $2.23M ($60M) / $2.33M ($100M) / $2.45M ($150M)
+   the margin held: on Rocket Lab's segment 41.0% the price factor is 1.694, against 1.776 on the measures (-4.6%)
+   the payload to LEO: on the 300 kg headline, $/kg LEO falls 10% to 6% below this table's
+   the year's average against its last rocket: 400/yr in year 10, central pair, +0.8%; 100/yr in year 5, pair $14M 20%, +2.9%
+   the anchor: measuring from 88 built instead of 100 lowers every variable by 1.9% (10%) to 4.0% (20%)
+
+   the corners, every input at its end (the floor never above the pair's V0):
+      100/yr, 10 y, best: pair $14M, 20%, floor $1.0M, pool $60M: cost $2.28M; margin held $4.06M, $20,276/kg SSO, x2.90 (2026)
+      100/yr, 10 y, worst on reading 2's middle: pair $40M, 5%, floor $3.0M, pool $150M: cost $3.76M; margin held $6.67M, $33,351/kg SSO, x4.76 (2026)
+      100/yr, 10 y, worst on reading 2's top: pair $14M, 20%, floor $4.0M, pool $150M: cost $4.58M; margin held $8.13M, $40,669/kg SSO, x5.81 (2026)
+      400/yr, 10 y, best: pair $14M, 20%, floor $1.0M, pool $60M: cost $1.46M; margin held $2.59M, $12,926/kg SSO, x1.85 (2026)
+      400/yr, 10 y, worst on reading 2's middle: pair $40M, 5%, floor $3.0M, pool $150M: cost $3.38M; margin held $5.99M, $29,962/kg SSO, x4.28 (2026)
+      400/yr, 10 y, worst on reading 2's top: pair $14M, 20%, floor $4.0M, pool $150M: cost $4.38M; margin held $7.77M, $38,839/kg SSO, x5.55 (2026)
+
+   the fall from today's $4.9M to 400/yr after 10 y, floor $1.0M, central pool: amortization against learning
+   pair         pool part $M   learning part $M   cost after $M   amortization's share of the fall
+   $14M, 20%            0.33               3.01            1.56          10%
+   $24M, 15%            0.75               2.27            1.88          25%
+   $30M, 10%            1.00               1.57            2.33          39%
+   $40M, 5%             1.42               0.78            2.71          65%
+
+8. What a full-cost margin needs: Electron's share of R&D and SG&A (the investor's to set)
+   No filing allocates it (doc 01, section 2). One grounded bracket: the CFO's nut, 24 HASTE launches,
+   read as $110M to $122M a year all-in [ESTIMATE, one sentence, low confidence] (doc 03, section 3.3),
+   less the pool inside cost of revenue, leaves the operating costs outside it. It is not in the cost above:
+   $110M / 24 = $4.58M a launch, more than fits inside today's $4.9M.
+   pair         operating costs $M/yr   a launch at 24/yr   100/yr   200/yr   400/yr   today's full-cost margin
+   $14M, 20%          96 to 108         4.00 to 4.50    0.96-1.08  0.48-0.54  0.24-0.27    -8.0% to -2.3%
+   $24M, 15%          86 to 98          3.58 to 4.08    0.86-0.98  0.43-0.49  0.21-0.24    -3.3% to 2.5%
+   $30M, 10%          80 to 92          3.33 to 3.83    0.80-0.92  0.40-0.46  0.20-0.23    -0.4% to 5.4%
+   $40M, 5%           70 to 82          2.92 to 3.42    0.70-0.82  0.35-0.41  0.17-0.20     4.4% to 10.2%
+   held flat as the cadence grows (doc 03, section 3.5: fixed, growing slowly). With the central pair's
+   margin held on the measures, the full-cost margin after 10 years at each cadence would be:
+      100/yr: 26.8% to 29.0%
+      200/yr: 34.4% to 35.6%
+      400/yr: 38.1% to 38.8%
+
+9. The floor's two readings at their own volumes: Electron's variable cost per kg
+   Electron's dry mass: 1,300 kg, the middle of 1,000 to 1,500 kg [ESTIMATE] (doc 02 section 3.1)
+   Falcon 9 upper stage: about 710 built [DERIVED: 710 flights by 2026-12-07, one upper stage
+     expended a flight, FACT-SS] (doc 02 section 1.3); 3,900 kg empty [FACT-SS]; $7M-$9M in 2026 [ESTIMATE, an analyst],
+     $1,795-2,308/kg; with the older $10M (2020) and $12M (undated) [FACT-SS each], $1,795-3,077/kg (doc 02's band)
+   JASSM-ER: 3,360 built [FACT] (doc 02 section 3.3); $1.04M-$1.665M [FACT] on about 1,200 kg [FACT-SS]
+     (doc 02 section 4.2): $867-1,388/kg, prices to the government
+   the variable holds per-launch operations as well as hardware, so it overstates hardware
+   pair         at 710 built   against the upper stage (2026)   at 3,360 built   against JASSM-ER
+   $14M, 20%         1,767   below                                    1,071   inside
+   $24M, 15%         1,895   inside                                   1,316   inside
+   $30M, 10%         2,084   inside                                   1,646   above
+   $40M, 5%          2,151   inside                                   1,918   above
+
+10. The earlier analysis beside the central pair (unverified; never a source)
+   its tier         its cost $M     the central pair here, $M
+   about 24/yr      4.9             4.90 (today, by construction)
+   about 100/yr     2.5 to 2.7      3.06 to 3.31 (5 to 10 y)
+   200 to 400/yr    1.0 to 1.5      2.33 to 3.04 (5 to 10 y)
+
+Checks
+  ok   pair $14M, 20%: today's cost per launch, $M: expected 4.900, found 4.900
+  ok   pair $14M, 20%: the pool at 24/yr equals P0, $M: expected 14.000, found 14.000
+  ok   pair $24M, 15%: today's cost per launch, $M: expected 4.900, found 4.900
+  ok   pair $24M, 15%: the pool at 24/yr equals P0, $M: expected 24.000, found 24.000
+  ok   pair $30M, 10%: today's cost per launch, $M: expected 4.900, found 4.900
+  ok   pair $30M, 10%: the pool at 24/yr equals P0, $M: expected 30.000, found 30.000
+  ok   pair $40M, 5%: today's cost per launch, $M: expected 4.900, found 4.900
+  ok   pair $40M, 5%: the pool at 24/yr equals P0, $M: expected 40.000, found 40.000
+  ok   the pool at 200/yr equals doc 03's central, $M: expected 100.000, found 100.000
+  ok   the pool at 400/yr equals doc 03's central, $M: expected 100.000, found 100.000
+  ok   doublings at 100/yr for 5 y equal M2's: expected 2.580, found 2.580
+  ok   doublings at 100/yr for 10 y equal M2's: expected 3.460, found 3.460
+  ok   doublings at 200/yr for 5 y equal M2's: expected 3.460, found 3.460
+  ok   doublings at 200/yr for 10 y equal M2's: expected 4.390, found 4.390
+  ok   doublings at 400/yr for 5 y equal M2's: expected 4.390, found 4.390
+  ok   doublings at 400/yr for 10 y equal M2's: expected 5.360, found 5.360
+  ok   M2's $3.2M at 400/yr, 10 y, 10%, $M: expected 1.820, found 1.820
+  ok   M2's $3.2M at 400/yr, 10 y, 15%, $M: expected 1.340, found 1.340
+  ok   M2's $3.2M at 400/yr, 10 y, 20%, $M: expected 0.970, found 0.970
+  ok   today's margin on the measures (doc 01: 43.7%): expected 0.437, found 0.437
+  ok   LEO payload from a 180 km circle equals M3's 0.163 kg per m/s: expected 270.000, found 270.000
+  ok   LEO payload from a 180 x 500 km ellipse equals M3's 0.192 kg per m/s: expected 282.000, found 282.000
+  ok   200 kg on 2026 rideshare, $M (M5: $1,400,000): expected 1.400, found 1.400
+  ok   the earlier analysis's $1.60M to SSO, $/kg (M5): expected 8,000.000, found 8,000.000
+  ok   the earlier analysis's $1.60M over 2026 rideshare (M5): expected 1.140, found 1.140
+  ok   the earlier analysis's $2.49M to SSO, $/kg (M5): expected 12,450.000, found 12,450.000
+  ok   the earlier analysis's $2.49M over 2026 rideshare (M5): expected 1.780, found 1.780
+  ok   the earlier analysis's $2.70M to SSO, $/kg (M5): expected 13,500.000, found 13,500.000
+  ok   the earlier analysis's $2.70M over 2026 rideshare (M5): expected 1.930, found 1.930
+29 checks, 0 failed

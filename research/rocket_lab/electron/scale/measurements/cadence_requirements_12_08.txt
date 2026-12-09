@@ -1,0 +1,82 @@
+Cadence requirements: what 100, 200 and 400 Electron launches a year take
+Topic 08, wave 2. Inputs, sources and tags are named in the script.
+
+1. The licensed ceiling at Electron's sites (launches a year, upper bounds)
+   today: LC-1 120 + LC-2 8 = 128 (lint 1: 132)
+   once LC-4 flies: 128 + Kodiak 9 (site-wide, shared) = 137 (lint 1: 141)
+   if Kodiak's 36 is approved: 120 + 8 + 36 = 164 (lint 1: 168)
+   if Wallops' 6 liquid-fuelled launches bound LC-2: 126 today, 135 once LC-4 flies
+   LC-2's licensed count by filing: plan 12, FY2024 10-K 9, FY2025 10-K 8
+   Mahia's share of today's ceiling: 93.8%
+
+2. The same-pad interval flown (LC-1 orbital launches, 2025 to 2026, UTC)
+   LC-1A: shortest 7.60 days (2026-01-22 10:52 to 2026-01-30 01:21); 18 intervals; median 36.8 days
+   LC-1B: shortest 6.89 days (2026-09-19 03:22 to 2026-09-26 00:39); 16 intervals; median 37.9 days
+   shortest same-pad interval: LC-1B, 6.89 days (6 days, 21:17:00) -> 365 / 6.89 = 53.0 launches a pad a year
+   shortest interval at LC-1, either pad: 1 day, 13:40:00 (2025-06-26 to 2025-06-28)
+   LC-1 orbital launches: 2025 17; 2026 to 2026-11-27 19
+
+3. Pads and sites for each cadence
+   100 a year: pads 2 at 50 to 60 a pad (2 at the flown 53); Electron will have 5; launches past the 137 ceiling: 0; new licensed sites (each wholly Electron's): 0 at 36, 0 at 52, 0 at 120
+   200 a year: pads 4 at 50 to 60 a pad (4 at the flown 53); Electron will have 5; launches past the 137 ceiling: 63; new licensed sites (each wholly Electron's): 2 at 36, 2 at 52, 1 at 120
+   400 a year: pads 7 to 8 at 50 to 60 a pad (8 at the flown 53); Electron will have 5; launches past the 137 ceiling: 263; new licensed sites (each wholly Electron's): 8 at 36, 6 at 52, 3 at 120
+   (sites hold only if each new allowance is Electron's alone; Wallops' and Kodiak's are shared)
+
+4. New Zealand's debris rule: 1,000 launches in all, a running total
+   at 20 a year from New Zealand: 900 / 20 = 45.0 years -> by the end of 2071
+   at 52 a year from New Zealand: 900 / 52 = 17.3 years -> during 2044
+   at 120 a year from New Zealand: 900 / 120 = 7.5 years -> during 2034
+   past the cap, a marine consent each launch: NZD 180,000 to 630,000 (up to 9 months)
+
+5. Mahia's land, by the lease deed
+   launch fee in lease year 11: 55,000 x 1.02^10 = NZD 67,045 a launch
+   at 120 a year: NZD 8,045,363 a year in launch fees, plus rent NZD 50,000 (CPI, at most 2% a year)
+   at 19 a year (2026): NZD 1,273,849
+
+6. The factory
+   built: 2024 14, 2025 24, 9M 2026 17 (a 22.7-a-year pace); H1 2026 11, so Q3 2026 about 6 (a 24-a-year pace)
+   stated: one every 8 working days = 52 x 5 / 8 = 32.5 a year; every 11 to 13 days = 28 to 33 a year
+   Q4 2026 at the stated pace: about 8 built; FY2026 about 25 [DERIVED]
+   the line's use: 2025 46%, 9M 2026 44% of 52 a year
+   100 a year: 2 lines at 52 a line; 4.2 times 2025's build
+   200 a year: 4 lines at 52 a line; 8.3 times 2025's build
+   400 a year: 8 lines at 52 a line; 16.7 times 2025's build
+
+7. Engines and printing
+   2025: about 24 rockets x 10 = 240 flight engines (above the press's 'about 200 a year' target)
+   100 a year: 1,000 engines (4.2 times 2025); printers at 1 to 7 machine-days an engine and 75% uptime: 4 to 26 machines
+   200 a year: 2,000 engines (8.3 times 2025); printers at 1 to 7 machine-days an engine and 75% uptime: 7 to 51 machines
+   400 a year: 4,000 engines (16.7 times 2025); printers at 1 to 7 machine-days an engine and 75% uptime: 15 to 102 machines
+
+8. Composites
+   100 a year: Rosie 1,200 hours (0.14 of one cell running all year; 0.29 on two shifts, five days)
+   200 a year: Rosie 2,400 hours (0.27 of one cell running all year; 0.58 on two shifts, five days)
+   400 a year: Rosie 4,800 hours (0.55 of one cell running all year; 1.15 on two shifts, five days)
+   400 a year at 1,500 kg dry, all of it counted as fiber: 600 t = 0.47% of 2024's world demand (126,500 t), an upper bound
+
+9. What a new site adds a year (a bracket, US dollars)
+   standing crew: 30 x $85,000 = $2.55M to 40 x $200,000 = $8.00M
+   site capital written off: $10M / 20 = $0.50M to $20M / 10 = $2.00M
+   a site, before range fees, upkeep and insurance (UNKNOWN): $3.0M to $10.0M a year
+   2 new sites: $6M to $20M a year
+   4 new sites: $12M to $40M a year
+   8 new sites: $24M to $80M a year
+   a pad added at an existing site (LC-1B's 15 jobs): $1.27M to $3.00M a year in crew
+
+10. Launch site assets, gross ($ thousands), and the year's step
+   2021-12-31: 9,611
+   2022-12-31: 12,822 (+3,211)
+   2023-12-31: 14,193 (+1,371)
+   2024-12-31: 20,726 (+6,533)
+   2025-12-31: 25,330 (+4,604)
+   2026-09-30: 26,917 (+1,587)
+   the whole company at 2021-12-31: PP&E 87,530; machinery 24,848; buildings 25,075
+
+Checks: 7, failed 0
+   ok  ceiling today below lint 1's 132
+   ok  ceiling with LC-4 is 137
+   ok  LC-1's 2026 count matches Orbital Radar's 19
+   ok  the shortest same-pad interval is under 7 days
+   ok  9M 2026 pace below the stated 28
+   ok  fiber share under 1%
+   ok  launch site assets rise every period

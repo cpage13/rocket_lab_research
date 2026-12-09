@@ -1,0 +1,109 @@
+Electron launch series, Launch Services segment (Rocket Lab filings), $M
+Overlapping rows: FY, H1, 9M and Q rows overlap; never sum across them.
+
+period      revenue      cost    profit  GP/rev%  launch  HASTE  built  derived
+FY2020       33.085    45.872   -12.787    -38.6       7      0         cost = revenue - gross profit
+FY2021       38.971    53.827   -14.856    -38.1       6      0         cost = revenue - gross profit
+FY2022       60.686    67.640    -6.954    -11.5       9      0     12  cost = revenue - gross profit
+FY2023       71.894    63.827     8.067     11.2      10      1     11  cost = revenue - gross profit
+FY2024      125.376    90.786    34.590     27.6      16      2     14  cost = revenue - gross profit
+FY2025      199.042   117.772    81.270     40.8      21      3     24  cost = revenue - gross profit
+Q1_2025      35.592    28.375     7.217     20.3       5      0         
+Q2_2025      46.646    32.426    14.220     30.5       5      0         cost = 9M - Q1 - Q3
+H1_2025      82.238    60.801    21.437     26.1      10      0         cost = Q1 + Q2
+Q3_2025      40.921    17.163    23.758     58.1       4      2         
+9M_2025     123.159    77.964    45.195     36.7      14      2         
+Q4_2025      75.883    39.808    36.075     47.5       7                FY - 9M
+Q1_2026      63.663    35.440    28.223     44.3       6      1         
+Q2_2026      44.586    25.476    19.110     42.9       6      2         cost = 9M - Q1 - Q3
+H1_2026     108.249    60.916    47.333     43.7      12      3     11  cost = Q1 + Q2
+Q3_2026      53.074    34.325    18.749     35.3       6      0         
+9M_2026     161.323    95.241    66.082     41.0      18      3         
+
+Per launch, $M: (b) segment total / launches [DERIVED] beside (a) Rocket Lab's measures
+period    rev/l (b) cost/l (b) RL rev (a) RL cost (a)  rev gap  cost gap
+FY2020         4.73       6.55                                          
+FY2021         6.50       8.97                                          
+FY2022         6.74       7.52        6.7         7.5      0.4       0.1
+FY2023         7.19       6.38        7.1         7.0      0.9      -6.2
+FY2024         7.84       5.67        7.8         5.7      0.6      -0.4
+FY2025         9.48       5.61        8.5         4.8     20.5      17.0
+Q1_2025        7.12       5.67        7.1         5.7      0.1      -0.1
+Q2_2025        9.33       6.49        7.9         5.0      7.1       7.4
+H1_2025        8.22       6.08        7.5         5.3      7.2       7.8
+Q3_2025       10.23       4.29       10.1         5.9      0.5      -6.4
+9M_2025        8.80       5.57        8.2         5.5      8.4       1.0
+Q4_2025       10.84       5.69                                          
+Q1_2026       10.61       5.91        9.3         5.4      7.9       3.0
+Q2_2026        7.43       4.25        9.1         4.4    -10.0      -0.9
+H1_2026        9.02       5.08        9.2         4.9     -2.2       2.1
+Q3_2026        8.85       5.72        7.8         5.0      6.3       4.3
+9M_2026        8.96       5.29        8.7         4.9      4.7       7.0
+Gap = segment total less measure x launches ($M): what the segment books
+outside the launches flown (over-time HASTE, study and other launch revenue and cost).
+
+Implied Q4 2025 RL revenue per launch: 9.10 (rounding bounds 8.85 to 9.35)
+Implied Q4 2025 RL cost per launch: 3.40 (rounding bounds 3.15 to 3.65)
+
+Cumulative Electron launches flown at each period's end (all flights, HASTE included)
+  2019-12-31:  10   
+  2020-12-31:  17   
+  2021-12-31:  23   
+  2022-12-31:  32   
+  2023-12-31:  42   
+  2024-12-31:  58   filing successes 54 + failures 4 = 58
+  2025-12-31:  79   filing successes 75 + failures 4 = 79
+  2026-03-31:  85   filing successes 81 + failures 4 = 85; launch log's last flight in the quarter: 85
+  2026-06-30:  91   filing successes 87 + failures 4 = 91; launch log's last flight in the quarter: 91
+  2026-09-30:  97   launch log's last flight in the quarter: 97
+  2026-11-27: 101   launch log; 2026 to date 22 flights, 4 since 2026-09-30
+  HASTE: 6 flown 2023 to 2025 (FY rows); the launch log's 9 to date leaves 3 in 2026
+
+Checks
+  ok   2025 revenue: Q1 + Q2 + Q3 = 9M ($K): expected 123159.000, found 123159.000
+  ok   2025 revenue: Q1 + Q2 = H1 ($K): expected 82238.000, found 82238.000
+  ok   2025 launches: Q1 + Q2 + Q3 = 9M: expected 14.000, found 14.000
+  ok   2025 launches: Q1 + Q2 = H1: expected 10.000, found 10.000
+  ok   2025 HASTE: Q1 + Q2 + Q3 = 9M: expected 2.000, found 2.000
+  ok   2025 HASTE: Q1 + Q2 = H1: expected 0.000, found 0.000
+  ok   2025 RL revenue per launch: launch-weighted quarters = H1_2025 ($M): expected 7.500, found 7.500
+  ok   2025 RL revenue per launch: launch-weighted quarters = 9M_2025 ($M): expected 8.200, found 8.243
+  ok   2025 RL cost per launch: launch-weighted quarters = H1_2025 ($M): expected 5.300, found 5.350
+  ok   2025 RL cost per launch: launch-weighted quarters = 9M_2025 ($M): expected 5.500, found 5.507
+  ok   2026 revenue: Q1 + Q2 + Q3 = 9M ($K): expected 161323.000, found 161323.000
+  ok   2026 revenue: Q1 + Q2 = H1 ($K): expected 108249.000, found 108249.000
+  ok   2026 launches: Q1 + Q2 + Q3 = 9M: expected 18.000, found 18.000
+  ok   2026 launches: Q1 + Q2 = H1: expected 12.000, found 12.000
+  ok   2026 HASTE: Q1 + Q2 + Q3 = 9M: expected 3.000, found 3.000
+  ok   2026 HASTE: Q1 + Q2 = H1: expected 3.000, found 3.000
+  ok   2026 RL revenue per launch: launch-weighted quarters = H1_2026 ($M): expected 9.200, found 9.200
+  ok   2026 RL revenue per launch: launch-weighted quarters = 9M_2026 ($M): expected 8.700, found 8.733
+  ok   2026 RL cost per launch: launch-weighted quarters = H1_2026 ($M): expected 4.900, found 4.900
+  ok   2026 RL cost per launch: launch-weighted quarters = 9M_2026 ($M): expected 4.900, found 4.933
+  ok   FY2022 revenue: table = MD&A text ($M): expected 60.700, found 60.686
+  ok   FY2022 cost of revenues: derived = MD&A text ($M): expected 67.600, found 67.640
+  ok   FY2023 revenue: table = MD&A text ($M): expected 71.900, found 71.894
+  ok   FY2023 cost of revenues: derived = MD&A text ($M): expected 63.800, found 63.827
+  ok   FY2024 revenue: table = MD&A text ($M): expected 125.400, found 125.376
+  ok   FY2024 cost of revenues: derived = MD&A text ($M): expected 90.800, found 90.786
+  ok   FY2025 revenue: table = MD&A text ($M): expected 199.000, found 199.042
+  ok   FY2025 cost of revenues: derived = MD&A text ($M): expected 117.800, found 117.772
+  ok   Q1_2026 revenue: table = MD&A text ($M): expected 63.700, found 63.663
+  ok   Q1_2026 cost of revenues: derived = MD&A text ($M): expected 35.400, found 35.440
+  ok   Q2_2026 revenue: table = MD&A text ($M): expected 44.600, found 44.586
+  ok   Q2_2026 cost of revenues: derived = MD&A text ($M): expected 25.500, found 25.476
+  ok   H1_2026 revenue: table = MD&A text ($M): expected 108.200, found 108.249
+  ok   H1_2026 cost of revenues: derived = MD&A text ($M): expected 60.900, found 60.916
+  ok   Q3_2026 revenue: table = MD&A text ($M): expected 53.100, found 53.074
+  ok   Q3_2026 cost of revenues: derived = MD&A text ($M): expected 34.300, found 34.325
+  ok   9M_2026 revenue: table = MD&A text ($M): expected 161.300, found 161.323
+  ok   9M_2026 cost of revenues: derived = MD&A text ($M): expected 95.200, found 95.241
+  ok   HASTE: 2023 to 2025 plus 2026 to 2026-09-30 = the launch log's total (none flew after): expected 9.000, found 9.000
+  ok   cumulative at 2024-12-31 = filing successes + failures: expected 58.000, found 58.000
+  ok   cumulative at 2025-12-31 = filing successes + failures: expected 79.000, found 79.000
+  ok   cumulative at 2026-03-31 = filing successes + failures: expected 85.000, found 85.000
+  ok   cumulative at 2026-03-31 = launch log flight number: expected 85.000, found 85.000
+  ok   cumulative at 2026-06-30 = filing successes + failures: expected 91.000, found 91.000
+  ok   cumulative at 2026-06-30 = launch log flight number: expected 91.000, found 91.000
+  ok   cumulative at 2026-09-30 = launch log flight number: expected 97.000, found 97.000
+46 checks, 0 failed

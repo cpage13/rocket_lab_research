@@ -1,0 +1,143 @@
+Measured learning slopes from HTML sources, nominal and real: wave 2, topic 06, 2026-12-08
+learning = 1 - 2^b on a unit curve, cost = a * N^b; real = 2026 dollars by CPI-U (Minneapolis Fed;
+2026 its estimate). Each series' rate effect is stated with it.
+
+A. Falcon 9 upper stage, two points (Musk, May 2020; analysts, 2026)
+  upper stages flown by May 2020: 87 to 88; by the end of 2025: 593; by 2026-12-07: 724
+  annual upper stages: 26 (2020) to 165 (2025): 2.67 doublings of the annual rate
+  2020 to 2026 price level (CPI-U): x1.2875; $10M of 2020 is $12.87M of 2026
+  2026 point                     N2    cumulative doublings   nominal learning   real learning
+  N1 = 87.5 (the middle of May 2020's two counts)
+  NextBigFuture low, Feb 2026     593       2.76              12.1%            19.8%
+  NextBigFuture low, Feb 2026     724       3.05              11.0%            18.1%
+  Basson midpoint, Aug 2026       593       2.76               7.8%            15.8%
+  Basson midpoint, Aug 2026       724       3.05               7.1%            14.5%
+  NextBigFuture high, Feb 2026    593       2.76               3.7%            12.2%
+  NextBigFuture high, Feb 2026    724       3.05               3.4%            11.1%
+  Reading: the annual rate rose about as fast as the cumulative count (2.7 against 2.7 to 3.0
+  doublings), so each figure holds learning and the rate effect together; the two ends are
+  a CEO's figure and analysts' estimates, not one basis.
+
+B. V-2, two points (unit cost to the Reich, January 1944 and March 1945; Reichsmarks, nominal)
+  built by Jan 1944   built by Mar 1945   doublings   learning
+           150                5789        5.27     12.3%
+           150                5989        5.32     12.2%
+           200                5789        4.86     13.3%
+           200                5989        4.90     13.2%
+           300                5789        4.27     15.0%
+           300                5989        4.32     14.8%
+  Reading: the rate rose from about 100 a month to 600 to 750 a month over the same span, and
+  the design was simplified; the figure holds learning, the rate effect and simplification,
+  on a wartime price that excluded the warhead, guidance and infrastructure.
+
+C. JASSM, gross budget per missile (line JASSM0, total dollars over quantity), FY2015 to FY2027
+  FY     qty    nominal $M   real $M (2026)   note
+  2015    240      1.371        1.928        
+  2016    340      1.252        1.738        
+  2018    360      1.203        1.596        
+  2019    360      1.675        2.182        
+  2020    390      1.237        1.593        
+  2021    400      1.234        1.517        
+  2022    525      1.353        1.541        
+  2023    600      1.392        1.522        
+  2024   1140      3.069        3.260        multiyear, new variants and capacity in the line
+  2025    594      3.014        3.119        multiyear, new variants and capacity in the line
+  2026    770      2.125        2.125        multiyear, new variants and capacity in the line
+  2027    821      2.433        2.433        request; 2027 deflated as 2026
+  FY2017: $431.6M with no quantity in the page's table (left out of the fits)
+  Fits over FY2015, FY2016 and FY2018 to FY2023 (the years before the multiyear jump):
+  start  FY2017 qty   learning, nominal   learning, real (R^2)   real, with the rate: cumulative, rate (R^2)
+   2000          0         -2.0%              17.0% (0.35)             3.0%,   16.0% (0.39)
+   2000        360         -1.9%              15.2% (0.33)            -0.0%,   18.4% (0.38)
+   2300          0         -2.2%              18.5% (0.36)             3.5%,   15.8% (0.39)
+   2300        360         -2.1%              16.6% (0.33)             0.2%,   18.3% (0.38)
+  Reading: nominal flat, real falling; the gross line holds support, production engineering and
+  a mix moving from the baseline missile to the dearer extended-range one, and quantities
+  rose 2.5 times, so the slope is a budget trend, not a learning rate; the two-variable fit
+  rests on eight points with the rate and the cumulative count rising together.
+  FY2026 scope check: this page $2.12M a missile; Army Recognition $818.1M for 381, $2.15M, its 'gross weapon system unit cost' about $2.34M;
+  Air & Space Forces about $2.6M ($1B for 389): system-level figures, against flyaway $1.04M to $1.665M.
+
+D. JASSM flyaway-type unit cost by variant (not one product: each step is a new variant)
+  FY     variant       nominal $M   real $M (2026)
+  2017  AGM-158A        0.698         0.949
+  2020  AGM-158B        1.040         1.339
+  2024  AGM-158B-2      1.665         1.768
+  real change FY2017 to FY2024: +86% across variants (capability bought, not learning lost)
+
+E. Electron's own record (M1, Rocket Lab's cost per launch measure) in 2026 dollars, M4's model:
+  cost = F / n + V0 * N^b, F the fixed pool in 2026 dollars; M4 ran the same in nominal dollars
+  period    launches/yr   mid N   nominal $M   real $M (2026)
+  FY2022          9.0     27.5        7.50         8.54
+  FY2023         10.0     37.0        7.00         7.65
+  FY2024         16.0     50.0        5.70         6.05
+  FY2025         21.0     68.5        4.80         4.97
+  9M_2026        24.0     88.0        4.90         4.90
+  full years FY2022 to FY2025: F $M/yr (2026 $)   learning   R^2    today's whole variable at 24 a year, $M
+       0.0                    34.6%    0.98   4.90
+      14.0                    31.3%    0.99   4.32
+      20.0                    29.3%    0.99   4.07
+      24.0                    27.8%    0.99   3.90
+      30.0                    25.1%    0.99   3.65
+      40.0                    18.5%    0.95   3.23
+      50.0                     7.2%    0.36   2.82
+    least squared error on the grid at F = 30.0 (the grid's best, not a measured pool)
+  with 9M 2026: F $M/yr (2026 $)   learning   R^2    today's whole variable at 24 a year, $M
+       0.0                    30.6%    0.96   4.90
+      14.0                    27.2%    0.96   4.32
+      20.0                    25.2%    0.95   4.07
+      24.0                    23.6%    0.95   3.90
+      30.0                    20.8%    0.93   3.65
+      40.0                    14.3%    0.85   3.23
+      50.0                     3.4%    0.14   2.82
+    least squared error on the grid at F = 40.0 (the grid's best, not a measured pool)
+  The variable at 600 and 4,100 built (M2's 100 a year for 5 years; 400 a year for 10), $M (2026):
+  pair (with 9M 2026)            today    600 built   4,100 built
+  real:    $  30M and 20.8%        3.65        1.99         1.04
+  real:    $  40M and 14.3%        3.23        2.17         1.41
+  real:    $  50M and  3.4%        2.82        2.58         2.34
+  nominal: $  14M and 20.0%        4.32        2.42         1.31   (S1's pair)
+  nominal: $  24M and 15.0%        3.90        2.56         1.63   (S1's pair)
+  nominal: $  30M and 10.0%        3.65        2.78         2.08   (S1's pair)
+  nominal: $  40M and  5.0%        3.23        2.83         2.46   (S1's pair)
+  Reading: deflated, the record's frontier moves: each pool reads a faster learning rate, or
+  each learning rate a larger pool, than M4's nominal grid; the deflator (CPI-U) is a
+  convention (Electron is built in New Zealand as well as the US, and the exchange rate is not
+  taken out), and the pool and the rate still trade against each other.
+
+F. Slopes reported by their sources (not fitted here)
+  Hellfire II missile: learning slope 98% (2% a cumulative doubling) and production-rate slope 85%
+    (15% a doubling of the annual rate); US Army Missile Command analysis, DTIC ADA275873, a PDF
+    not fetched: a search excerpt [FACT-SS, excerpt]
+  F-35: average unit cost down 15.5% each time output doubles (an 84.5% curve); US Army, 2017-06-15
+    [FACT-SS, analogue; document 02 carries F-35A at 9% on unit flyaway cost, FY2007 to FY2015]
+  Launch-vehicle cost models (TRANSCOST-type): learning factor 'typically ranging from 0.85 to 0.95',
+    0.87 used for production, 0.9 for operations; MDPI Aerospace, 2025-04-22 [FACT-SS, a convention]
+  Multiyear procurement against annual buys: estimates 'from less than 5% to more than 15%', 'many
+    estimates falling in the range of 5% to 10%'; CAPE's assessed savings 2% to 8%; CRS R41909,
+    2025-08-07 [FACT-SS]: a stability and order-quantity effect, not cumulative learning
+
+G. What each slope does to a unit cost from 100 built (Electron's base, as M2): factor of today's
+  slope   600 built       1,100       2,100       4,100
+     2%       0.949       0.932       0.915       0.897
+     5%       0.876       0.837       0.798       0.760
+     8%       0.806       0.749       0.693       0.640
+    10%       0.762       0.695       0.630       0.569
+    12%       0.719       0.643       0.570       0.504
+    15%       0.657       0.570       0.490       0.419
+    20%       0.562       0.462       0.375       0.303
+
+H. Summary of the slopes (a cumulative doubling; the reach is the cumulative span measured)
+  Falcon 9 upper stage: 3% to 12% nominal, 11% to 20% real; about 88 to 593 to 724 stages; learning and rate together
+  V-2: 12% to 15% (nominal Reichsmarks); about 150 to 300 up to 5,800 to 6,000 rockets; learning, rate and simplification together
+  JASSM gross budget: 15% to 18% real, about 0 nominal; about 2,100 to 5,600 missiles; a budget trend, not a learning rate
+  Hellfire II (reported): 2% learning beside 15% a rate doubling
+
+Checks
+  [ok] Falcon 9 family count adds up: 582 + 11 to end 2025 and 710 + 14 = 724
+  [ok] V-2 production by period sums to 5,200 by 15 Feb 1945
+  [ok] every Falcon 9 nominal rate is below its real rate
+  [ok] V-2 rates fall inside 10% to 16%
+  [ok] JASSM real fits all show a falling real cost
+  [ok] deflated Electron record: the 30M pool reads faster learning than M4's nominal 9.9%
+  6 checks, 0 failed

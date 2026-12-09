@@ -1,20 +1,28 @@
 # Research wiki
 
 **Maturity.** Stable rules, growing content. Checked against `research/` on
-`main` at 5449106, 2026-10-14.
+`main` at 5449106, 2026-10-14; its Electron study lines against the working
+tree at e19bb39, 2026-12-08.
 
-**Role.** The evidence base for every application. It holds each
-application's thesis, the investor's hypothesis as an append-only belief
-record revised after each research wave (`research/vision/initial_thesis.md`,
-data center; `research/vision/comms_thesis.md`, communications); the topic
+**Role.** The evidence base for every application and for the Electron
+study. It holds each study's thesis, the investor's hypothesis as an
+append-only belief record revised after each research wave
+(`research/vision/initial_thesis.md`, data center; `research/vision/comms_thesis.md`, communications;
+`research/vision/electron_thesis.md`, the Electron study); the topic
 documents (sources, reasoning, syntheses, debates, peer reviews); and three
 ledgers: the catalog `research/LIBRARY.md`, the tracker
 `research/RESEARCH_TRACKER.md`, and the source ledger
 `research/SOURCE_INDEX.md`. The catalog ends in its own Glossary of
 research words; where it and `CONTEXT.md` share a word, `CONTEXT.md` wins
 (the catalog's "source index" is the source ledger). It holds no model
-output and no current conclusion. The feasibility arc that runs from thesis
-to verdict is on the map.
+output and no current conclusion. A research measurement is research, not
+model output: a script that transcribes or computes a document's figures,
+beside its output and the CSV it reads, catalogued and tracked like a
+document (the Electron study's, in
+`research/rocket_lab/electron/scale/measurements/`); the arithmetic a
+verdict's tables come from lives with the verdict (the Electron study's in
+`electron/measurements/`). The feasibility arc that runs from thesis to
+verdict is on the map.
 
 **Serves.** Objective 2 (the claim IDs every published number can point to)
 and objective 4 (an evidence base any agent can extend).
@@ -33,11 +41,13 @@ study (see `CONTEXT.md`).
 - Topic folders: `ai_hardware`, `competitors`, `debate`,
   `direct_communication`, `economics`, `laser_comms`, `llm_compute`,
   `node_design`, `orbital`, `peer_review`, `rocket_lab` (with subfolders
-  `electron` and `neutron`), `strategy`, `synthesis`, `valuation`, `vision`.
+  `electron`, whose `scale` folder holds the Electron study's research, and
+  `neutron`), `strategy`, `synthesis`, `valuation`, `vision`.
 - Claim families: `RLDC` (data-center release-critical defaults and public
   claims, with the per-input `RLDC-GROUND-*` rows), `NTR` (Neutron), `GPU`,
   `REV` (revenue and markets), `THR` (thermal, solar, reliability), `COMM`
-  (communications). The status taxonomy heads the ledger.
+  (communications), `ELE-*` (the Electron study). The status taxonomy heads
+  the ledger.
 
 **Rules.** Every research change or research-agent run follows these:
 0. Search first: before new research or a new document, read the catalog,
@@ -67,10 +77,11 @@ study (see `CONTEXT.md`).
    here on their go.
 
 **Open.**
-- The write-ups (everything but `research/README.md` and the ledgers)
-  predate the no-em-dash rule, and the write-ups plus `research/LIBRARY.md` and
+- The older write-ups (everything but `research/README.md`, the ledgers and
+  the Electron study's research and thesis, which the em-dash guard covers)
+  predate the no-em-dash rule, and they and `research/LIBRARY.md` and
   `research/RESEARCH_TRACKER.md` still say "founder"; the em-dash guard
-  excludes the write-ups until the investor decides on a sweep.
+  excludes them until the investor decides on a sweep.
 - The Neutron documents lag the payload user's guide as read by the local
   Flatellite experiment (the 13 t reference orbit, the SSO curves, the
   first-flight claim `NTR-011`, a dead guide link in the ledger); its
@@ -84,8 +95,11 @@ study (see `CONTEXT.md`).
   Figure 13 volume read-off under `research/rocket_lab/neutron/`
   (`.agent/lifecycle/review_fixes_session_state_09_24.md` (local)).
 
-**Tests.** The em-dash guard covers `research/README.md` and the three
-ledgers (`code/tests/test_no_em_dashes.py`). The data-center suite checks
+**Tests.** The em-dash guard covers `research/README.md`, the three ledgers
+and the Electron study's research and thesis
+(`code/tests/test_no_em_dashes.py`); the Electron study's research
+measurements re-run to their committed outputs
+(`code/tests/test_electron_measurements.py`). The data-center suite checks
 that each `RLDC`-cited input carries the ledger's status
 (`code/tests/data_center/test_input_manifest.py`,
 `code/tests/data_center/test_provenance_uses.py`), the communications suite
@@ -99,5 +113,5 @@ and the catalog's coverage of every file (lint passes are agent runs).
 rule added or retired; a change in what may live in `research/`.
 
 **Drill down.** `research/README.md` (the front door), the three ledgers,
-the two theses, and the forge-research-wiki and forge-research-feasibility
+the three theses, and the forge-research-wiki and forge-research-feasibility
 skills.

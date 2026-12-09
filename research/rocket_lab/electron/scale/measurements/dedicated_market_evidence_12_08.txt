@@ -1,0 +1,93 @@
+Dedicated market evidence (document 09), written by dedicated_market_evidence_12_08.py
+Sources and tags: in the script's comments and document 09. Money in US dollars.
+
+1. Launch backlog by period ($M; launch services against the whole backlog)
+   as of        total     launch   space sys  launch share  source
+   2023-12-31    1046.1     248.3     797.8      23.7%     FY2023 10-K (boardroomalpha)
+   2024-12-31    1067.0     386.3     680.7      36.2%     FY2024 10-K (boardroomalpha)
+   2025-12-31    1847.3     475.6    1371.7      25.7%     FY2025 10-K (boardroomalpha)
+   2026-03-31    2219.8     921.4    1298.3      41.5%     Q1 2026 10-Q (boardroomalpha)
+   2026-06-30    2355.9     940.2    1415.8      39.9%     Q2 2026 10-Q (boardroomalpha)
+   2026-09-30    3573.0    1848.3    1724.7      51.7%     Q3 2026 10-Q (boardroomalpha)
+   launch backlog 2025-12-31 to 2026-09-30: x3.89 (+$1,372.7M in nine months)
+   launch backlog 2023-12-31 to 2026-09-30: x7.44
+   whole backlog 2022-12-31: $500M to $504M (segments not found)
+   missions 2026-09-30: 117 (101 Electron and HASTE, 16 Neutron)
+   missions 2026-06-30, implied: 117 - 54 signed + 6 flown = 69 (if no launch left the backlog otherwise)
+
+2. Prices: revenue per launch as flown (lagging) and per launch as signed
+   FY2021   $ 8.1M flown
+   FY2022   $ 6.7M flown
+   FY2023   $ 7.1M flown
+   FY2024   $ 7.8M flown
+   FY2025   $ 8.5M flown
+   Q1 2025  $ 7.1M flown
+   Q2 2025  $ 7.9M flown
+   H1 2025  $ 7.5M flown
+   Q3 2025  $10.1M flown
+   9M 2025  $ 8.2M flown
+   Q1 2026  $ 9.3M flown
+   Q2 2026  $ 9.1M flown
+   H1 2026  $ 9.2M flown
+   Q3 2026  $ 7.8M flown
+   9M 2026  $ 8.7M flown
+   FY2022 to FY2025: x1.269, 8.3% a year
+   HASTE, MACH-TB block (Mar 2026): $190M / 20 = $9.50M a launch
+   HASTE, SSC RSLP (Jul 2026): $266M / 18 = $14.78M (if the value covers the options); / 12 = $22.17M (if the base alone)
+   SSC against MACH-TB, per launch: x1.56 to x2.33
+   Q3 2026 Neutron: $515M / 8 = $64.4M a launch
+   Q3 2026 Electron and HASTE: ($1,000M - $515M) / 46 = $10.54M a launch (rises with 'more than', falls with 'nearly')
+   of it, if the 18 HASTE are the $266M award: 28 other launches (20 Synspective and 8 more) share $219M = $7.82M a launch
+
+3. What a dedicated customer pays against rideshare, per satellite (lint 1, 3.5)
+   Electron at $8.7M (9M 2026), in brackets $7.8M to $9.3M (the 2026 quarters)
+   Transporter (SSO) 2026, $350,000 for 50 kg             100 kg: ride $0.700M; Electron x12.43 (x11.14 to x13.29)
+   Transporter (SSO) 2026, $350,000 for 50 kg             150 kg: ride $1.050M; Electron x 8.29 (x 7.43 to x 8.86)
+   Transporter (SSO) 2026, $350,000 for 50 kg             200 kg: ride $1.400M; Electron x 6.21 (x 5.57 to x 6.64)
+   Transporter (SSO) 2027                                 100 kg: ride $0.750M; Electron x11.60 (x10.40 to x12.40)
+   Transporter (SSO) 2027                                 150 kg: ride $1.125M; Electron x 7.73 (x 6.93 to x 8.27)
+   Transporter (SSO) 2027                                 200 kg: ride $1.500M; Electron x 5.80 (x 5.20 to x 6.20)
+   Bandwagon (about 45 degrees) 2025, $300,000 for 50 kg   100 kg: ride $0.600M; Electron x14.50 (x13.00 to x15.50)
+   Bandwagon (about 45 degrees) 2025, $300,000 for 50 kg   150 kg: ride $0.900M; Electron x 9.67 (x 8.67 to x10.33)
+   Bandwagon (about 45 degrees) 2025, $300,000 for 50 kg   200 kg: ride $1.200M; Electron x 7.25 (x 6.50 to x 7.75)
+   Bandwagon 2026, one source                             100 kg: ride $0.700M; Electron x12.43 (x11.14 to x13.29)
+   Bandwagon 2026, one source                             150 kg: ride $1.050M; Electron x 8.29 (x 7.43 to x 8.86)
+   Bandwagon 2026, one source                             200 kg: ride $1.400M; Electron x 6.21 (x 5.57 to x 6.64)
+   at 100 kg against 2026's Transporter: x12.43; the lint's floor at 200 kg: x6.21
+   Electron a kilogram for a lone 100 kg satellite: $87,000/kg
+
+4. Captive capacity
+   2024           Starlink  89 of 132 Falcon 9: 67.4%  (89: Space.com, search excerpts only [FACT-SS]; 132: Wikipedia, Spaceflight Now [FACT])
+                  launches for others: 43
+   2025           Starlink 123 of 165 Falcon 9: 74.5%  (Jalopnik; Space.com excerpt; Wikipedia's 165 [FACT])
+                  launches for others: 42
+   2026 to 08-22  Starlink  76 of  99 Falcon 9: 76.8%  (Le360 [FACT-SS])
+                  launches for others: 23
+   2026 to 12-07: at least 81 Starlink of 128 Falcon 9 = at least 63.3% (Starlink after 09-19 uncounted; the year-end count unpublished)
+   Starship 2026: 4 flights, 74 Starlink V3 satellites, no customer payload
+   Neutron: 16 launches booked; at Beck's 50/50, Rocket Lab's own share of a year's Neutrons is 50%
+
+5. Repeat customers: Electron launches contracted and still to fly
+   Synspective  contracted 47, flown 14, to fly 33  (27 satellites in all with 21 more missions at 2025-10-14 (space-travel.com) plus 20 (2026-09-30) = 47)
+   iQPS         contracted 18, flown 11, to fly 7  (the release's total read as including the flights flown (it says Electron had deployed seven by July 2026))
+   Synspective's still to fly: 20 in 2028 to 2031 and 13 before (the 2024 and 2025 contracts)
+
+6. Tactically Responsive Space (TacRS) funding, $M
+   before FY2026, a year        35.0  (New Space Economy, 2026-03-29: '$30-40M in prior years' (midpoint) [FACT-SS])
+   FY2026 spend plan           164.8  (Breaking Defense, 2026-07-13, from the FY2027 budget documents [FACT-SS])
+   FY2026, other reading       168.0  (New Space Economy: $33M base and $135M reconciliation, '$168M' [FACT-SS])
+   FY2027 request               86.0  (Breaking Defense [FACT-SS])
+   FY2028 to FY2031 average, from $300M in all: (300 - 86) / 4 = 53.5
+
+7. Market studies
+   GMI (Oct 2026)             2025 $  367.0M to 2035 $ 1160.0M: 12.2% a year from 2025; stated 12.20% from 2026 (implies 2026 at $412M); counts small launch vehicles' revenue
+                              Rocket Lab's FY2025 launch revenue, $199.0M, is 54.2% of its 2025
+   BIS (2026-11-18)           2025 $  471.5M to 2035 $ 7053.1M: 31.1% a year from 2025; stated 29.38% from 2026 (implies 2026 at $694M); counts orbital rockets of up to 2,200 kg, dedicated or multi-payload
+                              Rocket Lab's FY2025 launch revenue, $199.0M, is 42.2% of its 2025
+   Market Intelo (2026-06-11) 2025 $ 1800.0M to 2034 $ 6400.0M: 15.1% a year from 2025; stated 14.20%, its window not stated; counts dedicated launches of small satellites, any rocket
+                              Rocket Lab's FY2025 launch revenue, $199.0M, is 11.1% of its 2025
+   2025 ratios: Market Intelo / GMI x4.90; Market Intelo / BIS x3.82; BIS / GMI x1.28
+   2035: BIS / GMI x6.08
+   the 42.2% share: of GMI's $367M = $154.9M; of BIS's $471.5M = $199.0M (the filing: $199.0M)
+
+17 checks, 0 failed

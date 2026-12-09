@@ -1,0 +1,61 @@
+The Earth's spin by latitude (measured 2026-12-08)
+
+Formulas (WGS84 ellipsoid; phi the geodetic latitude, i the inclination):
+  surface speed     v(phi) = omega * a * cos(phi) / sqrt(1 - e^2 sin^2(phi))
+  due east          gain   = v(phi)            (the launch runs along the spin)
+  into inclination  sin(beta) = cos(i) / cos(phi)  (inertial launch azimuth beta, from north)
+                    share  = v(phi) * sin(beta) = v(phi) * cos(i) / cos(phi)
+                    (negative: the launch runs partly against the spin)
+  swing             = gain due east - share into SSO (what an SSO launch gives up)
+  vector check      dv = |V_orbit - v_site| = sqrt(V^2 + v^2 - 2 V v sin(beta)),
+                    V = sqrt(mu / (a + h)), h = 500 km; due east, dv = V - v
+  omega = 7.292115e-05 rad/s, a = 6378137 m, 1/f = 298.257223563, mu = 3.9860044180e+14 m^3/s^2
+  reference SSO: i = 97.4 deg, h = 500 km
+
+All speeds in m/s. SSO az: the southbound launch azimuth x, in degrees from north; the
+northbound solution is 540 - x, and both carry the same share of the spin.
+
+Site                        lat   v(phi)  due-east   SSO az  SSO share   swing  dv east   dv SSO  dv gap
+Equator (reference)       0.000    465.1     465.1    187.4      -59.9   525.0   7147.5   7686.4   538.9
+Mahia, LC-1 (NZ)        -39.262    360.6     360.6    189.6      -60.0   420.6   7252.0   7680.8   428.8
+Wallops, LC-2 (VA)       37.834    367.8     367.8    189.4      -60.0   427.8   7244.8   7681.2   436.4
+Kodiak, PSCA (AK)        57.435    250.9     250.9    193.8      -60.0   311.0   7361.7   7676.5   314.9
+SaxaVord (UK)            60.818    227.4     227.4    195.3      -60.1   287.4   7385.3   7675.8   290.5
+Esrange (SE)             67.894    175.5     175.5    200.0      -60.1   235.6   7437.1   7674.5   237.4
+Andoya, Pad A (NO)       69.109    166.3     166.3    201.2      -60.1   226.4   7446.3   7674.3   228.0
+
+Latitude sources:
+  Equator (reference): definition
+  Mahia, LC-1 (NZ): Electron PUG v6.5: 39.262 S
+  Wallops, LC-2 (VA): Electron PUG v6.5: 37.834 N
+  Kodiak, PSCA (AK): Wikipedia PSCA: 57 26 07 N
+  SaxaVord (UK): Wikipedia SaxaVord: 60 49 06 N
+  Esrange (SE): Wikipedia Esrange: 67 53 38 N
+  Andoya, Pad A (NO): Wikipedia Andoya Space: 69 06 31 N
+
+Direct SSO launch, each site against Mahia (dv SSO at 500 km; lower is better):
+  Mahia, LC-1 (NZ)         7680.8   vs Mahia   +0.0
+  Wallops, LC-2 (VA)       7681.2   vs Mahia   +0.3
+  Kodiak, PSCA (AK)        7676.5   vs Mahia   -4.3
+  SaxaVord (UK)            7675.8   vs Mahia   -5.0
+  Esrange (SE)             7674.5   vs Mahia   -6.4
+  Andoya, Pad A (NO)       7674.3   vs Mahia   -6.6
+  Wallops is physics only: its range allows 38 to 60 degrees (PUG v6.5), so an SSO from
+  there needs a dogleg, whose cost this measurement does not count.
+
+The altitude term (the orbit's other share; no site changes it):
+  180 km circular -> 500 km circular (Hohmann, two burns):  183.5
+  180 x 500 km ellipse -> 500 km circular (one burn):         91.2
+
+Electron's exchange ratio, from Rocket Lab's two published figures (an estimate:
+payload is not linear in dv, and the 300 kg orbit's apogee is not published):
+  drop: 300 kg (lower orbits, due east from Mahia at 39 deg) -> 200 kg (500 km SSO) = 100 kg
+  rotation gap at Mahia (dv SSO - dv east, both at 500 km):  428.8
+  plus altitude, from a 180 km circle:   total  612.3  -> 0.163 kg per m/s
+  plus altitude, from a 180 x 500 ellipse: total  520.0  -> 0.192 kg per m/s
+  rotation's share of the drop: 70% to 82%; altitude's: 30% to 18%
+  a direct SSO launch from Wallops, LC-2 (VA)   saves  -0.3 m/s against Mahia = -0.1 to -0.1 kg
+  a direct SSO launch from Kodiak, PSCA (AK)    saves   4.3 m/s against Mahia =  0.7 to  0.8 kg
+  a direct SSO launch from SaxaVord (UK)        saves   5.0 m/s against Mahia =  0.8 to  1.0 kg
+  a direct SSO launch from Esrange (SE)         saves   6.4 m/s against Mahia =  1.0 to  1.2 kg
+  a direct SSO launch from Andoya, Pad A (NO)   saves   6.6 m/s against Mahia =  1.1 to  1.3 kg

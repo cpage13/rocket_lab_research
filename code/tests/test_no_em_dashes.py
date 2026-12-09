@@ -23,7 +23,10 @@ Coverage (paths relative to the repository root):
   ``communications/``;
 * the research front door ``research/README.md`` and the research ledgers
   ``research/SOURCE_INDEX.md``, ``research/LIBRARY.md``, and
-  ``research/RESEARCH_TRACKER.md``.
+  ``research/RESEARCH_TRACKER.md``;
+* the Electron study: every file under ``electron/`` and
+  ``research/rocket_lab/electron/scale/``, and its thesis
+  ``research/vision/electron_thesis.md``.
 
 The rest of ``research/`` is excluded on purpose (see
 :data:`_RESEARCH_FILES`). The em-dash is built from its code point, so this
@@ -82,13 +85,21 @@ _RESEARCH_FILES = (
     "research/LIBRARY.md",
     "research/RESEARCH_TRACKER.md",
 )
-"""The only ``research/`` files covered: the wiki's front door and its three ledgers.
+"""The ``research/`` files covered outside the Electron study: the wiki's front door and its
+three ledgers.
 
-Every other file under ``research/`` is deliberately excluded: those are the
-legacy research write-ups, whose em-dashes predate the convention, and
-sweeping them is a pending investor decision. Add them here once that decision
-is made.
+Every other file under ``research/`` but the Electron study's is deliberately
+excluded: those are the legacy research write-ups, whose em-dashes predate the
+convention, and sweeping them is a pending investor decision. Add them here once
+that decision is made.
 """
+
+_ELECTRON_STUDY_TREES = ("electron", "research/rocket_lab/electron/scale")
+"""The Electron study's two folders, whose every file is covered: its conclusion, tables and
+their scripts, and its research, all written under the convention."""
+
+_ELECTRON_STUDY_FILES = ("research/vision/electron_thesis.md",)
+"""The Electron study's thesis, its one file outside those folders."""
 
 
 def _walk(root: Path) -> list[Path]:
@@ -122,12 +133,17 @@ def test_no_em_dash_in_swept_files(repo_dir: Path, code_dir: Path, scenarios_dir
     failure the message lists each offending ``file:line`` so the dash can be
     replaced with a comma, a colon, parentheses, or a new sentence.
     """
-    walked_roots = [code_dir / name for name in _WALKED_CODE_DIRS] + [scenarios_dir]
+    walked_roots = (
+        [code_dir / name for name in _WALKED_CODE_DIRS]
+        + [scenarios_dir]
+        + [repo_dir / name for name in _ELECTRON_STUDY_TREES]
+    )
     named = (
         [code_dir / name for name in _CODE_FILES]
         + [repo_dir / name for name in _PROMOTED_ARTIFACTS]
         + [repo_dir / name for name in _ROOT_FILES]
         + [repo_dir / name for name in _RESEARCH_FILES]
+        + [repo_dir / name for name in _ELECTRON_STUDY_FILES]
     )
     markdown_roots = [repo_dir / name for name in _MARKDOWN_TREES]
 

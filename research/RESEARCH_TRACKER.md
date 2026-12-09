@@ -6,7 +6,9 @@ This tracker is intentionally research-only. It tracks every current file under
 `research/` and does not track model-run summaries, promoted models, code
 outputs, archived code reports, or current-state handoff files. Those artifacts
 may be cited by research documents as historical inputs, but they are not
-research files.
+research files. A research measurement (a script under `research/` that
+transcribes or computes a document's figures, with its output and its CSV
+input, as the Electron study's are) is a research file, and is tracked.
 
 Status legend: `planned` · `in progress` · `draft` · `reviewed` · `stale`
 
@@ -27,6 +29,8 @@ Intentionally excluded:
 - `data_center/models/*.json`.
 - `code/` and archived model reports under `code/archive/`.
 - Root-level repository docs such as `README.md`.
+- `electron/`: the Electron study's conclusion, its tables and the two scripts
+  that make them (its research, under `research/`, is tracked).
 
 ## Research Navigation
 
@@ -51,6 +55,7 @@ Intentionally excluded:
 | [SOURCE_INDEX.md](SOURCE_INDEX.md) | reviewed | Claim-level hard-number ledger. | Uses the public source-status taxonomy and records stable `RLDC-*` IDs for default assumptions and public model outputs. |
 | [vision/initial_thesis.md](vision/initial_thesis.md) | reviewed | Append-only thesis and belief history. | Rev 7 preserves historical conclusion references as history while moving live outputs to `data_center/`. |
 | [vision/comms_thesis.md](vision/comms_thesis.md) | draft | Communications thesis: starting belief record for the comms track (four working hypotheses plus the open questions that test them); no verdict for or against a Rocket Lab space-comms business. | Added 2026-06-11, comms wave-1 ingest. Revision 2 appended (2026-06-11): the two missing dollar numbers are now sized (rural/remote fringe and premium/sovereign niche), updating the confirm/break notes for Hypotheses 2 and 4; Revision 1 unchanged, still no verdict, the sizes are demand-side and ILLUSTRATIVE. Revision 3 appended (2026-06-17): the cost side now has a test (the ground-vs-space cost ratio and the incumbent marginal-cost floor); updates Hypothesis 2's confirm/break notes (supply economics close for *scaled* space in the fringe and do not close in served markets; the gate narrows to whether a specific entrant at realistic scale reaches the cost level), leaving Hypotheses 1, 3, 4 unchanged; still no verdict, the entrant-specific cost stack is unmodeled. Belief record only; carries no external source burden of its own, pointing to `synthesis/comms_baseline_synthesis.md`, the three wave-2 `economics/comms_*_sizing.md` docs, and the three wave-3 `economics/comms_*` cost docs for the sourced base. Revision 5 appended (2026-10-14): waves 5 to 9 and the saturation build; the spectrum owned through the Iridium acquisition; the engineering case and the product case built side by side, never added; each hypothesis read against the build; the verdict is the conclusion's. Revision 5a appended (2026-11-16): the Iridium review's corrections, the belief unchanged. |
+| [vision/electron_thesis.md](vision/electron_thesis.md) | reviewed | The Electron study's thesis: the investor's hypothesis (Revision 0, 2026-12-08) and the belief after each wave and correction pass (Revisions 1, 1a, 2 and 2a); a belief record, the verdict being the conclusion's (`electron/conclusion.md`). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Belief record only, carrying no external source burden of its own; its sources are the study's documents under `rocket_lab/electron/scale/`. Stale material: none. |
 | [direct_communication/README.md](direct_communication/README.md) | draft | Communications workstream front door. | Navigation doc; no external source burden. |
 
 ### AI Hardware
@@ -229,6 +234,35 @@ Intentionally excluded:
 | [rocket_lab/iridium_acquisition.md](rocket_lab/iridium_acquisition.md) | reviewed | The Rocket Lab-Iridium acquisition (announced 2026-06-29), verified: ~$8.0B enterprise value ($54.00/share cash-and-stock, ~24% premium, close ~mid-2027 pending FCC transfer-of-control). Iridium is a profitable LEO satcom operator (66-sat Iridium NEXT with a Ka mesh, a globally coordinated L-band MSS allocation at 1616-1626.5 MHz, FY2025 $871.7M revenue / 56.8% OEBITDA / 2.537M mostly-IoT subscribers). Owning it hands RKLB a constellation, owned spectrum, ground, ~2.5M customers, and an NB-IoT NTN foothold at ~$8.0B (vs ~$32-90B spectrum-only for an owned cellular position), but NOT cellular low-band, partner-MNO spectrum, or broadband-to-unmodified-phone (Iridium's L-band MSS is not the cellular band a phone uses). No verdict. | Added 2026-06-29 (day-of announcement), comms wave 9. Deal terms primary (joint press release plus both companies' SEC 8-K/425); Iridium FY2025 financials official (2026-02-12) and cross-checked against the deal materials; constellation geometry cross-validated against the corpus (COMM-209..228, COMM-380..405); the L-band-vs-cellular distinction rests on the corpus spectrum-access gate (COMM-313). Verified by the converged traceability audit. Carries COMM-601..624. Corrected 2026-11-16 (the Iridium review, A2, A4 and A7; a dated note at its top): the band, the cross-link range, the design life, the spares, EMSS, Certus, the deal's statuses and NTN Direct. |
 | [rocket_lab/iridium_lband_capacity_and_modernization.md](rocket_lab/iridium_lband_capacity_and_modernization.md) | reviewed | The capacity-physics layer for the Iridium max-outcome model: Iridium NEXT as built is capacity-small (~2.6 Mbps voice/sat, ~174 Mbps fleet, device-full and bit-empty), needs replacement by ~2035 (the Neutron hook); the SAME ~8 MHz on a modern digital-beamforming satellite rises ~3 orders of magnitude to ~1.6-4.8 Gbps/sat (central ~2.9) via more, smaller beams reusing the fixed band; video-grade subscribers scale linearly with held MHz (~3,000 subs/sat/MHz, so ~8M at 340 sats, ~24M at 1,000, ~48M at 2,000 on 8 MHz); narrowband headroom is effectively unlimited (billions of devices). Same-band replacement has precedent, but a larger fleet or a different altitude opens PFD and coordination questions, and the held MHz is a live FCC dispute. | Added 2026-07-01, comms wave 9 (capacity physics, no verdict). Iridium NEXT architecture multi-source (FCC engineering statement, eoPortal, Wikipedia, SigidWiki); modernization scaling DERIVED from the corpus's spectrum-bound 25 MHz result (COMM-406..425, COMM-535..560); the reuse factor, the beam count, and the 20% MAC efficiency are ESTIMATE-grade, and the narrowband access-limited ceiling is UNKNOWN. Heavily cross-references existing IDs. Verified by the converged traceability audit. Carries COMM-635..660 (all 26 used). 2026-10-12: a dated head note and a pointer on COMM-646 (the review since the push, m8): its sizing on a flat ~25 m2-class panel is history for the model, since no flat 25 m2 body fits Neutron (COMM-711) and the model reads the saturation curve at a 25 m2 reference panel scaled to the 15.4 m2 panel (ADR 005); the pointer does not touch the rows the code cites from it (COMM-635, COMM-650, COMM-654, COMM-659); no value or status changed. Corrected 2026-11-16 (the Iridium review, A1, A2 and A7; a dated note at its top): the dispute closed (DA 26-398), 8.725 MHz US, the ceiling 88.2 Mbps, the circuit counts secondary. |
 
+### Electron At Scale (a feasibility study)
+
+| File | Status | Key finding / purpose | Source audit note |
+|---|---|---|---|
+| [rocket_lab/electron/scale/README.md](rocket_lab/electron/scale/README.md) | draft | The Electron study's research front page: the question, where the answer is, the folders, the order to read, how it was checked, how to cite and re-run. | Written 2026-12-08 at the move; a navigation page, no external source burden. Stale material: none. |
+| [rocket_lab/electron/scale/economics/01_electron_economics_2020_2026.md](rocket_lab/electron/scale/economics/01_electron_economics_2020_2026.md) | reviewed | Document 01: Electron's revenue and cost per launch, FY2020 to Q3 2026, from the 10-Ks and 10-Qs; what the cost line holds; the earlier analysis's figures checked; Neutron; reuse. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/economics/05_electron_full_cost_and_record.md](rocket_lab/electron/scale/economics/05_electron_full_cost_and_record.md) | reviewed | Document 05: Electron's full-cost margin (its share of R&D and SG&A under each allocation rule), the fixed pool from the quarters Q1 2022 to Q3 2026, and its record (2020 and 2021, builds, the launch log, LC-2). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/cost_curve/02_learning_rate_and_floor.md](rocket_lab/electron/scale/cost_curve/02_learning_rate_and_floor.md) | reviewed | Document 02: How fast Electron's cost falls with rockets built (Wright's law), and where it stops (the floor). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/cost_curve/06_build_cost_and_measured_slopes.md](rocket_lab/electron/scale/cost_curve/06_build_cost_and_measured_slopes.md) | reviewed | Document 06: What an Electron costs to build, bottom up, and the learning slopes HTML sources can reach. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/pads_and_orbits/03_pads_fixed_pool_and_payload_by_orbit.md](rocket_lab/electron/scale/pads_and_orbits/03_pads_fixed_pool_and_payload_by_orbit.md) | reviewed | Document 03: What Electron's pads, the fixed pool and a new pad cost and carry; Electron's payload by orbit from the best pad; whether a pad in Alaska is coming. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md](rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md) | reviewed | Document 08: What 200 to 400 Electron launches a year take: the licences, the sites and what each adds to the fixed pool, the factory, the Rutherford supply chain. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/market/04_rideshare_competition_and_demand.md](rocket_lab/electron/scale/market/04_rideshare_competition_and_demand.md) | reviewed | Document 04: What Electron is measured against (rideshare by orbit, Falcon 9, rideshare plus a tug, other launchers, Starship) and whether its market lasts (captive capacity, demand). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/market/07_launch_prices_2029_2035.md](rocket_lab/electron/scale/market/07_launch_prices_2029_2035.md) | reviewed | Document 07: What a small satellite will pay a kilogram to reach SSO and a mid-inclination LEO in 2029 to 2035, by kind of ride; what replaces Transporter and Bandwagon. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/market/09_dedicated_market_after_2028.md](rocket_lab/electron/scale/market/09_dedicated_market_after_2028.md) | reviewed | Document 09: Whether a market for dedicated Electron launches lasts past 2028 (A6), as evidence, not a forecast: the backlog and prices over time, who buys one plane at a time and why, defense responsive launch, the big rockets' captive capacity, the market studies. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/synthesis/wave_1_synthesis.md](rocket_lab/electron/scale/synthesis/wave_1_synthesis.md) | reviewed | S1, the wave 1 synthesis: Wave 1 (documents 01 to 04, M1 to M5): bottom line, enablers, walls A1 to A7, the six conflicts reconciled, the tier arithmetic (M6), the next wave, Revision 1 proposed. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. Its figures on the nominal central are, since S2, the conservative reading (S2 § 9 (a)); its market leg holds rather than strengthens (the study's catalog, lint 2 fix a5). |
+| [rocket_lab/electron/scale/synthesis/wave_2_synthesis.md](rocket_lab/electron/scale/synthesis/wave_2_synthesis.md) | reviewed | S2, the wave 2 synthesis: Wave 2 (documents 05 to 09, M7 to M12) read with wave 1 and lint 1: bottom line, enablers, walls A1 to A7, unresolved numbers, the strawman, a converge verdict per assumption, the inputs the investor sets with their ranges, Revision 2 proposed, ten conflicts reconciled ((a) to (j)), the tier arithmetic (M13), 33 items for lint 2. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/electron_launch_series_12_08.py](rocket_lab/electron/scale/measurements/electron_launch_series_12_08.py), its output [electron_launch_series_12_08.txt](rocket_lab/electron/scale/measurements/electron_launch_series_12_08.txt) and its input [electron_launch_series_12_08.csv](rocket_lab/electron/scale/measurements/electron_launch_series_12_08.csv) | reviewed | M1: Launch Services revenue, cost and launches by period, FY2020 to 9M 2026, per launch and cumulative (document 01). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/wright_law_sensitivity_12_08.py](rocket_lab/electron/scale/measurements/wright_law_sensitivity_12_08.py), its output [wright_law_sensitivity_12_08.txt](rocket_lab/electron/scale/measurements/wright_law_sensitivity_12_08.txt) | reviewed | M2: The variable-cost factor under Wright's law from about 100 Electrons built, at 100, 200 and 400 a year for 5 and 10 years, learning 5 to 25% a doubling (document 02). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/earth_rotation_by_latitude_12_08.py](rocket_lab/electron/scale/measurements/earth_rotation_by_latitude_12_08.py), its output [earth_rotation_by_latitude_12_08.txt](rocket_lab/electron/scale/measurements/earth_rotation_by_latitude_12_08.txt) | reviewed | M3: The Earth's surface speed by latitude, its component along a due-east launch and against a 97.4 degree SSO (document 03). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/electron_learning_fit_12_08.py](rocket_lab/electron/scale/measurements/electron_learning_fit_12_08.py), its output [electron_learning_fit_12_08.txt](rocket_lab/electron/scale/measurements/electron_learning_fit_12_08.txt) | reviewed | M4: Electron's own learning rate: Rocket Lab's cost per launch fitted as a fixed pool over the year's launches plus a variable cost on Wright's law, at fixed pools of $0M to $40M a year. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/rideshare_and_alternatives_12_08.py](rocket_lab/electron/scale/measurements/rideshare_and_alternatives_12_08.py), its output [rideshare_and_alternatives_12_08.txt](rocket_lab/electron/scale/measurements/rideshare_and_alternatives_12_08.txt) | reviewed | M5: Rideshare, Falcon 9 and tug prices per kilogram, shares and the orbit-matched comparison (document 04). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/tier_arithmetic_w1_12_08.py](rocket_lab/electron/scale/measurements/tier_arithmetic_w1_12_08.py), its output [tier_arithmetic_w1_12_08.txt](rocket_lab/electron/scale/measurements/tier_arithmetic_w1_12_08.txt) | reviewed | M6: Cost, both prices and price per kilogram (LEO and SSO, beside rideshare) at 24, 100, 200 and 400 a year, after 5 and 10 years at each rate, over four readings of the pool and the learning rate and two floors. | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/cadence_requirements_12_08.py](rocket_lab/electron/scale/measurements/cadence_requirements_12_08.py), its output [cadence_requirements_12_08.txt](rocket_lab/electron/scale/measurements/cadence_requirements_12_08.txt) | reviewed | M7: What 200 and 400 a year need: the licensed ceiling, pad intervals, sites, the debris total, Mahia's fees, lines, engines, composites and a site's cost (document 08). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/launch_price_benchmark_12_08.py](rocket_lab/electron/scale/measurements/launch_price_benchmark_12_08.py), its output [launch_price_benchmark_12_08.txt](rocket_lab/electron/scale/measurements/launch_price_benchmark_12_08.txt) | reviewed | M8: The price a kilogram by kind of ride, to SSO and to a mid-inclination LEO, with Electron set against it (document 07). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/learning_slopes_html_12_08.py](rocket_lab/electron/scale/measurements/learning_slopes_html_12_08.py), its output [learning_slopes_html_12_08.txt](rocket_lab/electron/scale/measurements/learning_slopes_html_12_08.txt) | reviewed | M9: Learning slopes from HTML series (Falcon 9's upper stage, the V-2, JASSM, Hellfire II), nominal and real, and M4's model in 2026 dollars (document 06). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/electron_bottom_up_12_08.py](rocket_lab/electron/scale/measurements/electron_bottom_up_12_08.py), its output [electron_bottom_up_12_08.txt](rocket_lab/electron/scale/measurements/electron_bottom_up_12_08.txt) | reviewed | M10: Electron's stage masses, its battery (33 to 56 kWh), its materials and the floor readings test (document 06). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/electron_learning_fit_w2_12_08.py](rocket_lab/electron/scale/measurements/electron_learning_fit_w2_12_08.py), its output [electron_learning_fit_w2_12_08.txt](rocket_lab/electron/scale/measurements/electron_learning_fit_w2_12_08.txt) and its input [electron_record_w2_12_08.csv](rocket_lab/electron/scale/measurements/electron_record_w2_12_08.csv) | reviewed | M11: The fixed pool against the learning rate on every filing point (the quarters Q1 2022 to Q3 2026, the years from 2020, builds as a base), M4 reproduced, and the full-cost margin under each allocation rule (document 05). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+| [rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.py](rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.py), its output [dedicated_market_evidence_12_08.txt](rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.txt) | reviewed | M12: The launch backlog by period and its share, revenue per launch as flown beside prices as signed, the Q3 2026 bookings, dedicated Electron against rideshare at the buyers' stated masses, the big rockets' captive shares, two repeat customers' remaining launches, TacRS's budget and the market studies' scopes (document 09). | Added 2026-12-08 from the Electron study, validated local research moved on the investor's go (rule 8): linted twice; validated 2026-12-08 before the move. Stale material: none. |
+
 ### Strategy
 
 | File | Status | Key finding / purpose | Source audit note |
@@ -331,6 +365,30 @@ Intentionally excluded:
   34,040 satellites and their maximum use by 5.8 and 9.8 percent, at the one
   usage measured (`direct_communication/iridium_saturation_module.md`
   Section 2).
+- The Electron study (2026-12-08; `rocket_lab/electron/scale/`), a feasibility
+  study apart from the two applications: with demand assumed, does Electron at
+  about 100, then 200 to 400 launches a year bring its price a kilogram down to
+  SpaceX's rideshare price? Read in 2026 dollars, a full rocket costs about
+  $2.45M to $2.74M a launch at 100 a year and $1.75M to $2.37M at 200 to 400 a
+  year after 5 to 10 years, against $4.9M through 9M 2026; at 400 a year the
+  floor sets the cost (S2).
+- The Electron study: per kilogram to SSO at today's margin, Electron is 2.2 to
+  3.1 times 2026 rideshare after 10 years (2.2 to 3.5 across 5 to 10 years),
+  never parity, inside the dedicated launchers' range. Scale shows up as a
+  full-cost margin instead: 5.1% today on the middle rule, and 62.5% at 100 a
+  year and 77.6% at 400 with the price held (S2, as the validation corrected it
+  on 2026-12-08).
+- The Electron study: the market holds for buyers of their own plane and for
+  HASTE, concentrated in two radar operators (document 09); SpaceX's stop to
+  rideshare bookings past 2028 rests on reports, with no SpaceX statement
+  (documents 04 and 07).
+- The Electron study: no hard limit holds Electron far below 200 a year.
+  Licences bind at 128 a year today and 137 once LC-4 flies, each raised site by
+  site; New Zealand's 1,000-launch debris total and Mahia's lease (to 2036-11-30
+  at the latest) are limits for a window (document 08). The ranges rest on
+  estimates (the floor, the pool at scale) and on the investor's settings; the
+  tables on his settings are `electron/tables.md`, and the verdict is the
+  conclusion's, `electron/conclusion.md`.
 
 ## Stakeholder Input Trail
 
@@ -362,6 +420,7 @@ in the linked docs and prior versioned artifacts.
 | Communications wave 8 (written 2026-06-29, completed 2026-07-08) | A plain-language, fully sourced reference to the whole machine, for the investor: what spectrum is, how a frequency carries data, how phased arrays work, and how the two let a satellite reach a bare phone. Reference only; no verdict. | `direct_communication/spectrum_and_phased_array_fundamentals.md` (COMM-561..574). |
 | Communications wave 9 (ingested 2026-06-29 to 2026-07-01) | After Rocket Lab's agreement to acquire Iridium (2026-06-29), the investor asked for the maximum-outcome picture: on Iridium's owned L-band, deployed as fast as possible, how many customers the spectrum could reach and how much spectrum is the wall; which devices can receive the band, at what rates, today and on the 3GPP roadmap; and whether any more L-band exists, with the full menu of spectrum-expansion options. No verdict. | `rocket_lab/iridium_acquisition.md`, `direct_communication/spectrum_band_designations.md`, `rocket_lab/iridium_lband_capacity_and_modernization.md`, `direct_communication/lband_device_gate_and_ntn_roadmap.md`, `direct_communication/mss_spectrum_expansion_options.md` (COMM-601..710). |
 | The saturation build (2026-09-29 to 2026-10-12) | The investor asked (2026-09-29) for the Flatellite's panel and satellites per launch to be researched, calculated and independently validated, to become the model's defaults; approved the 15.4 m^2 panel (2026-10-03) and 16 a launch with the Neutron block upgrade assumed; approved the saturation module's strategy (ADRs 005 to 010, accepted 2026-10-04); and, after the review since the push, asked for the history to be made true (2026-10-12: "You need to get the repository, the history, and the documentation to 100% correct right now"). | `rocket_lab/flatellite_panel_and_stack.md` (COMM-711..713), `direct_communication/iridium_saturation_module.md` (COMM-714..721 and its Section 2), and the dated pointers of 2026-10-12. |
+| The Electron study (2026-12-08) | The investor's hypothesis (his words in the thesis, "How the investor imagines it working"): with demand assumed, Electron at about 100, then 200 to 400 launches a year, through amortization and Wright's law down to a floor, brings its price a kilogram down to SpaceX's rideshare price, and a market for dedicated Electron launches lasts. His words, as the study's tracker records them: "Amortization. That's the word. Amortization."; "If you do another pad, it's insignificant." "we can assume that they build another pad for this. I think they're building one in Alaska anyway."; the go: "Okay, go ahead and start the verification research."; the shape of the work (13:16): "I want some research to define off of. I want a brainstorming document, which is basically the inputs. Then all we are going to do is decide if we need a model off that and write a conclusion." His settings for the tables (2026-12-08): learning 15% a doubling (on a $39M fixed pool), a $1.5M hardware floor, $100M a year of fixed costs at 200 and 400 a year, each launch rate after 10 years at that rate, operating costs by document 05's middle rule with its R&D anchor in 2026 dollars. The study moved into the repository on his go, 2026-12-08. | `vision/electron_thesis.md` ("How the investor imagines it working"), `rocket_lab/electron/scale/`, the settings line of `electron/tables.md` and the `ELE-*` rows of `SOURCE_INDEX.md`. |
 
 ## Open Questions And Backlog
 
@@ -576,6 +635,68 @@ Highest-priority research gaps:
       COMM-711 supersedes: no flat 25 m^2 body fits Neutron. Re-ground it
       before the family resumes (the review since the push, research M1,
       2026-10-12).
+- The Electron study (2026-12-08), its open questions at the move, from its
+  tracker (document numbers are the study's, under `rocket_lab/electron/scale/`;
+  its lint reports stay in its working folder,
+  `.agent/other/feasibility_electron_scale/` (local)):
+  - From document 09: the backlog's make-up by kind of customer is
+    unpublished; Electron's new price has no figure (the FY2026 10-K, about
+    February 2027, and Q4's revenue per launch will show it); 2026's year-end
+    Starlink count; Iridium's next fleet on Neutron, an aim with no booking;
+    TacRS's FY2027 figure single-sourced and MACH-TB's line not found; Kulu's
+    2025 paper PDF only (09, open questions 1, 2, 4, 6, 7 and 12).
+  - SpaceX's own filings, unread: its S-1 (2026-05-20) and final prospectus
+    (2026-06-12) mention Starship and rideshare, but each is over the fetch
+    tool's 10 MB limit; reading them needs the investor's word (default: not
+    read). S2 § 6 names them the one narrow question left to research, not
+    load-bearing for the inputs.
+  - The open numbers behind the investor's settings: the FY2026 10-K's build
+    count and 2026 cost (05 open question 5; 08 open question 8); range fees,
+    upkeep, insurance and a line's overhead [UNKNOWN] (08 open question 7); the
+    possible double count of operating costs in the pool at scale (05 § 1.3);
+    the debris total's count to date (08 open question 5); the New Zealand
+    dollar in the deflated record (06 § 2.6); Rutherford's unit cost and the
+    test share (06 open questions 1 and 2); the marine consent's cost in US
+    dollars, the study holding no NZD rate [UNKNOWN] (M13 § 10).
+  - The documents' other open questions: 05 (3, 4, 6 to 8), 06 (4 to 10), 07
+    (2, 3, 5 to 10), 08 (1 to 4, 6, 9, 10), 09 (3, 5, 8 to 11).
+  - The repository's research the study found stale, held for the investor's
+    word because it touches other tracked files (some of them cited by the
+    applications' code and promoted JSON), each with its evidence in the study:
+    - `NTR-011`: Neutron's first launch is now no earlier than 2027 (Rocket
+      Lab's Q3 2026 release; document 01 § 5); its reach into the shared
+      launch ramp is a model question for the applications.
+    - `NTR-008`: a $70M base price on several Q3 2026 Neutron contracts, up
+      from the $50M to $55M target (document 01 § 5).
+    - `rocket_lab/neutron/neutron_specs.md` § 7: Falcon 9's SSO rideshare
+      ($350k for the first 50 kg, then $7,000/kg in 2026), its list price
+      (about $74M in 2026) and Neutron's price and status, as above.
+    - `rocket_lab/neutron/launch_cost_economics.md`: § 6's rideshare benchmark
+      (about $7,000/kg in 2026, not $6,000); § 2.2 applies its progress ratio to
+      doublings of the annual launch rate, not of rockets built (document 02
+      § 1.5), a re-derivation rather than a word change.
+    - `valuation/rklb_baseline_financials.md` § 6: 2023 and 2025's launch counts
+      (9 orbital and 1 HASTE in 2023; 18 orbital and 3 HASTE in 2025).
+    - `rocket_lab/electron/electron_specs.md`: § 8, no reflight followed (reuse
+      paused in May 2025); § 5, the Kodiak pads (LC-4) due from January 2027;
+      § 6, the 100th launch flew on 2026-11-14.
+    - The Earth's-spin loss for SSO from Wallops in
+      `rocket_lab/neutron/neutron_payload_vs_orbit.md` § 2.2,
+      `rocket_lab/neutron/sso_from_virginia_feasibility.md` § 3.1 and
+      `rocket_lab/neutron/payload_and_block_upgrade.md` § 2: about 0.43 km/s for
+      the spin alone, 0.5 to 0.8 km/s only with the altitude raise or a dogleg;
+      the explanation changes, the LEO-to-SSO ratio does not.
+    - `rocket_lab/manufacturing_capability_2026.md`: the 200-a-year engine
+      target is likely stale (the filings imply about 240 flight engines in
+      2025), and so is its build interval.
+    - `rocket_lab/overview.md` § 1: the backlog labels are swapped (the 42% and
+      26% are launch's share, not space systems').
+  - Read only on the investor's word, the default none: the measured
+    learning-slope studies, all PDFs (NTRS, DTIC, ICEAA, the Aerospace
+    Corporation, IDA, NPS); PSLV's notices, PDFs (07 open question 9); and the
+    2021 merger's 424B3, past the fetch tool's limit (05 open question 7).
+  - Low, since demand is assumed: the 2023 to 2025 rideshare price record (04
+    open question 4), settled by 07 § 1.6 but for March 2023.
 
 Tracker hygiene backlog:
 

@@ -168,7 +168,7 @@ _OUTPUT_WORDS = frozenset({"tee", ">", ">>"})
 _COMMAND_SEPARATORS = frozenset({"|", "||", "&&", ";"})
 """Words that end one command and start the next inside a span."""
 
-_CLAIM_ID = re.compile(r"(COMM|NTR|RLDC|GPU|REV|THR)-[A-Z0-9][A-Z0-9_.-]*")
+_CLAIM_ID = re.compile(r"(COMM|NTR|RLDC|GPU|REV|THR|ELE)-[A-Z0-9][A-Z0-9_.-]*")
 """A claim ID of the source ledger."""
 
 _TEST_NAME = re.compile(r"test_[A-Za-z0-9_]+")
