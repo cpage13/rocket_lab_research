@@ -357,7 +357,8 @@ a route past it (document 08; S2 § 3). The investor's setting carries them:
   taken: a month before the ten-year window closes (ELE-051).
 - **Wallops' range agreement**, for the range, safety and NASA support behind
   Electron's pad there, runs to 28 September 2028 (ELE-075): inside the window,
-  so every rate here assumes it is renewed.
+  so the 200 and 400 a year rows, which count Wallops' 8 launches a year,
+  assume it is renewed.
 - **The factory.** Built for 52 rockets a year, it built at a pace of 22.7 a
   year in the first nine months of 2026 (ELE-037, ELE-038). Rocket Lab's chief
   executive says more volume takes no technical feat, only more factory lines
