@@ -3,7 +3,7 @@
 Corrected 2026-12-08, lint 2 fix d6: the Space Systems Command contract's end (through 2028); the Key figures tags; the Bandwagon rows marked [ESTIMATE]; 8 to 14 read as about 8 to 15; 8.3% a year marked nominal; the Q3 call's date; the V3 satellites carried against deployed.
 
 
-Status: reviewed (linted twice and validated before the move into the repository, 2026-12-08); wave 2, written 2026-12-08. Measurement:
+Status: reviewed (linted once; the sources behind the tables re-checked before the move (2026-12-08)); wave 2, written 2026-12-08. Measurement:
 `research/rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.py`, writing
 `research/rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.txt` (run
 `PYTHONDONTWRITEBYTECODE=1 python3 -I <script>`; 17 checks, 0 failed); "the

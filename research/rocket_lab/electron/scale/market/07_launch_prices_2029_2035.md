@@ -3,7 +3,7 @@
 Corrected 2026-12-08, lint 2 fixes d8 and a18 (b): November 2025's tag; the price rise marked nominal with its 2026-dollar reading; 'Against' item 10 settled; Electron at scale marked 2026 dollars (M6); RFA One's figures given their bases; the span on S2's deflated central (M13 § 6.2).
 
 
-Status: reviewed (linted twice and validated before the move into the repository, 2026-12-08); wave 2, written 2026-12-08. Measurement:
+Status: reviewed (linted once; the sources behind the tables re-checked before the move (2026-12-08)); wave 2, written 2026-12-08. Measurement:
 `research/rocket_lab/electron/scale/measurements/launch_price_benchmark_12_08.py`, writing
 `research/rocket_lab/electron/scale/measurements/launch_price_benchmark_12_08.txt` (run
 `PYTHONDONTWRITEBYTECODE=1 python3 -I <script>`; 15 checks, 0 failed; a second

@@ -122,6 +122,10 @@ ELECTRON_SSO_KG = 200  # 500 km SSO [FACT], document 03
 # ratio of 0.163 or 0.192 kg a m/s over the 428.8 m/s a direct SSO needs beyond
 # it; a 45 degree plane costs 31 m/s more [DERIVED on ESTIMATE]. Rounded to the
 # kilogram, as S1 states them.
+# The tier arithmetic (electron/measurements/tier_arithmetic_w2_12_08.py) computes the
+# 45-degree loss by M3's vector formula, 32.76 m/s (264.68 to 276.16 kg); this script's
+# rounder 31 m/s gives the same 265 to 276 kg at the kilogram, and the tier arithmetic's
+# figure is the one the tables use.
 EXCHANGE_RATIOS_KG_PER_MS = (0.163, 0.192)
 SSO_BEYOND_LEO_MS = 428.8
 PLANE_45_EXTRA_MS = 31.0

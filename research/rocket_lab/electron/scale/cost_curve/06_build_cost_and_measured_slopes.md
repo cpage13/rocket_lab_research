@@ -1,7 +1,7 @@
 # The cost curve, bottom up: what an Electron costs to build, and measured slopes in HTML
 
 Wave 2, topic 06 (what an Electron costs to build, and measured slopes in
-HTML). Written 2026-12-08. Status: reviewed (linted twice and validated before the move into the repository, 2026-12-08).
+HTML). Written 2026-12-08. Status: reviewed (linted once; the sources behind the tables re-checked before the move (2026-12-08)).
 
 Corrected 2026-12-08, lint 2 fix d7 and fix d5's knock-on: the 200 a year target read as a dated 'current annual target' below 2025's about 240 engines; reading 2's band marked as resting on the unverified $12M.
 

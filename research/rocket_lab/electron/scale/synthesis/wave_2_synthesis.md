@@ -6,7 +6,7 @@ Corrected 2026-12-08 (validation; what changed where: the validation's applied r
 
 Wave 2 (documents 05 to 09, measurements M7 to M12) read with wave 1 (documents
 01 to 04, M1 to M6, S1) and lint 1, for the investor's inputs document. Written
-2026-12-08. Status: reviewed (linted twice and validated before the move into the repository, 2026-12-08).
+2026-12-08. Status: reviewed (linted once; the numbers behind the tables re-checked before the move (2026-12-08)).
 
 **Conventions.** Tags as in the wiki: [FACT] (two or more independent
 sources), [FACT-SS] (one source), [DERIVED] (arithmetic shown), [ESTIMATE],

@@ -1,6 +1,6 @@
 # Rideshare, the alternatives, competitors and demand (topic 04, wave 1)
 
-Status: reviewed (linted twice and validated before the move into the repository, 2026-12-08); wave 1, written 2026-12-08. Measurement:
+Status: reviewed (linted twice); wave 1, written 2026-12-08. Measurement:
 `research/rocket_lab/electron/scale/measurements/rideshare_and_alternatives_12_08.py`, its output beside it
 (`research/rocket_lab/electron/scale/measurements/rideshare_and_alternatives_12_08.txt`).
 

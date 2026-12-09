@@ -1,6 +1,6 @@
 # Topic 03: Electron's pads, the fixed pool, and payload by orbit
 
-Wave 1, document 03. Written 2026-12-08; status: reviewed (linted twice and validated before the move into the repository, 2026-12-08). Every status below
+Wave 1, document 03. Written 2026-12-08; status: reviewed (linted twice; the sources behind the tables re-checked before the move (2026-12-08)). Every status below
 is as of 2026-12-08 unless it carries its own date.
 
 Corrected 2026-12-08, lint 1 fix 8: the Q3 call dated 2026-11-09; the swing and insertion gap told apart; pads at 50 to 60 a pad; the nut's scope and its HASTE-cost sensitivity added.

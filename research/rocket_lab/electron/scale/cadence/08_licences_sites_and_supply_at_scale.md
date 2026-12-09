@@ -1,6 +1,6 @@
 # Topic 08: what 200 to 400 Electron launches a year take: licences, sites, factory and supply
 
-Wave 2, document 08. Written 2026-12-08; status: reviewed (linted twice and validated before the move into the repository, 2026-12-08). Every status below
+Wave 2, document 08. Written 2026-12-08; status: reviewed (linted once; the sources behind the tables re-checked before the move (2026-12-08)). Every status below
 is as of 2026-12-08 unless it carries its own date.
 
 Corrected 2026-12-08, lint 2 fixes d9 and a18 (a): Wallops' other pad (2 missions a year, most likely LC-3) added to § 1.2; the $200,000 loaded cost cited; the debris cap's years in S2's labels (during 2034 at 120 a year, during 2044 at 52, by the end of 2071 at 20).

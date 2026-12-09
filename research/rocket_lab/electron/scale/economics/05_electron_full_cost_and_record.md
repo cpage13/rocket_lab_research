@@ -1,7 +1,7 @@
 # Electron's full cost and its own record, from the filings
 
 Wave 2, topic 05 of the Electron-at-scale feasibility study (`research/vision/electron_thesis.md`,
-Revision 1a). As of 2026-12-08. Status: reviewed (linted twice and validated before the move into the repository, 2026-12-08).
+Revision 1a). As of 2026-12-08. Status: reviewed (linted once; the sources behind the tables re-checked before the move (2026-12-08)).
 
 Corrected 2026-12-08, lint 2 fixes d3 and a18 (c): "fitted in dollars" read as nominal (in 2026 dollars learning runs 7 to 16 points faster); R3's $19.1M stated in 2020 dollars with its 2026-dollar reading; the two or three conventions named; LC-2's licence resolved to 8 (08 § 1.2); "FACT-SS" for the 17 builds; the full-cost margin at scale on S2's deflated central (M13 § 9) and the margin today on the measures against the segment totals.
 

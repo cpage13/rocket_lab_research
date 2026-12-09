@@ -7,7 +7,7 @@ Corrected 2026-12-08, lint 2 fix d1: wave 2's supersessions recorded under the t
 Superseded in part by wave 2, 2026-12-08 (lint 2): the licensed ceiling (128 today, 137, 164: `research/rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md`, § 1.6); the build pace (22.7 a year on the filings: `research/rocket_lab/electron/scale/economics/05_electron_full_cost_and_record.md`, § 7); engines (about 230 to 240 a year: 08 § 4.1); the CFO's nut (a gross-margin remark; operating costs by allocation rule: 05 § 1.2 to 1.3); what dedicated buyers pay (about 12 times at 100 kg: `research/rocket_lab/electron/scale/market/09_dedicated_market_after_2028.md`, § 2.4); rideshare to LEO (Bandwagon $6,000/kg in 2025: `research/rocket_lab/electron/scale/market/07_launch_prices_2029_2035.md`, § 2.2); the freeze's reports (five). S2 (`research/rocket_lab/electron/scale/synthesis/wave_2_synthesis.md`) holds the current values.
 
 
-Status: reviewed (linted twice and validated before the move into the repository, 2026-12-08); complete, sections 1 to 10. Written 2026-12-08, the wave 1
+Status: reviewed (linted twice); complete, sections 1 to 10. Written 2026-12-08, the wave 1
 synthesis. Its measurement: `research/rocket_lab/electron/scale/measurements/tier_arithmetic_w1_12_08.py`,
 writing `research/rocket_lab/electron/scale/measurements/tier_arithmetic_w1_12_08.txt` (run
 `PYTHONDONTWRITEBYTECODE=1 python3 -I <script>`; 29 checks, 0 failed; a second

@@ -1,7 +1,7 @@
 # The cost curve: Electron's learning rate and its floor
 
 Wave 1, topic 02 (the cost curve: the learning rate and the floor). Written
-2026-12-08. Status: reviewed (linted twice and validated before the move into the repository, 2026-12-08).
+2026-12-08. Status: reviewed (linted twice; the sources behind the tables re-checked before the move (2026-12-08)).
 
 Corrected 2026-12-08, lint 1 fix 9: the 101st flight dated 27 November 2026 (UTC); the Apr 2024 Rutherford row struck as contradicted; "calendar days" added; the floor's readings and open questions 3 and A2 updated to S1 § 8.
 

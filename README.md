@@ -153,13 +153,14 @@ The full case, with every number traced:
 Electron is the rocket Rocket Lab flies today. The investor asked what it
 becomes taken to its limits: built and launched at 100, then 200 to 400 a
 year, with demand assumed, does its price per kilogram come down to where
-SpaceX's rideshare is now? No application in this repository flies on
+SpaceX's rideshare price is now? No application in this repository flies on
 Electron; this is a study of Electron's own launch business.
 
 On the investor's settings (the cost of building a rocket falling 15% with
 each doubling of rockets built, a $1.5M floor under each rocket's hardware,
-$100M a year of fixed costs at 200 and 400 launches a year), each rate read
-after ten years at that rate:
+$100M a year of fixed costs at 200 and 400 launches a year, against today's
+$39M), each rate read after ten years at that rate, beside today's 24, in
+2026 dollars:
 
 | Launches a year | Cost a launch | Price per kg to LEO, today's margin | Price per kg to SSO, today's margin |
 |---|---|---|---|
@@ -168,21 +169,24 @@ after ten years at that rate:
 | 200 | $2.10M | $13,527 to $14,114 | $18,678 |
 | 400 | $1.75M | $11,251 to $11,739 | $15,536 |
 
-LEO here is a 500 km orbit at 45 degrees, the inclination of SpaceX's
-Bandwagon rideshare; SSO is a 500 km sun-synchronous orbit, set against its
-Transporter rideshare. Both sold at $7,000 a kilogram in 2026 (Bandwagon's
-2026 price on one source; its 2025 price was $6,000).
+LEO here is a 500 km orbit at 45 degrees, where Electron carries an estimated
+265 to 276 kg (hence the ranges), set against SpaceX's Bandwagon rideshare at
+that inclination; SSO is a 500 km sun-synchronous orbit, where it carries
+200 kg, set against SpaceX's Transporter rideshare. Both sold at $7,000 a
+kilogram in 2026 (Bandwagon's 2026 price on one source; its 2025 price was
+$6,000).
 
 - **The cost comes near; the price does not.** At 400 a year Electron's cost
   per kilogram comes to about the rideshare price to LEO and 1.25 times it to
-  SSO. At today's margin the price stays at 1.6 to 1.7 times rideshare to LEO
-  and 2.2 times to SSO, down from 4.5 to 4.7 and 6.2 times today.
+  SSO. At today's margin the price comes to 1.6 to 1.7 times the rideshare
+  price to LEO and 2.2 times to SSO, down from 4.5 to 4.7 and 6.2 times today.
 - **Scale can turn into margin.** Held at today's $8.7M price, the margin with
-  R&D and overhead charged rises from 5.1% today to about 78% at 400 a year;
-  on the launch cost alone, from 43.7% to about 80%. With demand assumed, 400
-  launches a year at that price bring in $3.48B a year, about $2.7B of it
-  profit: about half of what the larger market studies forecast for the whole
-  small-launch market in 2034 and 2035.
+  R&D and overhead charged ($80.5M a year at every rate) rises from 5.1% today
+  to about 78% at 400 a year; on the launch cost alone, from 43.7% to about
+  80%. With demand assumed, after ten years at 400 launches a year Electron
+  brings in $3.48B a year at that price, about $2.7B of it profit with R&D and
+  overhead charged. With the savings passed on at today's margin instead, it
+  brings in $1.24B a year.
 - **The dedicated market holds** for buyers who need their own orbit and their
   own schedule; their contracts already run past 2028, the furthest to 2031.
 

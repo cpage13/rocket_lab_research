@@ -1,7 +1,7 @@
 # Electron's economics, 2020 to 2026, from the filings
 
 Wave 1, topic 01 of the Electron-at-scale feasibility study (`research/vision/electron_thesis.md`,
-Revision 0). As of 2026-12-08. Status: reviewed (linted twice and validated before the move into the repository, 2026-12-08).
+Revision 0). As of 2026-12-08. Status: reviewed (linted twice; the sources behind the tables re-checked before the move (2026-12-08)).
 
 Corrected 2026-12-08, lint 1 fixes 10 and 11: the 101st flight's date marked UTC (Satnews: 26 November); the H1 2026 build count noted in open question 7; bare research file names given their paths.
 
