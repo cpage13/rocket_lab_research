@@ -4,10 +4,11 @@ On the investor's settings, ten years at 400 launches a year bring Electron's
 cost down from $4.90M a launch today (ELE-001) to about $1.75M (ELE-104): the
 same order of magnitude as his own earlier estimate of $1.0M to $1.5M
 (ELE-073), a little above it, and stopped by a floor far above the cost of
-materials (ELE-028, ELE-069). Per kilogram, that cost comes to about SpaceX's
-2026 rideshare price, $7,000, to a 500 km low Earth orbit (LEO) at 45 degrees,
-the inclination of its Bandwagon rideshare, and to 1.25 times it to a
-sun-synchronous orbit (SSO) (ELE-107). The price does not: at today's margin it
+materials (ELE-028, ELE-069). Per kilogram, with the rocket full, that cost
+comes to about SpaceX's 2026 rideshare price, $7,000, to a 500 km low Earth
+orbit (LEO) at 45 degrees, the inclination of its Bandwagon rideshare (whose
+price is on one source), and to 1.25 times it to a sun-synchronous orbit (SSO)
+(ELE-107). The price does not: at today's margin it
 comes to 1.6 to 1.7 times the rideshare price to LEO and 2.2 times to SSO, down
 from 4.5 to 4.7 and 6.2 times today (ELE-109), and to SSO no setting the
 research grounds brings it below 1.46 times at the study's launch rates
@@ -42,8 +43,8 @@ where it helps, the document or script that makes it, such as (document 05) or
 
 ## Why the Cost Falls
 
-Today an Electron costs $4.90M a launch and sells for $8.70M, on Rocket Lab's
-own measures for the first nine months of 2026: 18 launches, a pace of 24 a
+Today an Electron costs $4.90M a launch and brings in $8.70M on average, on
+Rocket Lab's own measures for the first nine months of 2026: 18 launches, a pace of 24 a
 year (ELE-001, ELE-003; document 01). Three things set the cost as launches
 grow: fixed costs spread over more launches, learning, and a floor under the
 hardware that stops the fall.
@@ -61,7 +62,7 @@ Lab's cost of a launch, and they spread over launches the same way:
 
 Hardware and fixed costs are M13 § 4's (together, the cost a launch in the
 tables below, to rounding; ELE-102, ELE-103); R&D and overhead are M13 § 9's,
-on the middle rule (ELE-113). Each row after today's is ten years at that rate:
+on the middle rule (ELE-113); the tables page's table 8 prints them. Each row after today's is ten years at that rate:
 about 100 rockets built today, then 1,100, 2,100 and 4,100 (ELE-007, ELE-101;
 M13 § 4).
 
@@ -126,9 +127,10 @@ inside the range the research grounds, and each is stated here once:
   overhead and its R&D at the level before Neutron's development, carried into
   2026 dollars (ELE-035): $80.5M a year, held in 2026 dollars as launches grow,
   a 5.1% margin today (ELE-114; document 05; M13 § 9).
-- **Ten years at each rate** (ELE-067). Each row is a launch rate reached at
-  once in 2027 and held for ten years, to the end of 2036; the first row is
-  today (S2).
+- **Ten years at each rate** (ELE-067). Each row is a launch rate held for ten
+  years and read at their end, in no calendar year; the first row is today.
+  Only the dated limits below (leases, licences and New Zealand's debris
+  total) place those ten years in 2027 to 2036 (S2).
 
 Beside the settings run two pricing cases, both shown: Rocket Lab passes the
 savings on and keeps today's 43.7% margin on its launch cost (ELE-002), so its
@@ -289,12 +291,15 @@ words, a manifest pushed "toward full capacity through the end of the decade"
 (ELE-064).
 
 **What a dedicated buyer pays.** A radar satellite of about 100 kg on its own
-Electron, at today's $8.7M price, pays 12.43 times what a 2026 rideshare would
-charge it (ELE-117; M13 § 6.3); across masses and rides, about 8 to 15 times
-(ELE-060; document 09). The buyers above pay it for the orbit and the schedule.
+Electron, at today's average of $8.7M a launch, pays 12.43 times what a 2026
+rideshare would charge it (ELE-117; M13 § 6.3); across masses and rides, about
+8 to 15 times (ELE-060; document 09). The buyers' own contract prices are not
+published; their contracts show that they buy the whole rocket, for the orbit
+and the schedule.
 
 **Demand's scale.** Demand is the investor's assumption; this is its size.
-Electron's revenue a year after ten years at each rate (ELE-119; M13 § 6.6):
+Electron's revenue a year after ten years at each rate (ELE-119; M13 § 6.6; the
+tables page's table 9):
 
 | Launches a year | Revenue a year, price held at $8.7M | Revenue a year, savings passed on |
 |---|---|---|
@@ -330,11 +335,13 @@ a route past it (document 08; S2 § 3). The investor's setting carries them:
 | Rutherford engines a year | 1,000 | 2,000 | 4,000 |
 
 - **Licences.** Electron's sites are licensed today for up to 128 launches a
-  year: 120 at Mahia in New Zealand, under its consents, and 8 at Wallops in
-  Virginia (ELE-041, ELE-042, ELE-044). That becomes 137 once Rocket Lab's pad
-  at Kodiak in Alaska flies, and 164 if Kodiak's request for 36 a year is
-  approved (ELE-043, ELE-044); 100 a year fits today's 128 on two pads
-  (ELE-122; S2 § 2). No rule sets a number of launches a year: the number lives
+  year, on three pads: 120 at Mahia in New Zealand, on its two pads, under its
+  consents, and 8 at Wallops in Virginia (ELE-041, ELE-042, ELE-044). That
+  becomes 137 once Rocket Lab's pad at Kodiak in Alaska flies (its first
+  launches suborbital; orbital Electron from Kodiak is not announced), and 164
+  if Kodiak's request for 36 a year is approved (ELE-043, ELE-044). 100 a year
+  fits within Mahia's 120, on its two pads (ELE-122; S2 § 2). No rule sets a
+  number of launches a year: the number lives
   in each site's consent or environmental review, and rises with a new or
   amended one (ELE-045). That has taken from days to years: Mahia's consent
   took 7 days in 2015, while Kodiak's request has waited more than 7 years. A
@@ -342,12 +349,15 @@ a route past it (document 08; S2 § 3). The investor's setting carries them:
   (ELE-046).
 - **New Zealand's debris total.** New Zealand lets 1,000 launches in all,
   counted since 2016, drop stages in its waters without a marine consent; the
-  total was raised from 100 in February 2026 (ELE-048). At 120 launches a year
+  rise from 100 was announced in February 2026 (ELE-048). At 120 launches a year
   from New Zealand it is reached during 2034, and at 100 a year by the end of
   2035 (ELE-049). Past it, each launch needs a marine consent, at NZD 180,000 to
   630,000 and up to 9 months (ELE-050; S2 § 3).
 - **Mahia's lease** ends on 30 November 2036 at the latest, if every renewal is
   taken: a month before the ten-year window closes (ELE-051).
+- **Wallops' range agreement**, for the range, safety and NASA support behind
+  Electron's pad there, runs to 28 September 2028 (ELE-075): inside the window,
+  so every rate here assumes it is renewed.
 - **The factory.** Built for 52 rockets a year, it built at a pace of 22.7 a
   year in the first nine months of 2026 (ELE-037, ELE-038). Rocket Lab's chief
   executive says more volume takes no technical feat, only more factory lines
@@ -381,17 +391,21 @@ the price a kilogram. Beyond them, five things lean the investor's way:
 - **Rocket Lab expects Electron's price to rise.** Its chief financial officer
   expects price increases across Electron and HASTE, with no figure stated, and
   HASTE's two orders of 2026, as signed, came to $9.5M a launch (March) and
-  $14.8M or more (July) (ELE-059; document 09). The tables hold $8.7M, so a rise
+  $14.8M (July: $266M for up to 18 launches, 12 firm and 6 options) (ELE-059;
+  document 09). The tables hold $8.7M, so a rise
   would add to the margin.
 - **Room to meet rideshare to LEO.** Because the cost to LEO comes to about the
   rideshare price (under table 3), the gap there is mostly margin Rocket Lab
   keeps, not cost it cannot cut. At 400 a year, sold at 2026's $7,000 a
-  kilogram (Bandwagon's price, on one source), a launch to LEO would bring in
-  $1.85M to $1.93M against $1.75M of cost, $0.02M to $0.10M short of break even
-  once its $0.20M of R&D and overhead is charged (ELE-124) [DERIVED: $7,000
-  times 264.68 to 276.16 kg (M13 § 1), against $1.75M plus $0.20M]. So Rocket
-  Lab could meet rideshare to LEO where a buyer weighs one, covering its launch
-  cost but not quite its R&D and overhead.
+  kilogram (Bandwagon's price, on one source), a full launch to LEO would bring
+  in $1.85M to $1.93M against $1.75M of cost, $0.02M to $0.10M short of break
+  even once its $0.20M of R&D and overhead is charged (ELE-124) [DERIVED:
+  $7,000 times 264.68 to 276.16 kg (M13 § 1), against $1.75M plus $0.20M]. It
+  covers its launch cost from 250 kg sold, 91% to 94% of the rocket, and its
+  R&D and overhead too only from about 279 kg, more than it carries (ELE-124)
+  [DERIVED: $1.75M and $1.95M over $7,000]. So Rocket Lab could meet rideshare
+  to LEO on a nearly full rocket, covering its launch cost but not quite its
+  R&D and overhead.
 - **Cheaper for the buyers who need it.** At 400 a year with the savings passed
   on, the lone 100 kg satellite pays 4.44 times a 2026 rideshare instead of
   12.43 times today (ELE-117; M13 § 6.3), and Electron's $15,536 a kilogram to
@@ -471,7 +485,7 @@ day:
 | Item | File | What it is |
 |---|---|---|
 | M13's output | [`electron/measurements/tier_arithmetic_w2_12_08.txt`](measurements/tier_arithmetic_w2_12_08.txt) | The arithmetic: cost, price, price a kilogram and margin at each rate, on the investor's settings (97 checks, 0 failed) |
-| M14's output | [`electron/measurements/tables_12_08.txt`](measurements/tables_12_08.txt) | The tables, rebuilt from M13's output and checked (22 checks, 0 failed) |
+| M14's output | [`electron/measurements/tables_12_08.txt`](measurements/tables_12_08.txt) | The tables, rebuilt from M13's output and checked (49 checks, 0 failed) |
 | The tables | [`electron/tables.md`](tables.md) | The tables this document picks from, each row as M14 prints it |
 | The research | [`research/rocket_lab/electron/scale/README.md`](../research/rocket_lab/electron/scale/README.md) | The front page of the study's research: documents 01 to 09, the syntheses S1 and S2, and the measurements M1 to M12 |
 | The thesis | [`research/vision/electron_thesis.md`](../research/vision/electron_thesis.md) | The investor's hypothesis and its revisions, append-only, through Revision 2a |
@@ -486,13 +500,14 @@ a script's output, the tables page, a claim ID or status it cites, or one of
 the investor's settings changes: `git diff -- electron/measurements/ electron/tables.md electron/conclusion.md`
 shows the files, and the `ELE-*` rows of `research/SOURCE_INDEX.md` the
 claims. M14 re-checks the tables (run its script with
-`PYTHONDONTWRITEBYTECODE=1 python3 -I`).
+`python3 -I -B`; it stops with an error if a check fails), and a test checks
+that every launch-rate row of this document's tables is one M14 prints.
 
 ## Sources
 
 Each handle in the text maps to its file below. Every claim ID is a row of
 the source ledger, [`research/SOURCE_INDEX.md`](../research/SOURCE_INDEX.md),
-in its section "ELE - Electron At Scale Claims": ELE-001 to ELE-074 hold the
+in its section "ELE - Electron At Scale Claims": ELE-001 to ELE-075 hold the
 sourced inputs and the investor's settings, and ELE-101 to ELE-134 the derived
 results, each with its source status, sources and notes.
 

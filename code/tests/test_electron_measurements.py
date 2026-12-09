@@ -3,8 +3,9 @@
 What it checks: every measurement script of the Electron study re-runs on its committed inputs to
 its committed output byte for byte, and no committed output is left without its script (the
 research's in ``research/rocket_lab/electron/scale/measurements/`` and the tables' in
-``electron/measurements/``); and the table lines of the tables page, ``electron/tables.md``, are
-exactly the rows the tables script prints, in its order.
+``electron/measurements/``); the table lines of the tables page, ``electron/tables.md``, are
+exactly the rows the tables script prints, in its order; and every launch-rate row of the
+conclusion's tables and of the README's Electron section is one of those rows.
 
 Why: the charter's Objective 2 traces every published number to its source. The Electron study's
 numbers come from these scripts, not from promoted JSON, so this is the check that the tables a
@@ -25,6 +26,7 @@ economics, transcribed from its filings by the study) and their committed output
 from __future__ import annotations
 
 import difflib
+import re
 import shutil
 import subprocess
 import sys
@@ -50,6 +52,15 @@ _TABLES_OUTPUT = "electron/measurements/tables_12_08.txt"
 
 _TABLES_PAGE = "electron/tables.md"
 """The tables page a reader opens."""
+
+_PUBLIC_PAGES: tuple[tuple[str, str | None], ...] = (
+    ("electron/conclusion.md", None),
+    ("README.md", "## Electron At Scale"),
+)
+"""The pages a reader meets first, with each one's Electron heading (None: the whole page)."""
+
+_RATE_ROW = re.compile(r"^\| (?:24 \(today\)|100|200|400) \|")
+"""A table row for one of the study's launch rates, the rows the tables script prints."""
 
 _SCRIPT_TIMEOUT_S = 120
 """A ceiling far above any script's run (each takes about a second), so a hang fails the test."""
@@ -143,3 +154,33 @@ def test_the_electron_tables_page_prints_the_tables_scripts_rows(repo_dir: Path)
         difflib.unified_diff(rows, page, _TABLES_OUTPUT, _TABLES_PAGE, lineterm="")
     )
     assert page == rows, f"{_TABLES_PAGE}'s table lines differ from its script's:\n{difference}"
+
+
+def _section(text: str, heading: str) -> str:
+    """The text from ``heading`` up to the next second-level heading."""
+    start = text.index(heading)
+    end = text.find("\n## ", start + len(heading))
+    return text[start:] if end == -1 else text[start:end]
+
+
+def test_the_public_pages_launch_rate_rows_are_the_tables_scripts_rows(repo_dir: Path) -> None:
+    """Objective: the tables a reader meets first, in the conclusion and in the README's Electron
+    section, are the tables script's rows too, so no launch rate's cell there was typed apart from
+    the script.
+
+    Sample: the committed tables output, ``electron/conclusion.md`` and the README's section
+    "Electron At Scale".
+
+    Expected outcome: each page shows launch-rate rows (a table line that opens with 24 (today),
+    100, 200 or 400), and each is a table row of the output; on failure the message names every
+    row that is not, with its page.
+    """
+    rows = set(_table_lines((repo_dir / _TABLES_OUTPUT).read_text(encoding="utf-8")))
+    strays: list[str] = []
+    for relative, heading in _PUBLIC_PAGES:
+        text = (repo_dir / relative).read_text(encoding="utf-8")
+        part = text if heading is None else _section(text, heading)
+        page_rows = [line for line in part.splitlines() if _RATE_ROW.match(line)]
+        assert page_rows, f"{relative} shows no launch-rate row"
+        strays.extend(f"{relative}: {row}" for row in page_rows if row not in rows)
+    assert not strays, "rows the tables script does not print:\n" + "\n".join(strays)

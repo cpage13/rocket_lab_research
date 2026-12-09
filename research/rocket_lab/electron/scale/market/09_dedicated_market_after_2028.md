@@ -2,6 +2,8 @@
 
 Corrected 2026-12-08, lint 2 fix d6: the Space Systems Command contract's end (through 2028); the Key figures tags; the Bandwagon rows marked [ESTIMATE]; 8 to 14 read as about 8 to 15; 8.3% a year marked nominal; the Q3 call's date; the V3 satellites carried against deployed.
 
+Corrected 2026-12-08 (an outside review): The Defense Post ties the $266M to all 18 launches, "a $266-million contract to conduct up to 18 suborbital launches" (12 firm, up to 6 options), so the July order is $14.8M a launch; the $22.2M reading over the 12 firm launches, and "or more", are withdrawn (Summary 5, Key figures, section 2, the answer to open question 8, section 3.3). The measurement still prints both readings.
+
 
 Status: reviewed (linted once; the sources behind the tables re-checked before the move (2026-12-08)); wave 2, written 2026-12-08. Measurement:
 `research/rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.py`, writing
@@ -73,7 +75,7 @@ measures.
    high (the filings).*
 5. **Electron's new prices.** None published. The CFO: "I think you're going
    to see price increases across Electron and HASTE." As signed, HASTE's price a
-   launch rose from $9.5M (March 2026) to $14.8M or more (July 2026); orbital
+   launch rose from $9.5M (March 2026) to $14.8M (July 2026); orbital
    Electron's is not yet visible (about $7.8M on Q3's arithmetic). As flown,
    $6.7M (2022) to $8.5M (2025), 8.3% a year nominal (about 4.9% a year in 2026 dollars), and $8.7M in 9M 2026 (section
    1.3). *Confidence: high that a rise is stated; medium on HASTE's; low on
@@ -107,7 +109,7 @@ measures.
 | Launch backlog, 2026-09-30 | $1,848.3M of $3,573.0M (51.7%); 117 missions, 101 Electron and HASTE | [FACT] | Q3 2026 10-Q; the call |
 | Launches signed, Q3 2026 | 54: 8 Neutron (about $515M), 18 HASTE, 20 Synspective, 8 more | [FACT-SS] | the Q3 2026 call |
 | Revenue per launch, as flown | $6.7M (2022), $7.1M (2023), $7.8M (2024), $8.5M (2025), $8.7M (9M 2026) | [FACT] 2022 to 2024; [FACT-SS] 2025 (01, Key figures) | the 10-Ks and 10-Qs |
-| HASTE, as signed | $9.5M a launch (March 2026); $14.8M to $22.2M (July 2026) | [DERIVED] | the measurement, § 2 |
+| HASTE, as signed | $9.5M a launch (March 2026); $14.8M (July 2026, over the up to 18 launches the award covers) | [DERIVED] | the measurement, § 2 |
 | Electron's new price | a rise stated, no figure | [FACT-SS] | the call; Orbit Alpha |
 | Synspective | 47 Electron launches, 14 flown, 33 to fly, 20 in 2028 to 2031 | [FACT]; to fly [DERIVED] | Rocket Lab; Wikipedia |
 | iQPS | 18 booked, 11 flown, 7 to fly; 36 satellites, three in each of 12 orbits | [FACT-SS]; [DERIVED] | Rocket Lab; iQPS |
@@ -213,10 +215,11 @@ SpaceNexus's $9.2M is H1 2026 (the Q2 10-Q), beside 9M 2026's $8.7M; both stand.
 **As signed (the evidence on new prices)** (the measurement, § 2) [DERIVED]:
 
 - HASTE, the MACH-TB block (March 2026): $190M / 20 = **$9.5M a launch**.
-- HASTE, Space Systems Command (July 2026): $266M / 18 = **$14.8M a launch** if
-  the value covers the options, or $22.2M over the 12 base launches: 1.56 to
-  2.33 times the March block's price four months later. Which reading holds is
-  [UNKNOWN] (the article names no period of performance; Air & Space Forces and Stripes have it through 2028, 03 § 2.1).
+- HASTE, Space Systems Command (July 2026): $266M / 18 = **$14.8M a launch**,
+  the value covering all 18 launches, 12 firm and up to 6 options (The Defense
+  Post: "a $266-million contract to conduct up to 18 suborbital launches"):
+  1.56 times the March block's price four months later (Air & Space Forces and
+  Stripes have it through 2028, 03 § 2.1).
 - Q3 2026's bookings: launch contracts "more than $1 billion" (Beck) or "nearly
   $1B" (24/7 Wall St, document 04 § 7); Neutron's 8 for about $515M ($64.4M
   each, "including multiple missions on a new escalated base price of $70
@@ -240,7 +243,7 @@ The CFO's "six to nine months" (interview, 2026-11-22) is in document 04, § 7.
 
 **Answer to document 01's open question 8.** No new Electron or HASTE price is
 published. The contracts show HASTE's price a launch rising from $9.5M to $14.8M
-or more within 2026; orbital Electron's booked price is not yet visible (about
+within 2026; orbital Electron's booked price is not yet visible (about
 $7.8M on Q3's arithmetic, low confidence); the flown average is $8.7M (9M 2026),
 after 8.3% a year nominal (about 4.9% a year in 2026 dollars) from 2022 to 2025.
 
@@ -430,7 +433,7 @@ contract under MACH-TB 2.0 (April 2025, a Satnews headline by search excerpt)
 and Anduril's $30M (`research/rocket_lab/electron/electron_specs.md`). The
 trend: 1, 2, 3 and 3 flights a year from 2023 to 2026, "something like 15" in
 2027 (Beck), about a quarter of 2027's small dedicated launches (Spice), at a
-price a launch rising from $9.5M to $14.8M or more (section 1.3). MACH-TB's own
+price a launch rising from $9.5M to $14.8M (section 1.3). MACH-TB's own
 budget line was not found [UNKNOWN].
 
 **For A6.** HASTE is suborbital: no rideshare, Falcon 9's or Starship's, can

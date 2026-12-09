@@ -4,6 +4,8 @@ Corrected 2026-12-08, lint 2 fixes a1, a6 and a17: § 7's bases; its learning qu
 
 Corrected 2026-12-08 (validation; what changed where: the validation's applied record, kept locally in `.agent/other/feasibility_electron_scale/` (local)). R3's pre-Neutron R&D anchor, Rocket Lab's FY2020 $19.1M, is in 2020 dollars; carried into 2026 dollars by CPI-U (333.2 over 258.8) it is $24.6M, and R3 charges $80.5M a year, was $75.0M (M13 § 9). Every middle-rule margin moves, old, now new: today 7.7%, now 5.1%; with the price held after 10 years 63.2%, 71.5% and 77.7% at 100, 200 and 400 a year, now 62.5%, 71.2% and 77.6%, and across 5 to 10 years 59.9% to 63.2% (100 a year) and 76.5% to 77.7% (400), now 59.3% to 62.5% and 76.4% to 77.6%; if SG&A grows with revenue 43.6% and 53.3%, now 43.0% and 53.2% (across 5 to 10 years 40.3% to 43.6% and 52.2% to 53.3%, now 39.7% to 43.0% and 52.0% to 53.2%); with the margin held 26.5% and 37.6%, now 25.2% and 37.2% (across 5 to 10 years 26.5% to 28.3% and 37.6% to 38.0%, now 25.2% to 27.1% and 37.2% to 37.6%; if SG&A grows with revenue 13.3% to 13.8% and 16.2%, now 12.0% to 12.6% and 15.7% to 15.8%); on the nominal central 56.2%, 63.5% and 71.1%, now 55.5%, 63.2% and 71.0%. R3's charge a launch: $3.13M today and $0.19M at 400 a year, now $3.36M and $0.20M. The LEO a kilogram is set against Bandwagon at its 45 degrees, 265 to 276 kg (M13 § 1, by M8's method), not the due-east 270 to 282 kg, which document 03 states and which stand where quoted as such: at 400 a year after 10 years $11,000 to $11,507/kg and 1.57 to 1.92 times Bandwagon's last prices, now $11,251 to $11,739/kg and 1.61 to 1.96 times. M13 runs 97 checks, was 87. § 9 (j) quotes document 09 as lint 2's fix d6 corrected it, about 8 to 15 across masses and rides, was 8 to 14. The 100-a-year row runs on M13's interpolated $58.8M pool; on the whole $100M it costs $2.87M a launch (M13 § 3). Corrected in place: the conventions, § 1, § 3 (A3 and item 9), § 5, § 7 (input 6), § 9 (b), § 9 (j) and § 10 (item 17); § 8's proposal stands as proposed and reads as above (the thesis's Revision 2a carries it).
 
+Corrected 2026-12-08 (an outside review): 100 a year fits within Mahia's 120 on its 2 pads (today's 128 is three pads at two sites, Wallops' LC-2 the third); HASTE's July order is $14.8M a launch, the $266M covering all 18 launches (document 09's dated note), not "$14.8M or more".
+
 Wave 2 (documents 05 to 09, measurements M7 to M12) read with wave 1 (documents
 01 to 04, M1 to M6, S1) and lint 1, for the investor's inputs document. Written
 2026-12-08. Status: reviewed (linted once; the numbers behind the tables re-checked before the move (2026-12-08)).
@@ -114,7 +116,7 @@ price held (M13 § 4, § 6.1, § 9).
    Zealand's licences carry none found; each site's consent or environmental
    review sets it, and Mahia's consent took 7 days
    (`research/rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md`, Summary 2); 100 a
-   year fits today's 128 ceiling on 2 pads (M13 § 10).
+   year fits within Mahia's 120 on its 2 pads (M13 § 10).
 6. **The factory scales by copying.** The CEO: more volume is "just duplicating
    an additional factory lines"; a line's equipment and fit-out is about $10M
    to $50M [ESTIMATE]; no named wall in the supply chain at 1,000 to 4,000
@@ -124,7 +126,7 @@ price held (M13 § 4, § 6.1, § 9).
    year from 2024, $6,000 to $7,500 (`research/rocket_lab/electron/scale/market/07_launch_prices_2029_2035.md`,
    § 1.6); aggregators say their rides will cost more (same, § 2.1); the CFO:
    "price increases across Electron and HASTE", and HASTE's price as signed
-   rose from $9.5M to $14.8M or more within 2026
+   rose from $9.5M to $14.8M within 2026
    (`research/rocket_lab/electron/scale/market/09_dedicated_market_after_2028.md`, § 1.3).
 8. **Dedicated demand dated past 2028.** Synspective's 20 Electron launches for
    2028 to 2031, the MACH-TB block's 20 HASTE to about 2030, Space Systems
@@ -503,7 +505,7 @@ method, settled in § 9 (a), and every input below is in 2026 dollars.
 1. **Launches a year, and when each rate is reached.** *Range:* 100, 200 and 400 launches a year;
    M13 counts Y years at the full rate from the end of 2026 (a ramp builds
    fewer rockets by a given year and learns less). *Moves:* every cell of M13.
-   *Limits (M13 § 10):* 100 a year fits today's ceiling of 128 on 2 pads and 2
+   *Limits (M13 § 10):* 100 a year fits within Mahia's 120 on its 2 pads, with 2
    lines; 200 a year is 63 launches a year past 137 (1 to 2 new licensed
    sites), 4 pads, 4 lines and 2,000 Rutherfords a year; 400 a year is 263
    past 137 (3 to 8 new sites), 7 to 8 pads, 8 lines and 4,000 Rutherfords.
@@ -547,7 +549,7 @@ method, settled in § 9 (a), and every input below is in 2026 dollars.
    (orbital Electron as signed in Q3 2026's bookings, low confidence; Q3 2026
    as flown was also $7.8M [FACT], document 09, § 1.3) to $9.3M
    (Q1 2026 as flown); HASTE's $9.5M to
-   $14.8M or more as signed is sold whole and stays out of any price per
+   $14.8M as signed is sold whole and stays out of any price per
    kilogram. *Central:* none, his; $8.7M stands until Rocket Lab publishes.
    *Moves:* price held, $39,000 to $46,500/kg; margin held, the price at 400 a
    year after 10 years $2.79M to $3.32M, $13,929 to $16,607/kg (M13 § 6.5).

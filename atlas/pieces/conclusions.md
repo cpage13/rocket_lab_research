@@ -128,7 +128,9 @@ to it resolve.
 **Tests.** The em-dash guard covers every `*.md` in `data_center/`,
 `communications/` and `docs/`, every file in `electron/`, and the root
 documents; `code/tests/test_electron_measurements.py` checks that the
-Electron tables page's table lines are its script's rows, in its order;
+Electron tables page's table lines are its script's rows, in its order, and
+that every launch-rate row of the Electron conclusion's tables and of the
+README's Electron section is one of them;
 `code/tests/data_center/test_cli_promote.py` checks that promotion leaves
 `data_center/conclusion.md` untouched. Missed: no test checks the numbers,
 links or claim IDs the prose cites.

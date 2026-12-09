@@ -44,12 +44,14 @@ python3 -I -B electron/measurements/tier_arithmetic_w2_12_08.py
 python3 -I -B electron/measurements/tables_12_08.py
 ```
 
-Each prints its checks and writes its output beside itself; then
+Each writes its output beside itself, its checks at the end; if a check
+fails, it stops with an error and leaves its output as it was. Then
 `git status electron/` shows whether an output moved. The test re-runs both
 scripts with the research's twelve, compares every output with the copy in the
-repository (and finds no output left without its script), and checks that the
+repository (and finds no output left without its script), checks that the
 table lines of `tables.md` are the rows M14 prints, line for line and in its
-order:
+order, and checks that every launch-rate row of the conclusion's tables and of
+the README's Electron section is one of those rows:
 
 ```sh
 uv run --project code pytest code/tests/test_electron_measurements.py -q

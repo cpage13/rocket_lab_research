@@ -1,6 +1,7 @@
 """Tier arithmetic for Electron at 24, 100, 200 and 400 launches a year (wave 2 synthesis, M13).
 
-Run from anywhere: PYTHONDONTWRITEBYTECODE=1 python3 -I tier_arithmetic_w2_12_08.py
+Run from anywhere: python3 -I -B tier_arithmetic_w2_12_08.py (if a check fails, it stops with an
+error and leaves its output as it was)
 Reads M1's series, research/rocket_lab/electron/scale/measurements/electron_launch_series_12_08.csv (read only), and writes
 tier_arithmetic_w2_12_08.txt beside it. Standard library only and no clock, so a second run
 writes the same bytes. It extends M6 (research/rocket_lab/electron/scale/measurements/tier_arithmetic_w1_12_08.py, left unchanged) with
@@ -24,6 +25,7 @@ research/rocket_lab/electron/scale/economics/01_electron_economics_2020_2026.md,
 
 import csv
 import math
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -122,8 +124,9 @@ NOT_IN_SERVICE_SSO = (6505.0, 32558.0)
 KINETICA1_STATED_COST = 7496.0
 LONE_SATELLITE_KG = 100.0
 TODAY_PRICE_RANGE_M = (7.8, 8.7, 9.3)
-"""Orbital Electron as signed in Q3 2026's bookings, about $7.8M (low confidence); as flown, 9M 2026,
-$8.7M; Q1 2026 as flown, $9.3M, the 2026 quarters' high (doc 09, sections 1.3 and 2.4) [DERIVED; FACT]."""
+"""Q3 2026 as flown, $7.8M, the 2026 quarters' low (doc 01, Key figures; Q3's bookings give orbital
+Electron about the same as signed, doc 09, section 2); as flown, 9M 2026, $8.7M; Q1 2026 as flown,
+$9.3M, the 2026 quarters' high (doc 01; doc 09, sections 1.3 and 2.4) [FACT]."""
 
 # --- (b) Operating costs (doc 05, section 1.3; M11's allocation block) ------------------------
 RD_9M_2026_M = 261.330
@@ -689,7 +692,7 @@ def price_section() -> list[str]:
                      f" over Neutron full {sso / NEUTRON_FULL_SSO[1] - 1.0:+.0%} to {sso / NEUTRON_FULL_SSO[0] - 1.0:+.0%};"
                      f" over SpaceX's $7,500 {sso / RIDESHARE_SSO_2027 - 1.0:+.0%}")
     lines.append("")
-    lines += ["6.5 Today's price: 2026's spread, $7.8M (orbital Electron as signed, Q3's bookings) to $9.3M (Q1 as flown);",
+    lines += ["6.5 Today's price: 2026's spread, $7.8M (Q3 as flown) to $9.3M (Q1 as flown);",
               "   the stated rise's size is [UNKNOWN], so the range is the investor's (HASTE, sold whole, stays out)",
               "   today's price   price held: $/kg SSO, x7,000; deflated central's margin at 100 and 400/yr, 10 y"
               "   margin held: today's margin; deflated central's price and $/kg SSO at 400/yr, 10 y"]
@@ -919,7 +922,7 @@ def earlier_section() -> list[str]:
     ]
 
 
-def checks() -> list[str]:
+def checks() -> tuple[list[str], int]:
     results: list[tuple[str, float, float]] = []
     for p in NOMINAL_PAIRS + REAL_PAIRS:
         results.append((f"pair {p.label}: today's cost per launch, $M", TODAY_COST_M, cost(p, TODAY_CADENCE, 0.0, 0.0).total_m))
@@ -1005,7 +1008,7 @@ def checks() -> list[str]:
         failed += 0 if ok else 1
         lines.append(f"  {'ok  ' if ok else 'FAIL'} {label}: expected {expected:,.3f}, found {found:,.3f}")
     lines.append(f"{len(results)} checks, {failed} failed")
-    return lines
+    return lines, failed
 
 
 def main() -> None:
@@ -1014,7 +1017,11 @@ def main() -> None:
                     conversion_section, sensitivity_section, full_cost_section, cadence_limits_section,
                     pool_at_scale_section, earlier_section):
         lines += section()
-    lines += checks()
+    check_lines, failed = checks()
+    lines += check_lines
+    if failed:
+        sys.stderr.write("".join(f"{line}\n" for line in check_lines if line.startswith("  FAIL")))
+        raise SystemExit(f"{check_lines[-1]}; {OUT.name} left as it was")
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

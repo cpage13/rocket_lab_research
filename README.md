@@ -176,12 +176,13 @@ that inclination; SSO is a 500 km sun-synchronous orbit, where it carries
 kilogram in 2026 (Bandwagon's 2026 price on one source; its 2025 price was
 $6,000).
 
-- **The cost comes near; the price does not.** At 400 a year Electron's cost
-  per kilogram comes to about the rideshare price to LEO and 1.25 times it to
-  SSO. At today's margin the price comes to 1.6 to 1.7 times the rideshare
+- **The cost comes near; the price does not.** At 400 a year, with the rocket
+  full, Electron's cost per kilogram comes to about the rideshare price to LEO
+  and 1.25 times it to SSO. At today's margin the price comes to 1.6 to 1.7 times the rideshare
   price to LEO and 2.2 times to SSO, down from 4.5 to 4.7 and 6.2 times today.
-- **Scale can turn into margin.** Held at today's $8.7M price, the margin with
-  R&D and overhead charged ($80.5M a year at every rate) rises from 5.1% today
+- **Scale can turn into margin.** Held at today's average price, $8.7M a
+  launch, the margin with R&D and overhead charged ($80.5M a year at every
+  rate) rises from 5.1% today
   to about 78% at 400 a year; on the launch cost alone, from 43.7% to about
   80%. With demand assumed, after ten years at 400 launches a year Electron
   brings in $3.48B a year at that price, about $2.7B of it profit with R&D and

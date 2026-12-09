@@ -404,10 +404,12 @@ Iridium artifact's `provenance.schema_version`; the curve's top-level
   `test_round_3s_three_and_six_grid_is_reproduced`), and its published
   numbers by its regeneration test.
 - The Electron study's tables come from its scripts: each of its
-  measurements re-runs on its committed inputs to its committed output, and
-  the tables page prints the tables script's rows as the script prints them
-  (`test_every_electron_measurement_reruns_to_its_committed_output`,
-  `test_the_electron_tables_page_prints_the_tables_scripts_rows`).
+  measurements re-runs on its committed inputs to its committed output, the
+  tables page prints the tables script's rows as the script prints them, and
+  every launch-rate row of the conclusion's and the README's tables is one of
+  them (`test_every_electron_measurement_reruns_to_its_committed_output`,
+  `test_the_electron_tables_page_prints_the_tables_scripts_rows`,
+  `test_the_public_pages_launch_rate_rows_are_the_tables_scripts_rows`).
 - No em-dashes in the files `code/tests/test_no_em_dashes.py` covers: the
   code, tests and scenarios, the promoted JSON, the root documents
   (`CLAUDE.md` among them), every document under `atlas/`, `docs/`,

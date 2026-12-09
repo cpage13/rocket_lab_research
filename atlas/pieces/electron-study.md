@@ -71,13 +71,16 @@ supersedes it, and only M13 feeds the tables.
   `ELE-*` rows.
 
 **Tests.** `test_every_electron_measurement_reruns_to_its_committed_output`
-(each script re-runs to its committed output, and no output is left without
-its script) and `test_the_electron_tables_page_prints_the_tables_scripts_rows`
-(the tables page's table lines are the tables script's rows, in its order)
-(`code/tests/test_electron_measurements.py`); the em-dash guard covers both
-folders and the thesis (`code/tests/test_no_em_dashes.py`). Missed: no test
-reads the conclusion's numbers or claim IDs, or the links inside the
-research.
+(each script re-runs to its committed output, a script whose check fails
+stops with an error, and no output is left without its script),
+`test_the_electron_tables_page_prints_the_tables_scripts_rows` (the tables
+page's table lines are the tables script's rows, in its order) and
+`test_the_public_pages_launch_rate_rows_are_the_tables_scripts_rows` (every
+launch-rate row of the conclusion's tables and of the README's Electron
+section is one of those rows) (`code/tests/test_electron_measurements.py`);
+the em-dash guard covers both folders and the thesis
+(`code/tests/test_no_em_dashes.py`). Missed: no test reads the numbers or
+claim IDs in the conclusion's prose, or the links inside the research.
 
 **If this changes, update here.** A script or its inputs (re-run, commit the
 outputs, review the tables page and the conclusion); a setting the investor

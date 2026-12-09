@@ -397,7 +397,7 @@ Documents, by path from the repository's root:
     100/yr, 10 y: Electron $21,789/kg; over Falcon 9 full +283%; over Neutron full +165% to +227%; over SpaceX's $7,500 +191%
     400/yr, 10 y: Electron $15,536/kg; over Falcon 9 full +173%; over Neutron full +89% to +133%; over SpaceX's $7,500 +107%
 
-6.5 Today's price: 2026's spread, $7.8M (orbital Electron as signed, Q3's bookings) to $9.3M (Q1 as flown);
+6.5 Today's price: 2026's spread, $7.8M (Q3 as flown) to $9.3M (Q1 as flown);
    the stated rise's size is [UNKNOWN], so the range is the investor's (HASTE, sold whole, stays out)
    today's price   price held: $/kg SSO, x7,000; deflated central's margin at 100 and 400/yr, 10 y   margin held: today's margin; deflated central's price and $/kg SSO at 400/yr, 10 y
    $7.8M          $39,000, x5.57; 68.5% and 77.6%            37.2%; $2.79M, $13,929/kg (x1.99)
