@@ -1,7 +1,7 @@
 # 005 - The Iridium Spectrum Bound Is Derived From Saturation; The 2,000 Cap Retires
 
 Status: Accepted (2026-10-04, with the saturation module's strategy, Revision 4); amended
-2026-10-12 (see the Amendment)
+2026-10-12 and 2026-12-13 (see the Amendments)
 
 ## Context
 
@@ -60,3 +60,11 @@ class's not-reached-by fleet is refused with an error, since the curve does
 not measure the elasticity there and which limit binds is not known. The
 decision itself is unchanged: each class's spectrum bound is its saturation
 number, reported beside the launch cadence and never a cap on the build.
+
+## Amendment (2026-12-13)
+
+The Consequences' "coordinated 10.5 MHz" is the span the satellites tune,
+not a holding (COMM-611, COMM-657). The held width beside the modeled
+8.0 MHz is the 8.725 MHz the FCC's notice DA 26-985 states (7.775 MHz
+dedicated plus about 0.95 MHz shared), linear in spectrum (about 9 percent
+more), a conclusions note, not an input. The decision itself is unchanged.

@@ -114,9 +114,11 @@ The service is device-diverse, and the phone is a later path rather than the
 focus: the small terminal and the mounted terminal are purpose-built, and IoT
 modules need no chipmaker's permission. Every class runs side by side in one
 run, each class's column the whole fleet sold to that class alone, never
-summed. The phone class carries a stated ecosystem assumption: Iridium's band
-is in no standard phone chipset today, and the model states that in every
-output rather than assuming it silently. IoT is the network's focus: the
+summed. The phone class carries a stated ecosystem assumption: no standard
+phone chipset carries Iridium's band today, though the band is now a 3GPP
+standard band and Iridium activated its NTN Direct narrowband IoT service on
+it on 2026-11-17; the model states the assumption in every output rather than
+assuming it silently. IoT is the network's focus: the
 engineering case publishes its room and capacity, the product case its devices
 and revenue. Each number carries its basis (investor-set, certified, a sourced
 or derived estimate, a scenario value), traceable through the

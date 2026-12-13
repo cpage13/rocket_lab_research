@@ -217,8 +217,9 @@ only defaults worth publishing are promoted.
   (and in the product case minimal-packet IoT and data IoT), never
   phone-first, one name per class.
 - Subscribers are people. IoT are devices. The two are never summed.
-- Frequency (where the dial sits, 1.6 GHz) and spectrum (how much is held,
-  8 MHz exclusive of the 10.5 MHz coordinated span, COMM-611) are kept separate
+- Frequency (where the dial sits, 1.6 GHz) and spectrum (how much is held:
+  8 MHz, the exclusive 7.775 rounded, of the 8.725 MHz Iridium holds in the
+  US; its satellites tune a 10.5 MHz span, COMM-611) are kept separate
   everywhere.
 - Estimates are labeled; every load-bearing number traces to a `COMM-*` claim
   or a registered assumption.

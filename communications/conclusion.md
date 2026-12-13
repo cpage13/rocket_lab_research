@@ -133,7 +133,7 @@ bandwidth is the width held: it sets capacity.
 
 | Holding | Width | Status |
 |---|---|---|
-| Exclusive (1618.725 to 1626.5 MHz) | 7.775 MHz | Owned outright; the model holds 8.0 (COMM-611) |
+| Exclusive (1618.725 to 1626.5 MHz) | 7.775 MHz | Owned: licensed to Iridium alone; the model holds 8.0 (COMM-611) |
 | Shared with Globalstar | 0.95 MHz | Usable today under coordination |
 | The full span the satellites tune (1616 to 1626.5 MHz) | 10.5 MHz | Refused by the FCC on 2026-04-23 (DA 26-398); no review of that part found as of 2026-11-16 (COMM-657) |
 
@@ -155,12 +155,21 @@ launch (COMM-713). Fifteen fit without it, a mass-bound count today
 
 | Per satellite | Today's Iridium (66 satellites) | The modeled satellite |
 |---|---|---|
+| Beams | 48, at a 12:1 reuse (COMM-640, COMM-729) | 92.4 co-channel beams, each using the whole 8 MHz |
 | Peak throughput | about 2.64 Mbps of voice payload | 1,478.4 Mbps for the small terminal, 1,848 Mbps for the mounted terminal |
 
 That is about 560 times today's per-satellite payload, at the small
 terminal's peak. The incumbent figure is reproducible but rests on a
 single-lineage input (COMM-639), so read the comparison as a tensioned
 estimate, not a certified fleet total.
+
+Rocket Lab's own plan for its next generation, in its letter to the FCC, is
+more than 1,000 beams a satellite sharing the band at a 3:1 reuse, the
+equivalent of more than 333 beams each using the whole band, 3.6 times the
+modeled satellite's 92.4, and a roughly three-order-of-magnitude
+(thousandfold) increase in single-satellite capacity (COMM-729). That is
+Rocket Lab's stated plan, on a satellite whose size the letter does not give,
+not a modeled number.
 
 ## How The Capacity Arises
 
@@ -171,7 +180,7 @@ The chain is short, and every link carries a labeled status:
 | Spectrum held (a width) | 8 MHz | 8 MHz | Fact: 7.775 MHz exclusive, rounded (COMM-611) |
 | Spectral efficiency | 2.0 bits per hertz | 2.5 bits per hertz | Estimate: the central value of 1.5 to 2.5 and of 2 to 3 |
 | One beam | 16 Mbps | 20 Mbps | The width times the efficiency |
-| Beams per satellite | 92.4 | 92.4 | 150 on the 25 m^2 reference panel (the reuse calibration, an estimate, COMM-410, COMM-411), times 15.4 / 25 = 0.616 |
+| Beams per satellite | 92.4 | 92.4 | Co-channel beams, each using the whole 8 MHz: 150 on the 25 m^2 reference panel (the reuse calibration, an estimate, COMM-410, COMM-411), times 15.4 / 25 = 0.616 |
 | The satellite's peak | 1,478.4 Mbps | 1,848 Mbps | The beams times one beam |
 | A beam's downlink pool | 10.72 Mbps | 13.4 Mbps | One beam times the downlink share, 0.67 |
 
@@ -232,9 +241,14 @@ earns these rates only with a satellite high overhead. The mount is what makes
 the rates typical rather than best-case.
 
 **Phones and voice.** The network can also carry phones and voice. A phone
-needs a chip that speaks Iridium's band, and no standard phone chip does
-today: Qualcomm and Iridium built one, and the partnership ended in 2023 with
-no phone adoption (COMM-666, COMM-670). So the phone is its own, later model.
+needs a chip that speaks Iridium's band. The band is now a 3GPP standard band
+(Release 19), and Iridium activated NTN Direct, its standards-based narrowband
+IoT and direct-to-device service, on 2026-11-17, with initial availability and
+authorization country by country (COMM-728). Its first certified device is an
+IoT module, Nordic Semiconductor's nRF9151, not a phone chip (COMM-666,
+COMM-728). Qualcomm and Iridium built a phone chip, and the partnership ended
+in 2023 with no phone adoption (COMM-666, COMM-670). So the phone is its own,
+later model.
 The investor: "This phone is its own model. We'll keep it out for now"
 (2026-10-07). The engineering model still sizes a phone class at its $15
 floor. Sold alone, the FY2036 fleet would serve 20,823,193 phones for $3,748.2M
@@ -244,6 +258,14 @@ a year, at a 58.5 percent own margin.
 
 The investor: "To be clear, the reason to keep IoT in there is that it is
 primarily an IoT network. That is its thing, right?" (2026-10-06).
+
+Iridium activated this kind of service on today's fleet on 2026-11-17: NTN
+Direct, standards-based narrowband IoT on a 3GPP Release 19 band, with initial
+availability and authorization country by country; devices already built on
+Nordic Semiconductor's nRF9151 module are to join through a firmware update
+planned for January 2027 (COMM-728). Rocket Lab tells the FCC it can carry the
+service to more customers. The IoT room below is built on the same narrowband
+standard (COMM-654, COMM-714).
 
 **IoT's room.** IoT devices send small messages up to the satellite. They ride
 the uplink, the third of the frame the downlink leaves, on the beams the fleet
@@ -583,9 +605,27 @@ the link effect of another panel is not modeled.
 - **The full 10.5 MHz span.** Refused by the FCC on 2026-04-23 (DA 26-398); no
   review of that part found as of 2026-11-16. If it were ever authorized: about
   31 percent more people and class revenue, the fleet and its cost unmoved.
+- **Rocket Lab's next-generation plan.** More than 1,000 beams a satellite at a
+  3:1 reuse, the equivalent of more than 333 beams each using the whole band,
+  against the modeled satellite's 92.4: Rocket Lab's stated plan to the FCC,
+  not modeled (COMM-729).
 - **Phones and voice.** A later, separate model, once a phone chip speaks the
   band.
 - **Government.** Left out of revenue; the EMSS contract is named above.
+- **Positioning, navigation and timing (PNT).** Iridium's PNT service is
+  operational on today's fleet: FrontierSI recognized it as the only fully
+  operational U.S.-based commercial LEO PNT service as of the end of 2025, and
+  Rocket Lab tells the FCC it will bring the service to more users and into
+  critical infrastructure and government applications, systems that depend on
+  resilient timing among them (COMM-732). A candidate for a separate future
+  model.
+- **Relay for other satellites.** Other low-orbit satellites could relay their
+  data through Iridium's L-band network instead of waiting to pass over a
+  ground station. The FCC has already authorized such communications through
+  Iridium's system, the United States has proposed recognizing them
+  internationally at the 2027 World Radiocommunication Conference, and Rocket
+  Lab says it is interested in exploring them (COMM-733). A candidate for a
+  separate future model.
 
 ## The Runway
 
@@ -651,7 +691,8 @@ percent of the uplink off-peak).
 This model exists because Rocket Lab agreed to acquire Iridium. If the deal
 closes, Rocket Lab stops being a greenfield entrant and becomes an incumbent
 MSS operator: owned, globally coordinated spectrum, an operating fleet,
-ground infrastructure, and 2.5 million existing customers (see
+ground infrastructure, and about 2.7 million customers, IoT devices among
+them, at Iridium's third-quarter 2026 count (COMM-617; see
 [`research/rocket_lab/iridium_acquisition.md`](../research/rocket_lab/iridium_acquisition.md)).
 The decision this model sizes is what a modern rebuild of that network could
 deliver. The broader argument for why Rocket Lab, almost alone, owns the
