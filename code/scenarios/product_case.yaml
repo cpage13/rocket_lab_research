@@ -51,8 +51,8 @@ prices:
     start_usd_month: 50.0  # INVESTOR_SET 2026-10-07: "Yes, let's use the $10 and $50. Let's do that"
     end_usd_month: [50.0, 45.0, 40.0]  # 50 held flat (INVESTOR_SET); 45 and 40 SCENARIO, the design's context rule
   minimal_packet_iot:
-    start_usd_month: 3.0  # INVESTOR_SET 2026-10-06 19:52: "Let's go with the three and six for now"; data IoT pays twice it
-    end_usd_month: [3.0]  # INVESTOR_SET 2026-10-06 19:52: held flat, no lower IoT price
+    start_usd_month: 2.0  # INVESTOR_SET 2026-12-13: "$2/month for minimal-packet IoT and $4/month for data IoT"; data IoT pays twice it
+    end_usd_month: [2.0]  # INVESTOR_SET 2026-12-13: held flat, no lower IoT price
 
 # Each class's usage, one value per reported year (COMM-724 unless marked).
 usage:

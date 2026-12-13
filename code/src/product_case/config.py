@@ -670,7 +670,10 @@ _TERMINAL_PRICE_WORDS: Final[str] = (
 )
 """The investor's words that set the two terminals' prices, quoted in their specs' rationales."""
 
-_IOT_PRICE_WORDS: Final[str] = '(2026-10-06 19:52: "Let\'s go with the three and six for now")'
+_IOT_PRICE_WORDS: Final[str] = (
+    '(2026-12-13: "move IoT pricing down to more realistic scale prices in product_case.yaml: '
+    '$2/month for minimal-packet IoT and $4/month for data IoT")'
+)
 """The investor's words that set the two IoT prices, quoted in their specs' rationales."""
 
 _APPROVALS: Final[str] = (
@@ -1277,8 +1280,9 @@ CONSTANT_INPUTS: Final[Mapping[str, ConstantInput]] = MappingProxyType(
             "The product case's prices: data IoT at double minimal-packet IoT's price.",
             "INVESTOR_SET (the investor's proportion, 2026-10-04: \"Is it going to have more than "
             'the small terminal, double the price? Yes"; kept in every IoT price the investor set: '
-            '"data IoT ... $8.00, the minimal packet is $4.00", 2026-10-04, then "Let\'s go with '
-            'the three and six for now", 2026-10-06 19:52): data IoT pays twice minimal-packet '
+            '"data IoT ... $8.00, the minimal packet is $4.00", 2026-10-04, "Let\'s go with the '
+            'three and six for now", 2026-10-06 19:52, then "$2/month for minimal-packet IoT and '
+            '$4/month for data IoT", 2026-12-13): data IoT pays twice minimal-packet '
             "IoT's price in every year and choice, so its price is not a setting.",
             supporting=(
                 SupportingClaim(_DATA_IOT_ANCHOR_CLAIM, "The same multiple on data IoT's anchor."),

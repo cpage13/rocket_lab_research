@@ -62,7 +62,8 @@ sense"); data IoT uncapped (2026-10-06 16:58: "Would I cap the data IoT? No, I d
 ... I don't think there's any reason to cap the data"), and minimal-packet IoT with it by the
 settlement recorded with those words in the 2026-10-05 product-case design. The
 values: the prices held flat (2026-10-06 19:38: "The prices will not go down, but they will not go
-up"); IoT at $3 and $6 (2026-10-06 19:52: "Let's go with the three and six for now"); the
+up"); IoT at $2 and $4 (2026-12-13: "move IoT pricing down to more realistic scale prices in
+product_case.yaml: $2/month for minimal-packet IoT and $4/month for data IoT"); the
 terminals at $10 and $50 (2026-10-07: "Yes, let's use the $10 and $50. Let's do that"); the margin
 floor (2026-10-07: "I think about a 50% floor for margin"); the FY2036 usage (2026-10-12 15:56: "go
 with 9 GB, 90 GB and 13 bursts"). And this documentation (2026-10-06: "As long as we have all of

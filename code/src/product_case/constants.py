@@ -267,8 +267,9 @@ year come from the curve."""
 DATA_IOT_PRICE_MULTIPLE: Final[float] = 2.0
 """INVESTOR_SET (the investor's proportion, 2026-10-04: "Is it going to have more than the small
 terminal, double the price? Yes"; kept in every IoT price the investor set: "data IoT ... $8.00,
-the minimal packet is $4.00", 2026-10-04, then "Let's go with the three and six for now",
-2026-10-06 19:52; COMM-722 and COMM-726): data IoT's price is twice minimal-packet IoT's in every
+the minimal packet is $4.00", 2026-10-04, "Let's go with the three and six for now", 2026-10-06
+19:52, then "$2/month for minimal-packet IoT and $4/month for data IoT", 2026-12-13; COMM-722 and
+COMM-726): data IoT's price is twice minimal-packet IoT's in every
 year (so data IoT's price is not a setting), and its anchor price twice Iridium's IoT ARPU
 today."""
 
@@ -388,15 +389,17 @@ go up"); SCENARIO for the rest, context only (the product-case code design's rul
 investor at its gate on 2026-10-07; COMM-722 and COMM-723): steps of a tenth of the investor's
 price down to the lowest step at or above the class's break-even alone in every reported year."""
 
-MINIMAL_PACKET_IOT_START_PRICE_USD_MONTH_DEFAULT: Final[float] = 3.0
-"""INVESTOR_SET (2026-10-06 19:52: "Let's go with the three and six for now"; COMM-722):
-minimal-packet IoT's price a month, held flat (2026-10-06 19:38: "The prices will not go down, but
-they will not go up"); data IoT pays twice it."""
+MINIMAL_PACKET_IOT_START_PRICE_USD_MONTH_DEFAULT: Final[float] = 2.0
+"""INVESTOR_SET (2026-12-13: "Let's also move IoT pricing down to more realistic scale prices in
+product_case.yaml: $2/month for minimal-packet IoT and $4/month for data IoT (keeping small
+terminals at $10/month and mounted terminals at $50/month, held flat)"; COMM-722): minimal-packet
+IoT's price a month, held flat (2026-10-06 19:38: "The prices will not go down, but they will not
+go up"); data IoT pays twice it."""
 
-MINIMAL_PACKET_IOT_END_PRICES_USD_MONTH_DEFAULT: Final[tuple[float, ...]] = (3.0,)
-"""INVESTOR_SET (2026-10-06 19:52: "Let's go with the three and six for now", held flat, 19:38:
-"The prices will not go down, but they will not go up"; COMM-722): minimal-packet IoT's one end
-price, its start price; the grid holds no lower IoT price."""
+MINIMAL_PACKET_IOT_END_PRICES_USD_MONTH_DEFAULT: Final[tuple[float, ...]] = (2.0,)
+"""INVESTOR_SET (2026-12-13: "$2/month for minimal-packet IoT and $4/month for data IoT", held
+flat, 2026-10-06 19:38: "The prices will not go down, but they will not go up"; COMM-722):
+minimal-packet IoT's one end price, its start price; the grid holds no lower IoT price."""
 
 SMALL_TERMINAL_GB_PER_MONTH_DEFAULT: Final[tuple[float, ...]] = (5.4, 6.7, 8.1, 9.0)
 """INVESTOR_SET for FY2031, FY2035 and FY2036; SCENARIO for FY2033 (COMM-724): the small

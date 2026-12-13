@@ -93,6 +93,8 @@ from communications.constants import (
     MOUNTED_TERMINAL_CLASS_SE_HIGH,
     MOUNTED_TERMINAL_CLASS_SE_LOW,
     NB_IOT_TONE_HZ,
+    NEXT_GENERATION_BEAMS_PER_SATELLITE,
+    NEXT_GENERATION_REUSE_FACTOR,
     PANEL_RULE_LIMITS_NOTE,
     PHONE_CLASS_PRICE_FLOOR_USD_MONTH,
     PHONE_CLASS_SE_HIGH,
@@ -128,6 +130,7 @@ from communications.saturation_curve import (
     FleetReading,
     SaturationCurve,
     SaturationCurveError,
+    beams_per_satellite,
     check_curve_matches,
     class_curve_of,
     people_at,
@@ -1250,6 +1253,11 @@ def _assumptions(
     minimal_iot = IOT_ENGINEERING_USAGE[IotClass.MINIMAL_PACKET_IOT]
     data_iot = IOT_ENGINEERING_USAGE[IotClass.DATA_IOT]
     floor = IRIDIUM_COVERAGE_FLOOR_SATELLITES
+    reference_beams = beams_per_satellite(curve.parameters.shell)
+    panel_beams = reference_beams * panel_factor
+    next_generation_whole_band_beams = (
+        NEXT_GENERATION_BEAMS_PER_SATELLITE / NEXT_GENERATION_REUSE_FACTOR
+    )
     below_phone_floor = (
         "; this run sets the phone class below that floor, at "
         f"${arpu.phone_class_price_usd_month:g} a month (a scenario setting, not a haircut)"
@@ -1278,7 +1286,14 @@ def _assumptions(
             "unit of spectral efficiency at the "
             f"{curve.parameters.shell.reference_aperture_m2:g} m^2 reference panel, an estimate "
             "(COMM-410, COMM-411): it sets each class's satellite peak and the curve's beams per "
-            "satellite."
+            f"satellite, {reference_beams:g} co-channel beams at the reference panel and "
+            f"{panel_beams:.3g} at the {dials.aperture_m2:g} m^2 panel, each using the whole held "
+            "band. Rocket Lab's letter to the FCC of 2026-12-09 plans more than "
+            f"{NEXT_GENERATION_BEAMS_PER_SATELLITE:,} beams a satellite at "
+            f"{NEXT_GENERATION_REUSE_FACTOR}:1 reuse for the next generation, the equivalent of "
+            f"more than {math.floor(next_generation_whole_band_beams)} beams each using the whole "
+            f"band, {next_generation_whole_band_beams / panel_beams:.1f} times the "
+            f"{panel_beams:.3g}, at an antenna it does not state (COMM-729)."
         ),
         (
             f"The downlink share d is {dials.saturation.downlink_share:g}, the time-division "

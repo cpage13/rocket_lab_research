@@ -279,10 +279,10 @@ class OrbitScenarioBlock(BaseModel):
     """The published orbit posture, carried as a labeled SCENARIO block.
 
     No config dial sets these values: they are named constants, and the saturation curve's
-    shell is computed at them (450 km, 53 degrees, the 25 degree mask), so the readings rest
-    on this posture. The block (introduced in iridium-v4) gives the public orbit claim in the
-    conclusion and the assumptions ledger a typed model-contract anchor that travels with its
-    limitations. Values and basis text come from :mod:`communications.constants`.
+    shell is computed at them (450 km, 86.4 degrees as a Walker Star, the 25 degree mask), so
+    the readings rest on this posture. The block (introduced in iridium-v4) gives the public
+    orbit claim in the conclusion and the assumptions ledger a typed model-contract anchor that
+    travels with its limitations. Values and basis text come from :mod:`communications.constants`.
     """
 
     model_config = _BLOCK_CONFIG

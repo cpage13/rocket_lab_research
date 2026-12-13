@@ -7,6 +7,23 @@ space v9 and ground reference ground-v2; the communications application: the
 saturation curve saturation-v1, the Iridium model iridium-v7 and the product
 case product-case-v1).
 
+## The polar shell, its floor and the IoT prices (2026-12-13, no schema change)
+
+On the investor's word of 2026-12-13, the Iridium model's shell moves from 53 to 86.4
+degrees, Iridium NEXT's polar inclination, to carry the pole-to-pole service Rocket Lab's
+letter to the FCC of 2026-12-09 says it will keep. The saturation curve's shell follows the
+coverage simulation's own rule: a Walker Delta below 80 degrees of inclination, a Walker Star
+(its planes' ascending nodes over half a turn) at or above, so the polar shell is a Star; below
+80 degrees the shell is unchanged. The Iridium floor is its own named constant beside the
+shell, `IRIDIUM_COVERAGE_FLOOR_SATELLITES` (375, the simulation's polar column), read in place
+of the coverage block's 340, which stays the on-hold cellular family's. The product case's
+minimal-packet IoT price moves from $3 to $2 a month, so data IoT pays $4. The stated texts
+follow the letter: the ecosystem note names NTN Direct, the reuse calibration's assumption
+states the curve's 150 co-channel beams (92.4 at the panel) beside the letter's next-generation
+plan, and the held spectrum's note gives the 8.725 MHz US authorization. The curve and both
+artifacts move with these values; their schemas (saturation-v1, iridium-v7, product-case-v1)
+do not change.
+
 ## The communications application, schemas saturation-v1, iridium-v6, iridium-v7 and product-case-v1 (2026-10-04 to 2026-10-13)
 
 The communications work since `iridium-v5`, in four schemas. The Iridium model

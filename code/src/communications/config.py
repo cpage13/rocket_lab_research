@@ -633,8 +633,11 @@ class IridiumDials(BaseModel):
             "The L-band WIDTH held in MHz (a width, NOT a frequency; the frequency is "
             "the ~1.6 GHz dial position). INVESTOR_SET to 8.0, the Iridium exclusive "
             "holding (~7.775 rounded). The saturation curve is computed at it: another "
-            "width runs only on a curve computed for it (the identity check). The "
-            "coordinated 10.5 MHz span is not modeled (a conclusions note)."
+            "width runs only on a curve computed for it (the identity check). The 8.725 MHz "
+            "Iridium is authorized on in the US (7.775 dedicated plus about 0.95 shared with "
+            "Globalstar, the FCC's notice DA 26-985 and COMM-611) is not modeled: linear in "
+            "spectrum, about +9 percent; the 10.5 MHz span the satellites tune (1616 to 1626.5 "
+            "MHz) is not held, a request the FCC refused (COMM-657)."
         ),
     )
     aperture_m2: float = Field(

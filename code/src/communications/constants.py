@@ -488,8 +488,10 @@ SPECTRUM_MHZ_DEFAULT: Final[float] = 8.0
 EXCLUSIVE L-band holding (~7.775 MHz rounded to 8.0), a WIDTH held, NOT a frequency
 (the frequency is the ~1.6 GHz dial position). The saturation curve is computed at it, so
 the curve's identity check refuses a run at another width unless the scenario's curve
-path names a curve computed for that width. The coordinated 10.5 MHz span (1616 to 1626.5
-MHz) is not modeled: it is a conclusions note (linear in spectrum, about +31 percent)."""
+path names a curve computed for that width. The 8.725 MHz Iridium is authorized on in the US
+(7.775 dedicated plus about 0.95 shared with Globalstar, the FCC's notice DA 26-985 and
+COMM-611) is not modeled: linear in spectrum, about +9 percent; the 10.5 MHz span the
+satellites tune (1616 to 1626.5 MHz) is not held, a request the FCC refused (COMM-657)."""
 
 PHONE_CLASS_SE_CENTRAL: Final[float] = 0.65
 """SOURCED_ESTIMATE (COMM-428 / COMM-429). Central of the 0.5 to 0.8 bps/Hz
@@ -677,20 +679,20 @@ not a tunable."""
 ECOSYSTEM_ASSUMPTION_NOTE: Final[str] = (
     "The Iridium model's phone-class tier assumes phone-form-factor devices with in-chipset "
     "support for Iridium's 1616 to 1626.5 MHz L-band (0 dBi, no external antenna). A "
-    "literally-unmodified 2026 phone receives nothing on this band: no phone has an "
-    "L-band MSS radio and the band is not a deployed 3GPP NTN band (COMM-668 / COMM-669 "
-    "/ COMM-670). Today's real in-chipset path on this band is Project Stardust "
-    "(NB-IoT NTN): messaging and IoT, kbps-class, no voice (COMM-661 to COMM-676). The "
-    "phone class's data-grade service (its own usage, a named constant) is therefore a "
-    "forward assumption: a future where standard chipsets include the band grown up from the "
-    "Stardust path, 0 dBi, no external antenna, at the cost of the low phone-class SE "
-    "tier (a knowingly-taken capacity haircut of about 3x to 4x versus the gain terminals). "
-    "Boosted-antenna devices are purpose-built (our hardware, no chipset assumption). "
-    "The Iridium model is the MSS lane and never claims to reach an unmodified handset; "
-    "the unmodified-phone lane stays on cellular spectrum (the High-Bandwidth Cellular "
-    "Pure Play model)."
+    "literally-unmodified 2026 phone receives nothing on this band: no phone has an L-band "
+    "MSS radio or a modem for the band (COMM-669, COMM-673). Today's in-chipset path on this "
+    "band is NTN Direct, Iridium's standards-based NB-IoT NTN service on a 3GPP Release 19 "
+    "band, activated on 2026-11-17 with IoT modules first (COMM-666, COMM-728): messaging and "
+    "IoT, kbps-class, no voice (COMM-661 to COMM-676). The phone class's data-grade service "
+    "(its own usage, a named constant) is therefore a forward assumption: a future where "
+    "standard phone chipsets include the band, grown up from the NTN Direct path, 0 dBi, no "
+    "external antenna, at the cost of the low phone-class SE tier (a knowingly-taken capacity "
+    "haircut of about 3x to 4x versus the gain terminals). Boosted-antenna devices are "
+    "purpose-built (our hardware, no chipset assumption). The Iridium model is the MSS lane "
+    "and never claims to reach an unmodified handset; the unmodified-phone lane stays on "
+    "cellular spectrum (the High-Bandwidth Cellular Pure Play model)."
 )
-"""SOURCED_ESTIMATE (0.8 ecosystem assumption; COMM-661 to COMM-676). The stated
+"""SOURCED_ESTIMATE (0.8 ecosystem assumption; COMM-661 to COMM-676, COMM-728). The stated
 ecosystem assumption behind the Iridium model's phone class, carried on the Iridium
 record and published in the artifact's physics block and first among its assumptions.
 Keeps the three lanes
@@ -1110,8 +1112,8 @@ SATURATION_FLEETS: Final[tuple[int, ...]] = (
     40_000,
 )
 """SCENARIO (the saturation design's fleet grid, a design rule). The requested fleets every
-class's curve is computed at: from the coverage floor (340) to 40,000, dense where the
-markers fall. A curve's rows are keyed by the realized fleet, P x S."""
+class's curve is computed at: from 340 to 40,000, dense where the markers fall. A curve's rows
+are keyed by the realized fleet, P x S."""
 
 SATURATION_MOUNTED_TERMINAL_EXTENSION: Final[tuple[int, ...]] = (48_000, 64_000)
 """SCENARIO (the saturation design's fleet grid, a design rule). The mounted terminal's
@@ -1232,8 +1234,22 @@ point: the shipped 0.25 degree grid summed 2 x 2 into 0.5 degree cells."""
 
 IRIDIUM_NEXT_BEAMS_PER_SATELLITE: Final[int] = 48
 """SOURCED_FACT (COMM-635). Iridium NEXT's single L-band phased array forms 48 beams
-(Starlink's flying direct-to-cell array forms 48 too, COMM-408): the band's low beam
-count, against the central count the calibration derives at the reference panel."""
+(Starlink's flying direct-to-cell array forms 48 too, COMM-408), which share the band at 12:1
+reuse (Rocket Lab's letter to the FCC of 2026-12-09, page 6, COMM-729), the equivalent of 4
+beams each using the whole band. The band point lights 48 co-channel beams, each using the
+whole held band as the curve's beams do: a low count against the 150 the calibration derives
+at the reference panel, 12 times Iridium NEXT's 4, never Iridium NEXT's capacity."""
+
+NEXT_GENERATION_BEAMS_PER_SATELLITE: Final[int] = 1_000
+"""SOURCED_ESTIMATE (COMM-729, a ``projection`` row). The beams a satellite of Rocket Lab's
+next-generation constellation forms by its letter to the FCC of 2026-12-09 ("from 48 to more
+than 1,000"), a plan with no fleet, orbit, antenna or date: stated beside the model's beams in
+the Iridium run's assumptions, never modeled."""
+
+NEXT_GENERATION_REUSE_FACTOR: Final[int] = 3
+"""SOURCED_ESTIMATE (COMM-729, a ``projection`` row). The next generation's spectral reuse by
+the same letter ("from 12:1 to 3:1"): each beam uses a third of the band, so its beams over this
+factor are its beams each using the whole band."""
 
 # ===========================================================================
 # The Iridium scenario's saturation block (ADRs 005 and 008): the downlink share and the
@@ -1307,6 +1323,8 @@ __all__ = [
     "MOUNTED_TERMINAL_CLASS_SE_CENTRAL",
     "MOUNTED_TERMINAL_CLASS_SE_HIGH",
     "MOUNTED_TERMINAL_CLASS_SE_LOW",
+    "NEXT_GENERATION_BEAMS_PER_SATELLITE",
+    "NEXT_GENERATION_REUSE_FACTOR",
     "PANEL_RULE_LIMITS_NOTE",
     "PHONE_CLASS_SE_CENTRAL",
     "PHONE_CLASS_SE_HIGH",

@@ -47,9 +47,13 @@
 # class's usage and spectral efficiency and each IoT class's reference usage are
 # named constants, not settings. On an Iridium config the cellular family's sizing
 # and revenue dials (the coverage, subscribers and revenue blocks) keep their
-# defaults, the coverage floor pinned at 340 satellites (nothing is sold in a year
-# whose living fleet is below it), and a ground block is refused: the config
-# rejects another value at load, naming it. Operations cost is assumed zero: an
+# defaults, unused here, and a ground block is refused: the config rejects another
+# value at load, naming it. The coverage floor (nothing is sold in a year whose
+# living fleet is below it) is no setting either: it is the polar shell's named
+# constant, IRIDIUM_COVERAGE_FLOOR_SATELLITES, 375 satellites, the coverage
+# simulation's polar column (COMM-727), INVESTOR_SET 2026-12-13: "switch the
+# modeled shell from 53 degrees to 86.4-degree polar (coverage floor 375
+# satellites)". Operations cost is assumed zero: an
 # explicit stated assumption (IRIDIUM_OPERATIONS_COST_MUSD), a fixed line to
 # research and add later. `spectrum_mhz` is a WIDTH held (8 MHz exclusive), not a
 # frequency.
