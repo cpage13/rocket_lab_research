@@ -4,7 +4,7 @@
     "schema_version": "iridium-v7",
     "scenario_name": "Iridium L-band max-outcome (every device class)",
     "source_scenario_path": "code/scenarios/iridium.yaml",
-    "version_stamp": "2026-10-13"
+    "version_stamp": "2026-12-13"
   },
   "trajectory_summary": {
     "total_cost_through_final_year_musd": 8729.0,
@@ -17,16 +17,16 @@
   },
   "orbit_scenario": {
     "altitude_km": 450.0,
-    "inclination_deg": 53.0,
+    "inclination_deg": 86.4,
     "source_status": "scenario",
-    "basis": "Simulation-informed scenario, set by no config dial (the saturation curve's shell is computed at it): the project coverage simulation's 95 percent column reads 341 satellites at 450 km, 53 degrees, and a 25 degree elevation mask (investor-rounded to the 340 dial), and no polar candidate below 375 passed. Honest bounds (2026-07-14 audit): a fuller integer-phasing search finds 320 passing the same stored geographic metric, the saved 341 case is the robust one under equal-area weighting, the metric is geographic rather than population-weighted, the production minimum-search screens a single phasing family, and finite sampled periods do not prove continuous operational availability. 340 is a supported conservative scenario; the exact floor is an engineering decision."
+    "basis": "Investor-set scenario (2026-12-13), set by no config dial (the saturation curve's shell is computed at it): 450 km at 86.4 degrees, Iridium NEXT's inclination (COMM-635), flown as a Walker Star (its planes' ascending nodes over half a turn, adjacent planes staggered by about half a slot) by the project coverage simulation's rule, a Star at or above 80 degrees of inclination; chosen to carry Iridium's pole-to-pole service, which Rocket Lab's letter to the FCC of 2026-12-09 says it will keep across all latitudes (COMM-730). The coverage floor is 375 satellites, that simulation's polar column (COMM-727): a Walker Star of 15 planes of 25 covers 95 percent of a 5 degree grid of the band within 55 degrees of latitude at the worst instant, at 450 km and a 25 degree elevation mask, and a search of every integer phasing found no smaller polar shell. Honest bounds: that column was simulated for a 90 degree Star, not 86.4; it was measured over the band within 55 degrees of latitude only, and a polar shell's planes converge toward the poles, so the caps above it are covered at least as densely (an inference, not simulated); the metric is geographic rather than population-weighted; and finite sampled periods do not prove continuous operational availability. 375 is a supported conservative scenario; the exact floor is an engineering decision."
   },
   "iridium_physics": {
     "spectrum_mhz": 8.0,
     "aperture_m2": 15.4,
     "satellites_per_launch": 16,
     "operations_cost_musd": 0.0,
-    "ecosystem_assumption": "The Iridium model's phone-class tier assumes phone-form-factor devices with in-chipset support for Iridium's 1616 to 1626.5 MHz L-band (0 dBi, no external antenna). A literally-unmodified 2026 phone receives nothing on this band: no phone has an L-band MSS radio and the band is not a deployed 3GPP NTN band (COMM-668 / COMM-669 / COMM-670). Today's real in-chipset path on this band is Project Stardust (NB-IoT NTN): messaging and IoT, kbps-class, no voice (COMM-661 to COMM-676). The phone class's data-grade service (its own usage, a named constant) is therefore a forward assumption: a future where standard chipsets include the band grown up from the Stardust path, 0 dBi, no external antenna, at the cost of the low phone-class SE tier (a knowingly-taken capacity haircut of about 3x to 4x versus the gain terminals). Boosted-antenna devices are purpose-built (our hardware, no chipset assumption). The Iridium model is the MSS lane and never claims to reach an unmodified handset; the unmodified-phone lane stays on cellular spectrum (the High-Bandwidth Cellular Pure Play model).",
+    "ecosystem_assumption": "The Iridium model's phone-class tier assumes phone-form-factor devices with in-chipset support for Iridium's 1616 to 1626.5 MHz L-band (0 dBi, no external antenna). A literally-unmodified 2026 phone receives nothing on this band: no phone has an L-band MSS radio or a modem for the band (COMM-669, COMM-673). Today's in-chipset path on this band is NTN Direct, Iridium's standards-based NB-IoT NTN service on a 3GPP Release 19 band, activated on 2026-11-17 with IoT modules first (COMM-666, COMM-728): messaging and IoT, kbps-class, no voice (COMM-661 to COMM-676). The phone class's data-grade service (its own usage, a named constant) is therefore a forward assumption: a future where standard phone chipsets include the band, grown up from the NTN Direct path, 0 dBi, no external antenna, at the cost of the low phone-class SE tier (a knowingly-taken capacity haircut of about 3x to 4x versus the gain terminals). Boosted-antenna devices are purpose-built (our hardware, no chipset assumption). The Iridium model is the MSS lane and never claims to reach an unmodified handset; the unmodified-phone lane stays on cellular spectrum (the High-Bandwidth Cellular Pure Play model).",
     "iot_message_bytes": 340,
     "iot_burst_bytes": 100000,
     "iot_mac_efficiency": 0.2,
@@ -49,179 +49,179 @@
       "beam_pool_mbps": 10.72,
       "per_user_rate_peak_mbps": 2.0,
       "per_user_rate_offpeak_mbps": 10.0,
-      "maximum_use_beams": 421669.18959997105,
-      "saturation_number": 19995,
+      "maximum_use_beams": 434680.05327991745,
+      "saturation_number": 26171,
       "saturation_not_reached_by": null,
-      "elasticity_under_0p25_fleet": 15292,
+      "elasticity_under_0p25_fleet": 20894,
       "fleet_at_90pct_of_maximum_use": null,
       "binding_limit_at_horizon_end": "launch_cadence",
       "marginal_intervals": [
         {
           "lower_fleet": 0,
           "upper_fleet": 342,
-          "people_added_per_satellite": 8026.150558907727,
-          "revenue_per_satellite_year_musd": 0.9631380670689272,
+          "people_added_per_satellite": 5912.78117552928,
+          "revenue_per_satellite_year_musd": 0.7095337410635135,
           "pays": true
         },
         {
           "lower_fleet": 342,
           "upper_fleet": 506,
-          "people_added_per_satellite": 7472.594334926542,
-          "revenue_per_satellite_year_musd": 0.8967113201911849,
+          "people_added_per_satellite": 5823.266029614429,
+          "revenue_per_satellite_year_musd": 0.6987919235537314,
           "pays": true
         },
         {
           "lower_fleet": 506,
           "upper_fleet": 756,
-          "people_added_per_satellite": 7639.606335847237,
-          "revenue_per_satellite_year_musd": 0.9167527603016684,
+          "people_added_per_satellite": 5704.843758942826,
+          "revenue_per_satellite_year_musd": 0.684581251073139,
           "pays": true
         },
         {
           "lower_fleet": 756,
           "upper_fleet": 992,
-          "people_added_per_satellite": 6891.784900168313,
-          "revenue_per_satellite_year_musd": 0.8270141880201974,
+          "people_added_per_satellite": 5358.419323103092,
+          "revenue_per_satellite_year_musd": 0.643010318772371,
           "pays": true
         },
         {
           "lower_fleet": 992,
           "upper_fleet": 1482,
-          "people_added_per_satellite": 6581.3065949812,
-          "revenue_per_satellite_year_musd": 0.7897567913977439,
+          "people_added_per_satellite": 5174.181108112269,
+          "revenue_per_satellite_year_musd": 0.6209017329734722,
           "pays": true
         },
         {
           "lower_fleet": 1482,
           "upper_fleet": 1980,
-          "people_added_per_satellite": 6084.475642049005,
-          "revenue_per_satellite_year_musd": 0.7301370770458806,
+          "people_added_per_satellite": 4540.28618040098,
+          "revenue_per_satellite_year_musd": 0.5448343416481176,
           "pays": true
         },
         {
           "lower_fleet": 1980,
           "upper_fleet": 3025,
-          "people_added_per_satellite": 5189.456538437453,
-          "revenue_per_satellite_year_musd": 0.6227347846124943,
+          "people_added_per_satellite": 4248.47684607657,
+          "revenue_per_satellite_year_musd": 0.5098172215291884,
           "pays": true
         },
         {
           "lower_fleet": 3025,
           "upper_fleet": 3969,
-          "people_added_per_satellite": 4424.104690390051,
-          "revenue_per_satellite_year_musd": 0.530892562846806,
+          "people_added_per_satellite": 3926.7586422637596,
+          "revenue_per_satellite_year_musd": 0.4712110370716512,
           "pays": true
         },
         {
           "lower_fleet": 3969,
           "upper_fleet": 5402,
-          "people_added_per_satellite": 3753.1857315243483,
-          "revenue_per_satellite_year_musd": 0.45038228778292183,
+          "people_added_per_satellite": 3382.849503625613,
+          "revenue_per_satellite_year_musd": 0.4059419404350736,
           "pays": true
         },
         {
           "lower_fleet": 5402,
           "upper_fleet": 6006,
-          "people_added_per_satellite": 3142.446154194927,
-          "revenue_per_satellite_year_musd": 0.3770935385033913,
+          "people_added_per_satellite": 3049.1196206846084,
+          "revenue_per_satellite_year_musd": 0.365894354482153,
           "pays": true
         },
         {
           "lower_fleet": 6006,
           "upper_fleet": 8010,
-          "people_added_per_satellite": 2543.671411549587,
-          "revenue_per_satellite_year_musd": 0.30524056938595046,
+          "people_added_per_satellite": 2674.4246990626266,
+          "revenue_per_satellite_year_musd": 0.3209309638875152,
           "pays": false
         },
         {
           "lower_fleet": 8010,
           "upper_fleet": 10000,
-          "people_added_per_satellite": 1884.7713368567652,
-          "revenue_per_satellite_year_musd": 0.22617256042281184,
+          "people_added_per_satellite": 2165.576491948326,
+          "revenue_per_satellite_year_musd": 0.2598691790337991,
           "pays": false
         },
         {
           "lower_fleet": 10000,
           "upper_fleet": 11990,
-          "people_added_per_satellite": 1407.7403384521865,
-          "revenue_per_satellite_year_musd": 0.1689288406142624,
+          "people_added_per_satellite": 1759.3622113848153,
+          "revenue_per_satellite_year_musd": 0.21112346536617785,
           "pays": false
         },
         {
           "lower_fleet": 11990,
           "upper_fleet": 14042,
-          "people_added_per_satellite": 1067.00302358903,
-          "revenue_per_satellite_year_musd": 0.1280403628306836,
+          "people_added_per_satellite": 1440.4523739629547,
+          "revenue_per_satellite_year_musd": 0.17285428487555457,
           "pays": false
         },
         {
           "lower_fleet": 14042,
           "upper_fleet": 16002,
-          "people_added_per_satellite": 783.7238050441771,
-          "revenue_per_satellite_year_musd": 0.09404685660530125,
+          "people_added_per_satellite": 1191.401298819129,
+          "revenue_per_satellite_year_musd": 0.14296815585829548,
           "pays": false
         },
         {
           "lower_fleet": 16002,
           "upper_fleet": 17956,
-          "people_added_per_satellite": 546.2485627698709,
-          "revenue_per_satellite_year_musd": 0.0655498275323845,
+          "people_added_per_satellite": 936.6211281185483,
+          "revenue_per_satellite_year_musd": 0.11239453537422579,
           "pays": false
         },
         {
           "lower_fleet": 17956,
           "upper_fleet": 20022,
-          "people_added_per_satellite": 339.1137133877245,
-          "revenue_per_satellite_year_musd": 0.04069364560652695,
+          "people_added_per_satellite": 780.4727785143666,
+          "revenue_per_satellite_year_musd": 0.093656733421724,
           "pays": false
         },
         {
           "lower_fleet": 20022,
           "upper_fleet": 22052,
-          "people_added_per_satellite": 152.1309613466483,
-          "revenue_per_satellite_year_musd": 0.018255715361597796,
+          "people_added_per_satellite": 558.9577639119635,
+          "revenue_per_satellite_year_musd": 0.06707493166943562,
           "pays": false
         },
         {
           "lower_fleet": 22052,
           "upper_fleet": 24025,
-          "people_added_per_satellite": 39.40940497843176,
-          "revenue_per_satellite_year_musd": 0.004729128597411811,
+          "people_added_per_satellite": 383.2430769432047,
+          "revenue_per_satellite_year_musd": 0.045989169233184565,
           "pays": false
         },
         {
           "lower_fleet": 24025,
           "upper_fleet": 25921,
-          "people_added_per_satellite": 52.620809269774284,
-          "revenue_per_satellite_year_musd": 0.006314497112372914,
+          "people_added_per_satellite": 260.48864503559275,
+          "revenue_per_satellite_year_musd": 0.03125863740427113,
           "pays": false
         },
         {
           "lower_fleet": 25921,
           "upper_fleet": 28056,
-          "people_added_per_satellite": 14.99336829050782,
-          "revenue_per_satellite_year_musd": 0.0017992041948609386,
+          "people_added_per_satellite": 147.4691676797751,
+          "revenue_per_satellite_year_musd": 0.01769630012157301,
           "pays": false
         },
         {
           "lower_fleet": 28056,
           "upper_fleet": 29929,
-          "people_added_per_satellite": 52.58187436100813,
-          "revenue_per_satellite_year_musd": 0.0063098249233209764,
+          "people_added_per_satellite": 67.33351115926949,
+          "revenue_per_satellite_year_musd": 0.00808002133911234,
           "pays": false
         },
         {
           "lower_fleet": 29929,
           "upper_fleet": 34040,
-          "people_added_per_satellite": 22.883951043227572,
-          "revenue_per_satellite_year_musd": 0.0027460741251873087,
+          "people_added_per_satellite": 30.011538374818347,
+          "revenue_per_satellite_year_musd": 0.003601384604978202,
           "pays": false
         },
         {
           "lower_fleet": 34040,
           "upper_fleet": 40000,
-          "people_added_per_satellite": 28.970164517319493,
-          "revenue_per_satellite_year_musd": 0.0034764197420783394,
+          "people_added_per_satellite": 34.002128677400165,
+          "revenue_per_satellite_year_musd": 0.00408025544128802,
           "pays": false
         }
       ]
@@ -237,193 +237,193 @@
       "beam_pool_mbps": 13.4,
       "per_user_rate_peak_mbps": 5.0,
       "per_user_rate_offpeak_mbps": 13.4,
-      "maximum_use_beams": 1197367.3198251764,
+      "maximum_use_beams": 1240038.3006711965,
       "saturation_number": null,
       "saturation_not_reached_by": 55407,
-      "elasticity_under_0p25_fleet": 32967,
+      "elasticity_under_0p25_fleet": null,
       "fleet_at_90pct_of_maximum_use": null,
       "binding_limit_at_horizon_end": "launch_cadence",
       "marginal_intervals": [
         {
           "lower_fleet": 0,
           "upper_fleet": 342,
-          "people_added_per_satellite": 1016.5792179811168,
-          "revenue_per_satellite_year_musd": 0.60994753078867,
+          "people_added_per_satellite": 741.6486675617741,
+          "revenue_per_satellite_year_musd": 0.4449892005370645,
           "pays": true
         },
         {
           "lower_fleet": 342,
           "upper_fleet": 506,
-          "people_added_per_satellite": 957.4010756717549,
-          "revenue_per_satellite_year_musd": 0.574440645403053,
+          "people_added_per_satellite": 739.040050857732,
+          "revenue_per_satellite_year_musd": 0.44342403051463924,
           "pays": true
         },
         {
           "lower_fleet": 506,
           "upper_fleet": 756,
-          "people_added_per_satellite": 993.6394748888221,
-          "revenue_per_satellite_year_musd": 0.5961836849332931,
+          "people_added_per_satellite": 734.0449544809824,
+          "revenue_per_satellite_year_musd": 0.4404269726885895,
           "pays": true
         },
         {
           "lower_fleet": 756,
           "upper_fleet": 992,
-          "people_added_per_satellite": 898.0523695213739,
-          "revenue_per_satellite_year_musd": 0.5388314217128244,
+          "people_added_per_satellite": 717.6298577496002,
+          "revenue_per_satellite_year_musd": 0.43057791464976014,
           "pays": true
         },
         {
           "lower_fleet": 992,
           "upper_fleet": 1482,
-          "people_added_per_satellite": 877.5253769121672,
-          "revenue_per_satellite_year_musd": 0.5265152261473003,
+          "people_added_per_satellite": 704.5715984316312,
+          "revenue_per_satellite_year_musd": 0.4227429590589787,
           "pays": true
         },
         {
           "lower_fleet": 1482,
           "upper_fleet": 1980,
-          "people_added_per_satellite": 871.4221711098577,
-          "revenue_per_satellite_year_musd": 0.5228533026659147,
+          "people_added_per_satellite": 650.6840264305101,
+          "revenue_per_satellite_year_musd": 0.3904104158583061,
           "pays": true
         },
         {
           "lower_fleet": 1980,
           "upper_fleet": 3025,
-          "people_added_per_satellite": 777.9490698421126,
-          "revenue_per_satellite_year_musd": 0.4667694419052676,
+          "people_added_per_satellite": 616.1552725550157,
+          "revenue_per_satellite_year_musd": 0.3696931635330094,
           "pays": true
         },
         {
           "lower_fleet": 3025,
           "upper_fleet": 3969,
-          "people_added_per_satellite": 718.6606897047944,
-          "revenue_per_satellite_year_musd": 0.4311964138228767,
-          "pays": true
+          "people_added_per_satellite": 570.5819321281296,
+          "revenue_per_satellite_year_musd": 0.34234915927687776,
+          "pays": false
         },
         {
           "lower_fleet": 3969,
           "upper_fleet": 5402,
-          "people_added_per_satellite": 630.975395717457,
-          "revenue_per_satellite_year_musd": 0.3785852374304742,
-          "pays": true
+          "people_added_per_satellite": 507.00061999040867,
+          "revenue_per_satellite_year_musd": 0.3042003719942452,
+          "pays": false
         },
         {
           "lower_fleet": 5402,
           "upper_fleet": 6006,
-          "people_added_per_satellite": 583.0988819256952,
-          "revenue_per_satellite_year_musd": 0.3498593291554171,
+          "people_added_per_satellite": 473.54068946511956,
+          "revenue_per_satellite_year_musd": 0.28412441367907176,
           "pays": false
         },
         {
           "lower_fleet": 6006,
           "upper_fleet": 8010,
-          "people_added_per_satellite": 511.44469452477404,
-          "revenue_per_satellite_year_musd": 0.3068668167148644,
+          "people_added_per_satellite": 439.773439809904,
+          "revenue_per_satellite_year_musd": 0.2638640638859424,
           "pays": false
         },
         {
           "lower_fleet": 8010,
           "upper_fleet": 10000,
-          "people_added_per_satellite": 432.95243967668944,
-          "revenue_per_satellite_year_musd": 0.2597714638060137,
+          "people_added_per_satellite": 409.1323057459822,
+          "revenue_per_satellite_year_musd": 0.2454793834475893,
           "pays": false
         },
         {
           "lower_fleet": 10000,
           "upper_fleet": 11990,
-          "people_added_per_satellite": 368.283115057373,
-          "revenue_per_satellite_year_musd": 0.22096986903442378,
+          "people_added_per_satellite": 384.0251543450544,
+          "revenue_per_satellite_year_musd": 0.23041509260703263,
           "pays": false
         },
         {
           "lower_fleet": 11990,
           "upper_fleet": 14042,
-          "people_added_per_satellite": 314.746200475638,
-          "revenue_per_satellite_year_musd": 0.18884772028538277,
+          "people_added_per_satellite": 326.4909011724661,
+          "revenue_per_satellite_year_musd": 0.19589454070347967,
           "pays": false
         },
         {
           "lower_fleet": 14042,
           "upper_fleet": 16002,
-          "people_added_per_satellite": 274.87719004404477,
-          "revenue_per_satellite_year_musd": 0.16492631402642688,
+          "people_added_per_satellite": 288.98572572584226,
+          "revenue_per_satellite_year_musd": 0.17339143543550536,
           "pays": false
         },
         {
           "lower_fleet": 16002,
           "upper_fleet": 17956,
-          "people_added_per_satellite": 241.93751224883601,
-          "revenue_per_satellite_year_musd": 0.1451625073493016,
+          "people_added_per_satellite": 268.99792684600453,
+          "revenue_per_satellite_year_musd": 0.1613987561076027,
           "pays": false
         },
         {
           "lower_fleet": 17956,
           "upper_fleet": 20022,
-          "people_added_per_satellite": 216.73096444485898,
-          "revenue_per_satellite_year_musd": 0.1300385786669154,
+          "people_added_per_satellite": 250.4455157637926,
+          "revenue_per_satellite_year_musd": 0.15026730945827557,
           "pays": false
         },
         {
           "lower_fleet": 20022,
           "upper_fleet": 22052,
-          "people_added_per_satellite": 192.83478640305347,
-          "revenue_per_satellite_year_musd": 0.11570087184183209,
+          "people_added_per_satellite": 243.14191236284015,
+          "revenue_per_satellite_year_musd": 0.14588514741770411,
           "pays": false
         },
         {
           "lower_fleet": 22052,
           "upper_fleet": 24025,
-          "people_added_per_satellite": 210.64618731658476,
-          "revenue_per_satellite_year_musd": 0.12638771238995086,
+          "people_added_per_satellite": 242.13146511021316,
+          "revenue_per_satellite_year_musd": 0.14527887906612788,
           "pays": false
         },
         {
           "lower_fleet": 24025,
           "upper_fleet": 25921,
-          "people_added_per_satellite": 168.8424030860821,
-          "revenue_per_satellite_year_musd": 0.10130544185164926,
+          "people_added_per_satellite": 172.93915149973478,
+          "revenue_per_satellite_year_musd": 0.10376349089984087,
           "pays": false
         },
         {
           "lower_fleet": 25921,
           "upper_fleet": 28056,
-          "people_added_per_satellite": 145.4096624614335,
-          "revenue_per_satellite_year_musd": 0.08724579747686009,
+          "people_added_per_satellite": 150.25214712922428,
+          "revenue_per_satellite_year_musd": 0.09015128827753456,
           "pays": false
         },
         {
           "lower_fleet": 28056,
           "upper_fleet": 29929,
-          "people_added_per_satellite": 114.46818633349011,
-          "revenue_per_satellite_year_musd": 0.06868091180009407,
+          "people_added_per_satellite": 133.67139309235176,
+          "revenue_per_satellite_year_musd": 0.08020283585541105,
           "pays": false
         },
         {
           "lower_fleet": 29929,
           "upper_fleet": 34040,
-          "people_added_per_satellite": 90.39687221914954,
-          "revenue_per_satellite_year_musd": 0.054238123331489724,
+          "people_added_per_satellite": 108.46547957284662,
+          "revenue_per_satellite_year_musd": 0.06507928774370797,
           "pays": false
         },
         {
           "lower_fleet": 34040,
           "upper_fleet": 40000,
-          "people_added_per_satellite": 67.96658848030492,
-          "revenue_per_satellite_year_musd": 0.04077995308818295,
+          "people_added_per_satellite": 94.23805550371434,
+          "revenue_per_satellite_year_musd": 0.0565428333022286,
           "pays": false
         },
         {
           "lower_fleet": 40000,
           "upper_fleet": 47961,
-          "people_added_per_satellite": 45.27265370563173,
-          "revenue_per_satellite_year_musd": 0.027163592223379038,
+          "people_added_per_satellite": 82.81884418549421,
+          "revenue_per_satellite_year_musd": 0.049691306511296524,
           "pays": false
         },
         {
           "lower_fleet": 47961,
           "upper_fleet": 64009,
-          "people_added_per_satellite": 25.153223314900313,
-          "revenue_per_satellite_year_musd": 0.015091933988940185,
+          "people_added_per_satellite": 63.41109212295636,
+          "revenue_per_satellite_year_musd": 0.038046655273773815,
           "pays": false
         }
       ]
@@ -439,179 +439,179 @@
       "beam_pool_mbps": 3.4840000000000004,
       "per_user_rate_peak_mbps": 0.75,
       "per_user_rate_offpeak_mbps": 3.4840000000000004,
-      "maximum_use_beams": 234663.1896995982,
-      "saturation_number": 20652,
+      "maximum_use_beams": 243518.62603584694,
+      "saturation_number": 26982,
       "saturation_not_reached_by": null,
-      "elasticity_under_0p25_fleet": 16058,
-      "fleet_at_90pct_of_maximum_use": 15642,
+      "elasticity_under_0p25_fleet": 21912,
+      "fleet_at_90pct_of_maximum_use": 20225,
       "binding_limit_at_horizon_end": "launch_cadence",
       "marginal_intervals": [
         {
           "lower_fleet": 0,
           "upper_fleet": 342,
-          "people_added_per_satellite": 6892.520915751184,
-          "revenue_per_satellite_year_musd": 1.2406537648352132,
+          "people_added_per_satellite": 5082.328300644217,
+          "revenue_per_satellite_year_musd": 0.914819094115959,
           "pays": true
         },
         {
           "lower_fleet": 342,
           "upper_fleet": 506,
-          "people_added_per_satellite": 6463.070643156752,
-          "revenue_per_satellite_year_musd": 1.1633527157682155,
+          "people_added_per_satellite": 4964.618888718094,
+          "revenue_per_satellite_year_musd": 0.893631399969257,
           "pays": true
         },
         {
           "lower_fleet": 506,
           "upper_fleet": 756,
-          "people_added_per_satellite": 6458.707673727136,
-          "revenue_per_satellite_year_musd": 1.1625673812708845,
+          "people_added_per_satellite": 4844.465758383338,
+          "revenue_per_satellite_year_musd": 0.8720038365090008,
           "pays": true
         },
         {
           "lower_fleet": 756,
           "upper_fleet": 992,
-          "people_added_per_satellite": 5889.264945667434,
-          "revenue_per_satellite_year_musd": 1.060067690220138,
+          "people_added_per_satellite": 4405.16533187683,
+          "revenue_per_satellite_year_musd": 0.7929297597378294,
           "pays": true
         },
         {
           "lower_fleet": 992,
           "upper_fleet": 1482,
-          "people_added_per_satellite": 5534.055916277941,
-          "revenue_per_satellite_year_musd": 0.9961300649300294,
+          "people_added_per_satellite": 4385.871922670702,
+          "revenue_per_satellite_year_musd": 0.7894569460807264,
           "pays": true
         },
         {
           "lower_fleet": 1482,
           "upper_fleet": 1980,
-          "people_added_per_satellite": 5025.03539592,
-          "revenue_per_satellite_year_musd": 0.9045063712656,
+          "people_added_per_satellite": 3904.7935693709414,
+          "revenue_per_satellite_year_musd": 0.7028628424867694,
           "pays": true
         },
         {
           "lower_fleet": 1980,
           "upper_fleet": 3025,
-          "people_added_per_satellite": 4351.48047691709,
-          "revenue_per_satellite_year_musd": 0.7832664858450762,
+          "people_added_per_satellite": 3663.9546093040126,
+          "revenue_per_satellite_year_musd": 0.6595118296747223,
           "pays": true
         },
         {
           "lower_fleet": 3025,
           "upper_fleet": 3969,
-          "people_added_per_satellite": 3799.6038952367794,
-          "revenue_per_satellite_year_musd": 0.6839287011426203,
+          "people_added_per_satellite": 3267.2240153536027,
+          "revenue_per_satellite_year_musd": 0.5881003227636484,
           "pays": true
         },
         {
           "lower_fleet": 3969,
           "upper_fleet": 5402,
-          "people_added_per_satellite": 3172.1209096630123,
-          "revenue_per_satellite_year_musd": 0.5709817637393422,
+          "people_added_per_satellite": 2853.3691043165295,
+          "revenue_per_satellite_year_musd": 0.5136064387769753,
           "pays": true
         },
         {
           "lower_fleet": 5402,
           "upper_fleet": 6006,
-          "people_added_per_satellite": 2768.584997393814,
-          "revenue_per_satellite_year_musd": 0.49834529953088647,
+          "people_added_per_satellite": 2627.613920825731,
+          "revenue_per_satellite_year_musd": 0.47297050574863153,
           "pays": true
         },
         {
           "lower_fleet": 6006,
           "upper_fleet": 8010,
-          "people_added_per_satellite": 2149.038284434783,
-          "revenue_per_satellite_year_musd": 0.38682689119826086,
+          "people_added_per_satellite": 2270.404031156166,
+          "revenue_per_satellite_year_musd": 0.40867272560810985,
           "pays": true
         },
         {
           "lower_fleet": 8010,
           "upper_fleet": 10000,
-          "people_added_per_satellite": 1620.570035836838,
-          "revenue_per_satellite_year_musd": 0.2917026064506309,
+          "people_added_per_satellite": 1855.2884869487534,
+          "revenue_per_satellite_year_musd": 0.33395192765077564,
           "pays": false
         },
         {
           "lower_fleet": 10000,
           "upper_fleet": 11990,
-          "people_added_per_satellite": 1269.712136682662,
-          "revenue_per_satellite_year_musd": 0.22854818460287915,
+          "people_added_per_satellite": 1522.384462357187,
+          "revenue_per_satellite_year_musd": 0.27402920322429364,
           "pays": false
         },
         {
           "lower_fleet": 11990,
           "upper_fleet": 14042,
-          "people_added_per_satellite": 961.2723120230723,
-          "revenue_per_satellite_year_musd": 0.173029016164153,
+          "people_added_per_satellite": 1262.6904881101384,
+          "revenue_per_satellite_year_musd": 0.2272842878598249,
           "pays": false
         },
         {
           "lower_fleet": 14042,
           "upper_fleet": 16002,
-          "people_added_per_satellite": 758.841688874284,
-          "revenue_per_satellite_year_musd": 0.13659150399737113,
+          "people_added_per_satellite": 1059.5190376865849,
+          "revenue_per_satellite_year_musd": 0.19071342678358527,
           "pays": false
         },
         {
           "lower_fleet": 16002,
           "upper_fleet": 17956,
-          "people_added_per_satellite": 508.5760272067448,
-          "revenue_per_satellite_year_musd": 0.09154368489721407,
+          "people_added_per_satellite": 870.283542790026,
+          "revenue_per_satellite_year_musd": 0.15665103770220465,
           "pays": false
         },
         {
           "lower_fleet": 17956,
           "upper_fleet": 20022,
-          "people_added_per_satellite": 346.35670486584104,
-          "revenue_per_satellite_year_musd": 0.06234420687585139,
+          "people_added_per_satellite": 719.3943609017861,
+          "revenue_per_satellite_year_musd": 0.1294909849623215,
           "pays": false
         },
         {
           "lower_fleet": 20022,
           "upper_fleet": 22052,
-          "people_added_per_satellite": 172.63657635574785,
-          "revenue_per_satellite_year_musd": 0.031074583744034615,
+          "people_added_per_satellite": 536.9065185094848,
+          "revenue_per_satellite_year_musd": 0.09664317333170727,
           "pays": false
         },
         {
           "lower_fleet": 22052,
           "upper_fleet": 24025,
-          "people_added_per_satellite": 81.46019576228608,
-          "revenue_per_satellite_year_musd": 0.014662835237211493,
+          "people_added_per_satellite": 405.03450390677267,
+          "revenue_per_satellite_year_musd": 0.07290621070321908,
           "pays": false
         },
         {
           "lower_fleet": 24025,
           "upper_fleet": 25921,
-          "people_added_per_satellite": 94.87442976195082,
-          "revenue_per_satellite_year_musd": 0.01707739735715115,
+          "people_added_per_satellite": 278.02666968838923,
+          "revenue_per_satellite_year_musd": 0.05004480054391007,
           "pays": false
         },
         {
           "lower_fleet": 25921,
           "upper_fleet": 28056,
-          "people_added_per_satellite": 43.62230183012801,
-          "revenue_per_satellite_year_musd": 0.007852014329423042,
+          "people_added_per_satellite": 160.7498906822129,
+          "revenue_per_satellite_year_musd": 0.028934980322798322,
           "pays": false
         },
         {
           "lower_fleet": 28056,
           "upper_fleet": 29929,
-          "people_added_per_satellite": 56.85269265378056,
-          "revenue_per_satellite_year_musd": 0.010233484677680501,
+          "people_added_per_satellite": 76.95902460557744,
+          "revenue_per_satellite_year_musd": 0.01385262442900394,
           "pays": false
         },
         {
           "lower_fleet": 29929,
           "upper_fleet": 34040,
-          "people_added_per_satellite": 34.011810551399996,
-          "revenue_per_satellite_year_musd": 0.006122125899252,
+          "people_added_per_satellite": 48.014832976028394,
+          "revenue_per_satellite_year_musd": 0.008642669935685111,
           "pays": false
         },
         {
           "lower_fleet": 34040,
           "upper_fleet": 40000,
-          "people_added_per_satellite": 35.2220715039516,
-          "revenue_per_satellite_year_musd": 0.006339972870711287,
+          "people_added_per_satellite": 36.5898687524021,
+          "revenue_per_satellite_year_musd": 0.006586176375432376,
           "pays": false
         }
       ]
@@ -698,32 +698,32 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 1200.182530972581,
+          "useful_beams": 883.706510516777,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 1221.4262913670354,
+          "useful_beams": 887.6861253118855,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 1187.0013058124885,
+          "useful_beams": 875.2574570569832,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 2036894240.77423,
-        "uplink_payload_bits_per_second": 407378848.154846,
-        "access_attempts_per_second_low": 67659.07443131185,
-        "access_attempts_per_second_high": 1958552.154590606,
-        "single_tone_seconds_per_second": 835648.9192919919,
+        "uplink_bits_per_second": 1501941796.309783,
+        "uplink_payload_bits_per_second": 300388359.26195663,
+        "access_attempts_per_second_low": 49889.67505224804,
+        "access_attempts_per_second_high": 1444174.8041440223,
+        "single_tone_seconds_per_second": 616181.2497681162,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
@@ -752,32 +752,32 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 3000.456327431452,
+          "useful_beams": 2209.266276291943,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 3053.5657284175886,
+          "useful_beams": 2219.2153132797134,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 2967.5032645312217,
+          "useful_beams": 2188.143642642458,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 5092235601.935576,
-        "uplink_payload_bits_per_second": 1018447120.3871154,
-        "access_attempts_per_second_low": 169147.68607827963,
-        "access_attempts_per_second_high": 4896380.386476516,
-        "single_tone_seconds_per_second": 2089122.29822998,
+        "uplink_bits_per_second": 3754854490.7744575,
+        "uplink_payload_bits_per_second": 750970898.1548915,
+        "access_attempts_per_second_low": 124724.1876306201,
+        "access_attempts_per_second_high": 3610437.0103600556,
+        "single_tone_seconds_per_second": 1540453.1244202903,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
@@ -806,32 +806,32 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 6000.912654862904,
+          "useful_beams": 4418.532552583886,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 6107.131456835177,
+          "useful_beams": 4438.430626559427,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 5935.006529062443,
+          "useful_beams": 4376.287285284916,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 10184471203.871153,
-        "uplink_payload_bits_per_second": 2036894240.7742307,
-        "access_attempts_per_second_low": 338295.37215655926,
-        "access_attempts_per_second_high": 9792760.772953032,
-        "single_tone_seconds_per_second": 4178244.59645996,
+        "uplink_bits_per_second": 7509708981.548915,
+        "uplink_payload_bits_per_second": 1501941796.309783,
+        "access_attempts_per_second_low": 249448.3752612402,
+        "access_attempts_per_second_high": 7220874.020720111,
+        "single_tone_seconds_per_second": 3080906.2488405807,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
@@ -860,32 +860,32 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 11401.73404423952,
+          "useful_beams": 8395.211849909381,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 11603.549767986837,
+          "useful_beams": 8433.018190462912,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 11276.51240521864,
+          "useful_beams": 8314.945842041341,
           "people_served": 0,
           "revenue_musd": 0.0,
           "own_margin_pct": null
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 19350495287.355183,
-        "uplink_payload_bits_per_second": 3870099057.471037,
-        "access_attempts_per_second_low": 642761.2070974625,
-        "access_attempts_per_second_high": 18606245.468610756,
-        "single_tone_seconds_per_second": 7938664.733273921,
+        "uplink_bits_per_second": 14268447064.94294,
+        "uplink_payload_bits_per_second": 2853689412.9885883,
+        "access_attempts_per_second_low": 473951.91299635643,
+        "access_attempts_per_second_high": 13719660.639368214,
+        "single_tone_seconds_per_second": 5853721.872797103,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
@@ -914,47 +914,47 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 19375.007968453017,
-          "people_served": 4139229,
-          "revenue_musd": 496.70748,
-          "own_margin_pct": 61.46625373952491
+          "useful_beams": 14511.827864857545,
+          "people_served": 3103303,
+          "revenue_musd": 372.39636,
+          "own_margin_pct": 48.60314961188127
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 19819.324128329084,
-          "people_served": 526557,
-          "revenue_musd": 315.9342,
-          "own_margin_pct": 39.417764838374566
+          "useful_beams": 14674.919500202444,
+          "people_served": 391019,
+          "revenue_musd": 234.6114,
+          "own_margin_pct": 18.418286579424528
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 19160.469197388542,
-          "people_served": 3560271,
-          "revenue_musd": 640.84878,
-          "own_margin_pct": 70.13335969836754
+          "useful_beams": 14313.330257732792,
+          "people_served": 2659608,
+          "revenue_musd": 478.72944,
+          "own_margin_pct": 60.019170744961905
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 32879365142.718735,
-        "uplink_payload_bits_per_second": 6575873028.543747,
-        "access_attempts_per_second_low": 1092146.744251147,
-        "access_attempts_per_second_high": 31614774.175691094,
-        "single_tone_seconds_per_second": 13488970.31496153,
+        "uplink_bits_per_second": 24561674722.26947,
+        "uplink_payload_bits_per_second": 4912334944.453895,
+        "access_attempts_per_second_low": 815859.8246907692,
+        "access_attempts_per_second_high": 23616994.925259106,
+        "single_tone_seconds_per_second": 10076584.501443883,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
-            "devices_by_payload_bits": 4351680680.653951,
-            "devices_by_random_access": 1965864139.6520646,
-            "devices_by_single_tone_time": 3468592366.7043934,
-            "device_capacity": 1965864139,
+            "devices_by_payload_bits": 3250809889.7121363,
+            "devices_by_random_access": 1468547684.4433846,
+            "devices_by_single_tone_time": 2591121728.942713,
+            "device_capacity": 1468547684,
             "binding_view": "random_access"
           },
           {
             "iot_class": "data_iot",
-            "devices_by_payload_bits": 170588558.58059296,
-            "devices_by_random_access": 1814643821.2172902,
-            "devices_by_single_tone_time": 3468592366.7043934,
-            "device_capacity": 170588558,
+            "devices_by_payload_bits": 127433746.6374473,
+            "devices_by_random_access": 1355582477.9477396,
+            "devices_by_single_tone_time": 2591121728.942713,
+            "device_capacity": 127433746,
             "binding_view": "payload_bits"
           }
         ]
@@ -968,47 +968,47 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 30563.895792027124,
-          "people_served": 6519755,
-          "revenue_musd": 782.3706,
-          "own_margin_pct": 60.709157527136114
+          "useful_beams": 22990.858770484247,
+          "people_served": 4899286,
+          "revenue_musd": 587.91432,
+          "own_margin_pct": 47.71346954093583
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 31700.621774248044,
-          "people_served": 836317,
-          "revenue_musd": 501.7902,
-          "own_margin_pct": 38.739337675387056
+          "useful_beams": 23657.201507922888,
+          "people_served": 624517,
+          "revenue_musd": 374.7102,
+          "own_margin_pct": 17.963268680703116
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 30021.017476307494,
-          "people_served": 5578305,
-          "revenue_musd": 1004.0949,
-          "own_margin_pct": 69.38536387347452
+          "useful_beams": 22453.750939313813,
+          "people_served": 4172206,
+          "revenue_musd": 750.99708,
+          "own_margin_pct": 59.067750303370026
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 51516065989.34366,
-        "uplink_payload_bits_per_second": 10303213197.868732,
-        "access_attempts_per_second_low": 1711197.9961495271,
-        "access_attempts_per_second_high": 49534678.83590736,
-        "single_tone_seconds_per_second": 21134796.30332047,
+        "uplink_bits_per_second": 38530636611.862495,
+        "uplink_payload_bits_per_second": 7706127322.372499,
+        "access_attempts_per_second_low": 1279863.8035408873,
+        "access_attempts_per_second_high": 37048689.049867794,
+        "single_tone_seconds_per_second": 15807440.661276923,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
-            "devices_by_payload_bits": 6818302851.530779,
-            "devices_by_random_access": 3080156393.069149,
-            "devices_by_single_tone_time": 5434661906.568121,
-            "device_capacity": 3080156393,
+            "devices_by_payload_bits": 5099643080.981801,
+            "devices_by_random_access": 2303754846.373597,
+            "devices_by_single_tone_time": 4064770455.756923,
+            "device_capacity": 2303754846,
             "binding_view": "random_access"
           },
           {
             "iot_class": "data_iot",
-            "devices_by_payload_bits": 267281664.43356624,
-            "devices_by_random_access": 2843221285.909983,
-            "devices_by_single_tone_time": 5434661906.568121,
-            "device_capacity": 267281664,
+            "devices_by_payload_bits": 199909144.60420588,
+            "devices_by_random_access": 2126542935.1140895,
+            "devices_by_single_tone_time": 4064770455.756923,
+            "device_capacity": 199909144,
             "binding_view": "payload_bits"
           }
         ]
@@ -1022,47 +1022,47 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 46801.785066801465,
-          "people_served": 9941462,
-          "revenue_musd": 1192.97544,
-          "own_margin_pct": 58.674756958952976
+          "useful_beams": 35746.31651550229,
+          "people_served": 7579298,
+          "revenue_musd": 909.51576,
+          "own_margin_pct": 45.79533179282127
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 49248.08454594371,
-          "people_served": 1289233,
-          "revenue_musd": 773.5398,
-          "own_margin_pct": 36.267015607988114
+          "useful_beams": 37886.90004597584,
+          "people_served": 987409,
+          "revenue_musd": 592.4454,
+          "own_margin_pct": 16.78558057839591
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 45584.50859407408,
-          "people_served": 8470209,
-          "revenue_musd": 1524.63762,
-          "own_margin_pct": 67.66444737209095
+          "useful_beams": 34567.965299945725,
+          "people_served": 6423189,
+          "revenue_musd": 1156.17402,
+          "own_margin_pct": 57.35936014199662
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 78223016747.43112,
-        "uplink_payload_bits_per_second": 15644603349.486225,
-        "access_attempts_per_second_low": 2598316.9898622227,
-        "access_attempts_per_second_high": 75214439.18022224,
-        "single_tone_seconds_per_second": 32091494.05022815,
+        "uplink_bits_per_second": 59318628454.706856,
+        "uplink_payload_bits_per_second": 11863725690.941372,
+        "access_attempts_per_second_low": 1970374.0220969063,
+        "access_attempts_per_second_high": 57037142.74491045,
+        "single_tone_seconds_per_second": 24335847.571161788,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
-            "devices_by_payload_bits": 10353046334.218826,
-            "devices_by_random_access": 4676970581.752001,
-            "devices_by_single_tone_time": 8252098470.058667,
-            "device_capacity": 4676970581,
+            "devices_by_payload_bits": 7850994942.534732,
+            "devices_by_random_access": 3546673239.774431,
+            "devices_by_single_tone_time": 6257789375.441603,
+            "device_capacity": 3546673239,
             "binding_view": "random_access"
           },
           {
             "iot_class": "data_iot",
-            "devices_by_payload_bits": 405845782.509731,
-            "devices_by_random_access": 4317203613.924924,
-            "devices_by_single_tone_time": 8252098470.058667,
-            "device_capacity": 405845782,
+            "devices_by_payload_bits": 307763829.41527385,
+            "devices_by_random_access": 3273852221.330244,
+            "devices_by_single_tone_time": 6257789375.441603,
+            "device_capacity": 307763829,
             "binding_view": "payload_bits"
           }
         ]
@@ -1076,47 +1076,47 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 68191.86330557014,
-          "people_served": 14389815,
-          "revenue_musd": 1726.7778,
-          "own_margin_pct": 55.998971031478405
+          "useful_beams": 51854.525330296136,
+          "people_served": 10973547,
+          "revenue_musd": 1316.82564,
+          "own_margin_pct": 42.300637463286336
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 74699.63704673239,
-          "people_served": 1921616,
-          "revenue_musd": 1152.9696,
-          "own_margin_pct": 34.10060421367571
+          "useful_beams": 57150.683302232865,
+          "people_served": 1469978,
+          "revenue_musd": 881.9868,
+          "own_margin_pct": 13.853586017387116
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 65458.82971710317,
-          "people_served": 12163123,
-          "revenue_musd": 2189.36214,
-          "own_margin_pct": 65.29582812645148
+          "useful_beams": 50238.52359424605,
+          "people_served": 9334988,
+          "revenue_musd": 1680.29784,
+          "own_margin_pct": 54.781826060075154
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 112327351794.54904,
-        "uplink_payload_bits_per_second": 22465470358.90981,
-        "access_attempts_per_second_low": 3731153.2938748808,
-        "access_attempts_per_second_high": 108007069.03322023,
-        "single_tone_seconds_per_second": 46083016.120840624,
+        "uplink_bits_per_second": 86209306487.72621,
+        "uplink_payload_bits_per_second": 17241861297.545242,
+        "access_attempts_per_second_low": 2863595.844872025,
+        "access_attempts_per_second_high": 82893563.93050598,
+        "single_tone_seconds_per_second": 35367920.610349216,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
-            "devices_by_payload_bits": 14866855384.572668,
-            "devices_by_random_access": 6716075928.974786,
-            "devices_by_single_tone_time": 11849918431.073303,
-            "device_capacity": 6716075928,
+            "devices_by_payload_bits": 11410055270.434351,
+            "devices_by_random_access": 5154472520.769645,
+            "devices_by_single_tone_time": 9094608156.946941,
+            "device_capacity": 5154472520,
             "binding_view": "random_access"
           },
           {
             "iot_class": "data_iot",
-            "devices_by_payload_bits": 582789872.877176,
-            "devices_by_random_access": 6199454703.669032,
-            "devices_by_single_tone_time": 11849918431.073303,
-            "device_capacity": 582789872,
+            "devices_by_payload_bits": 447281182.77644265,
+            "devices_by_random_access": 4757974634.556595,
+            "devices_by_single_tone_time": 9094608156.946941,
+            "device_capacity": 447281182,
             "binding_view": "payload_bits"
           }
         ]
@@ -1130,47 +1130,47 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 92609.86946113223,
-          "people_served": 19400399,
-          "revenue_musd": 2328.04788,
-          "own_margin_pct": 52.165932257372646
+          "useful_beams": 71410.64963298356,
+          "people_served": 15093162,
+          "revenue_musd": 1811.17944,
+          "own_margin_pct": 38.51520310985863
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 106199.39472610576,
-          "people_served": 2676447,
-          "revenue_musd": 1605.8682,
-          "own_margin_pct": 30.654333898635024
+          "useful_beams": 81462.47349398173,
+          "people_served": 2068197,
+          "revenue_musd": 1240.9182,
+          "own_margin_pct": 10.259999410114233
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 88089.14546528562,
-          "people_served": 16368138,
-          "revenue_musd": 2946.26484,
-          "own_margin_pct": 62.20299054989232
+          "useful_beams": 69334.76959189538,
+          "people_served": 12883325,
+          "revenue_musd": 2318.9985,
+          "own_margin_pct": 51.97927036175315
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 151160973618.4301,
-        "uplink_payload_bits_per_second": 30232194723.686024,
-        "access_attempts_per_second_low": 5021081.29152128,
-        "access_attempts_per_second_high": 145347090.01772127,
-        "single_tone_seconds_per_second": 62014758.407561064,
+        "uplink_bits_per_second": 118978464619.69247,
+        "uplink_payload_bits_per_second": 23795692923.938496,
+        "access_attempts_per_second_low": 3952081.8667380367,
+        "access_attempts_per_second_high": 114402369.82662739,
+        "single_tone_seconds_per_second": 48811677.792694345,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
-            "devices_by_payload_bits": 20006599449.498104,
-            "devices_by_random_access": 9037946324.738304,
-            "devices_by_single_tone_time": 15946652161.944275,
-            "device_capacity": 9037946324,
+            "devices_by_payload_bits": 15747149729.076946,
+            "devices_by_random_access": 7113747360.128467,
+            "devices_by_single_tone_time": 12551574289.549974,
+            "device_capacity": 7113747360,
             "binding_view": "random_access"
           },
           {
             "iot_class": "data_iot",
-            "devices_by_payload_bits": 784271000.7105328,
-            "devices_by_random_access": 8342719684.373818,
-            "devices_by_single_tone_time": 15946652161.944275,
-            "device_capacity": 784271000,
+            "devices_by_payload_bits": 617297952.4849533,
+            "devices_by_random_access": 6566536024.733968,
+            "devices_by_single_tone_time": 12551574289.549974,
+            "device_capacity": 617297952,
             "binding_view": "payload_bits"
           }
         ]
@@ -1184,47 +1184,47 @@
       "classes": [
         {
           "device_class": "small_terminal_class",
-          "useful_beams": 117825.72038141267,
-          "people_served": 24607046,
-          "revenue_musd": 2952.84552,
-          "own_margin_pct": 47.359250950588155
+          "useful_beams": 93868.33317044012,
+          "people_served": 19723324,
+          "revenue_musd": 2366.79888,
+          "own_margin_pct": 34.324795691976995
         },
         {
           "device_class": "mounted_terminal_class",
-          "useful_beams": 143072.5405058388,
-          "people_served": 3527090,
-          "revenue_musd": 2116.254,
-          "own_margin_pct": 26.549459563927574
+          "useful_beams": 109285.81066589068,
+          "people_served": 2745142,
+          "revenue_musd": 1647.0852,
+          "own_margin_pct": 5.627225598287199
         },
         {
           "device_class": "phone_class",
-          "useful_beams": 112065.11747154818,
-          "people_served": 20823193,
-          "revenue_musd": 3748.17474,
-          "own_margin_pct": 58.52914797670292
+          "useful_beams": 90137.13210577685,
+          "people_served": 16748681,
+          "revenue_musd": 3014.76258,
+          "own_margin_pct": 48.44038431709604
         }
       ],
       "iot": {
-        "uplink_bits_per_second": 192303741581.17667,
-        "uplink_payload_bits_per_second": 38460748316.23534,
-        "access_attempts_per_second_low": 6387711.695878246,
-        "access_attempts_per_second_high": 184907443.8280545,
-        "single_tone_seconds_per_second": 78893842.6999699,
+        "uplink_bits_per_second": 154675318693.51306,
+        "uplink_payload_bits_per_second": 30935063738.702614,
+        "access_attempts_per_second_low": 5137816.53002928,
+        "access_attempts_per_second_high": 148726267.9745318,
+        "single_tone_seconds_per_second": 63456541.0024669,
         "classes": [
           {
             "iot_class": "minimal_packet_iot",
-            "devices_by_payload_bits": 25451965797.50868,
-            "devices_by_random_access": 11497881052.580843,
-            "devices_by_single_tone_time": 20286988122.849403,
-            "device_capacity": 11497881052,
+            "devices_by_payload_bits": 20471733356.494377,
+            "devices_by_random_access": 9248069754.052704,
+            "devices_by_single_tone_time": 16317396257.777205,
+            "device_capacity": 9248069754,
             "binding_view": "random_access"
           },
           {
             "iot_class": "data_iot",
-            "devices_by_payload_bits": 997732709.9715161,
-            "devices_by_random_access": 10613428663.920776,
-            "devices_by_single_tone_time": 20286988122.849403,
-            "device_capacity": 997732709,
+            "devices_by_payload_bits": 802504535.8810247,
+            "devices_by_random_access": 8536679772.971726,
+            "devices_by_single_tone_time": 16317396257.777205,
+            "device_capacity": 802504535,
             "binding_view": "payload_bits"
           }
         ]
@@ -1233,66 +1233,66 @@
   ],
   "saturation": {
     "curve_path": "communications/models/iridium/saturation_curve.json",
-    "curve_schema_version": "saturation-v1",
-    "curve_version_stamp": "2026-10-12",
-    "input_hash": "17e490d20af3cf1630fb9edbf452bfd5f4539f25aafb7c9e8a865160fb6e1fd4",
+    "curve_schema_version": "saturation-v2",
+    "curve_version_stamp": "2026-12-13",
+    "input_hash": "e9770588826d870fbfbf13e94d872d316df1cbcd00100e6612c79c099671efd7",
     "downlink_share": 0.67,
     "panel_factor": 0.616,
     "readings": [
       {
         "label": "the coverage floor",
-        "fleet": 340,
-        "fleet_annual_cost_musd": 123.25,
+        "fleet": 375,
+        "fleet_annual_cost_musd": 135.9375,
         "classes": [
           {
             "device_class": "small_terminal_class",
-            "useful_beams": 12751.939391583674,
-            "share_of_maximum_use": 0.030241572555208925,
-            "ocean_factor": 0.4059058884512246,
-            "people": 2728891,
-            "revenue_musd": 327.46692,
-            "own_margin_pct": 62.362610550097706
+            "useful_beams": 10346.212644066693,
+            "share_of_maximum_use": 0.023801903413783115,
+            "ocean_factor": 0.29859199549976007,
+            "people": 2214730,
+            "revenue_musd": 265.7676,
+            "own_margin_pct": 48.85098860809219
           },
           {
             "device_class": "mounted_terminal_class",
-            "useful_beams": 12977.65434577475,
-            "share_of_maximum_use": 0.010838490520744773,
-            "ocean_factor": 0.4130906017880937,
-            "people": 345637,
-            "revenue_musd": 207.3822,
-            "own_margin_pct": 40.568669827979456
+            "useful_beams": 10406.344673798068,
+            "share_of_maximum_use": 0.008391954238966184,
+            "ocean_factor": 0.30032740761322024,
+            "people": 278044,
+            "revenue_musd": 166.8264,
+            "own_margin_pct": 18.515594654083532
           },
           {
             "device_class": "phone_class",
-            "useful_beams": 12611.888874257691,
-            "share_of_maximum_use": 0.05374464094859819,
-            "ocean_factor": 0.4014479524528167,
-            "people": 2343457,
-            "revenue_musd": 421.82226,
-            "own_margin_pct": 70.78153248716652
+            "useful_beams": 10238.765711333763,
+            "share_of_maximum_use": 0.042045102988658344,
+            "ocean_factor": 0.29549107392016627,
+            "people": 1902499,
+            "revenue_musd": 342.44982,
+            "own_margin_pct": 60.30440313853867
           }
         ],
         "iot": {
-          "uplink_bits_per_second": 21642001308.226196,
-          "uplink_payload_bits_per_second": 4328400261.64524,
-          "access_attempts_per_second_low": 718877.6658326883,
-          "access_attempts_per_second_high": 20809616.64252519,
-          "single_tone_seconds_per_second": 8878769.767477414,
+          "uplink_bits_per_second": 17569721960.648735,
+          "uplink_payload_bits_per_second": 3513944392.1297474,
+          "access_attempts_per_second_low": 583609.6455460244,
+          "access_attempts_per_second_high": 16893963.42370071,
+          "single_tone_seconds_per_second": 7208091.060778969,
           "classes": [
             {
               "iot_class": "minimal_packet_iot",
-              "devices_by_payload_bits": 2864382526.088762,
-              "devices_by_random_access": 1293979798.498839,
-              "devices_by_single_tone_time": 2283112225.9227633,
-              "device_capacity": 1293979798,
+              "devices_by_payload_bits": 2325404377.1446857,
+              "devices_by_random_access": 1050497361.982844,
+              "devices_by_single_tone_time": 1853509129.914592,
+              "device_capacity": 1050497361,
               "binding_view": "random_access"
             },
             {
               "iot_class": "data_iot",
-              "devices_by_payload_bits": 112285556.36474007,
-              "devices_by_random_access": 1194442890.9220052,
-              "devices_by_single_tone_time": 2283112225.9227633,
-              "device_capacity": 112285556,
+              "devices_by_payload_bits": 91157281.50221288,
+              "devices_by_random_access": 969689872.5995482,
+              "devices_by_single_tone_time": 1853509129.914592,
+              "device_capacity": 91157281,
               "binding_view": "payload_bits"
             }
           ]
@@ -1305,53 +1305,53 @@
         "classes": [
           {
             "device_class": "small_terminal_class",
-            "useful_beams": 65670.9575039366,
-            "share_of_maximum_use": 0.155740469362339,
-            "ocean_factor": 0.3553623241555012,
-            "people": 13870568,
-            "revenue_musd": 1664.46816,
-            "own_margin_pct": 56.442543184484826
+            "useful_beams": 49858.85047157397,
+            "share_of_maximum_use": 0.11470241179773383,
+            "ocean_factor": 0.26979897441327916,
+            "people": 10552525,
+            "revenue_musd": 1266.303,
+            "own_margin_pct": 42.746720176766544
           },
           {
             "device_class": "mounted_terminal_class",
-            "useful_beams": 71542.50761941611,
-            "share_of_maximum_use": 0.05974984153556303,
-            "ocean_factor": 0.3871347814903472,
-            "people": 1845010,
-            "revenue_musd": 1107.006,
-            "own_margin_pct": 34.50803338012622
+            "useful_beams": 54715.16481760873,
+            "share_of_maximum_use": 0.044123770038387536,
+            "ocean_factor": 0.29607773169701707,
+            "people": 1409613,
+            "revenue_musd": 845.7678,
+            "own_margin_pct": 14.27907281407497
           },
           {
             "device_class": "phone_class",
-            "useful_beams": 63113.15527604738,
-            "share_of_maximum_use": 0.2689520898307104,
-            "ocean_factor": 0.3415214030089146,
-            "people": 11727266,
-            "revenue_musd": 2110.90788,
-            "own_margin_pct": 65.6545883944495
+            "useful_beams": 48288.192098281375,
+            "share_of_maximum_use": 0.1982936290514926,
+            "ocean_factor": 0.26129974079156587,
+            "people": 8972590,
+            "revenue_musd": 1615.0662,
+            "own_margin_pct": 55.11019919802668
           }
         ],
         "iot": {
-          "uplink_bits_per_second": 108302174453.69728,
-          "uplink_payload_bits_per_second": 21660434890.739456,
-          "access_attempts_per_second_low": 3597449.8507347004,
-          "access_attempts_per_second_high": 104136706.20547818,
-          "single_tone_seconds_per_second": 44431661.31433735,
+          "uplink_bits_per_second": 82862537640.65083,
+          "uplink_payload_bits_per_second": 16572507528.130167,
+          "access_attempts_per_second_low": 2752426.9496020386,
+          "access_attempts_per_second_high": 79675516.96216427,
+          "single_tone_seconds_per_second": 33994887.23719008,
           "classes": [
             {
               "iot_class": "minimal_packet_iot",
-              "devices_by_payload_bits": 14334111324.754053,
-              "devices_by_random_access": 6475409731.322461,
-              "devices_by_single_tone_time": 11425284337.972462,
-              "device_capacity": 6475409731,
+              "devices_by_payload_bits": 10967100570.08614,
+              "devices_by_random_access": 4954368509.283669,
+              "devices_by_single_tone_time": 8741542432.420307,
+              "device_capacity": 4954368509,
               "binding_view": "random_access"
             },
             {
               "iot_class": "data_iot",
-              "devices_by_payload_bits": 561905978.1417806,
-              "devices_by_random_access": 5977301290.451502,
-              "devices_by_single_tone_time": 11425284337.972462,
-              "device_capacity": 561905978,
+              "devices_by_payload_bits": 429917086.1448064,
+              "devices_by_random_access": 4573263239.338772,
+              "devices_by_single_tone_time": 8741542432.420307,
+              "device_capacity": 429917086,
               "binding_view": "payload_bits"
             }
           ]
@@ -1364,53 +1364,53 @@
         "classes": [
           {
             "device_class": "small_terminal_class",
-            "useful_beams": 117825.72038141267,
-            "share_of_maximum_use": 0.2794269140061941,
-            "ocean_factor": 0.2973810946823632,
-            "people": 24607046,
-            "revenue_musd": 2952.84552,
-            "own_margin_pct": 47.359250950588155
+            "useful_beams": 93868.33317044012,
+            "share_of_maximum_use": 0.21594810358135408,
+            "ocean_factor": 0.23691489077148817,
+            "people": 19723324,
+            "revenue_musd": 2366.79888,
+            "own_margin_pct": 34.324795691976995
           },
           {
             "device_class": "mounted_terminal_class",
-            "useful_beams": 143072.5405058388,
-            "share_of_maximum_use": 0.11948926460321996,
-            "ocean_factor": 0.36110170662979413,
-            "people": 3527090,
-            "revenue_musd": 2116.254,
-            "own_margin_pct": 26.549459563927574
+            "useful_beams": 109285.81066589068,
+            "share_of_maximum_use": 0.08813099612063391,
+            "ocean_factor": 0.27582716153882286,
+            "people": 2745142,
+            "revenue_musd": 1647.0852,
+            "own_margin_pct": 5.627225598287199
           },
           {
             "device_class": "phone_class",
-            "useful_beams": 112065.11747154818,
-            "share_of_maximum_use": 0.47755729228349464,
-            "ocean_factor": 0.282841871889407,
-            "people": 20823193,
-            "revenue_musd": 3748.17474,
-            "own_margin_pct": 58.52914797670292
+            "useful_beams": 90137.13210577685,
+            "share_of_maximum_use": 0.3701447136635384,
+            "ocean_factor": 0.2274976883686704,
+            "people": 16748681,
+            "revenue_musd": 3014.76258,
+            "own_margin_pct": 48.44038431709604
           }
         ],
         "iot": {
-          "uplink_bits_per_second": 192303741581.17667,
-          "uplink_payload_bits_per_second": 38460748316.23534,
-          "access_attempts_per_second_low": 6387711.695878246,
-          "access_attempts_per_second_high": 184907443.8280545,
-          "single_tone_seconds_per_second": 78893842.6999699,
+          "uplink_bits_per_second": 154675318693.51306,
+          "uplink_payload_bits_per_second": 30935063738.702614,
+          "access_attempts_per_second_low": 5137816.53002928,
+          "access_attempts_per_second_high": 148726267.9745318,
+          "single_tone_seconds_per_second": 63456541.0024669,
           "classes": [
             {
               "iot_class": "minimal_packet_iot",
-              "devices_by_payload_bits": 25451965797.50868,
-              "devices_by_random_access": 11497881052.580843,
-              "devices_by_single_tone_time": 20286988122.849403,
-              "device_capacity": 11497881052,
+              "devices_by_payload_bits": 20471733356.494377,
+              "devices_by_random_access": 9248069754.052704,
+              "devices_by_single_tone_time": 16317396257.777205,
+              "device_capacity": 9248069754,
               "binding_view": "random_access"
             },
             {
               "iot_class": "data_iot",
-              "devices_by_payload_bits": 997732709.9715161,
-              "devices_by_random_access": 10613428663.920776,
-              "devices_by_single_tone_time": 20286988122.849403,
-              "device_capacity": 997732709,
+              "devices_by_payload_bits": 802504535.8810247,
+              "devices_by_random_access": 8536679772.971726,
+              "devices_by_single_tone_time": 16317396257.777205,
+              "device_capacity": 802504535,
               "binding_view": "payload_bits"
             }
           ]
@@ -1423,53 +1423,53 @@
         "classes": [
           {
             "device_class": "small_terminal_class",
-            "useful_beams": 163291.16604798808,
-            "share_of_maximum_use": 0.3872494601820424,
-            "ocean_factor": 0.2454472794131617,
-            "people": 33755488,
-            "revenue_musd": 4050.65856,
-            "own_margin_pct": 35.56603299587906
+            "useful_beams": 137344.73492114272,
+            "share_of_maximum_use": 0.3159674199098755,
+            "ocean_factor": 0.2064465111248537,
+            "people": 28554360,
+            "revenue_musd": 3426.5232,
+            "own_margin_pct": 23.82949574075553
           },
           {
             "device_class": "mounted_terminal_class",
-            "useful_beams": 220837.6317573933,
-            "share_of_maximum_use": 0.18443599395182847,
-            "ocean_factor": 0.331946897182229,
-            "people": 5197846,
-            "revenue_musd": 3118.7076,
-            "own_margin_pct": 16.31148748924074
+            "useful_beams": 169565.469935917,
+            "share_of_maximum_use": 0.1367421230813082,
+            "ocean_factor": 0.2548783518757771,
+            "people": 4124318,
+            "revenue_musd": 2474.5908,
+            "own_margin_pct": -5.471983489148996
           },
           {
             "device_class": "phone_class",
-            "useful_beams": 154039.0015456225,
-            "share_of_maximum_use": 0.6564259257824545,
-            "ocean_factor": 0.23154010573836925,
-            "people": 28622500,
-            "revenue_musd": 5152.05,
-            "own_margin_pct": 49.340553760153725
+            "useful_beams": 130498.6561661418,
+            "share_of_maximum_use": 0.5358877811134326,
+            "ocean_factor": 0.1961559887057208,
+            "people": 24248390,
+            "revenue_musd": 4364.7102,
+            "own_margin_pct": 40.20221548729628
           }
         ],
         "iot": {
-          "uplink_bits_per_second": 264330926652.2882,
-          "uplink_payload_bits_per_second": 52866185330.45764,
-          "access_attempts_per_second_low": 8780223.088100484,
-          "access_attempts_per_second_high": 254164352.55027714,
-          "single_tone_seconds_per_second": 108443457.08811823,
+          "uplink_bits_per_second": 223935693981.0993,
+          "uplink_payload_bits_per_second": 44787138796.219864,
+          "access_attempts_per_second_low": 7438423.401470082,
+          "access_attempts_per_second_high": 215322782.67413396,
+          "single_tone_seconds_per_second": 91871053.9409638,
           "classes": [
             {
               "iot_class": "minimal_packet_iot",
-              "devices_by_payload_bits": 34984975586.33226,
-              "devices_by_random_access": 15804401558.58087,
-              "devices_by_single_tone_time": 27885460394.087543,
-              "device_capacity": 15804401558,
+              "devices_by_payload_bits": 29638547732.792557,
+              "devices_by_random_access": 13389162122.646147,
+              "devices_by_single_tone_time": 23623985299.10498,
+              "device_capacity": 13389162122,
               "binding_view": "random_access"
             },
             {
               "iot_class": "data_iot",
-              "devices_by_payload_bits": 1371432555.6517642,
-              "devices_by_random_access": 14588678361.766956,
-              "devices_by_single_tone_time": 27885460394.087543,
-              "device_capacity": 1371432555,
+              "devices_by_payload_bits": 1161849296.2124677,
+              "devices_by_random_access": 12359226574.75029,
+              "devices_by_single_tone_time": 23623985299.10498,
+              "device_capacity": 1161849296,
               "binding_view": "payload_bits"
             }
           ]
@@ -1477,11 +1477,11 @@
       }
     ],
     "band_saturation_numbers": {
-      "taper": 13810,
-      "taper_and_spacing": 10223,
-      "density_10_per_km2": 19751,
-      "density_100_per_km2": 17814,
-      "grid_0p5_deg": 21613,
+      "taper": 17861,
+      "taper_and_spacing": 12412,
+      "density_10_per_km2": 26040,
+      "density_100_per_km2": 23974,
+      "grid_0p5_deg": 27836,
       "beams_48": null
     },
     "limits": [
@@ -1498,10 +1498,10 @@
     ]
   },
   "assumptions": [
-    "The Iridium model's phone-class tier assumes phone-form-factor devices with in-chipset support for Iridium's 1616 to 1626.5 MHz L-band (0 dBi, no external antenna). A literally-unmodified 2026 phone receives nothing on this band: no phone has an L-band MSS radio and the band is not a deployed 3GPP NTN band (COMM-668 / COMM-669 / COMM-670). Today's real in-chipset path on this band is Project Stardust (NB-IoT NTN): messaging and IoT, kbps-class, no voice (COMM-661 to COMM-676). The phone class's data-grade service (its own usage, a named constant) is therefore a forward assumption: a future where standard chipsets include the band grown up from the Stardust path, 0 dBi, no external antenna, at the cost of the low phone-class SE tier (a knowingly-taken capacity haircut of about 3x to 4x versus the gain terminals). Boosted-antenna devices are purpose-built (our hardware, no chipset assumption). The Iridium model is the MSS lane and never claims to reach an unmodified handset; the unmodified-phone lane stays on cellular spectrum (the High-Bandwidth Cellular Pure Play model).",
+    "The Iridium model's phone-class tier assumes phone-form-factor devices with in-chipset support for Iridium's 1616 to 1626.5 MHz L-band (0 dBi, no external antenna). A literally-unmodified 2026 phone receives nothing on this band: no phone has an L-band MSS radio or a modem for the band (COMM-669, COMM-673). Today's in-chipset path on this band is NTN Direct, Iridium's standards-based NB-IoT NTN service on a 3GPP Release 19 band, activated on 2026-11-17 with IoT modules first (COMM-666, COMM-728): messaging and IoT, kbps-class, no voice (COMM-661 to COMM-676). The phone class's data-grade service (its own usage, a named constant) is therefore a forward assumption: a future where standard phone chipsets include the band, grown up from the NTN Direct path, 0 dBi, no external antenna, at the cost of the low phone-class SE tier (a knowingly-taken capacity haircut of about 3x to 4x versus the gain terminals). Boosted-antenna devices are purpose-built (our hardware, no chipset assumption). The Iridium model is the MSS lane and never claims to reach an unmodified handset; the unmodified-phone lane stays on cellular spectrum (the High-Bandwidth Cellular Pure Play model).",
     "Operations cost is assumed zero (0.0 USD millions per year): an explicit investor-instructed assumption, a fixed operations line to research and add later, stated here rather than silently omitted.",
-    "People come from the promoted saturation curve (saturation-v1), computed once with the band in full-time use at the 25 m^2 reference panel and the held 8 MHz: each class's people at a fleet are the curve's capacity there, times the downlink share d, times the panel factor, over the class's busy-hour load per person (its rate while active times its busy-hour share). Beams over oceans and empty land carry no one.",
-    "The reuse calibration is 0.15 Gbps per MHz per unit of spectral efficiency at the 25 m^2 reference panel, an estimate (COMM-410, COMM-411): it sets each class's satellite peak and the curve's beams per satellite.",
+    "People come from the promoted saturation curve (saturation-v2), computed once with the band in full-time use at the 25 m^2 reference panel and the held 8 MHz: each class's people at a fleet are the curve's capacity there, times the downlink share d, times the panel factor, over the class's busy-hour load per person (its rate while active times its busy-hour share). Beams over oceans and empty land carry no one.",
+    "The reuse calibration is 0.15 Gbps per MHz per unit of spectral efficiency at the 25 m^2 reference panel, an estimate (COMM-410, COMM-411): it sets each class's satellite peak and the curve's beams per satellite, 150 co-channel beams at the reference panel and 92.4 at the 15.4 m^2 panel, each using the whole held band. Rocket Lab's letter to the FCC of 2026-12-09 plans more than 1,000 beams a satellite at 3:1 reuse for the next generation, the equivalent of more than 333 beams each using the whole band, 3.6 times the 92.4, at an antenna it does not state (COMM-729).",
     "The downlink share d is 0.67, the time-division duplex band's downlink time share (ADR 008): each people figure and each class's downlink pool (W x SE x d) scale with it; each class's off-peak per-user rate follows the pool only where the pool caps it; the satellite's peak and each class's busy-hour per-user rate (its rate while active) do not move with d. The uplink holds the rest of the frame, 1 - d. IoT's uplink, payload and single-tone rooms scale with 1 - d and its random-access room with neither, so an IoT class's capacity follows 1 - d while its payload or single-tone view binds and does not move with d while its random-access view binds.",
     "The panel is 15.4 m^2, applied linearly on the curve: a panel factor of 0.616 on people, useful beams, capacity and maximum use, never on the saturation numbers, the ocean factor or satellites per launch. Below the reference panel every class carries at least what the rule gives, because a cell's people cap does not shrink with the panel: computed at 15.4 m^2 instead (one snapshot of the shipped grid, 342 to 40,000 satellites), the small terminal carries up to about 1.8 percent more capacity and people (2.0 percent more useful beams), the phone class up to about 1.1 percent more, and the mounted terminal exactly what the rule gives; each class's maximum use is up to about 4.6 percent above the rule's. Above the reference panel the people caps do not grow with the panel, so the rule gives at least what the panel would: computed at 40 m^2 (342 to 10,000 satellites), useful beams up to about 3.0 percent below the rule's and maximum use up to about 5.6 percent below (each the small terminal's), and the rule ignores the per-link SNR lift a larger panel also gives. Farther from the reference, as measured: at 10 m^2 the small terminal's gaps are wider than at 15.4 m^2 (its maximum use about 7.2 percent above the rule's), while the phone class's and the mounted terminal's equal those at 15.4 m^2 at the same fleets; at 60 m^2 every class's maximum use is further below the rule's than at 40 m^2, up to about 11.3 percent, and useful beams fall up to about 6.4 percent below (each the small terminal's). Each beam's rate is held at its reference-panel value: the link effect of another panel is not modeled.",
     "The fleet is every comms launch the cadence share allows (100 percent of the Neutron cadence) times 16 satellites per launch, each cohort living 5 years: there is no fleet target and no cap, and no saturation number sizes, caps, stops or slows the build.",
@@ -1512,9 +1512,9 @@
     "Each class's usage is the investor's (2026-10-04): the small terminal 2 Mbps while active, 2.5 percent of users at the busy hour and 0.5 percent off-peak; the mounted terminal 5 Mbps, 10 and 2 percent; the phone class 0.75 Mbps, 2.5 and 0.5 percent.",
     "Spectral efficiency is estimate-tier: the small terminal's band 1.5 to 2.5, the mounted terminal's 2 to 3 and the phone class's 0.5 to 0.8 bps/Hz, each class read at its central value (2, 2.5 and 0.65).",
     "IoT is two device classes, minimal-packet IoT and data IoT, carried on the phone class's useful beams (IoT devices are low gain, so their reuse follows the phone rule) in the uplink's share of the frame, 1 - d. Those are the beams lit over inhabited cells, the phone class's ocean factor of the fleet's beams (each reading publishes it), so IoT over oceans and empty land is not counted: a conservative basis. For every year and reading the model publishes the IoT room and each IoT class's device capacity alone at its engineering usage (minimal-packet IoT 48 messages of 340 bytes a day; data IoT 4 bursts of 100 KB a day beside 48 messages): the least of the payload-bits, random-access and single-tone-time views at their conservative ends, each class given the whole room, so the two capacities never add. A capacity is never a count sold and never revenue: IoT's customers, usage and revenue are the product case's (ADR 011).",
-    "The coverage floor (340 satellites) gates every sale: nothing is sold in a year whose living fleet is below it, and each IoT class's capacity is null there (IoT needs continuous coverage); from the first year at it every class is sold in full and both IoT capacities are published (a step with no phase-in).",
+    "The coverage floor (375 satellites) gates every sale: nothing is sold in a year whose living fleet is below it, and each IoT class's capacity is null there (IoT needs continuous coverage); from the first year at it every class is sold in full and both IoT capacities are published (a step with no phase-in).",
     "Government is left out of revenue: the model carries no government count, price or line.",
-    "The readings: the coverage floor (340); 2,000 satellites, the retired cap, kept for comparison; the horizon-end full-cadence reach (the final year's living fleet, priced at the final year's annualized cost); and the steady state beyond the 10-year horizon (the final year's comms launches times satellites per launch times the life). The coverage floor, the retired cap and the steady state are priced at the final year's cost per satellite-year; a reading below the coverage floor sells nothing, and each IoT class's capacity there is null.",
+    "The readings: the coverage floor (375); 2,000 satellites, the retired cap, kept for comparison; the horizon-end full-cadence reach (the final year's living fleet, priced at the final year's annualized cost); and the steady state beyond the 10-year horizon (the final year's comms launches times satellites per launch times the life). The coverage floor, the retired cap and the steady state are priced at the final year's cost per satellite-year; a reading below the coverage floor sells nothing, and each IoT class's capacity there is null.",
     "IoT's room, at each year's and each reading's phone-class useful beams L, the held width W (8 MHz), the phone class's central spectral efficiency SE (0.65) and the uplink's share 1 - d: the uplink bits a second, L x W x SE x (1 - d); the payload bits a second, those times a 20 percent MAC efficiency (COMM-659); the access attempts a second, L x a random-access window of 57 to 1,650 devices (COMM-654) x an assumed 1 window a second (no source gives a window rate); and the single-tone seconds a second, L x W over the 3.75 kHz NB-IoT tone (COMM-714) x (1 - d). Each IoT class's capacity reads each view at its conservative end: the payload bits after the MAC efficiency, the random-access window's low end (57) and the message airtime's high end (7 s of 4 to 7 s, COMM-719); the least, rounded down to whole devices, is the capacity, and its view binds (a tie goes to the earlier in that order).",
     "IoT's room is the whole IoT uplink: no people class's own upload (the small terminal's, the mounted terminal's, or the phone class's on the beams IoT rides) is subtracted from it.",
     "Each IoT class's capacity is read at its engineering usage, averaged over the day; the product case's devices sit at their own usage and time basis, so neither is divided by the other.",
