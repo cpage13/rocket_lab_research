@@ -27,8 +27,10 @@ ground comparison (``communications.ground``), and the Iridium artifact writer
 (``communications.json_output``) consume. Cross-field rules are model validators: the
 coverage floor may not exceed the cellular fleet cap; on an Iridium config every field of
 the ``coverage``, ``subscribers`` and ``revenue`` blocks keeps its default and ``ground``
-stays unset (the Iridium path reads none of the cellular family's sizing and revenue dials,
-and pins the coverage floor at 340); and (the shared dial blocks' own validators) the
+stays unset (the Iridium path reads none of the cellular family's sizing and revenue dials;
+its coverage floor is its own named constant,
+``communications.constants.IRIDIUM_COVERAGE_FLOOR_SATELLITES``, the polar shell's); and (the
+shared dial blocks' own validators) the
 cadence anchors must satisfy
 ``0 < launches_at_year_5 < launches_at_year_10 < cadence_ceiling`` and the
 launch-cost anchors ``low_cadence_launches < high_cadence_launches``.
@@ -52,7 +54,8 @@ cost-coupled multiple or a price applied to a sized base. The blocks:
   mass-manufactured hardware build cost.
 * ``coverage: CoverageDials`` -- the cellular family's fleet-sizing bounds:
   the coverage FLOOR the fleet must at least reach, and the fleet CAP it may not exceed.
-  The Iridium path pins the floor at its default and has no cap.
+  On an Iridium config both keep their defaults and no Iridium sale, reading or published
+  field uses them: the Iridium model's floor is its own named constant, and it has no cap.
 * ``subscribers: SubscriberDials`` -- the cellular family's CAPACITY dimension: the
   subscriber TARGET (the base to serve, the INPUT), the attached
   subscribers-per-satellite density that divides the target into the capacity fleet
@@ -270,8 +273,9 @@ class CoverageDials(BaseModel):
     is the 25-degree quality-link, populated-band, 95%-coverage figure).
 
     On an Iridium config both fields keep their defaults (:class:`CommsConfig` refuses
-    another value): the Iridium path pins the floor (nothing is sold in a year whose living
-    fleet is below it) and has no cap.
+    another value) and no Iridium sale, reading or published field uses them: the Iridium
+    model's floor is :data:`~communications.constants.IRIDIUM_COVERAGE_FLOOR_SATELLITES`, the
+    polar shell's (nothing is sold in a year whose living fleet is below it), and it has no cap.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
@@ -283,14 +287,15 @@ class CoverageDials(BaseModel):
             "The coverage FLOOR: the minimum fleet for everyone in the served band "
             "to SEE a satellite (the lower bound on the fleet target, NOT the whole "
             "fleet when the base is large; at most max_fleet_satellites). "
-            "INVESTOR_SET to 340: the quality-link case (25 degree elevation mask, "
-            "populated mid-latitude band +/-55 deg at 95%, ~450 km, ~53 deg). The "
-            "project coverage simulation (341, rounded to 340; the coverage-floor row "
-            "of communications/assumptions.md carries the result and its honest "
-            "bounds) plus COMM-209 / COMM-216 / COMM-217 and COMM-386..COMM-405. "
-            "Configurable on a cellular config; pinned at this default on an Iridium "
-            "config, where nothing is sold in a year whose living fleet is below it "
-            "(another value there is refused at load)."
+            "INVESTOR_SET to 340, the cellular family's floor: the quality-link case (25 "
+            "degree elevation mask, populated mid-latitude band +/-55 deg at 95%, ~450 km, "
+            "~53 deg). The project coverage simulation (341, rounded to 340; the "
+            "coverage-floor row of communications/assumptions.md carries the result and its "
+            "honest bounds) plus COMM-209 / COMM-216 / COMM-217 and COMM-386..COMM-405. "
+            "Configurable on a cellular config; kept at this default on an Iridium config "
+            "(another value there is refused at load), where no sale, reading or published "
+            "field uses it: the Iridium model's floor is IRIDIUM_COVERAGE_FLOOR_SATELLITES, "
+            "its polar shell's 375."
         ),
     )
     max_fleet_satellites: int = Field(
@@ -733,8 +738,9 @@ class CommsConfig(BaseModel):
     coverage: CoverageDials = Field(
         default_factory=CoverageDials,
         description=(
-            "The cellular family's fleet-sizing bounds: the coverage floor (pinned on the "
-            "Iridium path) and the fleet cap."
+            "The cellular family's fleet-sizing bounds: the coverage floor and the fleet cap "
+            "(kept at their defaults and unused on the Iridium path, whose floor is its own "
+            "named constant)."
         ),
     )
     subscribers: SubscriberDials = Field(

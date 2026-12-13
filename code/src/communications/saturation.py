@@ -22,7 +22,9 @@ for one class on one set of inputs; this version runs stages 2 to 11 for every c
    people per km^2: its centre, its area on the sphere, its people, and its people cap in
    beams, people x take-up / people per beam, where people per beam is the spectrum times the
    class's central SE (a beam's rate) over the class's busy-hour load per person.
-3. **The shell and the snapshots.** A circular Walker Delta shell: P = round(sqrt(N)) planes
+3. **The shell and the snapshots.** A circular Walker shell in the pattern the coverage
+   study's rule gives its inclination: a Delta, its planes' ascending nodes over a full turn,
+   below 80 degrees; a Star, over half a turn, at or above it. P = round(sqrt(N)) planes
    of S = round(N / P) satellites (Python's ``round``, an exact half to the even neighbour,
    the curve's pinned convention; the contract's ``walker_shape``), the realized fleet P x S
    keying the row and the request carried on it, phasing F = 1, two-body motion with the
@@ -287,8 +289,18 @@ _ZONE_AREA_PER_SINE_KM2: Final[float] = math.tau * _EARTH_RADIUS_KM**2
 their sines (Archimedes: 2 pi R^2 x |sin(top) - sin(bottom)|)."""
 
 _WALKER_PHASING: Final[int] = 1
-"""The Walker Delta phasing F: plane j's satellites lead plane j - 1's by F x 360 / N
-degrees of orbit (the curve's pinned convention)."""
+"""The Walker phasing F, a Delta's or a Star's: plane j's satellites lead plane j - 1's by
+F x 360 / N degrees of orbit (the curve's pinned convention)."""
+
+_WALKER_STAR_FROM_INCLINATION_DEG: Final[float] = 80.0
+"""A design rule, the project coverage simulation's own
+(``research/direct_communication/leo_coverage_simulation.md``, The inputs): the shell is a
+Walker Star, its planes' ascending nodes over half a turn, at or above this inclination,
+degrees, and a Walker Delta, over a full turn, below it. That simulation's polar column is the
+Iridium floor's basis (COMM-727), and its check on Iridium's own shell runs a Star. Near the
+poles a Delta's planes p and p + P / 2 cross the equator at the same two longitudes, their
+planes 180 - 2i degrees apart (7.2 at 86.4), so an even plane count would lay P / 2 doubled
+tracks and thin the equator's coverage."""
 
 _DAY_START_S: Final[float] = 0.0
 """The start of the sidereal day the snapshot times are drawn over, s."""
@@ -940,12 +952,37 @@ class _SatellitePositions:
         return int(self.lat_rad.size)
 
 
+class _WalkerPattern(StrEnum):
+    """How a Walker shell spreads its planes' ascending nodes around the equator, which its
+    inclination sets (:func:`_walker_pattern`)."""
+
+    DELTA = "delta"
+    """Over a full turn: plane p's node at 360 x p / P degrees."""
+    STAR = "star"
+    """Over half a turn: plane p's node at 180 x p / P degrees, so no two planes share an
+    equator crossing."""
+
+    @property
+    def node_spread_rad(self) -> float:
+        """The arc of the equator the planes' ascending nodes spread over, radians."""
+        return math.pi if self is _WalkerPattern.STAR else math.tau
+
+
+def _walker_pattern(inclination_deg: float) -> _WalkerPattern:
+    """Return the Walker pattern of a shell at this inclination: a Star at or above
+    :data:`_WALKER_STAR_FROM_INCLINATION_DEG`, a Delta below."""
+    if inclination_deg >= _WALKER_STAR_FROM_INCLINATION_DEG:
+        return _WalkerPattern.STAR
+    return _WalkerPattern.DELTA
+
+
 def _walker_positions(
     shell: ShellInputs, requested_fleet: int, time_s: float
 ) -> _SatellitePositions:
-    """Return the sub-satellite points of a Walker Delta shell at one time.
+    """Return the sub-satellite points of the shell, in its Walker pattern, at one time.
 
-    Circular two-body orbits: plane p's ascending node at 360 x p / P degrees, slot s's
+    Circular two-body orbits: plane p's ascending node at p / P of its pattern's spread (a
+    full turn for a Delta, half a turn for a Star: :func:`_walker_pattern`), slot s's
     argument of latitude 360 x (s / S + F x p / (P x S)) degrees at time 0, advancing at the
     mean motion; the Earth turns under them at the sidereal rate.
 
@@ -966,7 +1003,7 @@ def _walker_positions(
     inclination = math.radians(shell.inclination_deg)
     plane = np.repeat(np.arange(planes), per_plane)
     slot = np.tile(np.arange(per_plane), planes)
-    ascending_node = math.tau * plane / planes
+    ascending_node = _walker_pattern(shell.inclination_deg).node_spread_rad * plane / planes
     argument = (
         math.tau * slot / per_plane
         + math.tau * _WALKER_PHASING * plane / total
@@ -3650,8 +3687,12 @@ def _method(inputs: SaturationInputs) -> str:
         "stacked sub-pairs, in cells their first layer covers, that the full sum prices against "
         "a layer of another sector), their beam-weighted median separation from the nearest "
         "such layer and their beam-weighted mean full-sum interference in dB, none of them "
-        "measured against the cell's main satellite alone. A circular Walker Delta shell at "
-        f"{shell.altitude_km:g} km and {shell.inclination_deg:g} degrees (P = round(sqrt(N)) "
+        "measured against the cell's main satellite alone. A circular Walker "
+        f"{_walker_pattern(shell.inclination_deg).value.title()} shell at "
+        f"{shell.altitude_km:g} km and {shell.inclination_deg:g} degrees (the coverage study's "
+        "rule: a Delta, its planes' ascending nodes over a full turn, below "
+        f"{_WALKER_STAR_FROM_INCLINATION_DEG:g} degrees of inclination, a Star, over half a "
+        "turn, at or above it; P = round(sqrt(N)) "
         "planes of S = round(N / P), the realized N = P x S, phasing F = 1) with a "
         f"{shell.elevation_mask_deg:g} degree mask; a square aperture at the "
         f"{shell.reference_aperture_m2:g} m^2 reference panel (the engine scales the curve to the "

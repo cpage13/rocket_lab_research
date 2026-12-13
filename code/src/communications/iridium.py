@@ -24,7 +24,8 @@ that the curve was computed for the config's own inputs (the identity check,
    counts as replacement only what matches the year's retirements. There is no fleet target,
    no hold and no cap: no saturation number sizes, caps, stops or slows the build.
 2. **The years**: in every year whose living fleet is at or above the coverage floor
-   (pinned at 340 on the Iridium path), each device class serves every person its living fleet
+   (:data:`~communications.constants.IRIDIUM_COVERAGE_FLOOR_SATELLITES`, the polar shell's
+   floor, never the coverage block's dial), each device class serves every person its living fleet
    carries (the curve's people, read at the downlink share d and the panel factor, rounded half
    up) at its own flat price; below the floor nothing is sold. Each class's busy-hour useful
    beams are published in every year, below the floor too, since beams are physical. Each
@@ -85,6 +86,7 @@ from communications.constants import (
     IOT_RANDOM_ACCESS_WINDOW_DEVICES_HIGH,
     IOT_RANDOM_ACCESS_WINDOW_DEVICES_LOW,
     IOT_RANDOM_ACCESS_WINDOWS_PER_SECOND,
+    IRIDIUM_COVERAGE_FLOOR_SATELLITES,
     IRIDIUM_OPERATIONS_COST_MUSD,
     MINIMAL_PACKET_IOT_MESSAGE_BYTES,
     MONTHS_PER_YEAR,
@@ -872,7 +874,7 @@ def _reported_fleets(
             COVERAGE_FLOOR_LABEL,
             coverage_floor,
             coverage_floor * cost_per_satellite_year_musd,
-            "the floor pinned on the Iridium path (coverage.satellites_for_full_coverage)",
+            "the polar shell's floor (IRIDIUM_COVERAGE_FLOOR_SATELLITES)",
         ),
         _ReportedFleet(
             RETIRED_CAP_LABEL,
@@ -1247,7 +1249,7 @@ def _assumptions(
     phone = CLASS_USAGE[DeviceClass.PHONE_CLASS]
     minimal_iot = IOT_ENGINEERING_USAGE[IotClass.MINIMAL_PACKET_IOT]
     data_iot = IOT_ENGINEERING_USAGE[IotClass.DATA_IOT]
-    floor = config.coverage.satellites_for_full_coverage
+    floor = IRIDIUM_COVERAGE_FLOOR_SATELLITES
     below_phone_floor = (
         "; this run sets the phone class below that floor, at "
         f"${arpu.phone_class_price_usd_month:g} a month (a scenario setting, not a haircut)"
@@ -1559,7 +1561,7 @@ def run_iridium_model(config: CommsConfig, curve: SaturationCurve) -> IridiumRun
     fleet = run_fleet_loop(
         config, full_cadence_rule, satellites_per_launch=config.satellite.satellites_per_launch
     )
-    coverage_floor = config.coverage.satellites_for_full_coverage
+    coverage_floor = IRIDIUM_COVERAGE_FLOOR_SATELLITES
     downlink_share = dials.saturation.downlink_share
     prices = MappingProxyType(
         {device_class: _class_price(dials.arpu, device_class) for device_class in DeviceClass}

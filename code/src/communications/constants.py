@@ -29,7 +29,9 @@ The INVESTOR-SET dials are recorded as real default VALUES
 ``satellite_build_cost = 1.05`` $M, ``revenue_multiple = 1.5`` mirroring the DC R,
 ``arpu_usd_per_month = 50.0`` the supportable median); they stay configurable on a
 cellular config. On an Iridium config the cellular sizing and revenue dials keep these
-defaults (the config refuses another value) and the coverage floor is pinned at 340.
+defaults (the config refuses another value), and the Iridium model's coverage floor is its
+own named constant, ``IRIDIUM_COVERAGE_FLOOR_SATELLITES`` (375, its polar shell's), never
+the coverage block's 340.
 
 CAPACITY DIMENSION, the cellular family's (investor-directed 2026-06-26, research
 COMM-545 and COMM-560). The High-Bandwidth Cellular Pure Play model is sized to SERVE its
@@ -273,15 +275,32 @@ the curve rest on it; nothing else computes from it. The promoted artifact carri
 in the labeled ``orbit_scenario`` block (introduced in iridium-v4) so the public orbit claim
 has a typed model-contract anchor with its limitations attached."""
 
-ORBIT_INCLINATION_DEG_SCENARIO: Final[float] = 53.0
-"""SCENARIO (Part 7 physics loop, 2026-07-10). The published fleet inclination,
-degrees. Chosen because people live at mid-latitudes: the covered band holds
-about 99.6 percent of the world's population, and the project coverage
-simulation needs about 10 percent fewer satellites at 53 degrees than polar
-(341 versus 375 at the 95 percent threshold, 450 km, 25 degree mask). Same
-posture as the altitude: a stated scenario input, set by no config dial; the
-saturation curve's shell is computed at it (the default of
-``SaturationInputs.shell.inclination_deg``)."""
+ORBIT_INCLINATION_DEG_SCENARIO: Final[float] = 86.4
+"""INVESTOR_SET (2026-12-13). The published fleet inclination, degrees: Iridium NEXT's 86.4
+(COMM-635), a polar shell that carries Iridium's pole-to-pole service, which Rocket Lab's
+letter to the FCC of 2026-12-09 says it will keep across all latitudes (COMM-730). The
+investor: "Let's get the orbit right and match Rocket Lab's FCC pole-to-pole coverage: switch
+the modeled shell from 53 degrees to 86.4-degree polar (coverage floor 375 satellites)". Its
+cost is the floor: the project coverage simulation needs 375 satellites polar against 341 at
+53 degrees (COMM-727). Same posture as the altitude: a stated scenario input, set by no config
+dial; the saturation curve's shell is computed at it (the default of
+``SaturationInputs.shell.inclination_deg``), a Walker Star by the coverage simulation's rule
+(the saturation module's shell stage)."""
+
+IRIDIUM_COVERAGE_FLOOR_SATELLITES: Final[int] = 375
+"""INVESTOR_SET (2026-12-13). The Iridium model's coverage floor, satellites: the floor of the
+shell named beside it (:data:`ORBIT_ALTITUDE_KM_SCENARIO`,
+:data:`ORBIT_INCLINATION_DEG_SCENARIO`), which moves with it. Nothing is sold in a year whose
+living fleet is below it, each IoT class's capacity is null there, and it is the first of the
+reported fleets. The investor: "switch the modeled shell from 53 degrees to 86.4-degree polar
+(coverage floor 375 satellites)". Its basis is the project coverage simulation's polar column
+(COMM-727): a Walker Star of 15 planes of 25 covers 95 percent of a 5 degree grid of the band
+within 55 degrees of latitude at the worst instant, at 450 km and a 25 degree elevation mask;
+the polar caps above that band are covered at least as densely, since a polar shell's planes
+converge toward the poles (an inference, not simulated). The column was simulated at 90
+degrees, not 86.4. The coverage block's floor (:data:`SATELLITES_FOR_FULL_COVERAGE_DEFAULT`)
+is the on-hold cellular family's: an Iridium config keeps it at its default, and no Iridium
+sale, reading or published field uses it."""
 
 ORBIT_SCENARIO_SOURCE_STATUS: Final[SourceStatus] = SourceStatus.SCENARIO
 """The assumptions-ledger source status carried on the promoted orbit block:
@@ -291,22 +310,26 @@ basis, per the public source-status taxonomy (the shared
 uses)."""
 
 ORBIT_SCENARIO_BASIS: Final[str] = (
-    "Simulation-informed scenario, set by no config dial (the saturation curve's "
-    "shell is computed at it): the project "
-    "coverage simulation's 95 percent column reads 341 satellites at 450 km, "
-    "53 degrees, and a 25 degree elevation mask (investor-rounded to the 340 "
-    "dial), and no polar candidate below 375 passed. Honest bounds (2026-07-14 "
-    "audit): a fuller integer-phasing search finds 320 passing the same stored "
-    "geographic metric, the saved 341 case is the robust one under equal-area "
-    "weighting, the metric is geographic rather than population-weighted, the "
-    "production minimum-search screens a single phasing family, and finite "
-    "sampled periods do not prove continuous operational availability. 340 is "
-    "a supported conservative scenario; the exact floor is an engineering "
-    "decision."
+    "Investor-set scenario (2026-12-13), set by no config dial (the saturation curve's "
+    "shell is computed at it): 450 km at 86.4 degrees, Iridium NEXT's inclination "
+    "(COMM-635), flown as a Walker Star (its planes' ascending nodes over half a turn) by the "
+    "project coverage simulation's rule, a Star at or above 80 degrees of inclination; chosen "
+    "to carry Iridium's pole-to-pole service, which Rocket Lab's letter to the FCC of "
+    "2026-12-09 says it will keep across all latitudes (COMM-730). The coverage floor is 375 "
+    "satellites, that simulation's polar column (COMM-727): a Walker Star of 15 planes of 25 "
+    "covers 95 percent of a 5 degree grid of the band within 55 degrees of latitude at the "
+    "worst instant, at 450 km and a 25 degree elevation mask, and a search of every integer "
+    "phasing found no smaller polar shell. Honest bounds: that column was simulated for a 90 "
+    "degree Star, not 86.4; it was measured over the band within 55 degrees of latitude only, "
+    "and a polar shell's planes converge toward the poles, so the caps above it are covered at "
+    "least as densely (an inference, not simulated); the metric is geographic rather than "
+    "population-weighted; and finite sampled periods do not prove continuous operational "
+    "availability. 375 is a supported conservative scenario; the exact floor is an "
+    "engineering decision."
 )
-"""The orbit block's basis paragraph: the simulation support and every honest
-bound recorded by the 2026-07-14 calculation audit, carried verbatim on the
-promoted artifact so the limitations travel with the numbers."""
+"""The orbit block's basis paragraph: why the shell, its pattern and its floor, with the
+floor's honest bounds, carried verbatim on the promoted artifact so the limitations travel
+with the numbers."""
 
 SATELLITE_BUILD_COST_MUSD_DEFAULT: Final[float] = 1.05
 """INVESTOR_SET (in-band; round 4, 2026-06-25). The cellular family's default for the
@@ -325,16 +348,16 @@ build-cost analogy ONLY, NOT a broadband-product cost claim. CONFIGURABLE."""
 # ===========================================================================
 
 SATELLITES_FOR_FULL_COVERAGE_DEFAULT: Final[int] = 340
-"""INVESTOR_SET (round 4, 2026-06-25). The COVERAGE FLOOR: the minimum constellation
-size for everyone in the served band to SEE a satellite (a quality link). In the cellular
-family it is the lower bound on the fleet target, NOT the fleet the build fills toward
-when the subscriber base is large: the capacity dimension (see
+"""INVESTOR_SET (round 4, 2026-06-25). The cellular family's COVERAGE FLOOR: the minimum
+constellation size for everyone in the served band to SEE a satellite (a quality link). In
+the cellular family it is the lower bound on the fleet target, NOT the fleet the build fills
+toward when the subscriber base is large: the capacity dimension (see
 :data:`SUBSCRIBERS_PER_SATELLITE_DEFAULT`) can require more satellites than this to
 SERVE the base, in which case the capacity need binds and the fleet target rises
-above the floor. On the Iridium path it is pinned at this value (one shell, one floor):
-nothing is sold in a year whose living fleet is below it, IoT's capacity is null there, and
-it is the first of the reported fleets. The floor is the quality-link
-case (a 25 degree elevation mask over
+above the floor. An Iridium config keeps it at this value, and no Iridium sale, reading or
+published field uses it: the Iridium model's floor is
+:data:`IRIDIUM_COVERAGE_FLOOR_SATELLITES`, its polar shell's. This floor is the quality-link
+case on the 53 degree shell (a 25 degree elevation mask over
 the populated mid-latitude band, +/-55 deg, at 95% coverage, ~450 km, ~53 deg
 inclined). Backed by the project coverage simulation (populated band, 450 km, 25 deg
 mask, 95% = 341 sats, investor-rounded to 340; its record is COMM-727, and the
@@ -1263,7 +1286,8 @@ __all__ = [
     "SATELLITES_PER_LAUNCH_MIN",
     "SATELLITES_PER_LAUNCH_NO_UPGRADE",
     "SATELLITE_LIFETIME_YEARS_MAX",
-    # The published orbit posture (the artifact's orbit block; the curve's shell).
+    # The published orbit posture and its floor (the artifact's orbit block; the curve's shell).
+    "IRIDIUM_COVERAGE_FLOOR_SATELLITES",
     "ORBIT_ALTITUDE_KM_SCENARIO",
     "ORBIT_INCLINATION_DEG_SCENARIO",
     "ORBIT_SCENARIO_BASIS",
