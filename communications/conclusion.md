@@ -264,8 +264,8 @@ Direct, standards-based narrowband IoT on a 3GPP Release 19 band, with initial
 availability and authorization country by country; devices already built on
 Nordic Semiconductor's nRF9151 module are to join through a firmware update
 planned for January 2027 (COMM-728). Rocket Lab tells the FCC it can carry the
-service to more customers. The IoT room below is built on the same narrowband
-standard (COMM-654, COMM-714).
+service to more customers (COMM-728). The IoT room below is built on the same
+narrowband standard (COMM-654, COMM-714).
 
 **IoT's room.** IoT devices send small messages up to the satellite. They ride
 the uplink, the third of the frame the downlink leaves, on the beams the fleet

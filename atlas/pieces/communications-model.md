@@ -101,7 +101,7 @@ deployment, equality tripwire, engineering case, product case (see
 - The fleet is the cadence's: every comms launch the share allows times the
   satellites per launch, under the cohort cliff. The coverage floor gates
   every sale: nothing is sold in a year whose living fleet is below it. On
-  the Iridium path it is 375 satellites, IRIDIUM_COVERAGE_FLOOR_SATELLITES,
+  the Iridium path it is 375 satellites, `IRIDIUM_COVERAGE_FLOOR_SATELLITES`,
   a named constant beside the shell: the investor's polar shell of
   2026-12-13, 450 km at 86.4 degrees, Iridium NEXT's inclination
   (`COMM-635`), for the service Rocket Lab says it will keep across all
