@@ -99,9 +99,18 @@ deployment, equality tripwire, engineering case, product case (see
   IoT's room, each class's marginal intervals and the stated assumptions.
   The headline reads are on the promotion page.
 - The fleet is the cadence's: every comms launch the share allows times the
-  satellites per launch, under the cohort cliff. The coverage floor, pinned
-  at 340 on the Iridium path, gates every sale: nothing is sold in a year
-  whose living fleet is below it.
+  satellites per launch, under the cohort cliff. The coverage floor gates
+  every sale: nothing is sold in a year whose living fleet is below it. On
+  the Iridium path it is 375 satellites, IRIDIUM_COVERAGE_FLOOR_SATELLITES,
+  a named constant beside the shell: the investor's polar shell of
+  2026-12-13, 450 km at 86.4 degrees, Iridium NEXT's inclination
+  (`COMM-635`), for the service Rocket Lab says it will keep across all
+  latitudes (`COMM-730`), a Walker Star by the coverage study's own rule.
+  Its basis is the polar column of `COMM-727`, simulated for a 90 degree
+  Star over the band within 55 degrees of latitude, the polar caps covered
+  at least as densely (an inference, not simulated): an engineering
+  decision, its bounds on the ledger's coverage-floor row. The 340 default
+  is the on-hold cellular family's.
 - People are the curve's capacity at the year's living fleet, times the
   downlink share and the panel factor, over each class's busy-hour load;
   beams over ocean and empty land carry no one. Each class's usage and
