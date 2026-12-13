@@ -358,10 +358,11 @@ def synthetic_saturation_inputs() -> SaturationInputsBuilder:
     """Return a builder of the curve's inputs for a synthetic grid.
 
     The builder takes the grid and, by keyword, the requested ``fleets``, the phone class's
-    ``snapshots`` (default 1) and ``beams_per_satellite`` (default None, the central 150 the
-    calibration gives; another B sets the calibration to B / 1000 at the reference panel).
-    Every other input is the default but the demand: the grid's SHA-256 and a threshold that
-    counts every populated cell.
+    ``snapshots`` (default 1), ``beams_per_satellite`` (default None, the central 150 the
+    calibration gives; another B sets the calibration to B / 1000 at the reference panel) and
+    ``inclination_deg`` (default None, the default shell's; a test whose premise is another shell
+    pins it). Every other input is the default but the demand: the grid's SHA-256 and a threshold
+    that counts every populated cell.
     """
 
     def build(
@@ -370,13 +371,16 @@ def synthetic_saturation_inputs() -> SaturationInputsBuilder:
         fleets: tuple[int, ...],
         snapshots: int = 1,
         beams_per_satellite: float | None = None,
+        inclination_deg: float | None = None,
     ) -> SaturationInputs:
-        shell = (
-            ShellInputs()
-            if beams_per_satellite is None
-            else ShellInputs(
-                reuse_calibration_gbps_per_mhz_per_se=beams_per_satellite / GBPS_TO_MBPS
-            )
+        default = ShellInputs()
+        shell = ShellInputs(
+            inclination_deg=default.inclination_deg if inclination_deg is None else inclination_deg,
+            reuse_calibration_gbps_per_mhz_per_se=(
+                default.reuse_calibration_gbps_per_mhz_per_se
+                if beams_per_satellite is None
+                else beams_per_satellite / GBPS_TO_MBPS
+            ),
         )
         return SaturationInputs(
             shell=shell,

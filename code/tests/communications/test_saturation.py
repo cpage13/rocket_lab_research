@@ -320,6 +320,11 @@ MID_BAND_CELL_DEG = 0.5
 """The dense mid-latitude band's cell: small, so one satellite can tile one, as on the
 real grid's 0.25 degree cells."""
 
+PINNED_INCLINATION_DEG = 53.0
+"""The shell the synthetic worlds below were built on, a 53 degree Walker Delta, whose positions
+the polar default leaves unchanged: their premises (a band beyond the inclination, a dense band
+where that shell flies densely, evenly spaced arguments of latitude, 600 satellites stacking over
+20 to 40 degrees north) are that shell's, so each pins it and keeps checking what it checks."""
 MID_BAND_DEG = (40.0, 42.0)
 """The dense mid-latitude band's latitudes, north, where a 53 degree shell flies densely."""
 
@@ -357,9 +362,13 @@ def uniform_band(synthetic_population_grid: GridBuilder) -> PopulationGrid:
 def uniform_band_curve(
     uniform_band: PopulationGrid, synthetic_saturation_inputs: SaturationInputsBuilder
 ) -> SaturationCurve:
-    """The uniform band's curve: B = 1, fleets 1,000 and 10,000, one snapshot."""
+    """The uniform band's curve: B = 1, fleets 1,000 and 10,000, one snapshot, on the pinned 53
+    degree shell (``PINNED_INCLINATION_DEG``)."""
     inputs = synthetic_saturation_inputs(
-        uniform_band, fleets=BAND_FLEETS, beams_per_satellite=ONE_BEAM
+        uniform_band,
+        fleets=BAND_FLEETS,
+        beams_per_satellite=ONE_BEAM,
+        inclination_deg=PINNED_INCLINATION_DEG,
     )
     return compute_saturation(small_sweep(inputs), uniform_band, version_stamp=STAMP)
 
@@ -374,9 +383,13 @@ def two_band_world(synthetic_population_grid: GridBuilder) -> PopulationGrid:
 def two_band_world_curve(
     two_band_world: PopulationGrid, synthetic_saturation_inputs: SaturationInputsBuilder
 ) -> SaturationCurve:
-    """The two-band world's curve: B = 1, fleets 1,000 and 10,000, one snapshot."""
+    """The two-band world's curve: B = 1, fleets 1,000 and 10,000, one snapshot, on the pinned 53
+    degree shell (``PINNED_INCLINATION_DEG``)."""
     inputs = synthetic_saturation_inputs(
-        two_band_world, fleets=BAND_FLEETS, beams_per_satellite=ONE_BEAM
+        two_band_world,
+        fleets=BAND_FLEETS,
+        beams_per_satellite=ONE_BEAM,
+        inclination_deg=PINNED_INCLINATION_DEG,
     )
     return compute_saturation(small_sweep(inputs), two_band_world, version_stamp=STAMP)
 
@@ -385,11 +398,18 @@ def two_band_world_curve(
 def mid_band_curves(
     synthetic_population_grid: GridBuilder, synthetic_saturation_inputs: SaturationInputsBuilder
 ) -> tuple[SaturationCurve, ...]:
-    """The dense mid-latitude band's two curves, one per sweep, at the central B (150)."""
+    """The dense mid-latitude band's two curves, one per sweep, at the central B (150), on the
+    pinned 53 degree shell (``PINNED_INCLINATION_DEG``)."""
     grid = synthetic_population_grid(MID_BAND_CELL_DEG, mid_band_people)
     return tuple(
         compute_saturation(
-            small_sweep(synthetic_saturation_inputs(grid, fleets=fleets)), grid, version_stamp=STAMP
+            small_sweep(
+                synthetic_saturation_inputs(
+                    grid, fleets=fleets, inclination_deg=PINNED_INCLINATION_DEG
+                )
+            ),
+            grid,
+            version_stamp=STAMP,
         )
         for fleets in MID_BAND_SWEEPS
     )
@@ -417,6 +437,9 @@ def test_supply_bound_on_a_uniform_band_is_the_time_fraction_over_land(
     degree of longitude off, which pulls the edge in by under 0.07 degree). At 992
     satellites, far under the band's people cap, every such satellite places its beam, so L
     equals the supply and U is the same share.
+
+    The shell is pinned at 53 degrees (``PINNED_INCLINATION_DEG``), its fixture's: the share is a
+    Walker Delta's, whose arguments of latitude are evenly spaced.
     """
     shell = uniform_band_curve.parameters.shell
     phi = math.radians(BAND_HALF_WIDTH_DEG - BAND_CELL_DEG / 2) + view_limit_rad(shell)
@@ -468,6 +491,9 @@ def test_maximum_use_matches_its_closed_form_on_a_two_band_world(
     interpolates a footprint table): the band's cells at their cap; the 57 and 59 degree rows
     tiled at 4 and 6 degrees from the best satellite the shell offers; the 61 degree row, 8
     degrees beyond the inclination and past the view's 7.165 degree limit, adding nothing.
+
+    The shell is pinned at 53 degrees (``PINNED_INCLINATION_DEG``), its fixture's: the rows past 53
+    degrees lie beyond the inclination.
     """
     shell = two_band_world_curve.parameters.shell
     limit = view_limit_rad(shell)
@@ -510,6 +536,9 @@ def test_ninety_percent_fleet_reads_maximum_use_never_a_sweeps_last_ceiling(
     and it is the log-log reading of the rows at 0.9 x maximum use, rounded half up. The same
     reading at 0.9 x a sweep's last ceiling gives two different fleets, so a sweep-dependent
     denominator would be caught.
+
+    The shell is pinned at 53 degrees (``PINNED_INCLINATION_DEG``), its fixture's: the band is
+    where that shell flies densely.
     """
     readings = []
     for curve in mid_band_curves:
@@ -928,27 +957,27 @@ coarse curve names as not reached by, since no curve's elasticity falls under 0.
 COARSE_REAL_ROWS = (
     (
         342,
-        20648.821508692607,
-        107.37387184520156,
-        0.4025111405203237,
-        102190.2125947176,
-        21408.925531671954,
+        14908.98836513943,
+        77.52673949872505,
+        0.29062355487601227,
+        92271.19899414302,
+        15140.336909799065,
     ),
     (
         992,
-        56132.873844223934,
-        291.8909439899645,
-        0.37723705540473074,
-        196678.16776641438,
-        61894.68547314836,
+        42289.81783023015,
+        219.90705271719682,
+        0.28420576498810585,
+        184023.3019988466,
+        45937.983146046674,
     ),
     (
         1980,
-        101860.13574450975,
-        529.6727058714507,
-        0.3429634200151844,
-        255760.63823593326,
-        124345.18803992725,
+        77752.69381158534,
+        404.3140078202438,
+        0.2617935818571897,
+        251405.3834659074,
+        91415.14513943663,
     ),
 )
 """The coarse rows at the default footprint band count, frozen: fleet, L, capacity Gbps, U,
@@ -959,91 +988,91 @@ precision with the same snapshot of the saturation design's local prototype, whi
 ``research/direct_communication/iridium_saturation_module.md`` names and which fills 40 bands."""
 
 COARSE_REAL_TRIMS = (
-    (0.017993748675121823, 0.012527386831419962, 0.003180633819415246),
-    (0.03330810517514904, 0.023316062840522456, 0.005975989962072492),
-    (0.056179393530459754, 0.03966498636703242, 0.010322814929000557),
+    (0.012474454440527194, 0.008667946086588607, 0.002193432573602383),
+    (0.02211498675402046, 0.01541475034820694, 0.003921609222803157),
+    (0.036839557565358394, 0.02580566270086715, 0.006621731631721528),
 )
 """The phone class's coarse interference trims at the default footprint band count, frozen: at
 each row (342, 992 and 1,980), the trim at -0.4, -2 and -8 dBi, a fraction. First computed at 40
 bands (2026-10-06); re-frozen the same day at 160, each moving under 0.01 percentage point."""
 
-COARSE_REAL_MAXIMUM_USE = 380946.7365253218
+COARSE_REAL_MAXIMUM_USE = 395322.4448633879
 """The phone class's maximum use on the shipped grid at the investor's usage, beams."""
 
 COARSE_DIRECTIONAL = {
     DeviceClass.SMALL_TERMINAL_CLASS: (
-        684527.9051947582,
+        705649.4371427231,
         (
             (
                 342,
-                20792.954169882873,
-                331.97939685107104,
-                0.40532074405229773,
-                118922.09479969715,
-                21404.93606919374,
-                0.007258472386192219,
-                73.77473900083181,
-                -16.20556550724097,
+                15075.524714149546,
+                240.74033735145517,
+                0.29386987746880205,
+                95283.97845521316,
+                15135.013789944373,
+                0.011441592847127112,
+                88.44823281000406,
+                -18.21378241446688,
             ),
             (
                 992,
-                57331.80892087483,
-                911.914894500129,
-                0.38529441479082543,
-                284755.15413186094,
-                61880.005071762134,
-                0.021563899477550323,
-                76.65064896736385,
-                -16.215255082970614,
+                43599.918362692995,
+                692.5147889928868,
+                0.29301020405035616,
+                242375.5155694352,
+                45916.37107285473,
+                0.03086314666793152,
+                79.21079134983634,
+                -17.413002193382347,
             ),
             (
                 1980,
-                105913.9452509351,
-                1669.6992799649254,
-                0.35661261027250873,
-                415005.8943781192,
-                124314.10789697223,
-                0.039986848155697016,
-                70.42832772191979,
-                -15.360192562228939,
+                80615.28200228805,
+                1273.491305033065,
+                0.2714319259336298,
+                394289.1271663059,
+                91376.88201297466,
+                0.03669651196643875,
+                68.56587241868117,
+                -14.899047114506097,
             ),
         ),
     ),
     DeviceClass.MOUNTED_TERMINAL_CLASS: (
-        1943778.1165993125,
+        2013049.189401293,
         (
             (
                 342,
-                21219.486529869715,
-                421.58759052774246,
-                0.4136352150072069,
-                128941.14364361843,
-                21410.423077577965,
-                0.02671810359437245,
-                59.14453682701641,
-                -18.868750734096075,
+                15143.762019526464,
+                301.9299023232525,
+                0.29520003936698763,
+                95880.34213525701,
+                15144.970588938675,
+                0.015174876869526758,
+                81.45797880634672,
+                -18.335258494539573,
             ),
             (
                 992,
-                59761.13650112314,
-                1173.8679577910011,
-                0.40162054100217165,
-                364336.338927603,
-                61905.084874337204,
-                0.06011715221807194,
-                52.934937163081955,
-                -15.895460710816787,
+                45460.82070830313,
+                890.8149857700795,
+                0.3055162682009619,
+                273148.059346545,
+                45957.48513432252,
+                0.06901023172536533,
+                60.28644585063995,
+                -15.997109255209542,
             ),
             (
                 1980,
-                115709.53180300078,
-                2225.2900025871227,
-                0.38959438317508677,
-                637680.7416468116,
-                124373.22731681664,
-                0.11791801998358391,
-                47.40455087046911,
-                -14.976246507274176,
+                88667.85157127478,
+                1703.8737383750117,
+                0.29854495478543697,
+                523680.95777009346,
+                91449.73542977768,
+                0.12208099432902263,
+                48.12059498368564,
+                -14.557336512387245,
             ),
         ),
     ),
@@ -1057,176 +1086,176 @@ read the fill) not at all."""
 
 COARSE_BANDS = {
     BandName.TAPER: (
-        253261.3007391356,
+        263051.08874389506,
         (
             (
                 342,
-                19268.86357941863,
-                100.19809061297688,
-                0.3756113758171273,
-                67204.6866775107,
-                20183.576871614907,
+                13952.009998320598,
+                72.55045199126711,
+                0.2719690058152163,
+                60680.5573746943,
+                14125.878789584274,
             ),
             (
                 992,
-                51985.154073872065,
-                270.32280118413473,
-                0.34936259458247354,
-                129498.5403789101,
-                58497.21294412446,
+                39054.12952556591,
+                203.08147353294277,
+                0.2624605478868677,
+                121122.74161042548,
+                42543.49568675029,
             ),
             (
                 1980,
-                90401.87206166257,
-                470.08973472064537,
-                0.30438340761502547,
-                168586.02171164897,
-                117183.53473941982,
+                71065.74165726439,
+                369.54185661777484,
+                0.2392785914386006,
+                165563.4509624815,
+                85090.5837416025,
             ),
         ),
     ),
     BandName.TAPER_AND_SPACING: (
-        168882.15956754866,
+        175413.11566338595,
         (
             (
                 342,
-                17884.335743744556,
-                92.99854586747169,
-                0.3486225291178276,
-                44803.29111163624,
-                18869.48870100613,
+                13054.9444449711,
+                67.88571111384972,
+                0.25448234785518714,
+                40453.93669459529,
+                13208.394742001048,
             ),
             (
                 992,
-                46289.50265445753,
-                240.70541380317917,
-                0.3110853673014619,
-                86332.9002698339,
-                54822.43062219184,
+                35785.07429355967,
+                186.08238632651032,
+                0.24049109068252467,
+                80749.36193681344,
+                39191.571352357474,
             ),
             (
                 1980,
-                78209.25668990148,
-                406.6881347874877,
-                0.26333083060572887,
-                112391.94523636127,
-                109737.6448195993,
+                63569.66434428967,
+                330.5622545903063,
+                0.21403927388649718,
+                110376.00663826197,
+                78620.31400378008,
             ),
         ),
     ),
     BandName.DENSITY_10_PER_KM2: (
-        252829.7231940112,
+        258350.0135365206,
         (
             (
                 342,
-                17231.9211424255,
-                89.6059899406126,
-                0.3359048955638499,
-                66755.526511821,
-                18421.37507649095,
+                12631.561278162466,
+                65.68411864644483,
+                0.24622926468152956,
+                57918.47884472663,
+                12753.042462880083,
             ),
             (
                 992,
-                45602.84155305654,
-                237.13477607589402,
-                0.3064707093619391,
-                127802.00237942414,
-                53892.43809956228,
+                35028.784478911046,
+                182.14967929033745,
+                0.23540849784214413,
+                116839.63266335928,
+                38137.0808968975,
             ),
             (
                 1980,
-                78926.89257450642,
-                410.4198413874334,
-                0.26574711304547616,
-                167231.5596078611,
-                107888.44036897024,
+                62531.119348186825,
+                325.16182061057145,
+                0.21054248938783443,
+                161768.0456755255,
+                76120.9499999822,
             ),
         ),
     ),
     BandName.DENSITY_100_PER_KM2: (
-        92020.43406589914,
+        92877.79069796993,
         (
             (
                 342,
-                10235.907286577887,
-                53.226717890205016,
-                0.19953035646350656,
-                23577.929688830915,
-                11298.508971539646,
+                8014.13101229628,
+                41.67348126394065,
+                0.15622087743267601,
+                19927.715287205723,
+                8111.304575427797,
             ),
             (
                 992,
-                25882.827805905396,
-                134.59070459070807,
-                0.17394373525474055,
-                45897.65888676973,
-                34617.11517424151,
+                20388.096085316756,
+                106.01809964364713,
+                0.13701677476691368,
+                41173.41216527344,
+                24153.64332787163,
             ),
             (
                 1980,
-                40635.598123603406,
-                211.30511024273773,
-                0.13682019570236836,
-                60444.2866770497,
-                69302.28966736834,
+                34070.083016768236,
+                177.16443168719482,
+                0.11471408423154288,
+                57685.65169331075,
+                48270.72992462261,
             ),
         ),
     ),
     BandName.GRID_0P5_DEG: (
-        446507.1621288899,
+        464877.9255150105,
         (
             (
                 342,
-                21602.31168039707,
-                112.33202073806476,
-                0.4210976935749916,
-                119629.71416586779,
-                22380.923093227226,
+                15901.228042215225,
+                82.68638581951917,
+                0.3099654589125775,
+                108437.34436966028,
+                16175.346046206228,
             ),
             (
                 992,
-                58812.17076199278,
-                305.8232879623625,
-                0.39524308307790845,
-                230525.36179907064,
-                64696.68530694656,
+                44762.65521877906,
+                232.7658071376511,
+                0.3008242958251281,
+                217105.73987029743,
+                48556.01888649026,
             ),
             (
                 1980,
-                109248.4607145345,
-                568.0919957155795,
-                0.3678399350657727,
-                299752.75177026563,
-                129548.80947020264,
+                82683.58330115875,
+                429.95463316602553,
+                0.2783959033709049,
+                295912.83473839634,
+                96834.83339512521,
             ),
         ),
     ),
     BandName.BEAMS_48: (
-        380946.7365253218,
+        395322.4448633879,
         (
             (
                 342,
-                7475.9854533204425,
-                38.8751243572663,
-                0.4554084705970055,
-                102190.2125947176,
-                7624.037949061897,
+                5851.709652845882,
+                30.42889019479859,
+                0.3564637946421712,
+                92271.19899414302,
+                5975.656096899527,
             ),
             (
                 992,
-                20910.97041359971,
-                108.7370461507185,
-                0.4391584848286229,
-                196678.16776641438,
-                22576.75501265761,
+                16258.523381436513,
+                84.54432158346987,
+                0.34145084386417407,
+                184023.3019988466,
+                17650.843455182392,
             ),
             (
                 1980,
-                39446.68674772166,
-                205.12277108815263,
-                0.415053522177206,
-                255760.63823593326,
-                44990.23618199112,
+                30188.542657879894,
+                156.98042182097547,
+                0.3176403899187699,
+                251405.3834659074,
+                35253.88869720129,
             ),
         ),
     ),
@@ -4219,6 +4248,9 @@ def test_the_pair_search_chunks_hold_their_element_budget_and_change_no_pair(
     stays within 80 bytes a budgeted element plus 120 bytes a pair found, which one chunk of
     all eight windows (2.6 million elements) would break; the central shell keeps chunks of
     500 satellites (the last 402), well within the default budget.
+
+    The shell is pinned at 53 degrees (``PINNED_INCLINATION_DEG``), the central shell's: its chunks
+    of 500 are that shell's, as a polar shell's satellites near a pole bind the budget sooner.
     """
     cells = sat._demand_cells(synthetic_population_grid(0.25, everywhere_people), 1e-12)
     limit = sat._central_angle_limit(WIDE_VIEW_SHELL)
@@ -4244,10 +4276,9 @@ def test_the_pair_search_chunks_hold_their_element_budget_and_change_no_pair(
     one_chunk = satellites.count * window_rows * (2 * chunks[0][2] + 1)
     assert peak <= bound < one_chunk * BYTES_PER_WINDOW_ELEMENT
     monkeypatch.undo()
-    central = sat._walker_positions(SaturationInputs().shell, 5_400, 0.0)
-    central_chunks = sat._search_chunks(
-        central, cells, sat._central_angle_limit(SaturationInputs().shell)
-    )
+    central_shell = ShellInputs(inclination_deg=PINNED_INCLINATION_DEG)
+    central = sat._walker_positions(central_shell, 5_400, 0.0)
+    central_chunks = sat._search_chunks(central, cells, sat._central_angle_limit(central_shell))
     assert [stop - start for start, stop, _ in central_chunks] == [500] * 10 + [402]
 
 
@@ -4732,9 +4763,14 @@ def test_the_statistics_count_stacks_only_in_cells_their_first_layer_covers(
     completions are what the statistics would count without the rule); the statistics' beams
     equal, within 1e-12 relative, an independent count of the kept stacked sub-pairs over the
     floor of the covered cells that sit beside a served sub-pair of another sector.
+
+    The shell is pinned at 53 degrees (``PINNED_INCLINATION_DEG``), 600 satellites stack over 20 to
+    40 degrees north on that shell.
     """
     grid = synthetic_population_grid(MID_BAND_CELL_DEG, satellite_limited_people)
-    inputs = synthetic_saturation_inputs(grid, fleets=SHARED_USAGE_FLEETS)
+    inputs = synthetic_saturation_inputs(
+        grid, fleets=SHARED_USAGE_FLEETS, inclination_deg=PINNED_INCLINATION_DEG
+    )
     cells = sat._demand_cells(grid, inputs.demand.density_threshold_per_km2)
     first_time = float(np.random.default_rng(inputs.sweep.seed).uniform(0.0, SIDEREAL_DAY_S))
     satellites = sat._walker_positions(inputs.shell, SATELLITE_LIMITED_FLEET, first_time)

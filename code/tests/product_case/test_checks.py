@@ -7,10 +7,12 @@ names what it exercises, its sample and what counts as success.
 
 from __future__ import annotations
 
+import copy
 import dataclasses
 import math
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -190,15 +192,23 @@ def _by_id(results: tuple[ValidationResult, ...]) -> dict[str, ValidationResult]
     return found
 
 
-def test_a_believable_headline_passes_every_check(config: ProductCaseConfig) -> None:
+def test_a_believable_headline_passes_every_check(
+    shipped_scenario: dict[str, Any], write_scenario: Callable[[dict[str, Any]], Path]
+) -> None:
     """Objective: on a believable headline every believability check, warning and invariant
     passes, and none is a failure.
 
-    Sample: the constructed three-year headline at $10, $50, $3 and $6, every class growing.
+    Sample: the constructed three-year headline at $10, $50, $3 and $6, every class growing, read
+    against the shipped scenario with minimal-packet IoT pinned at the headline's $3 (the headline
+    and its config must agree on the start prices).
 
     Expected outcome: every believability and warning result ``pass``; every invariant returns
     its ``pass`` result; the believability ids are unique and per subject and year.
     """
+    scenario = copy.deepcopy(shipped_scenario)
+    scenario["prices"]["minimal_packet_iot"]["start_usd_month"] = 3.0
+    scenario["prices"]["minimal_packet_iot"]["end_usd_month"] = [3.0]
+    config = load_product_case_config(write_scenario(scenario))
     headline = _headline()
     believability = believability_results(config, headline)
     assert {result.severity for result in believability} == {ValidationSeverity.OK}
@@ -523,5 +533,5 @@ def test_a_class_numbers_refusal_names_that_class_settings(config: ProductCaseCo
             refuse_not_finite(config, [(name, record)])
         message = str(refused.value)
         assert message.startswith(f"the run's {path}, not a finite number: data_iot's numbers ")
-        assert "prices.minimal_packet_iot.start_usd_month (3.0)" in message
+        assert "prices.minimal_packet_iot.start_usd_month (2.0)" in message
         assert "usage.data_iot.bursts_per_day" in message and "terminal" not in message

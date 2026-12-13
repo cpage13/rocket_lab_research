@@ -10,9 +10,8 @@ worked capacity case, the edge views, each class's useful beams and IoT's room i
 at every reading; the entries' refusals and the identity check; the tripwire in its new form (an
 Iridium run and a cellular run whose target the horizon never reaches share the fleet-and-cost
 record whole, and that record's values are frozen); the headline, every class alone and side by
-side, against the usage check's table (below; the terminals' revenue restated at the investor's
-prices of 2026-10-07, $10 and $50: the small and mounted terminals within 5 percent, the phone
-class within 1 percent; the fleets and costs exactly); the no-upgrade bracket; revenue rising
+side, against its frozen values (below: the small and mounted terminals within 5 percent, the
+phone class within 1 percent; the fleets and costs exactly); the no-upgrade bracket; revenue rising
 with the fleet; the floor rule; the three class prices and no government key; each class's
 revenue its people at its price; a share that never launches; the downlink share; the panel
 setting; every class in one run, in order; a fleet past a class's last row (the engine and the
@@ -25,19 +24,13 @@ regenerates the committed artifact byte for byte; and the artifact's models read
 own schema only.
 
 Where the targets come from. The fleets and costs are exact arithmetic, worked beside them. The
-people and revenue targets and the marginal chords come from the usage check: an independent
-computation of the investor's usage (2026-10-04) made before the module was built, on a
-prototype of its allocation (``check_usage_10_04_output.txt`` (local), in the investor's
-records). "The usage check's table" is its per-class people and revenue at FY2031, FY2033,
-FY2036, the steady state, the coverage floor and 2,000; "its rates" are each class's pool and
-per-user rates; "its chords" are the prototype's marginal chords between rows and their
-verdicts. A class's "first stop" is its first chord below cost: the phone class's is the usage
-check's, and the two terminals' come from the prototype's own rows at the earlier prices
-(``p6_targets_output.txt`` (local)). The bracket at 15 per launch comes from the investor's
-table of the new defaults (``revenue_new_defaults_10_03_output.txt`` (local)). The IoT usage's
-loads are worked by hand; the worked capacity case is the build's own print at full precision
-(``A_capacity_print.txt`` (local)), equal to the product-case design's probe P6 to every
-printed digit.
+people and revenue targets, the readings, the marginal verdicts and chords, and the worked capacity
+case are the module's own values on the committed curve at the shipped settings, frozen. Each
+class's rates (its pool and per-user rates) come from the usage check, an independent computation
+of the investor's usage (2026-10-04) made before the module was built
+(``check_usage_10_04_output.txt`` (local), in the investor's records); they do not depend on the
+shell. The bracket at 15 per launch comes from the investor's table of the new defaults
+(``revenue_new_defaults_10_03_output.txt`` (local)). The IoT usage's loads are worked by hand.
 
 The values these tests freeze from the committed curve (people, the markers) move only with a
 re-promotion of the curve, which re-freezes them on purpose (the re-promotion rule). Each class's
@@ -79,6 +72,7 @@ from communications.constants import (
     ECOSYSTEM_ASSUMPTION_NOTE,
     HORIZON_YEARS_DEFAULT,
     IOT_ENGINEERING_USAGE,
+    IRIDIUM_COVERAGE_FLOOR_SATELLITES,
     IRIDIUM_SCENARIO_NAME_DEFAULT,
     ORBIT_ALTITUDE_KM_SCENARIO,
     ORBIT_INCLINATION_DEG_SCENARIO,
@@ -165,7 +159,7 @@ and the phone class reach no rate, since the pool binds, so only these literals 
 MODEL_YEARS = tuple(range(2026, 2037))
 COMMS_LAUNCHES = (0, 2, 3, 5, 9, 14, 22, 35, 51, 70, 90)
 LIVING_FLEET = (0, 32, 80, 160, 304, 528, 848, 1_360, 2_096, 3_072, 4_288)
-COVERAGE_FLOOR = 340
+CELLULAR_COVERAGE_FLOOR = 340  # the on-hold cellular family's default floor.
 FLOOR_YEAR = 2031
 LAUNCHES_THROUGH_FY2036 = 301
 SATELLITES_THROUGH_FY2036 = 4_816
@@ -179,80 +173,52 @@ ANNUAL_COST_MUSD = {2031: 191.4, 2033: 493.0, 2036: 1_554.4}
 # ---------------------------------------------------------------------------
 # The prices (the investor, 2026-10-07: "Yes, let's use the $10 and $50"): the small terminal
 # $10 and the mounted terminal $50 a month, held flat (the earlier prices were $15 and $100);
-# the phone class $15, its floor. The usage check priced the terminals at the earlier prices, so
-# their revenue targets below are its table's restated: its revenue over the earlier price is
-# its people x 12, times the new price.
+# the phone class $15, its floor.
 # ---------------------------------------------------------------------------
 CLASS_PRICES = {SMALL: 10.0, MOUNTED: 50.0, PHONE: 15.0}
-SMALL_RESTATED = 10.0 / 15.0  # the usage check's small terminal revenue at $15, restated at $10.
-MOUNTED_RESTATED = 50.0 / 100.0  # its mounted terminal revenue at $100, restated at $50.
 
 # ---------------------------------------------------------------------------
-# The headline: each class alone, side by side (the usage check's table), each cell (people
-# in millions, revenue $M a year), class order; each own margin is checked as its revenue
-# against the fleet's cost. Tolerances: the directional classes' people and revenue within 5
-# percent, the phone class's within 1 percent.
+# The headline: each class alone, side by side (the module's own values on the committed curve,
+# frozen), each cell (people in millions, revenue $M a year), class order; each own margin is
+# checked as its revenue against the fleet's cost. Tolerances: the directional classes' people
+# and revenue within 5 percent, the phone class's within 1 percent.
 # ---------------------------------------------------------------------------
 DIRECTIONAL_TOLERANCE = 0.05
 PHONE_TOLERANCE = 0.01
 HEADLINE_ROWS = (
-    (
-        "FY2031",
-        528,
-        191.4,
-        ((4.14, 744.8 * SMALL_RESTATED), (0.53, 631.8 * MOUNTED_RESTATED), (3.56, 640.8)),
-    ),
-    (
-        "FY2033",
-        1_360,
-        493.0,
-        ((9.91, 1_783.9 * SMALL_RESTATED), (1.30, 1_554.1 * MOUNTED_RESTATED), (8.47, 1_524.3)),
-    ),
-    (
-        "FY2036",
-        4_288,
-        1_554.4,
-        ((24.65, 4_436.8 * SMALL_RESTATED), (3.57, 4_286.4 * MOUNTED_RESTATED), (20.81, 3_746.2)),
-    ),
-    (
-        "steady state",
-        7_200,
-        2_610.0,
-        ((33.79, 6_082.9 * SMALL_RESTATED), (5.29, 6_345.2 * MOUNTED_RESTATED), (28.59, 5_145.7)),
-    ),
+    ("FY2031", 528, 191.4, ((3.10, 372.4), (0.39, 234.6), (2.66, 478.7))),
+    ("FY2033", 1_360, 493.0, ((7.58, 909.5), (0.99, 592.4), (6.42, 1_156.2))),
+    ("FY2036", 4_288, 1_554.4, ((19.72, 2_366.8), (2.75, 1_647.1), (16.75, 3_014.8))),
+    ("steady state", 7_200, 2_610.0, ((28.55, 3_426.5), (4.12, 2_474.6), (24.25, 4_364.7))),
 )
 READING_TARGETS = (
     (
-        340,
-        123.25,
-        ((2.73, 491.1 * SMALL_RESTATED), (0.34, 413.6 * MOUNTED_RESTATED), (2.34, 421.8)),
+        IRIDIUM_COVERAGE_FLOOR_SATELLITES,
+        135.9375,  # 375 x 0.3625.
+        ((2.21, 265.8), (0.28, 166.8), (1.90, 342.4)),
     ),
-    (
-        2_000,
-        725.0,
-        ((13.89, 2_500.3 * SMALL_RESTATED), (1.85, 2_223.2 * MOUNTED_RESTATED), (11.71, 2_107.0)),
-    ),
+    (2_000, 725.0, ((10.55, 1_266.3), (1.41, 845.8), (8.97, 1_615.1))),
 )
 HISTORICAL_FLEET_CAP = 2_000  # the cap the Iridium model inherited through iridium-v5 (ADR 005).
 
 # The module's own values on the committed curve (the re-promotion rule re-freezes them).
 FROZEN_PEOPLE = {
-    2031: (4_139_229, 526_557, 3_560_271),
-    2033: (9_941_462, 1_289_233, 8_470_209),
-    2036: (24_607_046, 3_527_090, 20_823_193),
+    2031: (3_103_303, 391_019, 2_659_608),
+    2033: (7_579_298, 987_409, 6_423_189),
+    2036: (19_723_324, 2_745_142, 16_748_681),
 }
-FROZEN_STEADY_STATE_PEOPLE = (33_755_488, 5_197_846, 28_622_500)
-FROZEN_SATURATION_NUMBERS = (19_995, None, 20_652)
+FROZEN_STEADY_STATE_PEOPLE = (28_554_360, 4_124_318, 24_248_390)
+FROZEN_SATURATION_NUMBERS = (26_171, None, 26_982)
 FROZEN_MOUNTED_NOT_REACHED_BY = 55_407
 FROZEN_BAND_SATURATION_NUMBERS = {
-    "taper": 13_810,
-    "taper_and_spacing": 10_223,
-    "density_10_per_km2": 19_751,
-    "density_100_per_km2": 17_814,
-    "grid_0p5_deg": 21_613,
+    "taper": 17_861,
+    "taper_and_spacing": 12_412,
+    "density_10_per_km2": 26_040,
+    "density_100_per_km2": 23_974,
+    "grid_0p5_deg": 27_836,
     "beams_48": None,
 }
-SMALL_PEOPLE_AT_2000_DEFAULT_PANEL = 13_870_568  # an absolute people target at 15.4 m^2.
+SMALL_PEOPLE_AT_2000_DEFAULT_PANEL = 10_552_525  # an absolute people target at 15.4 m^2.
 
 # ---------------------------------------------------------------------------
 # The no-upgrade bracket (15 per launch; the investor's table of the new defaults, its second).
@@ -281,19 +247,18 @@ launches at the FY2036 whole-fleet cadence's price (90 launches, $13.904M), froz
 # ---------------------------------------------------------------------------
 # The marginal intervals' verdicts at full price at the investor's prices of 2026-10-07, each
 # derived from the curve's people on consecutive rows x the price x 12 against $0.3625M a
-# satellite-year (the usage check's chords, last paying through 8,010, 11,990 and 8,010, were at
-# the earlier $15 and $100; the phone's holds), and each class's first stop at the prototype's
-# endpoints at the new price (a terminal's: the prototype's own chord over 5,402 to 8,010 on its
-# rows, at the earlier price, times the new price over it).
+# satellite-year, and each class's chord over fixed first-stop endpoints (5,402 to 8,010 for a
+# terminal, 8,010 to 10,000 for the phone class): the module's own values on the committed curve,
+# frozen.
 # ---------------------------------------------------------------------------
 SMALL_MODULE_LAST_PAYING_ROW = 6_006  # the module's finer grid splits 5,402 to 8,010.
 SMALL_PROTOTYPE_LAST_PAYING_ROW = 5_402
-MOUNTED_LAST_PAYING_ROW = 5_402  # the module's rows and the prototypes' endpoints agree.
+MOUNTED_LAST_PAYING_ROW = 3_025
 PHONE_LAST_PAYING_ROW = 8_010
 FIRST_STOP_CHORDS = (
-    (SMALL, 5_402, 8_010, 0.3257),  # the prototype's $0.4885M at $15 x 10 / 15.
-    (MOUNTED, 5_402, 8_010, 0.3276),  # the prototype's $0.6552M at $100 x 50 / 100.
-    (PHONE, 8_010, 10_000, 0.2902),
+    (SMALL, 5_402, 8_010, 0.3313),
+    (MOUNTED, 5_402, 8_010, 0.2686),
+    (PHONE, 8_010, 10_000, 0.3340),
 )
 
 V6_REMOVED_KEYS = frozenset(
@@ -630,31 +595,30 @@ IOT_WORKED_ROOMS = (
     (
         2031,
         528,
-        19_160.469197388542,
-        (32_879_365_142.718735, 6_575_873_028.543747, 1_092_146.744251147, 31_614_774.175691094),
-        13_488_970.31496153,
+        14_313.330257732792,
+        (24_561_674_722.26947, 4_912_334_944.453895, 815_859.8246907692, 23_616_994.925259106),
+        10_076_584.501443883,
         (
-            ((4_351_680_680.653951, 1_965_864_139.6520646, 3_468_592_366.7043934), 1_965_864_139),
-            ((170_588_558.58059296, 1_814_643_821.2172902, 3_468_592_366.7043934), 170_588_558),
+            ((3_250_809_889.7121363, 1_468_547_684.4433846, 2_591_121_728.942713), 1_468_547_684),
+            ((127_433_746.6374473, 1_355_582_477.9477396, 2_591_121_728.942713), 127_433_746),
         ),
     ),
     (
         2036,
         4_288,
-        112_065.11747154818,
-        (192_303_741_581.17667, 38_460_748_316.23534, 6_387_711.695878246, 184_907_443.8280545),
-        78_893_842.6999699,
+        90_137.13210577685,
+        (154_675_318_693.51306, 30_935_063_738.702614, 5_137_816.53002928, 148_726_267.9745318),
+        63_456_541.0024669,
         (
-            ((25_451_965_797.50868, 11_497_881_052.580843, 20_286_988_122.849403), 11_497_881_052),
-            ((997_732_709.9715161, 10_613_428_663.920776, 20_286_988_122.849403), 997_732_709),
+            ((20_471_733_356.494377, 9_248_069_754.052704, 16_317_396_257.777205), 9_248_069_754),
+            ((802_504_535.8810247, 8_536_679_772.971726, 16_317_396_257.777205), 802_504_535),
         ),
     ),
 )
-"""The worked capacity case, the build's own print at full precision (``A_capacity_print.txt``
-(local), equal to the product-case design's probe P6 to every printed digit): per year, the
-fleet, the phone class's useful beams (x 0.616), the room (uplink bits, payload bits, access low
-and high a second), the single-tone seconds a second, and per IoT class its three views (payload
-bits, random access, single-tone time) and its capacity."""
+"""The worked capacity case on the committed curve at full precision: per year, the fleet, the
+phone class's useful beams (x 0.616), the room (uplink bits, payload bits, access low and high a
+second), the single-tone seconds a second, and per IoT class its three views (payload bits,
+random access, single-tone time) and its capacity."""
 IOT_BINDING_VIEWS = (IotView.RANDOM_ACCESS, IotView.PAYLOAD_BITS)
 """The view that binds each IoT class at the shipped settings: random access for minimal-packet
 IoT, payload bits for data IoT."""
@@ -689,9 +653,9 @@ def test_the_worked_iot_capacity_case_at_fy2031_and_fy2036(
     Sample: the committed curve at the shipped settings (8 MHz, d = 0.67, the 15.4 m^2 panel), at
     FY2031's living fleet (528) and FY2036's (4,288).
 
-    Expected outcome: the beams, the room and each view within 1e-9 of the build's own print
-    (P6's values); the capacities exactly (FY2031: 1,965,864,139 and 170,588,558; FY2036:
-    11,497,881,052 and 997,732,709), each the least view rounded down, random access binding
+    Expected outcome: the beams, the room and each view within 1e-9 of their frozen values;
+    the capacities exactly (FY2031: 1,468,547,684 and 127,433,746; FY2036: 9,248,069,754 and
+    802,504,535), each the least view rounded down, random access binding
     minimal-packet IoT and payload bits data IoT; the classes in IoT class order.
     """
     for _, fleet, beams, room_values, tone, classes in IOT_WORKED_ROOMS:
@@ -931,7 +895,7 @@ def test_each_class_useful_beams_and_the_iot_room_in_every_year(
         line.useful_beams for line in horizon.classes
     ]
     assert fy2036.iot == horizon.iot
-    assert [entry.device_capacity for entry in fy2036.iot.classes] == [11_497_881_052, 997_732_709]
+    assert [entry.device_capacity for entry in fy2036.iot.classes] == [9_248_069_754, 802_504_535]
 
 
 def test_each_reading_carries_the_iot_room_and_both_capacities(
@@ -940,7 +904,7 @@ def test_each_reading_carries_the_iot_room_and_both_capacities(
     """Objective: each reported fleet carries IoT's room on its phone-class useful beams and, at
     or above the coverage floor, each IoT class's capacity alone.
 
-    Sample: the shipped scenario's four readings (340, 2,000, 4,288 and 7,200 satellites, each at
+    Sample: the shipped scenario's four readings (375, 2,000, 4,288 and 7,200 satellites, each at
     or above the floor).
 
     Expected outcome: each reading's IoT block equals ``iot_room`` at its phone-class beams, in
@@ -948,7 +912,12 @@ def test_each_reading_carries_the_iot_room_and_both_capacities(
     """
     run = run_iridium_model(load_comms_config(iridium_yaml), committed_saturation_curve)
     readings = run.iridium.saturation.readings
-    assert [reading.fleet for reading in readings] == [340, 2_000, 4_288, STEADY_STATE_FLEET]
+    assert [reading.fleet for reading in readings] == [
+        IRIDIUM_COVERAGE_FLOOR_SATELLITES,
+        2_000,
+        4_288,
+        STEADY_STATE_FLEET,
+    ]
     for reading in readings:
         assert reading.iot == iot_room(
             reading.classes[2].useful_beams,
@@ -982,7 +951,7 @@ def test_hb_cellular_default_has_no_iridium_block() -> None:
     fields = {field.name for field in dataclasses.fields(CellularTrajectory)}
     assert "iridium" not in fields
     assert "built_fleet_annual_cost_musd" not in fields
-    assert run.cellular.fleet_target == COVERAGE_FLOOR
+    assert run.cellular.fleet_target == CELLULAR_COVERAGE_FLOOR
 
 
 def test_the_cellular_entry_refuses_an_iridium_config(iridium_yaml: Path) -> None:
@@ -1102,7 +1071,7 @@ def test_iridium_class_physics_frozen_at_the_default(
     1.4784, 1.848 and 0.48048 Gbps; pools
     10.72, 13.4 and 3.484 Mbps; peak rates 2.0, 5.0 and 0.75; off-peak 10.0, 13.4 and 3.484;
     the maximum use the curve's times 0.616 and every marker the curve's own (the saturation
-    numbers 19,995, not reached by 55,407, and 20,652); every class bound by the launch cadence
+    numbers 26,171, not reached by 55,407, and 26,982); every class bound by the launch cadence
     at the horizon's end (4,288 satellites, below every saturation number).
     """
     run = run_iridium_model(load_comms_config(iridium_yaml), committed_saturation_curve)
@@ -1199,7 +1168,7 @@ def test_the_headline_every_class_alone_side_by_side(
 ) -> None:
     """Objective: the headline (the investor's usage, d = 0.67, the 15.4 m^2 panel, 16 per launch,
     the all-in share): each class alone, side by side, at FY2031, FY2033, FY2036 and the steady
-    state beyond the horizon, against the usage check's table.
+    state beyond the horizon, against its frozen values.
 
     Expected outcome: the fleets and fleet costs exactly (528, 1,360, 4,288 and 7,200; $191.4M,
     $493.0M, $1,554.4M and $2,610.0M); each class's people and revenue within its tolerance (5
@@ -1356,7 +1325,7 @@ def test_below_the_floor_nothing_is_sold_and_the_cost_accrues(
     assert run.iridium.coverage_floor_reached_year == FLOOR_YEAR
     for fleet_year, iridium_year in zip(run.fleet.years, run.iridium.years, strict=True):
         if fleet_year.year < FLOOR_YEAR:
-            assert fleet_year.living_fleet < COVERAGE_FLOOR
+            assert fleet_year.living_fleet < IRIDIUM_COVERAGE_FLOOR_SATELLITES
             assert all(
                 (line.people_served, line.revenue_musd, line.own_margin_pct) == (0, 0.0, None)
                 for line in iridium_year.classes
@@ -1593,7 +1562,7 @@ def test_the_panel_setting_scales_people_beams_capacity_and_maximum_use_linearly
 
     Expected outcome: at 15.4 m^2 every class's useful beams, maximum use and satellite peak
     are 0.616 times its 25 m^2 values and its people too (within rounding), the small
-    terminal's people 13,870,568 (an absolute target); satellites per launch, the fleet,
+    terminal's people 10,552,525 (an absolute target); satellites per launch, the fleet,
     the saturation numbers and U unchanged; the stack caveat in the assumptions above 15.4 m^2
     (at 16 m^2) and not at it.
     """
@@ -1834,10 +1803,10 @@ def test_the_readings_at_the_reported_fleets(
 ) -> None:
     """Objective: the four reported fleets and their costs, every class at each.
 
-    Expected outcome: the readings run the coverage floor (340, $123.25M), the retired cap
+    Expected outcome: the readings run the coverage floor (375, $135.94M), the retired cap
     (2,000, $725.0M), the horizon-end reach (4,288 at the final year's $1,554.4M) and the steady
-    state beyond the 10-year horizon (7,200, $2,610.0M); at 340 and 2,000 every class within the
-    headline's tolerances of the usage check's table; the 4,288 reading equals the FY2036 year;
+    state beyond the 10-year horizon (7,200, $2,610.0M); at 375 and 2,000 every class within the
+    headline's tolerances of its frozen values; the 4,288 reading equals the FY2036 year;
     at the 0.18
     share the horizon-end and steady-state fleets are 768 and 1,280.
     """
@@ -1850,7 +1819,14 @@ def test_the_readings_at_the_reported_fleets(
         f"the steady state, beyond the {HORIZON_YEARS_DEFAULT}-year horizon",
     ]
     assert [(reading.fleet, reading.fleet_annual_cost_musd) for reading in readings] == (
-        pytest.approx([(340, 123.25), (2_000, 725.0), (4_288, 1_554.4), (7_200, 2_610.0)])
+        pytest.approx(
+            [
+                (IRIDIUM_COVERAGE_FLOOR_SATELLITES, 135.9375),
+                (2_000, 725.0),
+                (4_288, 1_554.4),
+                (7_200, 2_610.0),
+            ]
+        )
     )
     for reading, (fleet, cost_musd, cells) in zip(readings[:2], READING_TARGETS, strict=True):
         assert (reading.fleet, reading.fleet_annual_cost_musd) == pytest.approx((fleet, cost_musd))
@@ -1869,7 +1845,7 @@ def test_the_readings_at_the_reported_fleets(
     shared = _iridium_scenario_with(iridium_yaml, "comms_cadence", share_of_fleet=0.18)
     shared_run = run_iridium_model(shared, committed_saturation_curve)
     fleets = [reading.fleet for reading in shared_run.iridium.saturation.readings]
-    assert fleets == [340, 2_000, 768, 1_280]
+    assert fleets == [IRIDIUM_COVERAGE_FLOOR_SATELLITES, 2_000, 768, 1_280]
 
 
 def test_the_retired_cap_reading_is_its_own_constant_at_the_historical_cap(
@@ -1970,17 +1946,16 @@ def test_the_marginal_interval_verdicts_on_the_committed_curve(
 ) -> None:
     """Objective: the published verdicts at full price on the curve's own rows at the investor's
     prices of 2026-10-07 (the small terminal $10, the mounted terminal $50, the phone class
-    $15), and the chords at the prototype's first-stop endpoints formed from the module's rows.
+    $15), and the chords at fixed first-stop endpoints formed from the module's rows.
 
     Expected outcome (each verdict derived from the curve's people x the price x 12 against the
     cost per satellite-year): the small terminal, on the module's finer grid, pays on every
-    interval through 6,006 and on none from 6,006 on (the module splits the prototype's 5,402
-    to 8,010 at 6,006; at the earlier $15 it paid through 8,010, as the usage check's chords
-    show); the mounted terminal pays through 5,402 and on none from 5,402 on (at the earlier
-    $100, through 14,042); the phone class (at its $15 floor) through 8,010, its first below
-    cost 8,010 to 10,000 within 1 percent of the prototype's $0.2902M (the phone verdicts must
-    hold). Each first-stop chord at the prototype's endpoints is below cost and within its
-    class's tolerance of the prototype's at the new price ($0.3257M, $0.3276M, $0.2902M).
+    interval through 6,006 and on none from 6,006 on (the grid splits 5,402 to 8,010 at 6,006);
+    the mounted terminal pays through 3,025 and on none from 3,025 on; the phone class (at its
+    $15 floor) through 8,010, its first below cost 8,010 to 10,000 within 1 percent of its frozen
+    $0.3340M. Each chord at the fixed endpoints (5,402 to 8,010 for a terminal, 8,010 to 10,000
+    for the phone class) is below cost and within its class's tolerance of its frozen value
+    ($0.3313M, $0.2686M, $0.3340M).
     """
     run = run_iridium_model(load_comms_config(iridium_yaml), committed_saturation_curve)
     cost = run.iridium.cost_per_satellite_year_musd
@@ -2001,8 +1976,8 @@ def test_the_marginal_interval_verdicts_on_the_committed_curve(
         if interval.lower_fleet == PHONE_LAST_PAYING_ROW
     )
     assert phone_stop.upper_fleet == 10_000
-    assert _within(phone_stop.revenue_per_satellite_year_musd, 0.2902, PHONE_TOLERANCE)
-    for device_class, lower, upper, prototype in FIRST_STOP_CHORDS:
+    assert _within(phone_stop.revenue_per_satellite_year_musd, 0.3340, PHONE_TOLERANCE)
+    for device_class, lower, upper, frozen in FIRST_STOP_CHORDS:
         people = [
             read_fleet(
                 committed_saturation_curve,
@@ -2015,7 +1990,7 @@ def test_the_marginal_interval_verdicts_on_the_committed_curve(
         ]
         chord = (people[1] - people[0]) / (upper - lower) * CLASS_PRICES[device_class] * 12 / 1e6
         assert chord < cost, (device_class, chord)
-        assert _within(chord, prototype, _tolerance(device_class)), (device_class, chord)
+        assert _within(chord, frozen, _tolerance(device_class)), (device_class, chord)
     bounds = [
         (interval.lower_fleet, interval.upper_fleet)
         for interval in run.iridium.classes[0].marginal_intervals
@@ -2030,9 +2005,10 @@ def test_a_saturation_number_is_reported_beside_the_cadence_never_a_cap(
     """Objective: a class's saturation number is reported beside the cadence and never sizes,
     caps, stops or slows the build (ADR 005).
 
-    Sample: the shipped scenario over a 30-year horizon with a 10-year life, so the living fleet
-    passes the small terminal's and the phone class's saturation numbers (19,995 and 20,652)
-    and reaches 24,000, still inside every class's last row.
+    Sample: the shipped scenario over a 30-year horizon with a 12-year life, so the living fleet
+    passes the small terminal's and the phone class's saturation numbers (26,171 and 26,982)
+    and reaches 28,784, still inside every class's last row (the life is 12 years because the
+    sample must pass the curve's saturation numbers).
 
     Expected outcome: every year flies every launch the cadence share allows; the living fleet
     keeps growing past both numbers; the small terminal and the phone class read spectrum as the
@@ -2041,14 +2017,14 @@ def test_a_saturation_number_is_reported_beside_the_cadence_never_a_cap(
     """
     data = load_comms_config(iridium_yaml).model_dump()
     data["metadata"] = {"base_year": BASE_YEAR_DEFAULT, "horizon_years": 30}
-    data["satellite"]["satellite_lifetime_years"] = 10
+    data["satellite"]["satellite_lifetime_years"] = 12
     run = run_iridium_model(CommsConfig.model_validate(data), committed_saturation_curve)
     assert all(
         year.satellites_deployed_this_year == year.comms_launches_flown_this_year * 16
         for year in run.fleet.years
     )
     living = [year.living_fleet for year in run.fleet.years]
-    assert living[-1] == 24_000
+    assert living[-1] == 28_784
     small_number, phone_number = FROZEN_SATURATION_NUMBERS[0], FROZEN_SATURATION_NUMBERS[2]
     assert phone_number is not None and small_number is not None
     past = [index for index, fleet in enumerate(living) if fleet > phone_number]

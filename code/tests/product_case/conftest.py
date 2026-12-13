@@ -257,15 +257,18 @@ def synthetic_scenario_mapping(shipped: dict[str, Any]) -> dict[str, Any]:
 
     Its three reported years are the synthetic artifact's (FY2031 to FY2033); each terminal holds
     its start price and one lower end price ($10 and $9; $50 and $45), minimal-packet IoT its $3
-    (data IoT $6); each IoT class two usage scales (x1, x2); the shipped usage paths' first three
-    values; 50 draws at seed 7; the shipped ranges and floors. Its engineering artifact path is the
-    shipped one until a test points it at a written synthetic file.
+    (data IoT $6), set here so it never drifts with the shipped scenario; each IoT class two usage
+    scales (x1, x2); the shipped usage paths' first three values; 50 draws at seed 7; the shipped
+    ranges and floors. Its engineering artifact path is the shipped one until a test points it at a
+    written synthetic file.
     """
     scenario = copy.deepcopy(shipped)
     scenario["scenario_name"] = "The synthetic product-case scenario"
     scenario["reported_years"] = list(SYNTHETIC_REPORTED_YEARS)
     scenario["prices"]["small_terminal"]["end_usd_month"] = [10.0, 9.0]
     scenario["prices"]["mounted_terminal"]["end_usd_month"] = [50.0, 45.0]
+    scenario["prices"]["minimal_packet_iot"]["start_usd_month"] = 3.0
+    scenario["prices"]["minimal_packet_iot"]["end_usd_month"] = [3.0]
     usage = scenario["usage"]
     usage["small_terminal"]["gb_per_month"] = [5.4, 6.7, 8.1]
     usage["mounted_terminal"]["gb_per_month"] = [54.0, 67.0, 81.0]

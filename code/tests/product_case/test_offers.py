@@ -95,7 +95,7 @@ def test_the_shipped_grid_holds_300_choices_and_20_candidates() -> None:
     and 4 usage scales).
 
     Expected outcome: 300 choices with ids 0 to 299; 20 candidates, choices 0 to 19, all at $10,
-    $50, $3 and $6; choice 1 the first data IoT step, choice 4 the first minimal-packet step,
+    $50, $2 and $4; choice 1 the first data IoT step, choice 4 the first minimal-packet step,
     choice 20 the first mounted terminal step ($45), choice 60 the first small terminal step
     ($9); choice 12 the investor's prices at minimal-packet x8 and data IoT x1.
     """
@@ -107,8 +107,8 @@ def test_the_shipped_grid_holds_300_choices_and_20_candidates() -> None:
     flat = {
         ProductClass.SMALL_TERMINAL: 10.0,
         ProductClass.MOUNTED_TERMINAL: 50.0,
-        ProductClass.MINIMAL_PACKET_IOT: 3.0,
-        ProductClass.DATA_IOT: 6.0,
+        ProductClass.MINIMAL_PACKET_IOT: 2.0,
+        ProductClass.DATA_IOT: 4.0,
     }
     for choice in grid[:20]:
         assert dict(choice.end_prices) == flat
@@ -132,15 +132,15 @@ def test_a_choice_and_its_offers_are_values(product_case_yaml: Path) -> None:
     and its offers on an engineering view of round numbers; the same choice built from a dict.
 
     Expected outcome: equal copies hash equal and fall in one set; a deep copy and a pickle
-    round trip equal the original; ``asdict`` writes the end prices by class name ($10, $50, $3,
-    $6) for the choice and inside its offers; the dict-built choice equals the grid's, holds
+    round trip equal the original; ``asdict`` writes the end prices by class name ($10, $50, $2,
+    $4) for the choice and inside its offers; the dict-built choice equals the grid's, holds
     ``EndPrices`` equal to the dict it was built from and reads as a mapping in class order.
     """
     config = load_product_case_config(product_case_yaml)
     choice = choice_grid(config)[ADOPTED_CHOICE]
     offers = choice_offers(config, _view(SHIPPED_YEARS), choice)
-    prices = {"small_terminal": 10.0, "mounted_terminal": 50.0, "minimal_packet_iot": 3.0}
-    prices["data_iot"] = 6.0
+    prices = {"small_terminal": 10.0, "mounted_terminal": 50.0, "minimal_packet_iot": 2.0}
+    prices["data_iot"] = 4.0
     for value in (choice, offers):
         assert hash(value) == hash(copy.deepcopy(value))
         assert copy.deepcopy(value) == value
@@ -173,7 +173,7 @@ def test_the_adopted_choice_paths_are_pb1s(product_case_yaml: Path) -> None:
     up: minimal-packet IoT at x8 sends 48, 274, 634 and 768 messages a day and data IoT at x1 8,
     10, 12 and 13 bursts (the plan's probe pB1), its 48 messages in every year and its bursts
     outside the busy hours from FY2033; minimal-packet IoT sends no bursts, so its timing flag
-    is None, never False; the prices flat at $10, $50, $3 and $6.
+    is None, never False; the prices flat at $10, $50, $2 and $4.
 
     Sample: the shipped scenario, choice 12, on an engineering view of round numbers for the
     four reported years.
@@ -203,7 +203,7 @@ def test_the_adopted_choice_paths_are_pb1s(product_case_yaml: Path) -> None:
         True,
     ]
     for year in offers.years:
-        assert [offer.price_usd_month for offer in year.classes] == [10.0, 50.0, 3.0, 6.0]
+        assert [offer.price_usd_month for offer in year.classes] == [10.0, 50.0, 2.0, 4.0]
         assert [offer.product_class for offer in year.classes] == list(ProductClass)
 
 
