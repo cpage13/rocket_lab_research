@@ -3482,7 +3482,7 @@ def _phone_trim_json() -> list[dict[str, float]]:
     [
         (lambda d: d.update(input_hash="0" * 64), "the input hash 0000"),
         (lambda d: d["parameters"].update(spectrum_mhz=10.5), "the parameters or the hash"),
-        (lambda d: d.update(schema_version="saturation-v2"), "schema is 'saturation-v2'"),
+        (lambda d: d.update(schema_version="saturation-v3"), "schema is 'saturation-v3'"),
         (lambda d: d.update(classes=d["classes"][:2]), r"lacks the classes \['phone_class'\]"),
         (lambda d: d.update(bands=d["bands"][1:]), r"lacks the band points \['taper'\]"),
         (lambda d: d["classes"][2]["rows"][0].update(trim=None), "342 satellites lacks its trim"),
