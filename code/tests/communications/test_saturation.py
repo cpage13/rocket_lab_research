@@ -2430,12 +2430,6 @@ def _row(fleet: int, useful: float, capacity: float) -> CurveRow:
             "the ceiling 150.0 exceeds maximum use",
         ),
         (
-            lambda: sat._check_stall_floor(
-                (sat._FleetSnapshots(20_022, (90.0,), (100.0,), (200.0,), (1.0,), ()),), 0.98
-            ),
-            "under the stall floor",
-        ),
-        (
             lambda: sat._check_capacity_per_satellite(
                 PHONE, (_row(342, 10.0, 1.0), _row(992, 40.0, 4.0))
             ),
@@ -2476,7 +2470,6 @@ def _row(fleet: int, useful: float, capacity: float) -> CurveRow:
     ids=[
         "L above min(ceiling, supply)",
         "ceiling above maximum use",
-        "stalled allocation",
         "capacity per satellite rising",
         "saturation before the first midpoint",
         "the elasticity back over 0.10 after its crossing",
@@ -2490,12 +2483,11 @@ def test_each_check_refuses_a_curve_that_breaks_it(
     """Objective: the guards fire: each check raises its typed error on a curve breaking it.
 
     Sample: hand-built snapshots or rows: L above min(ceiling, supply); a ceiling above
-    maximum use; L at 0.90 of its bound at 20,022 satellites against the 0.98 floor; capacity
-    per satellite rising from 1.0 / 342 to 4.0 / 992; an elasticity of 0.01 at the first
-    midpoint (the saturation number cannot be placed); rows at 342, 992, 1,980 and 3,969
-    whose elasticity runs 0.60, 0.09, 0.40 (under 0.10 at the midpoint 1,401, back over it at
-    2,803), 0.60, 0.24, 0.40 (the same for 0.25, on a band point) and 0.60, -0.10, 0.40 (capacity
-    falling from 992 to 1,980 satellites).
+    maximum use; capacity per satellite rising from 1.0 / 342 to 4.0 / 992; an elasticity of
+    0.01 at the first midpoint (the saturation number cannot be placed); rows at 342, 992, 1,980
+    and 3,969 whose elasticity runs 0.60, 0.09, 0.40 (under 0.10 at the midpoint 1,401, back over
+    it at 2,803), 0.60, 0.24, 0.40 (the same for 0.25, on a band point) and 0.60, -0.10, 0.40
+    (capacity falling from 992 to 1,980 satellites).
 
     Expected outcome: SaturationInvariantError, its message naming the breach: the curve, and
     for a crossing that does not hold the threshold, both midpoints and both elasticities, or
@@ -2503,6 +2495,47 @@ def test_each_check_refuses_a_curve_that_breaks_it(
     """
     with pytest.raises(SaturationInvariantError, match=message):
         refused()
+
+
+def test_the_stall_floor_reads_from_the_last_row_at_or_below_the_saturation_number_or_no_row() -> (
+    None
+):
+    """Objective: the stall floor keeps a stalled allocation from faking a plateau (a stall
+    flattens capacity, which places an early saturation number), so it reads the phone class's
+    rows from its last row at or below its saturation number up, where an honest allocation
+    reaches its bound, and no row when the class has none; a start fixed at 20,000 satellites,
+    the 53 degree shell's knee, refused the honest 86.4 degree curve at 20,022, under its knee.
+
+    Sample: hand-built rows at 20,022, 22,052, 25,921 and 28,056 satellites with a saturation
+    number of 26,950, then with none; one snapshot a row, L 99 of min(ceiling, supply) 100, but
+    0.90 of it at one row, 22,052 (below the start, at or above 20,000) or 25,921 (the start),
+    against the 0.98 floor.
+
+    Expected outcome: the start is 25,921; L at 0.90 at 22,052 is not refused; at 25,921 it is,
+    naming the fleet and the snapshot; with no saturation number there is no start, and L at 0.90
+    at 25,921 is not refused.
+    """
+    fleets = (20_022, 22_052, 25_921, 28_056)
+    rows = tuple(_row(fleet, 100.0, 1.0) for fleet in fleets)
+
+    def stalled_at(stalled: int) -> tuple[sat._FleetSnapshots, ...]:
+        return tuple(
+            sat._FleetSnapshots(
+                fleet, (90.0 if fleet == stalled else 99.0,), (100.0,), (200.0,), (1.0,), ()
+            )
+            for fleet in fleets
+        )
+
+    start = sat._stall_floor_start(rows, 26_950)
+    assert start == 25_921
+    sat._check_stall_floor(stalled_at(22_052), 0.98, start)
+    with pytest.raises(
+        SaturationInvariantError,
+        match=r"phone_class at 25921 satellites, snapshot 0: .* under the stall floor 0.98",
+    ):
+        sat._check_stall_floor(stalled_at(25_921), 0.98, start)
+    assert sat._stall_floor_start(rows, None) is None
+    sat._check_stall_floor(stalled_at(25_921), 0.98, None)
 
 
 # ---------------------------------------------------------------------------

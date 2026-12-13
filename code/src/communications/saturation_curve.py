@@ -374,7 +374,8 @@ class SweepInputs(BaseModel):
         footprint_bands: The geometric footprint bands of the smallest-footprint-first fill.
         passes: The proportional passes inside each band.
         stall_floor: The least share of min(ceiling, supply) the phone class's useful beams
-            reach at the large fleets.
+            reach from its last row at or below its saturation number up (no row when it has
+            none).
     """
 
     model_config = _CONTRACT_MODEL_CONFIG

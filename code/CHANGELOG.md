@@ -7,6 +7,18 @@ space v9 and ground reference ground-v2; the communications application: the
 saturation curve saturation-v1, the Iridium model iridium-v7 and the product
 case product-case-v1).
 
+## The stall floor's start (2026-12-13)
+
+The saturation command's stall floor, which refuses a phone-class allocation under 0.98 of
+min(ceiling, supply) so that a stalled allocation cannot fake a plateau, now reads the phone
+class's rows from its last row at or below its saturation number up, and no row when the class
+has none (a stall flattens capacity, which places a saturation number), in place of a start
+fixed at 20,000 satellites, where the 53 degree shell's phone class saturates. On the polar
+shell no allocation reaches 0.98 of that bound at 20,022 satellites, under the polar curve's
+knee, so the fixed start refused an honest curve. The check runs after the markers, and the
+command logs where it starts; at 53 degrees it reads the same rows as before, from 20,022. The
+curve's checks-passed sentence states the rule.
+
 ## The polar shell, its floor and the IoT prices (2026-12-13, no schema change)
 
 On the investor's word of 2026-12-13, the Iridium model's shell moves from 53 to 86.4

@@ -1167,9 +1167,9 @@ passes inside each footprint band: each scales the band's beams by every satelli
 remaining beams, then by every cell's remaining area and people."""
 
 SATURATION_STALL_FLOOR: Final[float] = 0.98
-"""SCENARIO (design rule). From 20,000 satellites up the phone class's useful beams must
-reach at least this share of min(ceiling, supply) at every snapshot, so a stalled
-allocation cannot fake a plateau."""
+"""SCENARIO (design rule). From the phone class's last row at or below its saturation number up
+(no row when it has none), its useful beams must reach at least this share of min(ceiling,
+supply) at every snapshot, so a stalled allocation cannot fake a plateau."""
 
 TRIM_VICTIMS: Final[int] = 3_000
 """SCENARIO (design rule). The served cells the interference trim samples at each row,

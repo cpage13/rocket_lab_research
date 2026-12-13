@@ -53,9 +53,10 @@ for one class on one set of inputs; this version runs stages 2 to 11 for every c
    it reached 95.6 to 97.8 percent of the exact fluid linear program's optimum at 992 to
    10,000 satellites: ADR 010, and Section 2.3 of
    ``research/direct_communication/iridium_saturation_module.md``), and the stall floor holds
-   the phone class within 2 percent of its upper bound, min(ceiling, supply), from 20,000
-   satellites up; a proportional fill stalls near saturation. At a directional class's own
-   people cap it is that class's first layer (rule D2).
+   the phone class within 2 percent of its upper bound, min(ceiling, supply), from its last row
+   at or below its saturation number up (no row when it has none); a proportional fill stalls
+   near saturation. At a directional class's own people cap it is that class's first layer
+   (rule D2).
 7. **The allocation, directional classes** (the strategy's rules D1 to D6). D1: the
    terminal's sky above the mask splits into sectors of equal solid angle, ring by ring from
    the zenith, each ring in equal azimuth wedges from north. D3: a satellite serves a cell
@@ -121,8 +122,9 @@ satellite. They carry no trim.
 The checks raise :class:`SaturationInvariantError`: the bounds (L at most min(ceiling,
 supply) and the ceiling at most maximum use, at every snapshot of every class and band
 point, 1e-9 relative); the stall floor (the phone class's central L at least the sweep's
-floor x min(ceiling, supply) from 20,000 satellites up, at every snapshot and in the means;
-not the band points); capacity per satellite never rising between consecutive rows of any
+floor x min(ceiling, supply) at every snapshot and in the means, from its last row at or below
+its saturation number up, so checked after its markers, and on no row when it has none; not
+the band points); capacity per satellite never rising between consecutive rows of any
 class or band point by more than 2 percent of the earlier row (the snapshots' noise); and
 the markers' crossings (capacity never falling between consecutive rows of any class or band
 point, and the elasticity of capacity, once under 0.10 or 0.25, under it at every later
@@ -487,10 +489,6 @@ shipped grid one snapshot's spread of L at the first row (342 satellites) measur
 percent, about as much as capacity per satellite falls over the first interval, so a
 tighter tolerance refused correct curves on some draws of the snapshot times. At 2 percent
 a first row under-filled by 10 percent is still refused on every draw."""
-
-_STALL_FLOOR_FROM_FLEET: Final[int] = 20_000
-"""The realized fleet from which the stall floor applies (the saturation design's rule:
-the converged allocation sits close to its bounds there, so a stall would show)."""
 
 _SATURATION_ELASTICITY: Final[float] = 0.10
 """The saturation number's threshold (ADR 005): one more satellite adds less than this
@@ -3028,17 +3026,30 @@ def _check_bounds(curve: _CurveKey, fleets: Sequence[_FleetSnapshots], maximum_u
                 )
 
 
-def _check_stall_floor(fleets: Sequence[_FleetSnapshots], stall_floor: float) -> None:
-    """Refuse the phone class's curve if its allocation stalls at the large fleets.
+def _stall_floor_start(rows: Sequence[CurveRow], saturation_number: int | None) -> int | None:
+    """Return the realized fleet the phone class's stall floor reads from: its last row at or
+    below its saturation number, where an honest allocation reaches its bound; None, no row, when
+    it has none: a stall fakes a plateau, which places one."""
+    if saturation_number is None:
+        return None
+    return max(row.fleet for row in rows if row.fleet <= saturation_number)
 
-    From :data:`_STALL_FLOOR_FROM_FLEET` satellites up, L must reach ``stall_floor`` x
-    min(ceiling, supply) at every snapshot and in the snapshot means.
+
+def _check_stall_floor(
+    fleets: Sequence[_FleetSnapshots], stall_floor: float, from_fleet: int | None
+) -> None:
+    """Refuse the phone class's curve if its allocation stalls where its bound is reachable.
+
+    From ``from_fleet`` satellites up (:func:`_stall_floor_start`; None reads no row), L must
+    reach ``stall_floor`` x min(ceiling, supply) at every snapshot and in the snapshot means.
 
     Raises:
         SaturationInvariantError: Naming the fleet, the snapshot (or the means) and the share.
     """
+    if from_fleet is None:
+        return
     for fleet in fleets:
-        if fleet.fleet < _STALL_FLOOR_FROM_FLEET:
+        if fleet.fleet < from_fleet:
             continue
         readings = [
             (f"snapshot {snapshot}", useful, min(ceiling, supply))
@@ -3153,7 +3164,8 @@ def _check_capacity_per_satellite(curve: _CurveKey, rows: Sequence[CurveRow]) ->
 
     A rise of up to :data:`_CAPACITY_PER_SATELLITE_RISE_TOLERANCE` of the earlier row's value
     is the snapshots' noise and passes; a larger one means an allocation that under-fills a
-    row (which the stall floor, from 20,000 satellites up, cannot see).
+    row (which the stall floor, read only on the phone class from its saturation number's row
+    up, cannot see).
 
     Raises:
         SaturationInvariantError: Naming the curve, the two fleets and the two values.
@@ -3748,9 +3760,10 @@ def _checks_passed(inputs: SaturationInputs) -> tuple[str, ...]:
         "min(ceiling, supply) and the ceiling at most maximum use (for a directional class, "
         "the sector-rule ceiling and its maximum use), within "
         f"{_BOUNDS_RELATIVE_TOLERANCE:g} relative",
-        f"stall floor: from {_STALL_FLOOR_FROM_FLEET:,} satellites up, the phone class's "
-        f"central useful beams at least {inputs.sweep.stall_floor:g} x min(ceiling, supply), "
-        "at every snapshot and in the snapshot means",
+        "stall floor: the phone class's central useful beams at least "
+        f"{inputs.sweep.stall_floor:g} x min(ceiling, supply), at every snapshot and in the "
+        "snapshot means; when the phone class reaches a saturation number, from its last row at "
+        "or below it up; with none, no row",
         "capacity per satellite never rises between consecutive rows of any class or band "
         f"point by more than {_CAPACITY_PER_SATELLITE_RISE_TOLERANCE:g} relative to the "
         "earlier row (the snapshots' noise)",
@@ -3811,14 +3824,15 @@ def compute_saturation(
     12, the interference trim, on the phone class's central rows; then each band point of
     the phone class, the central curve but for its one changed input (two for the taper with
     wider spacing), at the bands' snapshots. Every curve's tasks share one sweep. Checks the
-    bounds and capacity per satellite for every class and band point and the stall floor for
-    the phone class's central curve; reads each curve's markers on its rows (the 90 percent
-    fleet against its own maximum use) once its crossings hold (capacity never falling between
-    rows, and the elasticity never back at or above 0.10 or 0.25 after crossing under it),
-    states any supporting marker the rows cannot place among the limits, and records the run's
-    wall time and peak-memory bound. Logs, once each, every curve's maximum use and its
-    saturation number (or the last measured fleet it is not reached by), then the run's
-    workers, peak-memory bound and wall time: the command's summary.
+    bounds and capacity per satellite for every class and band point; reads each curve's
+    markers on its rows (the 90 percent fleet against its own maximum use) once its crossings
+    hold (capacity never falling between rows, and the elasticity never back at or above 0.10
+    or 0.25 after crossing under it); then checks the phone class's central curve against the
+    stall floor from its last row at or below its saturation number up (no row when it has
+    none); states any supporting marker the rows cannot place among the limits, and records
+    the run's wall time and peak-memory bound. Logs, once each, where the stall floor starts,
+    every curve's maximum use and its saturation number (or the last measured fleet it is not
+    reached by), then the run's workers, peak-memory bound and wall time: the command's summary.
 
     Args:
         inputs: The curve's inputs.
@@ -3874,11 +3888,20 @@ def compute_saturation(
         )
         maximum_use = _plan_maximum_use(plan)
         _check_bounds(plan.key, fleets, maximum_use)
-        if plan.key is DeviceClass.PHONE_CLASS:
-            _check_stall_floor(fleets, sweep.stall_floor)
         rows = _class_rows(plan, fleets, plan.fleets)
         _check_capacity_per_satellite(plan.key, rows)
         markers = _markers(plan.key, rows, maximum_use)
+        if plan.key is DeviceClass.PHONE_CLASS:
+            from_fleet = _stall_floor_start(rows, markers.saturation_number)
+            logger.info(
+                "saturation: %s, the stall floor %s",
+                _curve_label(plan.key),
+                f"from {from_fleet:,} satellites up (its last row at or below its saturation "
+                "number)"
+                if from_fleet is not None
+                else "on no row (no saturation number)",
+            )
+            _check_stall_floor(fleets, sweep.stall_floor, from_fleet)
         if plan.point is not None:
             bands.append(BandCurve(point=plan.point, rows=rows, markers=markers))
         elif isinstance(plan.key, DeviceClass):
