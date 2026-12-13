@@ -739,7 +739,8 @@ def test_the_iot_room_below_the_floor_and_at_an_empty_fleet(
     0.0.
 
     Sample: the committed curve at the shipped settings, at FY2030's living fleet (304, below the
-    340 floor) read as below the floor and, for the room alone, as at it; and at a fleet of 0.
+    floor, IRIDIUM_COVERAGE_FLOOR_SATELLITES) read as below the floor and, for the room alone, as
+    at it; and at a fleet of 0.
 
     Expected outcome: at 304 below the floor the room equals the room read at it (positive), and
     every class's five fields are None; at 0 every room field is 0.0 and every class's five
@@ -1029,8 +1030,9 @@ def test_every_iridium_path_refuses_a_setting_a_model_copy_slipped_past_the_vali
     path calls (``iridium_dials_of``) re-validates the config whole and a copied config cannot
     carry a setting the validators refuse into a run.
 
-    Sample: the shipped scenario; a copy whose coverage floor is 500 (the Iridium path pins it
-    at 340); a copy whose phone class price is -1.0 (built without validation).
+    Sample: the shipped scenario; a copy whose coverage block's floor is 500 (the validator keeps
+    it at its default on an Iridium config, which the Iridium path does not use); a copy whose
+    phone class price is -1.0 (built without validation).
 
     Expected outcome: the shipped config narrows to its own dials; each slipped copy raises a
     ValidationError naming the field, from the narrowing and from the Iridium entry alike.
@@ -1339,7 +1341,8 @@ def test_below_the_floor_nothing_is_sold_and_the_cost_accrues(
     iridium_yaml: Path, committed_saturation_curve: SaturationCurve
 ) -> None:
     """Objective: the floor rule: nothing is sold in a year whose living fleet is below the
-    coverage floor (340), and from the first year at it every class is sold in full; for IoT,
+    coverage floor (IRIDIUM_COVERAGE_FLOOR_SATELLITES), and from the first year at it every class
+    is sold in full; for IoT,
     the room is published in every year while each IoT class's capacity is null below the floor
     (IoT needs continuous coverage).
 

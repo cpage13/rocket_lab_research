@@ -315,6 +315,11 @@ class ShellInputs(BaseModel):
             the reference panel; the beams per satellite derive from it and the panel.
         reference_aperture_m2: The panel the curve is computed at, a square of side
             sqrt(area); the engine scales the curve by the scenario's panel over it.
+
+    The shell's Walker pattern and phasing are not fields: the saturation module derives them
+    from the inclination in one function, so the curve's input hash and the identity check
+    cover these inputs, not that derived geometry. The curve's method text names the pattern
+    and phasing built, and the drift tests rebuild its rows, which hold them.
     """
 
     model_config = _CONTRACT_MODEL_CONFIG
@@ -1406,7 +1411,10 @@ def check_curve_matches(inputs: SaturationInputs, curve: SaturationCurve) -> Non
     curve's parameters field by field, in the inputs' field order, so a run at another value of
     an input the curve depends on (another held spectrum, say) never reads a curve computed for
     a different value. The loader ties the curve's input hash to its parameters; this check ties
-    the parameters to the run.
+    the parameters to the run. It compares inputs, never the geometry the code derives from
+    them: the shell's Walker pattern and phasing come from the inclination in one function of
+    the saturation module, so a curve that code built with another shell at the same
+    inclination would pass here; its method text and the drift tests are what hold the shell.
 
     Args:
         inputs: The run's curve inputs.

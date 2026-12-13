@@ -13,8 +13,9 @@ On the investor's word of 2026-12-13, the Iridium model's shell moves from 53 to
 degrees, Iridium NEXT's polar inclination, to carry the pole-to-pole service Rocket Lab's
 letter to the FCC of 2026-12-09 says it will keep. The saturation curve's shell follows the
 coverage simulation's own rule: a Walker Delta below 80 degrees of inclination, a Walker Star
-(its planes' ascending nodes over half a turn) at or above, so the polar shell is a Star; below
-80 degrees the shell is unchanged. The Iridium floor is its own named constant beside the
+(its planes' ascending nodes over half a turn, adjacent planes staggered by about half a slot
+at the study's phasing F = floor(P / 2)) at or above, so the polar shell is a Star; below 80
+degrees the shell is unchanged (a Delta at F = 1). The Iridium floor is its own named constant beside the
 shell, `IRIDIUM_COVERAGE_FLOOR_SATELLITES` (375, the simulation's polar column), read in place
 of the coverage block's 340, which stays the on-hold cellular family's. The product case's
 minimal-packet IoT price moves from $3 to $2 a month, so data IoT pays $4. The stated texts

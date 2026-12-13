@@ -5346,10 +5346,11 @@ def test_a_reading_below_the_first_row_is_linear_through_the_origin(
     committed_saturation_curve: SaturationCurve,
 ) -> None:
     """Objective: below a class's first row a reading is linear through the origin, so the
-    ocean factor U is flat there; the coverage floor (340) reads there, under the first row.
+    ocean factor U is flat there; the years below the coverage floor, whose beams are published,
+    read there.
 
     Sample: the committed curve, every class, at 1 satellite, at half its first row's fleet and
-    at the coverage floor.
+    at 340 satellites (the cellular family's floor, under the first row).
 
     Expected outcome: useful beams and capacity are the fleet over the first row's fleet times
     the first row's values (to 1e-12 relative); U is the first row's exactly; the fleet's
