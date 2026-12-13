@@ -4,10 +4,10 @@ All notable changes to the `code/` model package: the `rklb-value` orbital
 data-center valuation calculator and, from July 2026, the communications model
 families. Versions track each output JSON **schema version** (the data center:
 space v9 and ground reference ground-v2; the communications application: the
-saturation curve saturation-v1, the Iridium model iridium-v7 and the product
+saturation curve saturation-v2, the Iridium model iridium-v7 and the product
 case product-case-v1).
 
-## The stall floor's start (2026-12-13)
+## The stall floor's start and the passes setting retired, schema saturation-v2 (2026-12-13)
 
 The saturation command's stall floor, which refuses a phone-class allocation under 0.98 of
 min(ceiling, supply) so that a stalled allocation cannot fake a plateau, now reads the phone
@@ -18,6 +18,13 @@ shell no allocation reaches 0.98 of that bound at 20,022 satellites, under the p
 knee, so the fixed start refused an honest curve. The check runs after the markers, and the
 command logs where it starts; at 53 degrees it reads the same rows as before, from 20,022. The
 curve's checks-passed sentence states the rule.
+
+The sweep's `passes` setting (`SATURATION_PASSES`, 4) is retired: each pass only scaled a
+band's asks down, so after the first every limit held and the later passes changed nothing past
+rounding. The fill scales each band down once, by the satellites' beams left, then by the
+cells' area and people left, and the method text says so. The curve's parameters lose the
+field, so its schema moves to saturation-v2, under which the polar curve of the next section
+is promoted.
 
 ## The polar shell, its floor and the IoT prices (2026-12-13, no schema change)
 

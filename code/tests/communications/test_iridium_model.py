@@ -2220,7 +2220,7 @@ def test_iridium_assumptions_states_ecosystem_and_ops(
     joined = " ".join(lines).lower()
     for statement in (
         "operations cost is assumed zero",
-        "promoted saturation curve (saturation-v1)",
+        "promoted saturation curve (saturation-v2)",
         "the reuse calibration is 0.15 gbps per mhz per unit of spectral efficiency at the 25 "
         "m^2 reference panel, an estimate (comm-410, comm-411)",
         "the downlink share d is 0.67, the time-division duplex band's downlink time share (adr "

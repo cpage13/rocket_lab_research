@@ -1161,11 +1161,6 @@ terminal's moves from 48,912 to not reached by 64,009 (the label then, its last 
 class's rises 1.2 percent and its band points' up to 2.3 percent, while both terminals' capacity
 at 528 to 7,200 satellites moves 0.0 to 0.4 percent."""
 
-SATURATION_PASSES: Final[int] = 4
-"""SCENARIO (the saturation design's allocation rule). The alternating proportional
-passes inside each footprint band: each scales the band's beams by every satellite's
-remaining beams, then by every cell's remaining area and people."""
-
 SATURATION_STALL_FLOOR: Final[float] = 0.98
 """SCENARIO (design rule). From the phone class's last row at or below its saturation number up
 (no row when it has none), its useful beams must reach at least this share of min(ceiling,
@@ -1389,7 +1384,6 @@ __all__ = [
     "SATURATION_FLEETS",
     "SATURATION_FOOTPRINT_BANDS",
     "SATURATION_MOUNTED_TERMINAL_EXTENSION",
-    "SATURATION_PASSES",
     "SATURATION_SE_ANCHOR_BPS_PER_HZ",
     "SATURATION_SEED",
     "SATURATION_SNAPSHOTS_BANDS",

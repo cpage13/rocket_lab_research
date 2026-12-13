@@ -44,10 +44,10 @@ for one class on one set of inputs; this version runs stages 2 to 11 for every c
 6. **The allocation, phone class, smallest footprint first.** A snapshot's pairs fall into
    geometric footprint bands with edges ``geomspace(min footprint x 0.999, max footprint x
    1.001, bands + 1)``. Band by band from the smallest, each pair asks for min(one layer, the
-   cell's area left / its footprint); a few alternating passes scale the band by every
-   satellite's beams left, then by every cell's area and people left; the band is committed
-   before the next. Limits: B beams per satellite; one co-channel layer per cell (its area);
-   the cell's people cap; one layer per satellite per cell. Small overhead footprints fit
+   cell's area left / its footprint); one scale-down per band, by every satellite's beams left,
+   then by every cell's area and people left; the band is committed before the next. Limits:
+   B beams per satellite; one co-channel layer per cell (its area); the cell's people cap; one
+   layer per satellite per cell. Small overhead footprints fit
    the most beams into the same land, so this order puts the most beams into it first: a
    heuristic, not the exact maximum (on the saturation design's prototype, at its settings,
    it reached 95.6 to 97.8 percent of the exact fluid linear program's optimum at 992 to
@@ -423,8 +423,8 @@ _DECIBELS_PER_DECADE: Final[float] = 10.0
 """A power ratio in decibels is ten times its base-10 logarithm."""
 
 _SERVED_BEAMS_FLOOR: Final[float] = 1e-9
-"""A pair places a layer when it places more than this many beams; less is the passes'
-rounding dust, not a layer. The proportional passes leave satellites and cells with about
+"""A pair places a layer when it places more than this many beams; less is the fill's
+rounding dust, not a layer. The proportional scale-down leaves satellites and cells with about
 1e-13 beams, which a later band spreads over many pairs; this floor sits about four orders
 above that dust and far below any real layer (one whole layer of a 0.25 degree cell holds from
 about a tenth of a beam, at the mask, to four and a half, overhead). It decides which pairs
@@ -1338,7 +1338,6 @@ class _AllocationLimits:
         take_up: The share of a cell's residents counted as potential users.
         beam: The view's limit and the footprint table.
         footprint_bands: The fill's geometric footprint bands.
-        passes: The proportional passes inside each band.
         spectrum_mhz: The held spectrum, MHz: a beam carries it times its SE.
         spectral_efficiency_bps_per_hz: The class's central SE, a one-layer beam's.
         directional: The class's rules D1 to D6; None for the phone class, which takes one
@@ -1350,7 +1349,6 @@ class _AllocationLimits:
     take_up: float
     beam: _BeamModel
     footprint_bands: int
-    passes: int
     spectrum_mhz: float
     spectral_efficiency_bps_per_hz: float
     directional: _DirectionalRules | None
@@ -1456,14 +1454,14 @@ def _fill_band(
     cell: npt.NDArray[np.int64],
     footprint_km2: npt.NDArray[np.float64],
     remaining: _Remaining,
-    passes: int,
 ) -> npt.NDArray[np.float64]:
     """Fill one footprint band's pairs; draw ``remaining`` down in place; return their beams.
 
-    Each pair asks for min(its cap, its key's area left / its footprint); the passes scale
-    the band by every satellite's beams left, then by the tighter of every key's area left and
-    every cell's people cap left (each scale at most 1); then the band is committed, so the
-    next band sees only what remains. With a cell as its own key this is the phone
+    Each pair asks for min(its cap, its key's area left / its footprint); one scale-down then
+    fits the band to every satellite's beams left, then to the tighter of every key's area left
+    and every cell's people cap left (each scale at most 1, so the band then holds every limit
+    and another scale-down would change nothing past rounding); then the band is committed, so
+    the next band sees only what remains. With a cell as its own key this is the phone
     allocation's band (the phone class's arithmetic, step for step).
 
     Args:
@@ -1473,7 +1471,6 @@ def _fill_band(
         cell: Each pair's cell.
         footprint_km2: Each pair's footprint.
         remaining: What is left, drawn down in place.
-        passes: The proportional passes.
 
     Returns:
         Each pair's beams placed.
@@ -1485,16 +1482,15 @@ def _fill_band(
     key_area_km2 = remaining.key_area_km2[key]
     cell_beams = remaining.cell_beams[cell]
     asked = np.minimum(asked_cap, key_area_km2 / footprint_km2)
-    for _ in range(passes):
-        satellite_want = np.bincount(satellite, weights=asked, minlength=n_satellites)[satellite]
-        asked = asked * np.minimum(
-            _FULL_SCALE, satellite_beams / np.maximum(satellite_want, _DIVISION_FLOOR)
-        )
-        area_want = np.bincount(key, weights=asked * footprint_km2, minlength=n_keys)[key]
-        beam_want = np.bincount(cell, weights=asked, minlength=n_cells)[cell]
-        key_scale = np.minimum(_FULL_SCALE, key_area_km2 / np.maximum(area_want, _DIVISION_FLOOR))
-        cell_scale = np.minimum(_FULL_SCALE, cell_beams / np.maximum(beam_want, _DIVISION_FLOOR))
-        asked = asked * np.minimum(key_scale, cell_scale)
+    satellite_want = np.bincount(satellite, weights=asked, minlength=n_satellites)[satellite]
+    asked = asked * np.minimum(
+        _FULL_SCALE, satellite_beams / np.maximum(satellite_want, _DIVISION_FLOOR)
+    )
+    area_want = np.bincount(key, weights=asked * footprint_km2, minlength=n_keys)[key]
+    beam_want = np.bincount(cell, weights=asked, minlength=n_cells)[cell]
+    key_scale = np.minimum(_FULL_SCALE, key_area_km2 / np.maximum(area_want, _DIVISION_FLOOR))
+    cell_scale = np.minimum(_FULL_SCALE, cell_beams / np.maximum(beam_want, _DIVISION_FLOOR))
+    asked = asked * np.minimum(key_scale, cell_scale)
     np.subtract(
         remaining.satellite_beams,
         np.bincount(satellite, weights=asked, minlength=n_satellites),
@@ -1554,7 +1550,7 @@ def _first_layer(
         cells: The demand cells.
         people_cap: Each cell's people cap, beams (the class's).
         bands: The snapshot's footprint bands.
-        limits: B and the passes.
+        limits: B.
 
     Returns:
         The first layer and what it leaves.
@@ -1579,7 +1575,6 @@ def _first_layer(
             cell,
             footprint_km2[members],
             remaining,
-            limits.passes,
         )
         beams[members] = asked
         placed += float(asked.sum())
@@ -1661,8 +1656,8 @@ def _allocate(
     Args:
         satellites: The satellites' sub-satellite points.
         cells: The demand cells.
-        limits: B, the people per beam and take-up, the beam model, the bands and passes,
-            the spectrum and the central SE, and a directional class's rules.
+        limits: B, the people per beam and take-up, the beam model, the bands, the spectrum
+            and the central SE, and a directional class's rules.
 
     Returns:
         The allocation, pair by pair, with L, its capacity, the ceiling and the supply.
@@ -1702,7 +1697,6 @@ def _allocate(
         limits.beam.orbit_radius_km,
         limits.spectrum_mhz,
         rules,
-        limits.passes,
     )
     return _Allocation(
         satellite=pairs.satellite,
@@ -2104,7 +2098,6 @@ def _stacked_layers(
     first: _FirstLayer,
     bands: _FootprintBands,
     rules: _DirectionalRules,
-    passes: int,
 ) -> _StackedLayers:
     """Spend the satellites' remaining beams on extra layers, one per sky sector (rule D4).
 
@@ -2127,7 +2120,6 @@ def _stacked_layers(
         first: Stage 1's layer and what it left.
         bands: The snapshot's footprint bands.
         rules: The class's rules.
-        passes: The proportional passes.
 
     Returns:
         The stacked beams and the final serving set.
@@ -2186,7 +2178,6 @@ def _stacked_layers(
             chosen_cell,
             chosen_footprint,
             remaining,
-            passes,
         )
         stacked[chosen] = placed
         joins = chosen[
@@ -2456,7 +2447,6 @@ def _directional_allocation(
     orbit_radius_km: float,
     spectrum_mhz: float,
     rules: _DirectionalRules,
-    passes: int,
 ) -> _DirectionalAllocation:
     """Allocate a directional class's stacked layers on its first layer and price the cells.
 
@@ -2477,16 +2467,13 @@ def _directional_allocation(
         orbit_radius_km: The shell's orbit radius, km.
         spectrum_mhz: The held spectrum, MHz.
         rules: The class's rules.
-        passes: The proportional passes.
 
     Returns:
         The directional allocation.
     """
     sector = _pair_sectors(pairs, satellites, cells, orbit_radius_km, rules.layout)
     directions = _pair_directions(pairs, satellites, cells, orbit_radius_km)
-    stacked = _stacked_layers(
-        pairs, footprint_km2, sector, directions, cells, first, bands, rules, passes
-    )
+    stacked = _stacked_layers(pairs, footprint_km2, sector, directions, cells, first, bands, rules)
     pricing = _price_layers(
         pairs, footprint_km2, sector, directions, cells, first.beams, stacked.beams, rules
     )
@@ -3420,9 +3407,8 @@ def _class_limits(inputs: SaturationInputs, device_class: DeviceClass) -> _Alloc
     The one place they are built, so the curve and every recomputation of one of its rows
     allocate alike: B from the capacity calibration and the reference panel, the class's
     people per beam (the spectrum times its central SE over its busy-hour load), the take-up,
-    the beam model, the fill's bands and passes, the spectrum and the class's central SE, and
-    a directional class's rules D1 to D6 at the module's serving rule (None for the phone
-    class).
+    the beam model, the fill's bands, the spectrum and the class's central SE, and a
+    directional class's rules D1 to D6 at the module's serving rule (None for the phone class).
 
     Args:
         inputs: The curve's inputs (one entry per class, the contract guarantees).
@@ -3438,7 +3424,6 @@ def _class_limits(inputs: SaturationInputs, device_class: DeviceClass) -> _Alloc
         take_up=inputs.demand.take_up,
         beam=_beam_model(inputs.shell),
         footprint_bands=inputs.sweep.footprint_bands,
-        passes=inputs.sweep.passes,
         spectrum_mhz=inputs.spectrum_mhz,
         spectral_efficiency_bps_per_hz=entry.spectral_efficiency_bps_per_hz,
         directional=_directional_rules(inputs, entry),
@@ -3686,8 +3671,9 @@ def _method(inputs: SaturationInputs) -> str:
     floors = ", ".join(f"{floor_dbi:g}" for floor_dbi in trim.floors_dbi)
     return (
         "Smallest footprint first, per snapshot: the satellite-cell pairs in view are filled "
-        f"in {sweep.footprint_bands} geometric footprint bands from the smallest, "
-        f"{sweep.passes} proportional passes in each, every band committed before the next; "
+        f"in {sweep.footprint_bands} geometric footprint bands from the smallest, each band "
+        "scaled down once, by the satellites' beams left, then by the cells' area and people "
+        "left, and committed before the next; "
         "per satellite at most its beams, per cell one co-channel layer (its area) and the "
         "class's people cap, per pair one layer: the phone class's allocation, and each "
         "directional class's first layer at its own people cap. A directional class then "

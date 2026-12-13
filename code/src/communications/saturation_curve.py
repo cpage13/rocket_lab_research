@@ -116,7 +116,6 @@ from communications.constants import (
     SATURATION_FLEETS,
     SATURATION_FOOTPRINT_BANDS,
     SATURATION_MOUNTED_TERMINAL_EXTENSION,
-    SATURATION_PASSES,
     SATURATION_SE_ANCHOR_BPS_PER_HZ,
     SATURATION_SEED,
     SATURATION_SNAPSHOTS_BANDS,
@@ -141,7 +140,7 @@ from communications.constants import (
 
 logger = logging.getLogger(__name__)
 
-SATURATION_CURVE_SCHEMA_VERSION: Final[str] = "saturation-v1"
+SATURATION_CURVE_SCHEMA_VERSION: Final[str] = "saturation-v2"
 """The schema version of :class:`SaturationCurve` and of the promoted curve's JSON."""
 
 _SHA256_HEX_PATTERN: Final[str] = "^[0-9a-f]{64}$"
@@ -372,7 +371,6 @@ class SweepInputs(BaseModel):
         snapshots_trim: The snapshots the interference trim prices at each row.
         seed: The seed of the snapshot draw, drawn once per run.
         footprint_bands: The geometric footprint bands of the smallest-footprint-first fill.
-        passes: The proportional passes inside each band.
         stall_floor: The least share of min(ceiling, supply) the phone class's useful beams
             reach from its last row at or below its saturation number up (no row when it has
             none).
@@ -388,7 +386,6 @@ class SweepInputs(BaseModel):
     snapshots_trim: PositiveInt = SATURATION_SNAPSHOTS_TRIM
     seed: NonNegativeInt = SATURATION_SEED
     footprint_bands: PositiveInt = SATURATION_FOOTPRINT_BANDS
-    passes: PositiveInt = SATURATION_PASSES
     stall_floor: float = Field(default=SATURATION_STALL_FLOOR, gt=0, le=1.0)
 
     @model_validator(mode="after")

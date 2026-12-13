@@ -615,7 +615,6 @@ def seam_limits(beams_per_satellite: float) -> sat._AllocationLimits:
         take_up=inputs.demand.take_up,
         beam=sat._beam_model(inputs.shell),
         footprint_bands=inputs.sweep.footprint_bands,
-        passes=inputs.sweep.passes,
         spectrum_mhz=inputs.spectrum_mhz,
         spectral_efficiency_bps_per_hz=_phone_inputs().spectral_efficiency_bps_per_hz,
         directional=None,
@@ -1360,7 +1359,7 @@ def test_the_real_grid_at_a_coarse_setting_is_frozen(coarse_real_curve: Saturati
     assert markers.saturation_not_reached_by == COARSE_LAST_MIDPOINT
     assert markers.elasticity_under_0p25_fleet is None
     assert markers.fleet_at_90pct_of_maximum_use is None
-    assert curve.schema_version == SATURATION_CURVE_SCHEMA_VERSION == "saturation-v1"
+    assert curve.schema_version == SATURATION_CURVE_SCHEMA_VERSION == "saturation-v2"
     assert curve.version_stamp == STAMP
     assert curve.parameters == inputs
     assert curve.input_hash == curve_input_hash(inputs)
@@ -3691,8 +3690,8 @@ def test_the_loader_refuses_a_curve_the_engine_must_not_read(
     ("old", "new", "message"),
     [
         (
-            '"schema_version": "saturation-v1",',
-            '"schema_version": "saturation-v2",\n  "schema_version": "saturation-v1",',
+            '"schema_version": "saturation-v2",',
+            '"schema_version": "saturation-v1",\n  "schema_version": "saturation-v2",',
             "the key 'schema_version' appears twice in one JSON object",
         ),
         ('"capacity_gbps": 1.0,', '"capacity_gbps": 1e999,', "finite number"),
@@ -4297,7 +4296,6 @@ def directional_limits(
         take_up=inputs.demand.take_up,
         beam=sat._beam_model(inputs.shell),
         footprint_bands=inputs.sweep.footprint_bands,
-        passes=inputs.sweep.passes,
         spectrum_mhz=inputs.spectrum_mhz,
         spectral_efficiency_bps_per_hz=entry.spectral_efficiency_bps_per_hz,
         directional=dataclasses.replace(rules, serving_rule=serving_rule),
