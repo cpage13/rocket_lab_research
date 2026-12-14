@@ -451,11 +451,12 @@ class BandPoint(BaseModel):
 
 def beams_per_satellite(shell: ShellInputs, point: BandPoint | None = None) -> float:
     """Return B, the beams each satellite can light on a curve: a band point's own count when
-    it sets one, else the capacity calibration in effective full-band reuses (x 1000), scaled to
-    the shell's reference panel.
+    it sets one, else the capacity calibration in co-channel beams (x 1000), each using the whole
+    held band, scaled to the shell's reference panel.
 
-    The calibration's 0.15 Gbps per (MHz x bps/Hz) is 150 effective full-band reuses at
-    :data:`~communications.constants.APERTURE_REFERENCE_M2`, linear in the panel's area. The one
+    The calibration's 0.15 Gbps per (MHz x bps/Hz) is 150 co-channel beams at
+    :data:`~communications.constants.APERTURE_REFERENCE_M2`, each using the whole held band,
+    linear in the panel's area. The one
     rule the computation sizes every curve's beams by and the completeness check reads every
     row's ocean factor, U = L / (N x B), by.
 

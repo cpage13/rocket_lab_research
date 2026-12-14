@@ -393,9 +393,11 @@ def _located(refused: pytest.ExceptionInfo[ValidationError]) -> list[str]:
 def test_iridium_config_refuses_every_cellular_sizing_and_revenue_field(tmp_path: Path) -> None:
     """Objective: on an Iridium config every field of the ``coverage``, ``subscribers`` and
     ``revenue`` blocks keeps its default and ``ground`` stays unset: the Iridium
-    path reads none of the cellular family's sizing and revenue dials and pins the coverage
-    floor at 340. The test walks each block's own fields, so a field added later is covered
-    with no edit here; it is on the value, so a config written out whole still loads.
+    path reads none of the cellular family's sizing and revenue dials and keeps the coverage
+    block at its default (its floor is the cellular family's; the Iridium floor is
+    ``IRIDIUM_COVERAGE_FLOOR_SATELLITES``). The test walks each block's own fields, so a field
+    added later is covered with no edit here; it is on the value, so a config written out whole
+    still loads.
 
     Sample: for every field of the three blocks, a scenario with an ``iridium:`` block and that
     field at a value other than its default (the cap also at 1,999 and 3,000, under and past it);

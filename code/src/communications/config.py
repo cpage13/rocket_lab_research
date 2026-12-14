@@ -785,8 +785,9 @@ class CommsConfig(BaseModel):
 
         The Iridium path reads none of the cellular family's sizing and revenue dials (its
         fleet is the cadence's, its people the saturation curve's, its prices the ``arpu``
-        block's) and pins the coverage floor (one shell, one floor: nothing is sold below it,
-        and IoT's capacity is null there). So on an Iridium config every field of the
+        block's) and keeps the coverage block at its default (its floor is the cellular family's;
+        the Iridium floor is ``IRIDIUM_COVERAGE_FLOOR_SATELLITES``). So on an Iridium config
+        every field of the
         ``coverage``, ``subscribers`` and ``revenue`` blocks keeps its default, and ``ground``,
         which no Iridium run reads, stays None. The check walks each block's own fields against
         a block built with its defaults, so a field added later is refused with no edit here;
@@ -816,8 +817,8 @@ class CommsConfig(BaseModel):
                     raise ValueError(
                         f"{block_name}.{field_name} is not a setting on an Iridium config (one "
                         "with an 'iridium:' block): the Iridium path reads none of the cellular "
-                        "family's sizing and revenue dials and pins the coverage floor, so it "
-                        f"keeps its default, {default!r}; got {value!r}"
+                        "family's sizing and revenue dials, so it keeps its default, "
+                        f"{default!r}; got {value!r}"
                     )
         if self.ground is not None:
             raise ValueError(

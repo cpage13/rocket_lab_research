@@ -41,9 +41,9 @@ type Mutation = Callable[[dict[str, Any]], None]
 SHIPPED_YEARS = (2031, 2033, 2035, 2036)
 """The shipped scenario's reported years."""
 
-ADOPTED_CHOICE = 12
-"""The adopted case's choice id on the shipped grid (the plan's probe pB1): the investor's
-prices held flat, minimal-packet IoT at x8 and data IoT at x1."""
+X8_CANDIDATE = 12
+"""A fixed candidate on the shipped grid, choice 12: the investor's prices held flat,
+minimal-packet IoT at x8 and data IoT at x1, whose offers the tests below check."""
 
 
 SYNTHETIC_SMALL_POOL = TerminalPool(10.0, 2.0, 0.025)
@@ -122,9 +122,9 @@ def test_the_shipped_grid_holds_80_choices_and_20_candidates() -> None:
     assert not grid[20].at_start_prices
     assert grid[60].end_prices[ProductClass.SMALL_TERMINAL] == 7.0
     assert {choice.end_prices[ProductClass.MOUNTED_TERMINAL] for choice in grid} == {50.0}
-    adopted = grid[ADOPTED_CHOICE]
-    assert adopted.at_start_prices
-    assert (adopted.minimal_packet_scale, adopted.data_iot_scale) == (8.0, 1.0)
+    x8_candidate = grid[X8_CANDIDATE]
+    assert x8_candidate.at_start_prices
+    assert (x8_candidate.minimal_packet_scale, x8_candidate.data_iot_scale) == (8.0, 1.0)
     side = choice_grid(
         ProductCaseConfig.model_validate(
             {
@@ -154,7 +154,7 @@ def test_a_choice_and_its_offers_are_values(product_case_yaml: Path) -> None:
     ``EndPrices`` equal to the dict it was built from and reads as a mapping in class order.
     """
     config = load_product_case_config(product_case_yaml)
-    choice = choice_grid(config)[ADOPTED_CHOICE]
+    choice = choice_grid(config)[X8_CANDIDATE]
     offers = choice_offers(config, _view(SHIPPED_YEARS), choice)
     prices = {"small_terminal": 10.0, "mounted_terminal": 50.0, "minimal_packet_iot": 2.0}
     prices["data_iot"] = 4.0
@@ -164,7 +164,7 @@ def test_a_choice_and_its_offers_are_values(product_case_yaml: Path) -> None:
         assert pickle.loads(pickle.dumps(value)) == value  # noqa: S301 (the bytes this test pickled)
         assert len({value, copy.deepcopy(value)}) == 1
     assert dataclasses.asdict(choice) == {
-        "choice_id": ADOPTED_CHOICE,
+        "choice_id": X8_CANDIDATE,
         "end_prices": prices,
         "minimal_packet_scale": 8.0,
         "data_iot_scale": 1.0,
@@ -172,7 +172,7 @@ def test_a_choice_and_its_offers_are_values(product_case_yaml: Path) -> None:
     }
     assert dataclasses.asdict(offers)["choice"]["end_prices"] == prices
     rebuilt = Choice(
-        choice_id=ADOPTED_CHOICE,
+        choice_id=X8_CANDIDATE,
         end_prices={ProductClass(name): price for name, price in prices.items()},
         minimal_packet_scale=8.0,
         data_iot_scale=1.0,
@@ -185,21 +185,24 @@ def test_a_choice_and_its_offers_are_values(product_case_yaml: Path) -> None:
     assert list(rebuilt.end_prices.items()) == [(ProductClass(n), p) for n, p in prices.items()]
 
 
-def test_the_adopted_choice_paths_are_pb1s(product_case_yaml: Path) -> None:
-    """Objective: the adopted case's usage paths, the line factor in fiscal years rounded half
-    up: minimal-packet IoT at x8 sends 48, 274, 634 and 768 messages a day and data IoT at x1 8,
-    10, 12 and 13 bursts (the plan's probe pB1), its 48 messages in every year and its bursts
-    outside the busy hours from FY2033; minimal-packet IoT sends no bursts, so its timing flag
-    is None, never False; the prices flat at $10, $50, $2 and $4.
+def test_the_x8_candidates_usage_paths_follow_the_line(product_case_yaml: Path) -> None:
+    """Objective: a candidate's usage paths, the line factor in fiscal years rounded half up:
+    minimal-packet IoT at x8 sends 48, 274, 634 and 768 messages a day and data IoT at x1 8, 10,
+    12 and 13 bursts, its 48 messages in every year and its bursts outside the busy hours from
+    FY2033; minimal-packet IoT sends no bursts, so its timing flag is None, never False; the
+    prices flat at $10, $50, $2 and $4.
 
-    Sample: the shipped scenario, choice 12, on an engineering view of round numbers for the
-    four reported years.
+    Sample: the shipped scenario, ``code/scenarios/product_case.yaml`` (the investor's prices
+    and usage paths), its choice 12 (minimal-packet IoT at x8, data IoT at x1), on a synthetic
+    engineering view of round numbers for the four reported years. The expected paths are the
+    scenario's paths times the line factor, worked by hand: 72 x 3.8 = 273.6, rounded to 274;
+    96 x 6.6 = 633.6, to 634; 96 x 8 = 768.
 
     Expected outcome: the paths, the flags (minimal-packet IoT's None in every year) and the
     flat prices as stated.
     """
     config = load_product_case_config(product_case_yaml)
-    offers = choice_offers(config, _view(SHIPPED_YEARS), choice_grid(config)[ADOPTED_CHOICE])
+    offers = choice_offers(config, _view(SHIPPED_YEARS), choice_grid(config)[X8_CANDIDATE])
     assert [year.year for year in offers.years] == list(SHIPPED_YEARS)
     assert [year.minimal_packet_iot.messages_per_day for year in offers.years] == [
         48,
@@ -319,10 +322,10 @@ def test_a_terminal_keeps_its_busy_hour_data_and_sends_the_rest_off_peak(
     Expected outcome: busy 2.7 and 27 GB in every year; off-peak 2.7 and 27 in FY2031, 6.3 and
     63 in FY2036; r_busy 50,000 and 500,000 bits a second; in FY2036 the off-peak rate is
     (6.3 / 20) / (2.7 / 4) of the busy-hour rate, the 46.7 percent off-peak downlink use at every
-    seat sold (pB1); the services 1 in FY2031 and 9 / 5.4 and 90 / 54 in FY2036.
+    seat sold; the services 1 in FY2031 and 9 / 5.4 and 90 / 54 in FY2036.
     """
     config = load_product_case_config(product_case_yaml)
-    offers = choice_offers(config, _view(SHIPPED_YEARS), choice_grid(config)[ADOPTED_CHOICE])
+    offers = choice_offers(config, _view(SHIPPED_YEARS), choice_grid(config)[X8_CANDIDATE])
     first, last = offers.years[0], offers.years[-1]
     for year in offers.years:
         assert year.small_terminal.busy_hour_gb_per_month == 2.7
@@ -367,7 +370,7 @@ def test_an_iot_device_loads_its_room_by_period(product_case_yaml: Path) -> None
     768 / 86,400 attempts and tone messages a second in both periods.
     """
     config = load_product_case_config(product_case_yaml)
-    offers = choice_offers(config, _view(SHIPPED_YEARS), choice_grid(config)[ADOPTED_CHOICE])
+    offers = choice_offers(config, _view(SHIPPED_YEARS), choice_grid(config)[X8_CANDIDATE])
     data_2031 = offers.years[0].data_iot
     assert data_2031.bytes_per_day == 816_320
     assert data_2031.uplink_bits_per_second_busy == 130_560 / 86_400 + 6_400_000 / 86_400
@@ -464,13 +467,13 @@ def test_a_total_equal_to_its_busy_part_in_decimals_sends_nothing_off_peak(
     assert view.busy_hour_gb_per_month_small > 0.378
     shipped_scenario["usage"]["small_terminal"]["gb_per_month"] = [0.378, 6.7, 8.1, 9.0]
     config = ProductCaseConfig.model_validate(shipped_scenario)
-    first = choice_offers(config, view, choice_grid(config)[ADOPTED_CHOICE]).years[0]
+    first = choice_offers(config, view, choice_grid(config)[X8_CANDIDATE]).years[0]
     assert first.small_terminal.offpeak_gb_per_month == 0.0
     assert first.small_terminal.offpeak_rate_bps == 0.0
     shipped_scenario["usage"]["small_terminal"]["gb_per_month"] = [0.377, 6.7, 8.1, 9.0]
     config = ProductCaseConfig.model_validate(shipped_scenario)
     with pytest.raises(OfferError, match=r"^usage\.small_terminal\.gb_per_month: FY2031's 0\.377"):
-        choice_offers(config, view, choice_grid(config)[ADOPTED_CHOICE])
+        choice_offers(config, view, choice_grid(config)[X8_CANDIDATE])
 
 
 def _set_usage(block: str, key: str, value: object) -> Mutation:

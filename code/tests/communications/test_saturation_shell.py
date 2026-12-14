@@ -7,6 +7,7 @@ module's own sub-satellite points at time 0, before the Earth turns.
 """
 
 import numpy as np
+import numpy.typing as npt
 import pytest
 
 import communications.saturation as sat
@@ -25,7 +26,9 @@ ANGLE_TOLERANCE_DEG = 1e-9
 """How far a recovered angle may sit from its rule's place, degrees (rounding only)."""
 
 
-def plane_geometry_deg(shell: ShellInputs, requested_fleet: int) -> tuple[np.ndarray, np.ndarray]:
+def plane_geometry_deg(
+    shell: ShellInputs, requested_fleet: int
+) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64]]:
     """Each plane's ascending node and its first slot's argument of latitude, degrees, from the
     shell the module builds at time 0: the orbit's normal through the plane's first two slots
     gives the node, and the first slot's angle from the node, in the orbit's plane, its
@@ -47,7 +50,9 @@ def plane_geometry_deg(shell: ShellInputs, requested_fleet: int) -> tuple[np.nda
     return np.degrees(node), np.degrees(argument)
 
 
-def off_deg(found: np.ndarray, expected: np.ndarray) -> np.ndarray:
+def off_deg(
+    found: npt.NDArray[np.float64], expected: npt.NDArray[np.float64]
+) -> npt.NDArray[np.float64]:
     """The signed difference of two angles, degrees, folded into [-180, 180)."""
     return (found - expected + 180.0) % 360.0 - 180.0
 
