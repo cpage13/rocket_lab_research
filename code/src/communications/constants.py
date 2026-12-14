@@ -218,19 +218,25 @@ The ~9,500 kg SSO envelope (NTR-005, a sourced estimate) is the data-center
 mission's basis and stays only as that note. Estimate-bound on the
 single-source ~800 kg Flatellite mass read (COMM-253 / COMM-256). The cellular family's
 default; the Iridium scenario sets 16 on the bound, the validated Flatellite stack with the
-Neutron block upgrade assumed (COMM-713; 15 without it, COMM-712), which the
-``satellites_per_launch`` field's description states."""
+Neutron block upgrade assumed (COMM-713; about 12 without it on the polar shell's lift, NTR-004
+and COMM-712), which the ``satellites_per_launch`` field's description states."""
 
 SATELLITES_PER_LAUNCH_BLOCK_UPGRADE: Final[int] = 16
-"""DERIVED (COMM-713). The validated Flatellite count per Neutron launch with the Neutron block
-upgrade assumed (an assumed +15 to +30 percent lift, the envelope unchanged): the stack kept in
-the fairing's cylinder at calculation C's pitch on a rod-held base, where the fairing binds before
-the extra lift is used. 17 to 19 fit only with the stack rising into the nose, which the model
-does not take. The Iridium scenario's value, from the first launch."""
+"""DERIVED (COMM-713, NTR-004). The validated Flatellite count per Neutron launch with the Neutron
+block upgrade assumed (an assumed +15 to +30 percent lift, the envelope unchanged): the stack kept
+in the fairing's cylinder at calculation C's pitch on a rod-held base. On the polar shell's lift,
+10.1 t with a downrange landing to 500 km (NTR-004), the upgrade carries 11,615 to 13,130 kg, 14
+to 16 at 812.5 kg a satellite, so the mass binds before the fairing and 16 is the top of the
+range. 17 to 19 fit the fairing only with the stack rising into the nose, which the model does
+not take, and the polar lift carries no more than 16. The Iridium scenario's value, from the
+first launch."""
 
-SATELLITES_PER_LAUNCH_NO_UPGRADE: Final[int] = 15
-"""DERIVED (COMM-712). The validated Flatellite count per Neutron launch today, without the block
-upgrade: mass-bound (range 11 to 20). The no-upgrade bracket's value."""
+SATELLITES_PER_LAUNCH_NO_UPGRADE: Final[int] = 12
+"""DERIVED (NTR-004, COMM-712). The Flatellite count per Neutron launch today, without the block
+upgrade, on the polar shell's lift: mass-bound, 10.1 t with a downrange landing to 500 km
+(NTR-004) over 812.5 kg a satellite (COMM-712), floor(10,100 / 812.5) = 12. The model's 450 km
+lifts a little more, the same count within a curve read. COMM-712's 15 was the count on the 53
+degree lift, 12,600 kg to 450 km. The no-upgrade bracket's value."""
 
 SATELLITES_PER_LAUNCH_MIN: Final[int] = 1
 """The fewest satellites per launch, one: the bound the config's ``satellites_per_launch`` field

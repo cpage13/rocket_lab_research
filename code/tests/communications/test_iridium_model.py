@@ -30,8 +30,8 @@ usage check, an independent computation of the investor's usage (2026-10-04) mad
 module was built (``check_usage_10_04_output.txt`` (local), in the investor's records), validated
 the module's people and revenue on the 53 degree shell within those tolerances, and the polar
 shell's targets are the module's own. Each class's rates (its pool and per-user rates) come from
-the usage check; they do not depend on the shell. The bracket at 15 per launch comes from the
-investor's table of the new defaults (``revenue_new_defaults_10_03_output.txt`` (local)). The IoT
+the usage check; they do not depend on the shell. The no-upgrade bracket flies
+``SATELLITES_PER_LAUNCH_NO_UPGRADE`` a launch, its fleets and costs exact arithmetic too. The IoT
 usage's loads are worked by hand.
 
 The values these tests freeze from the committed curve (people, the markers) move only with a
@@ -84,6 +84,7 @@ from communications.constants import (
     RETIRED_CAP_READING_FLEET,
     SATELLITES_PER_LAUNCH_MAX,
     SATELLITES_PER_LAUNCH_MIN,
+    SATELLITES_PER_LAUNCH_NO_UPGRADE,
     DeviceClass,
     IotClass,
     IotView,
@@ -223,12 +224,13 @@ FROZEN_BAND_SATURATION_NUMBERS = {
 SMALL_PEOPLE_AT_2000_DEFAULT_PANEL = 10_552_525  # an absolute people target at 15.4 m^2.
 
 # ---------------------------------------------------------------------------
-# The no-upgrade bracket (15 per launch; the investor's table of the new defaults, its second).
+# The no-upgrade bracket (SATELLITES_PER_LAUNCH_NO_UPGRADE, 12 a launch, on the shipped share,
+# costs and life): exact, since they do not read the curve.
 # ---------------------------------------------------------------------------
-BRACKET_FLEETS = {2031: 495, 2033: 1_275, 2036: 4_020}
-BRACKET_COSTS_MUSD = {2031: 184.8, 2033: 476.0, 2036: 1_500.8}
-BRACKET_STEADY_STATE = (6_750, 2_520.0)
-BRACKET_COST_PER_SATELLITE_YEAR_MUSD = (1.0 + 13.0 / 15) / 5  # 0.3733...
+BRACKET_FLEETS = {2031: 396, 2033: 1_020, 2036: 3_216}  # 33, 85 and 268 launches, x 12.
+BRACKET_COSTS_MUSD = {2031: 165.0, 2033: 425.0, 2036: 1_340.0}  # each fleet x 0.41666...
+BRACKET_STEADY_STATE = (5_400, 2_250.0)  # 90 x 12 x 5, and its cost.
+BRACKET_COST_PER_SATELLITE_YEAR_MUSD = (1.0 + 13.0 / 12) / 5  # 0.41666...
 
 # ---------------------------------------------------------------------------
 # The tripwire's frozen record: the cellular defaults with the subscriber target at 150,000,000
@@ -1206,26 +1208,30 @@ def test_the_headline_every_class_alone_side_by_side(
             assert margin == pytest.approx(_margin(revenue, cost_musd))
 
 
-def test_the_no_upgrade_bracket_at_fifteen_per_launch(
+def test_the_no_upgrade_bracket_flies_the_count_without_the_upgrade(
     iridium_yaml: Path, committed_saturation_curve: SaturationCurve
 ) -> None:
-    """Objective: the bracket without the Neutron block upgrade, 15 satellites per launch, and
-    its stated assumptions say so.
+    """Objective: the case without the assumed Neutron block upgrade, which the published 16 a
+    launch is stated beside: the shipped scenario at ``SATELLITES_PER_LAUNCH_NO_UPGRADE``
+    satellites per launch, its fleets and costs, and its stated per-launch line naming the run
+    beside the validated counts.
 
-    Expected outcome (the investor's table of the new defaults, its second table; exact): 495,
-    1,275 and 4,020 satellites at FY2031, FY2033 and FY2036 and 6,750 at the steady state;
-    $184.8M, $476.0M, $1,500.8M and $2,520.0M a year; $0.3733M a satellite-year; the stated
-    per-launch line says this run flies 15, beside the validated 16 with the block upgrade and
-    15 without it.
+    Expected outcome (exact arithmetic, worked beside ``BRACKET_FLEETS``): at 12 a launch, 396,
+    1,020 and 3,216 satellites at FY2031, FY2033 and FY2036 and 5,400 at the steady state;
+    $165.0M, $425.0M, $1,340.0M and $2,250.0M a year; $0.4167M a satellite-year; the stated
+    per-launch line says this run flies 12, beside the validated 16 with the block upgrade and
+    about 12 without it.
     """
-    config = _iridium_scenario_with(iridium_yaml, "satellite", satellites_per_launch=15)
+    config = _iridium_scenario_with(
+        iridium_yaml, "satellite", satellites_per_launch=SATELLITES_PER_LAUNCH_NO_UPGRADE
+    )
     run = run_iridium_model(config, committed_saturation_curve)
     per_launch = _line_with(
         run.iridium.assumptions, "Satellites per launch is a direct scenario setting"
     )
-    assert "this run flies 15." in per_launch
+    assert "this run flies 12." in per_launch
     assert "The validated counts are 16 with the Neutron block upgrade" in per_launch
-    assert "and 15 without the upgrade" in per_launch
+    assert "and about 12 without the upgrade" in per_launch
     for year, fleet in BRACKET_FLEETS.items():
         living, annual_cost, _ = _year(run, year)
         assert living == fleet
@@ -2176,7 +2182,8 @@ def test_iridium_assumptions_states_ecosystem_and_ops(
     view), and the panel with the rule's measured limits (``PANEL_RULE_LIMITS_NOTE``: every class
     carries at least what the rule gives below the reference panel); the cadence fleet with no
     target and no cap; this run's 16 per launch beside the validated counts (16 with the block
-    upgrade and its two conditions, 15 without it); every seat of the three people classes sold;
+    upgrade and its two conditions, about 12 without it on the polar shell's lift, where the 16
+    is the top of the upgrade's 14 to 16); every seat of the three people classes sold;
     the class prices held flat (the small terminal $10, the mounted terminal $50 and the phone
     class $15 a month) and the phone class's floor, $15, apart from its price; a haircut as a
     division with every margin re-derived; each class's own margin with no IoT clause; each class's
@@ -2223,7 +2230,9 @@ def test_iridium_assumptions_states_ecosystem_and_ops(
         "this run flies 16",
         "16 with the neutron block upgrade",
         "rod-held base",
-        "15 without the upgrade",
+        "about 12 without the upgrade, the mass-bound count today on the polar shell's lift "
+        "(ntr-004, comm-712). on that lift the 16 is the top of the upgrade's +15 to +30 percent "
+        "range (14 to 16), the mass binding before the fairing.",
         "every seat is sold: each year each people class (the small terminal, the mounted "
         "terminal and the phone class) serves every person its living fleet carries",
         "the small terminal $10, the mounted terminal $50 and the phone class $15 a month",
@@ -2286,13 +2295,14 @@ def test_the_per_launch_and_price_lines_state_the_run_beside_the_validated_value
     run's own satellites per launch beside the validated counts and the bounds' one home, and
     the run's own phone price beside the investor's floor, never the price called the floor.
 
-    Sample: the shipped scenario, then the same at 15 satellites per launch (the no-upgrade
-    bracket) and a phone class price of $20 a month (above its floor, a value the config
-    accepts).
+    Sample: the shipped scenario, then the same at 15 satellites per launch (a count the config
+    accepts, neither validated count) and a phone class price of $20 a month (above its floor, a
+    value the config accepts).
 
     Expected outcome: the shipped run's per-launch line says it flies 16 and the variant's 15,
     each beside the bounds 1 to 16 (the config's own bounds, the named constants) and the
-    validated counts, 16 with the block upgrade (COMM-713) and 15 without (COMM-712); the
+    validated counts, 16 with the block upgrade (COMM-713) and about 12 without (NTR-004,
+    COMM-712), the 16 the top of the upgrade's 14 to 16 on the polar shell's lift; the
     variant's price line states the phone class at $20 a month and its floor at the investor's
     $15, and no line says "(its floor)" of a configured price.
     """
@@ -2310,8 +2320,9 @@ def test_the_per_launch_and_price_lines_state_the_run_beside_the_validated_value
     validated = (
         "The validated counts are 16 with the Neutron block upgrade assumed from the first "
         "launch, for the stack kept in the fairing's cylinder at calculation C's pitch on a "
-        "rod-held base (COMM-713), and 15 without the upgrade, the mass-bound count today "
-        "(COMM-712)."
+        "rod-held base (COMM-713), and about 12 without the upgrade, the mass-bound count today "
+        "on the polar shell's lift (NTR-004, COMM-712). On that lift the 16 is the top of the "
+        "upgrade's +15 to +30 percent range (14 to 16), the mass binding before the fairing."
     )
     for config, flies in ((shipped, 16), (variant, 15)):
         lines = run_iridium_model(config, committed_saturation_curve).iridium.assumptions

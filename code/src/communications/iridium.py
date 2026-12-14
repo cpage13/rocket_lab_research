@@ -1326,9 +1326,12 @@ def _assumptions(
             f"{config.satellite.satellites_per_launch}. The validated counts are "
             f"{SATELLITES_PER_LAUNCH_BLOCK_UPGRADE} with the Neutron block upgrade assumed from "
             "the first launch, for the stack kept in the fairing's cylinder at calculation C's "
-            "pitch on a rod-held base (COMM-713), and "
+            "pitch on a rod-held base (COMM-713), and about "
             f"{SATELLITES_PER_LAUNCH_NO_UPGRADE} without the upgrade, the mass-bound count "
-            "today (COMM-712)."
+            "today on the polar shell's lift (NTR-004, COMM-712). On that lift the "
+            f"{SATELLITES_PER_LAUNCH_BLOCK_UPGRADE} is the top of the upgrade's +15 to +30 "
+            f"percent range (14 to {SATELLITES_PER_LAUNCH_BLOCK_UPGRADE}), the mass binding "
+            "before the fairing."
         ),
         (
             "Every seat is sold: each year each people class (the small terminal, the mounted "
