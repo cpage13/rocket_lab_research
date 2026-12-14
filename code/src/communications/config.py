@@ -223,9 +223,12 @@ class SatelliteDials(BaseModel):
             "validated stack with the block upgrade, COMM-713). The Iridium scenario sets 16, "
             "on the bound: the validated Flatellite stack with the Neutron block upgrade "
             "assumed from the first launch, for the stack kept in the fairing's cylinder at "
-            "calculation C's pitch on a rod-held base (COMM-713); 15 is the mass-bound "
-            "count today without the upgrade (COMM-712). The older render-read ~16 is "
-            "COMM-258 / COMM-260; 12 loads about 9,600 kg of the ~13,000 kg LEO envelope."
+            "calculation C's pitch on a rod-held base (COMM-713). On the polar shell's lift "
+            "(NTR-004) the 16 is the top of the upgrade's +15 to +30 percent range (14 to 16), "
+            "the mass binding before the fairing, and the mass-bound count today without the "
+            "upgrade is about 12 (NTR-004, COMM-712). The older render-read ~16 is "
+            "COMM-258 / COMM-260; the default's 12 loads about 9,600 kg of the ~13,000 kg LEO "
+            "envelope."
         ),
     )
     satellite_lifetime_years: WholeNumber = Field(

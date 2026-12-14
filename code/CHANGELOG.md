@@ -50,6 +50,8 @@ break-even alone reaches $6.57 in FY2036) and the mounted terminal's $50 alone (
 reaches $47.19), so the grid holds 80 choices, 20 of them candidates. The pick, the headline and
 the spreads do not move; only the choices and the front over every choice do.
 
+On the polar lift (NTR-004) the stated count without the block upgrade is about 12 a launch, not 15.
+
 ## The communications application, schemas saturation-v1, iridium-v6, iridium-v7 and product-case-v1 (2026-10-04 to 2026-10-13)
 
 The communications work since `iridium-v5`, in four schemas. The Iridium model

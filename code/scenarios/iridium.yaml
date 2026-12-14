@@ -105,7 +105,7 @@ launch_cost:
 # five-year lifetime stays at its default. 1.0 sits just below the prior 1.05 dial
 # and the ~1.2 $M Starlink V3 hardware anchor (COMM-080).
 satellite:
-  satellites_per_launch: 16   # the validated Flatellite stack with the Neutron block upgrade assumed from the first launch (a stated assumption; 15 without it): the stack in the fairing's cylinder at calculation C's pitch, on a rod-held base (COMM-713; COMM-712)
+  satellites_per_launch: 16   # the validated Flatellite stack with the Neutron block upgrade assumed from the first launch (a stated assumption): the stack in the fairing's cylinder at calculation C's pitch, on a rod-held base (COMM-713); on the polar shell's lift (NTR-004) the top of the upgrade's +15 to +30 percent range (14 to 16), the mass binding before the fairing, and about 12 without the upgrade (NTR-004, COMM-712)
   satellite_build_cost_musd: 1.0  # investor-flat hardware cost, just below the 1.05 default
 
 iridium:
