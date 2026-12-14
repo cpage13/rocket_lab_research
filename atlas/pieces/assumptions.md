@@ -225,8 +225,9 @@ public source-status taxonomy (`CONTEXT.md`, Ambiguities).
   center) or a row in the register's modeling-posture table (communications).
 - The Neutron block upgrade sets a scenario value in both applications:
   the data center's mass envelope (`RLDC-PAYLOAD-SSO-UPGRADE`) and the
-  Iridium scenario's 16 satellites per launch (`COMM-713`; 15 without it,
-  `COMM-712`), stated in the Iridium artifact.
+  Iridium scenario's 16 satellites per launch (`COMM-713`; at the polar
+  shell's lift the top of the upgrade's range, and about 12 without it,
+  `NTR-004` and `COMM-712`'s dated note), stated in the Iridium artifact.
 - A data-center or product-case scenario value that differs from its
   default publishes as a scenario override (the map's invariants).
 - No IoT count is ever a product-case setting: each IoT class's customers

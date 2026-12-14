@@ -150,8 +150,10 @@ is spent entirely on users), and Ka feeder links. The panel is the Flatellite
 body Rocket Lab drew: at most **15.4 square meters**, about 4.1 by 4.0 meters,
 sized to Neutron's 4.79 meter usable fairing band (COMM-711). **Sixteen fit on
 one Neutron launch** with the Neutron block upgrade assumed from the first
-launch (COMM-713). Fifteen fit without it, a mass-bound count today
-(COMM-712).
+launch (COMM-713). On the polar shell Neutron's lift is 10.1 t to a 500 km
+polar orbit with the booster landing downrange (NTR-004): 16 is the top of
+what the upgrade's assumed +15 to +30 percent lift carries there
+(14 to 16), and about 12 fit without it (COMM-712).
 
 | Per satellite | Today's Iridium (66 satellites) | The modeled satellite |
 |---|---|---|
@@ -701,8 +703,9 @@ percent of the uplink off-peak).
 - **A cut a reader applies.** A lower price divides the revenue and leaves the
   people; a smaller market divides both. Every margin is re-derived against
   the same fleet cost, never divided. The phone class keeps its $15.
-- **Without the block upgrade.** 15 satellites a launch: the fleet is 15 / 16
-  of the default, 4,020 satellites in FY2036.
+- **Without the block upgrade.** About 12 satellites a launch at the polar
+  shell's lift (NTR-004): the fleet is 12 / 16 of the default, 3,216
+  satellites in FY2036.
 - **Another panel.** People scale with the panel's area: 14.0 m^2, the panel
   with clearance (COMM-711), gives about 0.909 times. Below the reference panel
   every class carries at least what this gives.

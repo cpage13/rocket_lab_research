@@ -1,5 +1,7 @@
 # Flatellite Panel and Stack: How Large a Body Neutron Holds, and How Many Fit a Launch
 
+Noted 2026-12-13 (the FCC letter review, on the investor's go of that day): the Iridium model now flies the investor's polar shell at 86.4 degrees, where Neutron's certified lift is 10.1 t to a 500 km polar orbit with the booster landing downrange (NTR-004), about a fifth below this study's 12,600 kg at 53 degrees. At 812.5 kg that is about 12 a launch without the block upgrade and 14 to 16 with its assumed +15 to +30 percent (11,615 to 13,130 kg), so the investor's 16 stands at the top of that range, the mass binding before the fairing (16 needs 13,000 kg, about +29 percent). The counts below are this study's at 53 degrees (COMM-712, COMM-713).
+
 **Research date:** 2026-09-29 (a calculation and its independent validation, run locally); landed here 2026-10-05.
 **Purpose:** Give the Iridium model's panel and satellites-per-launch values their repo rows: the largest Flatellite body that Neutron's fairing holds, and how many such bodies stack per launch today and with the Neutron block upgrade. This refines [`flatellite_platform.md`](flatellite_platform.md) (COMM-249..270), whose "~16 per Neutron" is a read of one render at the 13 t reference orbit; those rows stay as history.
 **Vehicle modeled:** Neutron only.
