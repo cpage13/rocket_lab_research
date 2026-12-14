@@ -122,7 +122,7 @@ in its Source Snapshot. The Electron study's is reviewed against its scripts'
 outputs and names them in its Source Snapshot.
 
 **Open.** Nothing open on this page: the product case's artifact the
-communications documents cite is promoted (stamp 2026-10-13), and their links
+communications documents cite is promoted (stamp 2026-12-13), and their links
 to it resolve.
 
 **Tests.** The em-dash guard covers every `*.md` in `data_center/`,

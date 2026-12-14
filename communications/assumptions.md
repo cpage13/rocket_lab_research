@@ -6,7 +6,7 @@ The machine-readable scenarios are `code/scenarios/iridium.yaml` and
 `code/scenarios/product_case.yaml`. The promoted artifacts are
 `communications/models/iridium/default.json` (schema `iridium-v7`), the
 saturation curve it reads, `communications/models/iridium/saturation_curve.json`
-(schema `saturation-v1`), and `communications/models/product_case/default.json`
+(schema `saturation-v2`), and `communications/models/product_case/default.json`
 (schema `product-case-v1`). The claim ledger is `research/SOURCE_INDEX.md`.
 
 The project is not a DCF. It asks whether a Neutron-launched next-generation
@@ -64,8 +64,8 @@ equality tripwire still see the defaults.
 | Launch cost (flat) | 13.0 million dollars per launch | `scenario`, investor-flat | Investor simplification 2026-07-09: both cadence anchors of the shared log-linear curve set equal in `iridium.yaml`, so the launch cost is flat at every cadence (no stepped pricing as launches scale). In-band, just below the shared curve's grounded 13.5 high-cadence floor; the shared-spine default curve (25.0 to 13.5) is untouched. |
 | Satellite lifetime | 5 years | `scenario` | The corpus Starlink operating-life lineage (`COMM-088`, the ~5-year depreciation and replacement treadmill). |
 | Coverage floor | 375 satellites | `scenario`, investor-set (2026-12-13), on a computed basis | `IRIDIUM_COVERAGE_FLOOR_SATELLITES`, a named constant beside the shell: the project coverage simulation's polar column (`COMM-727`), 375 satellites (15 planes of 25) for 95 percent of a 5 degree grid of the band within 55 degrees of latitude at 450 km and a 25 degree mask; the investor named it with the polar shell (2026-12-13; the words are in the orbit row). Honest bounds: the column was simulated for a 90 degree Walker Star, not 86.4, over the band within 55 degrees of latitude; a polar shell's planes converge toward the poles, so the caps above the band are covered at least as densely (an inference, not simulated); the simulation's full-phasing probe found "The polar minimum stays 375 (four phasings pass at it)" (`research/direct_communication/leo_coverage_simulation.md`, its full-phasing probe); the metric is geographic, not population-weighted, so the exact floor is an engineering decision. The analytic note's band at 550 km (`COMM-216`, 290 at a 10 degree mask to 960 at 25) is a stricter, 100 percent measure and reads higher at this orbit. The 340 default, the 53 degree column's 341 investor-rounded, is the on-hold cellular family's. It gates every sale: nothing is sold in a year whose living fleet is below it, and IoT's capacity is null there. |
-| Orbit (altitude, inclination) | about 450 km, 86.4 degrees | `scenario`, investor-set (the inclination); `derived_estimate` (the altitude, Part 7 physics loop) | The investor set the polar shell on 2026-12-13: "Let's get the orbit right and match Rocket Lab's FCC pole-to-pole coverage: switch the modeled shell from 53 degrees to 86.4-degree polar (coverage floor 375 satellites)". 86.4 degrees is Iridium NEXT's inclination (`COMM-635`), chosen to carry the service Rocket Lab says it will keep across all latitudes (`COMM-730`); the shell is built as a Walker Star (nodes over a half turn) by the coverage study's own rule, a Star at or above 80 degrees of inclination (`research/direct_communication/leo_coverage_simulation.md`, its shell). The polar shell needs more satellites at the floor than 53 degrees did: 375 against 341 (`COMM-727`). The altitude stays about 450 km: the four couplings (path loss, coverage economy, spectrum saturation, the sun-angle power floor) favor it, robustly on the link budget and latency (the Part 7 physics loop). The promoted artifact carries the orbit as a labeled scenario block (since schema iridium-v4). |
-| Saturation numbers | per class, from the curve | `derived_estimate` | The fleet at which a class's elasticity of capacity first falls under 0.10 on the curve: the small terminal 19,995 satellites; the mounted terminal not reached by 55,407 (the last fleet the curve's rows measure it at); the phone class 20,652 (its band points 10,223 to 21,613, the 48-beam point not reached). Each is a spectrum bound reported beside the launch cadence, never a build target or a cap (ADR 005); `COMM-413` to `COMM-416` own the mechanism (overlapping co-channel beams interfere rather than add). |
+| Orbit (altitude, inclination) | about 450 km, 86.4 degrees | `scenario`, investor-set (the inclination); `derived_estimate` (the altitude, Part 7 physics loop) | The investor set the polar shell on 2026-12-13: "Let's get the orbit right and match Rocket Lab's FCC pole-to-pole coverage: switch the modeled shell from 53 degrees to 86.4-degree polar (coverage floor 375 satellites)". 86.4 degrees is Iridium NEXT's inclination (`COMM-635`), chosen to carry the service Rocket Lab says it will keep across all latitudes (`COMM-730`); the shell is built as a Walker Star (nodes over a half turn) by the coverage study's own rule, a Star at or above 80 degrees of inclination (`research/direct_communication/leo_coverage_simulation.md`, its shell). The polar shell needs more satellites at the floor than 53 degrees did: 375 against 341 (`COMM-727`). On it, the investor's prices unchanged, each satellite serves about a fifth fewer people at the reported fleets than on the 53 degree shell (people 20 to 26 percent lower, FY2031 to FY2036). The altitude stays about 450 km: the four couplings (path loss, coverage economy, spectrum saturation, the sun-angle power floor) favor it, robustly on the link budget and latency (the Part 7 physics loop). The promoted artifact carries the orbit as a labeled scenario block (since schema iridium-v4). |
+| Saturation numbers | per class, from the curve | `derived_estimate` | The fleet at which a class's elasticity of capacity first falls under 0.10 on the curve: the small terminal 26,171 satellites; the mounted terminal not reached by 55,407 (the last fleet the curve's rows measure it at); the phone class 26,982 (its band points 12,412 to 27,836, the 48-beam point not reached). Each is a spectrum bound reported beside the launch cadence, never a build target or a cap (ADR 005); `COMM-413` to `COMM-416` own the mechanism (overlapping co-channel beams interfere rather than add). |
 | Operations cost | 0.0 dollars per year | `scenario`, investor-instructed | A line to research and add later, stated in every model output rather than silently omitted. |
 | Government | left out of revenue | `scenario`, investor-set | No government count, price or line (ADR 007, ADR 011; the investor, 2026-10-04). The conclusion names the EMSS contract (`COMM-619`). |
 | Cost-plus revenue multiple | 1.5x | `scenario` | The High-Bandwidth Cellular Pure Play family's cost-recovery convention only (revenue equals annualized cost times the multiple, mirroring the data-center central band, `RLDC-REVENUE-MULTIPLE-1_5X`). The Iridium model publishes no cost-plus revenue. |
@@ -96,9 +96,9 @@ capacity alone at its reference usage: a capacity, not a forecast.
 
 Each view is read at its conservative end, the least of the three is the
 capacity, and each class is given the whole room, so the two capacities never
-add. The anchors (`iridium-v7`): in FY2031, 1,965,864,139 minimal-packet IoT
-devices (random access binds) or 170,588,558 data IoT devices (payload binds);
-in FY2036, 11,497,881,052 or 997,732,709. IoT's customers, usage and revenue
+add. The anchors (`iridium-v7`): in FY2031, 1,468,547,684 minimal-packet IoT
+devices (random access binds) or 127,433,746 data IoT devices (payload binds);
+in FY2036, 9,248,069,754 or 802,504,535. IoT's customers, usage and revenue
 are the product case's, whose usage and time basis differ, so a capacity is
 never divided by the product case's devices.
 
@@ -113,12 +113,12 @@ investor's words quoted, is in its constant's docstring in
 | Dial | Default | Source status | Source |
 |---|---|---|---|
 | Reported years | FY2031, FY2033, FY2035, FY2036 | `scenario` | `COMM-723`: the product-case design's years, the first year of service to the horizon's end. |
-| Small terminal's price | $10 a month, held flat | `scenario`, investor-set | `COMM-722`: the investor, 2026-10-07; one price list with the engineering model. The lower end prices a choice may reach ($9 to $6) are context only. |
-| Mounted terminal's price | $50 a month, held flat | `scenario`, investor-set | `COMM-722`: the investor, 2026-10-07. The lower end prices ($45, $40) are context only. |
+| Small terminal's price | $10 a month, held flat | `scenario`, investor-set | `COMM-722`: the investor, 2026-10-07; one price list with the engineering model. The lower end prices a choice may reach ($9 to $7) are context only. |
+| Mounted terminal's price | $50 a month, held flat | `scenario`, investor-set | `COMM-722`: the investor, 2026-10-07. There is no lower end price on the polar artifact. |
 | Minimal-packet IoT's price | $2 a month, held flat | `scenario`, investor-set | `COMM-722`: the investor, 2026-12-13 ("Let's also move IoT pricing down to more realistic scale prices in product_case.yaml: $2/month for minimal-packet IoT and $4/month for data IoT"); it was $3 (2026-10-06). |
 | Data IoT's price | twice minimal-packet IoT's: $4 | `scenario`, investor-set | `COMM-722`, `COMM-726`: the investor's proportion (2026-10-04), never a setting; the investor's words of 2026-12-13 name the $4; it was $6. |
 | Terminals' data a month | the small terminal 5.4, 6.7, 8.1 and 9 GB; the mounted terminal 54, 67, 81 and 90 GB | `scenario`, investor-set | `COMM-724`: FY2031's is the engineering usage; FY2035's the investor's bigger allotment (2026-10-05); FY2036's the investor's (2026-10-12: "go with 9 GB, 90 GB and 13 bursts"); FY2033's about half-way (a scenario value). |
-| Minimal-packet IoT's usage path | 48, 72, 96 and 96 messages a day | `scenario` | `COMM-724`: the engineering usage's 48, doubling to 96 by FY2035 and held. Each choice multiplies it by a factor that rises on a straight line from x1 in FY2031 to its usage scale in FY2036, x1 to x16 (`COMM-723`): at the pick's x8, 48, 274, 634 and 768 messages a day. |
+| Minimal-packet IoT's usage path | 48, 72, 96 and 96 messages a day | `scenario` | `COMM-724`: the engineering usage's 48, doubling to 96 by FY2035 and held. Each choice multiplies it by a factor that rises on a straight line from x1 in FY2031 to its usage scale in FY2036, x1 to x16 (`COMM-723`): at the pick's x4, 48, 158, 326 and 384 messages a day. |
 | Data IoT's usage | 8, 10, 12 and 13 bursts a day, beside 48 messages; outside the busy hours from FY2033 | `scenario`, investor-set | `COMM-724`: the investor's 8 (2026-10-05) and 13 (2026-10-12) and the bursts' timing (2026-10-05); 10 and 12 are scenario values. Each choice multiplies the bursts by a factor on the same line, from x1 in FY2031 to its usage scale in FY2036, x1 to x8 (`COMM-723`); the pick's is x1. |
 | The demand anchors | 402,000 at $47; 16,100 at $259; 1,998,000 IoT devices at $7.78 | `certified` | `COMM-617`, `COMM-618`: Iridium's voice-and-data, broadband and commercial IoT customers and ARPU today. Minimal-packet IoT takes the IoT segment whole. |
 | Data IoT's anchor | 999,000 at $15.56 | `scenario`, investor-set | `COMM-726`: half the IoT segment's count at double its ARPU, the investor's proportion (2026-10-04). |
@@ -202,7 +202,7 @@ and passes the floor later.
 | 23 | Capacity linear in the panel's area (the panel rule): below the 25 m^2 reference every class carries at least what the rule gives; computed at 15.4 m^2 directly, the small terminal up to about 1.8 percent more, the phone class up to about 1.1 percent more and the mounted terminal exactly what the rule gives; each beam's rate held at its reference value, the link effect of another panel not modeled (the curve's stated limits) | factor = area / 25 |
 | 24 | The curve is computed with the band in full-time use (d = 1); the engine scales people by d and ignores how d relaxes each cell's people cap inside the curve. Measured at the design's one usage, not the promoted settings, a run at d = 0.67 carries 0.50 to 2.75 percent more people for the small terminal and 0.74 to 3.66 percent more for the mounted terminal than the curve times d, the phone class 0.012 percent or less (an estimate; `research/direct_communication/iridium_saturation_module.md`, Section 2.1) | one-sided, small |
 | 25 | The curve's demand: every resident of an inhabited cell on a shipped 2030 population grid, take-up 1, the maximal-demand bound; beams over oceans and empty land carry no one (ADR 009) | every resident |
-| 26 | The curve's other stated limits: fluid beams, idealized 3 dB footprints and one circular shell; residential population, every place at its busy hour at once; no terrain or building blockage and no interference from other systems; the directional terminals' -20 dB pattern floor an estimate, optimistic for the small terminal; no interference trim for the directional classes; the phone class's trim a sampled mean, read where it levels off (about 16.5 percent at the -0.4 dBi floor from 20,022 satellites up, the steps between rows within about 0.1 point, the draws' noise), never row to row | carried in the artifact |
+| 26 | The curve's other stated limits: fluid beams, idealized 3 dB footprints and one circular shell; residential population, every place at its busy hour at once; no terrain or building blockage and no interference from other systems; the directional terminals' -20 dB pattern floor an estimate, optimistic for the small terminal; no interference trim for the directional classes; the phone class's trim a sampled mean, read where it levels off (about 16.5 percent at the -0.4 dBi floor from 25,921 satellites up, the steps between rows within about 0.1 point, the draws' noise), never row to row | carried in the artifact |
 | 27 | The full cadence: no fleet target, no hold and no cap; no saturation number sizes, caps, stops or slows the build (ADR 005) | full cadence |
 | 28 | A fleet past a class's last computed row is refused, never extrapolated or clamped | refused |
 | 29 | Scenario label lives in one place on the Iridium block | single home |
@@ -224,7 +224,7 @@ and passes the floor later.
 These values are read from the promoted JSON, not external facts. All are
 `derived_estimate`.
 
-### The Engineering Case (`iridium-v7`, stamp 2026-10-13)
+### The Engineering Case (`iridium-v7`, stamp 2026-12-13)
 
 | Output | Value |
 |---|---|
@@ -239,27 +239,28 @@ These values are read from the promoted JSON, not external facts. All are
 | Cost a satellite-year | 0.3625 million dollars |
 | Total cost through FY2036 | 8,729.0 million dollars |
 | FY2036 replacement cost | 406.0 million dollars (224 satellites) |
-| Small terminal alone, FY2031 / FY2036 | 4,139,229 people, 496.7 million dollars, 61.5 percent / 24,607,046 people, 2,952.8 million dollars, 47.4 percent |
-| Mounted terminal alone, FY2031 / FY2036 | 526,557 people, 315.9 million dollars, 39.4 percent / 3,527,090 people, 2,116.3 million dollars, 26.5 percent |
-| Phone class alone, FY2031 / FY2036 | 3,560,271 people, 640.8 million dollars, 70.1 percent / 20,823,193 people, 3,748.2 million dollars, 58.5 percent |
-| Saturation numbers | 19,995; not reached by 55,407; 20,652 |
-| Where the next satellite stops paying, at full price | from about 6,006 (small terminal), 5,402 (mounted terminal) and 8,010 (phone class) satellites: rows of the curve, each crossing within a row's spacing |
-| The readings: each a fleet and what it costs a year | the coverage floor, 340 satellites: 123.25 million dollars. The retired 2,000 cap, kept for comparison: 725.0 million. The horizon-end reach, 4,288 satellites: 1,554.4 million. The steady state beyond the horizon, 7,200 satellites: 2,610.0 million. |
-| IoT's room, FY2031 / FY2036 | payload 6.6 / 38.5 Gbps; access attempts 1.1 / 6.4 million a second; tones 13.5 / 78.9 million at once |
-| IoT capacity, each class alone, FY2031 / FY2036 | minimal-packet 1,965,864,139 / 11,497,881,052; data IoT 170,588,558 / 997,732,709 |
+| Small terminal alone, FY2031 / FY2036 | 3,103,303 people, 372.4 million dollars, 48.6 percent / 19,723,324 people, 2,366.8 million dollars, 34.3 percent |
+| Mounted terminal alone, FY2031 / FY2036 | 391,019 people, 234.6 million dollars, 18.4 percent / 2,745,142 people, 1,647.1 million dollars, 5.6 percent |
+| Phone class alone, FY2031 / FY2036 | 2,659,608 people, 478.7 million dollars, 60.0 percent / 16,748,681 people, 3,014.8 million dollars, 48.4 percent |
+| The break-even price a month, FY2036 (each class's price times the year's cost over its revenue) | small terminal $6.57, mounted terminal $47.19, phone class $7.73: about a quarter above the 53 degree shell's, the investor's prices unchanged |
+| Saturation numbers | 26,171; not reached by 55,407; 26,982 |
+| Where the next satellite stops paying, at full price | from about 6,006 (small terminal), 3,025 (mounted terminal) and 8,010 (phone class) satellites: rows of the curve, each crossing within a row's spacing. The mounted terminal's first interval below cost, 3,025 to 3,969 satellites, is inside the window (3,072 fly in FY2035); on the 53 degree shell it was 5,402 to 6,006, past it |
+| The readings: each a fleet and what it costs a year | the coverage floor, 375 satellites: 135.94 million dollars. The retired 2,000 cap, kept for comparison: 725.0 million. The horizon-end reach, 4,288 satellites: 1,554.4 million. The steady state beyond the horizon, 7,200 satellites: 2,610.0 million, where the mounted terminal's own margin is -5.5 percent. |
+| IoT's room, FY2031 / FY2036 | payload 4.9 / 30.9 Gbps; access attempts 0.8 / 5.1 million a second; tones 10.1 / 63.5 million at once |
+| IoT capacity, each class alone, FY2031 / FY2036 | minimal-packet 1,468,547,684 / 9,248,069,754; data IoT 127,433,746 / 802,504,535 |
 
-### The Product Case (`product-case-v1`, stamp 2026-10-13)
+### The Product Case (`product-case-v1`, stamp 2026-12-13)
 
 | Output | Value |
 |---|---|
-| The pick | minimal-packet IoT at x8 (768 messages a day by FY2036), data IoT at x1 (13 bursts); usable in 1,744 of 2,000 markets |
-| The network's scale, FY2031 / FY2036 | 7.8 / 46.6 times today's terminal network |
-| FY2031, the central market | 2,194.6 million dollars at a 91.3 percent margin; profit 2,003.2 million dollars |
-| FY2036, the central market | 13,156.2 million dollars at an 88.2 percent margin; profit 11,601.8 million dollars |
-| FY2036 by class | small terminal 18,636,082 at $10, 2,236.3; mounted terminal 855,857 at $50, 513.5; minimal-packet IoT 184,890,668 at $3, 6,656.1; data IoT 52,087,110 at $6, 3,750.3 (million dollars a year) |
+| The pick | minimal-packet IoT at x4 (384 messages a day by FY2036), data IoT at x1 (13 bursts); usable in 1,698 of 2,000 markets |
+| The network's scale, FY2031 / FY2036 | 5.8 / 37.3 times today's terminal network |
+| FY2031, the central market | 1,742.0 million dollars at an 89.0 percent margin; profit 1,550.6 million dollars |
+| FY2036, the central market | 10,102.8 million dollars at an 84.6 percent margin; profit 8,548.4 million dollars |
+| FY2036 by class | small terminal 14,937,408 at $10, 1,792.5; mounted terminal 666,115 at $50, 399.7; minimal-packet IoT 197,366,971 at $2, 4,736.8; data IoT 66,122,192 at $4, 3,173.9 (million dollars a year) |
 | FY2036 revenue over the usable draws | 10th, 50th and 90th percentiles 8,055.3, 14,159.9 and 26,338.7 million dollars; the headline at the 44.5th |
 | All-draw basis | 73 of the 2,000 markets sell IoT past its room in some year |
-| The fleet's cost per GB carried (FY2031 to FY2036) | $0.6608, $0.5678, $0.5329 and $0.5218 |
+| The fleet's cost per GB carried (FY2031 to FY2036) | $0.8770, $0.7395, $0.6839 and $0.6550 |
 | The IoT anchors' run rate | 373.1 million dollars a year, twice Iridium's IoT revenue today (186.5) |
 
 ## Alternatives, One Line Each
@@ -276,11 +277,13 @@ These values are read from the promoted JSON, not external facts. All are
   review of that part found as of 2026-11-16. If it were ever authorized, about
   31 percent more people and class revenue (10.5 / 8 = 1.3125); the fleet and
   its cost unmoved; the curve is computed at 8 MHz.
-- **IoT at $4 and $8, the investor's earlier prices.** A side run of the
-  product case's command: the pick holds, and the central market's revenue is
-  the same (13,156.2 million dollars at 88.2 percent in FY2036); the devices
-  fall to three quarters (138,668,001 minimal-packet and 39,065,332 data IoT in
-  FY2036), and 1,807 of 2,000 markets are usable.
+- **IoT at $3 and $6, the investor's prices before 2026-12-13.** A side run
+  of the product case's command on the Iridium artifact of 2026-12-13: the
+  pick does not hold (minimal-packet IoT at x8 and data IoT at x1, where the
+  shipped pick is x4 and x1), and the central market's revenue is 10,999.1
+  million dollars at 85.9 percent in FY2036; the devices are 156,473,470
+  minimal-packet and 44,081,461 data IoT in FY2036, and 1,784 of 2,000
+  markets are usable.
 
 ## Catalog Status
 
@@ -303,8 +306,8 @@ When a default assumption changes:
 1. Update this ledger, and `research/SOURCE_INDEX.md` if the claim trail
    changes.
 2. If the change is to one of the saturation curve's inputs, run the
-   saturation command first (`python -m communications.saturation`): about 30
-   minutes and a 14 GB memory bound on its last measured run (the curve's
+   saturation command first (`python -m communications.saturation`): about 52
+   minutes and an 11.2 GB memory bound on its last measured run (the curve's
    `provenance.run_measurement`), one at a time. Of the scenario's settings
    only the held spectrum is such an input; the rest are named constants (each
    class's usage and spectral efficiency, the shell, the demand grid). A run on

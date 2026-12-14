@@ -103,32 +103,34 @@ The answer for FY2036, in the typical market:
 
 | FY2036 | Amount |
 |---|---:|
-| Revenue a year | $13,156.2M |
+| Revenue a year | $10,102.8M |
 | What the fleet costs a year (build, launch and replace) | $1,554.4M |
-| Profit a year | $11,601.8M |
-| Margin | 88.2 percent |
+| Profit a year | $8,548.4M |
+| Margin | 84.6 percent |
 
 About four fifths of the revenue is IoT. The prices are the investor's, and
 they stay flat: $10 a month for the small terminal, $50 for the mounted
-terminal, and $3 and $6 for the two IoT classes.
+terminal, and $2 and $4 for the two IoT classes.
 
 - **The fleet.** In this case every Neutron launch carries these satellites.
   Neutron's launch rate ramps up to 90 a year by FY2036. Each satellite lasts
-  five years. Nothing is sold until 340 satellites are flying, enough to cover
+  five years. Nothing is sold until 375 satellites are flying, enough to cover
   95 percent of the band where people live at every instant (the coverage
   floor). The fleet passes
-  that in FY2031, with 528 satellites. By FY2036 it flies 4,288.
+  that in FY2031, with 528 satellites. By FY2036 it flies 4,288. The
+  satellites fly a polar orbit, at 86.4 degrees. Each serves about a fifth
+  fewer people than on a 53 degree orbit.
 - **Two cases, never added.** The product case is what the network would
   sell. The table above is its typical market: each customer response at the
   middle of its range. It passes every test (at least a 50 percent margin, the
-  terminals filled, IoT within its room, revenue rising) in 1,744 of the 2,000
+  terminals filled, IoT within its room, revenue rising) in 1,698 of the 2,000
   markets the model draws. The engineering case is the most the fleet could
   carry. It gives the whole fleet to one kind of customer at a time. In FY2036
-  the small terminal alone would serve 24.6 million people for $2,952.8M a
-  year, and the mounted terminal alone 3.5 million for $2,116.3M.
-- **IoT's room.** In FY2036 the fleet's IoT capacity alone fits about 11.5
+  the small terminal alone would serve 19.7 million people for $2,366.8M a
+  year, and the mounted terminal alone 2.7 million for $1,647.1M.
+- **IoT's room.** In FY2036 the fleet's IoT capacity alone fits about 9.2
   billion minimal-packet devices. That is a capacity, not a forecast. The
-  product case's devices use less than a third of it.
+  product case's devices use less than two fifths of it.
 - **The devices.** The small terminal gets 2 Mbps while in use (about 10
   off-peak). The mounted terminal gets 5 Mbps (about 13.4 off-peak). Rocket Lab
   can build and sell both, and the IoT modules, without anyone's permission.
@@ -136,7 +138,7 @@ terminal, and $3 and $6 for the two IoT classes.
   later, separate model.
 - **Room to grow.** Through FY2036 the launch rate, not the spectrum, limits
   the fleet. For the small terminal, adding satellites keeps adding capacity,
-  more slowly: by about 19,995 satellites a 1 percent bigger fleet adds less
+  more slowly: by about 26,171 satellites a 1 percent bigger fleet adds less
   than 0.1 percent more (its saturation number).
 - **Never added.** The two cases never add. Neither do the two applications:
   both use the same 301 Neutron launches through FY2036, each as if it had

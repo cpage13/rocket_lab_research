@@ -9,11 +9,11 @@ case, with their promoted artifacts and a static reviewed conclusion.
 
 - The static conclusion is `communications/conclusion.md`.
 - The Iridium model's artifact is `communications/models/iridium/default.json`
-  (schema `iridium-v7`, stamp 2026-10-13). It reads the saturation curve,
+  (schema `iridium-v7`, stamp 2026-12-13). It reads the saturation curve,
   `communications/models/iridium/saturation_curve.json` (schema
-  `saturation-v1`, stamp 2026-10-12).
+  `saturation-v2`, stamp 2026-12-13).
 - The product case's artifact is `communications/models/product_case/default.json`
-  (schema `product-case-v1`, stamp 2026-10-13). It reads the Iridium artifact.
+  (schema `product-case-v1`, stamp 2026-12-13). It reads the Iridium artifact.
 - The scenarios are `code/scenarios/iridium.yaml` and
   `code/scenarios/product_case.yaml`.
 - The code: `code/src/communications/`, eight modules (config, constants,
@@ -30,13 +30,13 @@ The answer for FY2036, in the product case's typical market:
 
 | FY2036 | Amount |
 |---|---:|
-| Revenue a year | $13,156.2M |
+| Revenue a year | $10,102.8M |
 | What the fleet costs a year (build, launch and replace) | $1,554.4M |
-| Profit a year | $11,601.8M |
-| Margin | 88.2 percent |
+| Profit a year | $8,548.4M |
+| Margin | 84.6 percent |
 
 In this case every Neutron launch carries 16 of these satellites. The fleet
-passes the 340-satellite coverage floor in FY2031, with 528 satellites flying,
+passes the 375-satellite coverage floor in FY2031, with 528 satellites flying,
 and reaches 4,288 in FY2036. Building, launching and replacing them costs
 $191.4M a year in FY2031 and $1,554.4M a year in FY2036. The cost model is
 investor-flat (2026-07-09): $1.0M to build a satellite and $13.0M a launch at
@@ -44,15 +44,23 @@ any cadence.
 
 The engineering case is the most the fleet could carry. It gives the whole
 fleet to one kind of customer at a time. In FY2036 the small terminal alone
-would serve 24,607,046 people for $2,952.8M a year, at a 47.4 percent margin of
-its own. The mounted terminal alone would serve 3,527,090 for $2,116.3M, at
-26.5 percent. IoT is a capacity there, not a forecast. In FY2036 the fleet's
-IoT room fits 11,497,881,052 minimal-packet devices, or 997,732,709 data IoT
-devices, each class alone.
+would serve 19,723,324 people for $2,366.8M a year, at a 34.3 percent margin of
+its own. The mounted terminal alone would serve 2,745,142 for $1,647.1M, at
+5.6 percent. On the investor's polar shell (86.4 degrees, 2026-12-13), with
+his prices unchanged, each satellite serves about a fifth fewer people at the
+reported fleets than on the 53 degree shell (20 to 26 percent fewer, FY2031
+to FY2036). In FY2036 each class's break-even price is about a quarter
+higher: $6.57 for the small terminal, $47.19 for the mounted terminal and
+$7.73 for the phone class a month. The mounted terminal's own margin falls
+to -5.5 percent at the steady state (7,200 satellites), and its first
+interval below cost, 3,025 to 3,969 satellites, is inside the window. IoT is
+a capacity there, not a forecast. In FY2036 the fleet's IoT room fits
+9,248,069,754 minimal-packet devices, or 802,504,535 data IoT devices, each
+class alone.
 
 The product case is what the network would sell: four classes at the
-investor's prices, held flat. The table above is its typical market, and 79.1
-percent of its revenue is IoT. The case passes every test in 1,744 of the
+investor's prices, held flat. The table above is its typical market, and 78.3
+percent of its revenue is IoT. The case passes every test in 1,698 of the
 2,000 markets the model draws. The typical market sits a little below the
 median of those markets. The two cases are never added.
 

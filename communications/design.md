@@ -96,7 +96,7 @@ cap.
 **The saturation curve.** Computed once by its command and promoted to
 `models/iridium/saturation_curve.json`. For each people class and each of 24
 requested fleets from 340 to 40,000 satellites (the mounted terminal also at
-48,000 and 64,000), on a shell at 450 km and 53 degrees, it counts the
+48,000 and 64,000), on a shell at 450 km and 86.4 degrees, it counts the
 useful beams: the co-channel beams a fleet keeps lit over inhabited cells of
 a shipped world population grid (2030, a quarter degree), filled smallest
 footprint first; the directional terminals stack layers under sky sectors.
@@ -113,7 +113,7 @@ limits. Its full method is in its `provenance.method`.
 2. The years: at each year's living fleet each class reads the curve. Its
    people are the curve's capacity there, times the downlink share and the
    panel factor (15.4 / 25 = 0.616), over the class's busy-hour load, rounded
-   half up. From the coverage floor (340) on, every seat is sold at the
+   half up. From the coverage floor (375) on, every seat is sold at the
    class's flat price, and its own margin is its revenue against the fleet's
    whole annualized cost. Each year also carries IoT's room on the phone
    class's useful beams in the uplink's share of the frame, and each IoT
@@ -178,7 +178,7 @@ scope widened by ADR 012). Its suite is `code/tests/product_case/`.
 code/scenarios/iridium.yaml           edit the settings
         |
         v   only when one of the curve's inputs changes:
-python -m communications.saturation   about 30 minutes, a 14 GB memory bound
+python -m communications.saturation   about 52 minutes, an 11.2 GB memory bound
         |
         v
 models/iridium/saturation_curve.json  the promoted curve

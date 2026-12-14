@@ -64,7 +64,7 @@ verdict from this model.
 | [assumptions.md](assumptions.md) | The default-assumption ledger and source-status taxonomy. |
 | [design.md](design.md) | The application's architecture: the models, folders, the curve and its readings, promotion. |
 | [models/iridium/default.json](models/iridium/default.json) | The Iridium model's artifact (the engineering case), schema `iridium-v7`, with its stated assumptions. |
-| [models/iridium/saturation_curve.json](models/iridium/saturation_curve.json) | The saturation curve the Iridium model reads, schema `saturation-v1`. |
+| [models/iridium/saturation_curve.json](models/iridium/saturation_curve.json) | The saturation curve the Iridium model reads, schema `saturation-v2`. |
 | [models/product_case/default.json](models/product_case/default.json) | The product case's artifact, schema `product-case-v1`. |
 | [CURRENT_STATE.md](CURRENT_STATE.md) | Short handoff. |
 | [../code/scenarios/iridium.yaml](../code/scenarios/iridium.yaml) | The Iridium scenario. |
@@ -103,8 +103,8 @@ The product case reads the Iridium artifact, so it is promoted again whenever
 that artifact changes. The saturation curve has its own command,
 `uv run python -m communications.saturation scenarios/iridium.yaml
 communications/models/iridium/saturation_curve.json`, needed only when one of
-the curve's inputs changes: its last measured run took about 30 minutes and a
-14 GB memory bound, so it is never run casually. Promotion does not rewrite
+the curve's inputs changes: its last measured run took about 52 minutes and an
+11.2 GB memory bound, so it is never run casually. Promotion does not rewrite
 [conclusion.md](conclusion.md); after a scenario change, review the JSON and
 update the conclusion deliberately.
 
