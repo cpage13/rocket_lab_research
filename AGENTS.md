@@ -153,7 +153,7 @@ engineering model's promoted JSON); a person reviews it into the conclusion.
   from the root, `uv run --project code pytest code/tests -q`.
 - **Heavy runs.** The saturation command
   (`python -m communications.saturation`) runs one at a time, detached, from
-  an isolated worktree: about 30 minutes and a 14 GB memory bound on its last
+  an isolated worktree: about 52 minutes and an 11.2 GB memory bound on its last
   measured run (the curve's `provenance.run_measurement`).
 
 ## Where next
