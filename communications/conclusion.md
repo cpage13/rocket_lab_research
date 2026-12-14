@@ -245,7 +245,7 @@ the rates typical rather than best-case.
 **Phones and voice.** The network can also carry phones and voice. A phone
 needs a chip that speaks Iridium's band. The band is now a 3GPP standard band
 (Release 19), and Iridium activated NTN Direct, its standards-based narrowband
-IoT and direct-to-device service, on 2026-11-17, with initial availability and
+IoT and direct-to-device service, on 2026-11-17, with initial availability qualified and
 authorization country by country (COMM-728). Its first certified device is an
 IoT module, Nordic Semiconductor's nRF9151, not a phone chip (COMM-666,
 COMM-728). Qualcomm and Iridium built a phone chip, and the partnership ended
