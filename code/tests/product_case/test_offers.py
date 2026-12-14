@@ -85,23 +85,26 @@ def _view(
     )
 
 
-def test_the_shipped_grid_holds_300_choices_and_20_candidates() -> None:
+def test_the_shipped_grid_holds_80_choices_and_20_candidates() -> None:
     """Objective: the shipped grid expands in its fixed order (the small terminal's end prices,
     the mounted terminal's, minimal-packet IoT's, then minimal-packet IoT's usage scales, then
     data IoT's, the last varying fastest), each choice's id its index, a candidate exactly when
     every end price is its start price, data IoT's end price twice minimal-packet IoT's.
 
-    Sample: the default scenario's grid (5 small, 3 mounted and 1 minimal-packet end prices; 5
-    and 4 usage scales).
+    Sample: the default scenario's grid (4 small, 1 mounted and 1 minimal-packet end prices; 5
+    and 4 usage scales); since the shipped mounted terminal holds one end price, a side scenario
+    whose mounted terminal also ends at $45 shows that class's place in the order.
 
-    Expected outcome: 300 choices with ids 0 to 299; 20 candidates, choices 0 to 19, all at $10,
+    Expected outcome: 80 choices with ids 0 to 79; 20 candidates, choices 0 to 19, all at $10,
     $50, $2 and $4; choice 1 the first data IoT step, choice 4 the first minimal-packet step,
-    choice 20 the first mounted terminal step ($45), choice 60 the first small terminal step
-    ($9); choice 12 the investor's prices at minimal-packet x8 and data IoT x1.
+    choice 20 the first small terminal step ($9), choice 60 the last ($7), every choice at $50
+    for the mounted terminal; choice 12 the investor's prices at minimal-packet x8 and data IoT
+    x1. On the side grid, choice 20 the first mounted terminal step ($45) and choice 40 the first
+    small terminal step ($9).
     """
     grid = choice_grid(ProductCaseConfig())
-    assert len(grid) == 300
-    assert [choice.choice_id for choice in grid] == list(range(300))
+    assert len(grid) == 80
+    assert [choice.choice_id for choice in grid] == list(range(80))
     candidates = [choice.choice_id for choice in grid if choice.at_start_prices]
     assert candidates == list(range(20))
     flat = {
@@ -115,12 +118,26 @@ def test_the_shipped_grid_holds_300_choices_and_20_candidates() -> None:
         assert list(choice.end_prices) == list(ProductClass)
     assert (grid[1].minimal_packet_scale, grid[1].data_iot_scale) == (1.0, 2.0)
     assert (grid[4].minimal_packet_scale, grid[4].data_iot_scale) == (2.0, 1.0)
-    assert grid[20].end_prices[ProductClass.MOUNTED_TERMINAL] == 45.0
+    assert grid[20].end_prices[ProductClass.SMALL_TERMINAL] == 9.0
     assert not grid[20].at_start_prices
-    assert grid[60].end_prices[ProductClass.SMALL_TERMINAL] == 9.0
+    assert grid[60].end_prices[ProductClass.SMALL_TERMINAL] == 7.0
+    assert {choice.end_prices[ProductClass.MOUNTED_TERMINAL] for choice in grid} == {50.0}
     adopted = grid[ADOPTED_CHOICE]
     assert adopted.at_start_prices
     assert (adopted.minimal_packet_scale, adopted.data_iot_scale) == (8.0, 1.0)
+    side = choice_grid(
+        ProductCaseConfig.model_validate(
+            {
+                "prices": {
+                    "mounted_terminal": {"start_usd_month": 50.0, "end_usd_month": [50.0, 45.0]}
+                }
+            }
+        )
+    )
+    assert side[20].end_prices[ProductClass.MOUNTED_TERMINAL] == 45.0
+    assert side[20].end_prices[ProductClass.SMALL_TERMINAL] == 10.0
+    assert side[40].end_prices[ProductClass.SMALL_TERMINAL] == 9.0
+    assert side[40].end_prices[ProductClass.MOUNTED_TERMINAL] == 50.0
 
 
 def test_a_choice_and_its_offers_are_values(product_case_yaml: Path) -> None:
@@ -414,13 +431,13 @@ def test_every_choice_has_offers_in_every_reported_year() -> None:
     """Objective: the grid's offers cover every choice in the grid's order and every reported
     year in order, the four classes side by side, never phone-first.
 
-    Sample: the default scenario's 300 choices on an engineering view of round numbers.
+    Sample: the default scenario's 80 choices on an engineering view of round numbers.
 
-    Expected outcome: 300 entries in id order, each with the four reported years and the four
+    Expected outcome: 80 entries in id order, each with the four reported years and the four
     classes in ``ProductClass`` order.
     """
     every = grid_offers(ProductCaseConfig(), _view(SHIPPED_YEARS))
-    assert [offers.choice.choice_id for offers in every] == list(range(300))
+    assert [offers.choice.choice_id for offers in every] == list(range(80))
     for offers in every:
         assert [year.year for year in offers.years] == list(SHIPPED_YEARS)
         for year in offers.years:

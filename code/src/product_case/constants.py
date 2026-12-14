@@ -369,12 +369,13 @@ COMM-722): the small terminal's price a month in the first reported year, held f
 19:38: "The prices will not go down, but they will not go up"); the engineering model's small
 terminal price too (one price list)."""
 
-SMALL_TERMINAL_END_PRICES_USD_MONTH_DEFAULT: Final[tuple[float, ...]] = (10.0, 9.0, 8.0, 7.0, 6.0)
+SMALL_TERMINAL_END_PRICES_USD_MONTH_DEFAULT: Final[tuple[float, ...]] = (10.0, 9.0, 8.0, 7.0)
 """INVESTOR_SET for the first entry, the start price (2026-10-07: "Yes, let's use the $10 and
 $50. Let's do that") held flat (2026-10-06 19:38: "The prices will not go down, but they will not
 go up"); SCENARIO for the rest, context only (the product-case code design's rule, approved by the
 investor at its gate on 2026-10-07; COMM-722 and COMM-723): steps of a tenth of the investor's
-price down to the lowest step at or above the class's break-even alone in every reported year."""
+price down to the lowest step at or above the class's break-even alone in every reported year, on
+the 2026-12-13 polar Iridium artifact."""
 
 MOUNTED_TERMINAL_START_PRICE_USD_MONTH_DEFAULT: Final[float] = 50.0
 """INVESTOR_SET (2026-10-07, about 10:55: "Yes, let's use the $10 and $50. Let's do that";
@@ -382,12 +383,13 @@ COMM-722): the mounted terminal's price a month in the first reported year, held
 19:38: "The prices will not go down, but they will not go up"); the engineering model's mounted
 terminal price too (one price list)."""
 
-MOUNTED_TERMINAL_END_PRICES_USD_MONTH_DEFAULT: Final[tuple[float, ...]] = (50.0, 45.0, 40.0)
-"""INVESTOR_SET for the first entry, the start price (2026-10-07: "Yes, let's use the $10 and
-$50. Let's do that") held flat (2026-10-06 19:38: "The prices will not go down, but they will not
-go up"); SCENARIO for the rest, context only (the product-case code design's rule, approved by the
-investor at its gate on 2026-10-07; COMM-722 and COMM-723): steps of a tenth of the investor's
-price down to the lowest step at or above the class's break-even alone in every reported year."""
+MOUNTED_TERMINAL_END_PRICES_USD_MONTH_DEFAULT: Final[tuple[float, ...]] = (50.0,)
+"""INVESTOR_SET, the start price (2026-10-07: "Yes, let's use the $10 and $50. Let's do that")
+held flat (2026-10-06 19:38: "The prices will not go down, but they will not go up"), its one
+entry: the product-case code design's context rule (SCENARIO, approved by the investor at its gate
+on 2026-10-07; COMM-722 and COMM-723), steps of a tenth of the investor's price down to the lowest
+step at or above the class's break-even alone in every reported year, leaves no lower step on the
+2026-12-13 polar Iridium artifact."""
 
 MINIMAL_PACKET_IOT_START_PRICE_USD_MONTH_DEFAULT: Final[float] = 2.0
 """INVESTOR_SET (2026-12-13: "Let's also move IoT pricing down to more realistic scale prices in

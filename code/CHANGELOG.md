@@ -44,6 +44,12 @@ plan, and the held spectrum's note gives the 8.725 MHz US authorization. The cur
 artifacts move with these values; the change adds no schema of its own (the curve is promoted
 under saturation-v2, from the section above; iridium-v7 and product-case-v1 stay).
 
+The product case's lower context prices are re-derived by the design's rule on the polar Iridium
+artifact, whose break-evens rose: the small terminal's end prices are $10, $9, $8 and $7 (its
+break-even alone reaches $6.57 in FY2036) and the mounted terminal's $50 alone (its break-even
+reaches $47.19), so the grid holds 80 choices, 20 of them candidates. The pick, the headline and
+the spreads do not move; only the choices and the front over every choice do.
+
 ## The communications application, schemas saturation-v1, iridium-v6, iridium-v7 and product-case-v1 (2026-10-04 to 2026-10-13)
 
 The communications work since `iridium-v5`, in four schemas. The Iridium model
