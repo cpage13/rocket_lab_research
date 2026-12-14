@@ -7,7 +7,8 @@ case, with their promoted artifacts and a static reviewed conclusion.
 
 ## What Is Current
 
-- The static conclusion is `communications/conclusion.md`.
+- The static conclusion is `communications/conclusion.md`, with the engine's
+  detail in its companion, `communications/how_it_works.md`.
 - The Iridium model's artifact is `communications/models/iridium/default.json`
   (schema `iridium-v7`, stamp 2026-12-13). It reads the saturation curve,
   `communications/models/iridium/saturation_curve.json` (schema
@@ -22,7 +23,7 @@ case, with their promoted artifacts and a static reviewed conclusion.
   the cellular family; and `code/src/product_case/`, the product case.
 - The full test suite passes from the repository root, with mypy strict and
   ruff clean.
-- The evidence library lives in `research/` under the `COMM-*` claim ledger.
+- The evidence library lives in `research/` under the `COMM-*` source ledger.
 
 ## Current Read
 
@@ -85,7 +86,7 @@ recommendation.
 
 ## How To Read This Application
 
-Start with `conclusion.md`. Use the three artifacts under `models/` for actual
+Start with `conclusion.md`, then `how_it_works.md`. Use the three artifacts under `models/` for actual
 values. Use `assumptions.md` for where every dial comes from and `design.md`
 for how the models, folders, and derivations fit together.
 

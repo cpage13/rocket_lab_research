@@ -31,9 +31,10 @@ output-anchor sections of both assumptions ledgers.
 | `data_center/structural_case.md` * | the pitch: the engine, what the numbers refuse to count, the runway |
 | `data_center/ai1_comparison.md` * | SpaceX's AI-1 design run through the same model |
 | `communications/conclusion.md` * | the communications verdict: the engineering case and the product case side by side, never added |
+| `communications/how_it_works.md` * | the engine behind the communications verdict: the spectrum, the satellite and its panel, the capacity chain, the devices, IoT's room, the orbit and its coverage floor, the fleet's costs and the engineering economics, and the product case's method, with their tables and charts |
 | `communications/design.md` * | the family structure, the saturation curve and the run, the product case, the promotion flow, naming |
 | `README.md` * | the public front page for both applications |
-| `data_center/README.md` *, `communications/README.md` | front pages and reading paths |
+| `data_center/README.md` *, `communications/README.md` * | front pages and reading paths |
 | `data_center/CURRENT_STATE.md` *, `communications/CURRENT_STATE.md` * | short handoffs |
 | `electron/conclusion.md` | the Electron study's verdict: Electron's price a kilogram at 24 to 400 launches a year against SpaceX's rideshare, both orbits and both pricing settings side by side; unmarked, since it quotes its tables, not a model, and the stale check below reviews it |
 | `electron/tables.md` | the tables that conclusion picks from, each row as its script prints it |
@@ -50,8 +51,9 @@ output-anchor sections of both assumptions ledgers.
   before publication. Data center:
   `git diff -- data_center/models/space/default.json data_center/models/ground/default.json data_center/conclusion.md`;
   communications: the same over `communications/models/iridium/default.json`,
-  `communications/models/product_case/default.json` and
-  `communications/conclusion.md`; the Electron study: the same over
+  `communications/models/product_case/default.json`,
+  `communications/conclusion.md`, `communications/how_it_works.md` and
+  `communications/README.md`; the Electron study: the same over
   `electron/measurements/`, `electron/tables.md` and
   `electron/conclusion.md`.
 - **Source rules.** A model output cites its promoted JSON path and, in

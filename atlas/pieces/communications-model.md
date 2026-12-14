@@ -135,8 +135,9 @@ deployment, equality tripwire, engineering case, product case (see
   (2026-10-12) that the conclusions state this plainly beside each class's
   revenue rising every year, and that the product case (ADR 012) carries
   the service that improves (its usage paths rise year by year).
-  `communications/conclusion.md` states both: its section "The Engineering
-  Case: Every Seat Sold" and the product case's tables.
+  `communications/how_it_works.md` states both: its section "Fleet Costs And
+  Engineering Economics" and the product case's tables in "How The Product
+  Case Models Demand".
 
 **Open.**
 - Whether the small and mounted terminals' upload carries every seat is an
