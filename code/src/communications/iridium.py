@@ -1050,9 +1050,9 @@ def iot_room(
     earliest in :class:`~communications.constants.IotView`'s order). The two capacities never add.
     At d = 1 the payload and tone rooms are 0, so each capacity is 0 with the payload view
     binding. The worked case, FY2031 and FY2036 of the shipped scenario, is pinned in the tests
-    (``IOT_WORKED_ROOMS`` in ``tests/communications/test_iridium_model.py``, the build's own print
-    at full precision) rather than quoted here, so a re-promotion of the curve re-freezes it in
-    one place.
+    (``IOT_WORKED_ROOMS`` in ``tests/communications/test_iridium_model.py``, the module's own
+    values on the committed curve at full precision) rather than quoted here, so a re-promotion
+    of the curve re-freezes it in one place.
 
     Args:
         phone_useful_beams: The phone class's useful beams at the fleet, times the panel factor.

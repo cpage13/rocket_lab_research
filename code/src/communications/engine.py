@@ -583,7 +583,9 @@ class FleetYear:
         living_fleet: Living satellites this year under the service-life cliff, counted
             AFTER this year's cohort is added.
         coverage_fraction: ``living_fleet / coverage_floor``, at most 1.0
-            (:data:`FULL_COVERAGE_FRACTION`): can everyone see a satellite.
+            (:data:`FULL_COVERAGE_FRACTION`): can everyone see a satellite. The floor is the
+            coverage block's, the cellular family's; an Iridium run gates its sales on its own
+            floor (``IRIDIUM_COVERAGE_FLOOR_SATELLITES``) and reads none of this.
         launch_cost_per_launch_musd: The per-launch price at the whole-fleet cadence this
             year, $M.
         build_cost_this_year_musd: Satellite hardware build cost this year, $M

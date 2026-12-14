@@ -184,6 +184,7 @@ class SaturationInputsBuilder(Protocol):
         fleets: tuple[int, ...],
         snapshots: int = ...,
         beams_per_satellite: float | None = ...,
+        inclination_deg: float | None = ...,
     ) -> SaturationInputs:
         """Return the inputs for a synthetic grid at the given sweep."""
         ...
@@ -981,11 +982,10 @@ COARSE_REAL_ROWS = (
     ),
 )
 """The coarse rows at the default footprint band count, frozen: fleet, L, capacity Gbps, U,
-ceiling, supply. Re-frozen 2026-10-06, when the count moved from 40 to 160 (the investor's
-ruling): L, capacity and U moved under 0.01 percent, the ceiling and the supply (which do not
-read the fill) not at all. As first computed at 40 bands (2026-10-05), they agreed at float
-precision with the same snapshot of the saturation design's local prototype, which
-``research/direct_communication/iridium_saturation_module.md`` names and which fills 40 bands."""
+ceiling, supply. They are the module's own values on the shipped inputs: the saturation design's
+local prototype, which ``research/direct_communication/iridium_saturation_module.md`` names,
+matched the module's coarse rows at float precision on the 53 degree shell, at its 40 bands, and
+the polar shell's rows are the module's own."""
 
 COARSE_REAL_TRIMS = (
     (0.012474454440527194, 0.008667946086588607, 0.002193432573602383),
@@ -993,8 +993,8 @@ COARSE_REAL_TRIMS = (
     (0.036839557565358394, 0.02580566270086715, 0.006621731631721528),
 )
 """The phone class's coarse interference trims at the default footprint band count, frozen: at
-each row (342, 992 and 1,980), the trim at -0.4, -2 and -8 dBi, a fraction. First computed at 40
-bands (2026-10-06); re-frozen the same day at 160, each moving under 0.01 percentage point."""
+each row (342, 992 and 1,980), the trim at -0.4, -2 and -8 dBi, a fraction; the module's own
+values on the shipped inputs."""
 
 COARSE_REAL_MAXIMUM_USE = 395322.4448633879
 """The phone class's maximum use on the shipped grid at the investor's usage, beams."""
@@ -1079,10 +1079,8 @@ COARSE_DIRECTIONAL = {
 }
 """The directional classes' coarse rows at the default footprint band count, frozen, with each
 class's maximum use: fleet, L, capacity Gbps, U, the sector-rule ceiling, supply, the kept
-stacked share, the median separation (degrees) and the mean full-sum interference (dB). First
-computed at 40 bands (2026-10-05); re-frozen 2026-10-06 at 160: L moved under 0.13 percent and
-the stacking diagnostics under 3 percent; the ceilings, supplies and maximum use (which do not
-read the fill) not at all."""
+stacked share, the median separation (degrees) and the mean full-sum interference (dB); the
+module's own values on the shipped inputs."""
 
 COARSE_BANDS = {
     BandName.TAPER: (
@@ -1263,9 +1261,8 @@ COARSE_BANDS = {
 """The phone class's band points' coarse rows at the default footprint band count, frozen, with
 each point's maximum use: fleet, L, capacity Gbps, U, ceiling, supply. The 48-beam point keeps
 the central maximum use and ceiling (neither depends on B); the two density points and the 0.5
-degree grid change the demand, the taper and the spacing the area per beam. First computed at 40
-bands (2026-10-06); re-frozen the same day at 160: L, capacity and U moved under 0.04 percent,
-the ceilings, supplies and maximum use (which do not read the fill) not at all."""
+degree grid change the demand, the taper and the spacing the area per beam; the module's own
+values on the shipped inputs."""
 
 
 COARSE_SWEEP = SweepInputs(
@@ -2531,12 +2528,13 @@ def test_the_stall_floor_reads_from_the_last_row_at_or_below_the_saturation_numb
     """Objective: the stall floor keeps a stalled allocation from faking a plateau (a stall
     flattens capacity, which places an early saturation number), so it reads the phone class's
     rows from its last row at or below its saturation number up, where an honest allocation
-    reaches its bound, and no row when the class has none; a start fixed at 20,000 satellites,
-    the 53 degree shell's knee, refused the honest 86.4 degree curve at 20,022, under its knee.
+    reaches its bound, and no row when the class has none. A start fixed at one fleet would hold
+    one shell's knee (20,000, the 53 degree shell's), while on the 86.4 degree shell no allocation
+    reaches 0.98 of its bound at 20,022, under its knee.
 
     Sample: hand-built rows at 20,022, 22,052, 25,921 and 28,056 satellites with a saturation
     number of 26,950, then with none; one snapshot a row, L 99 of min(ceiling, supply) 100, but
-    0.90 of it at one row, 22,052 (below the start, at or above 20,000) or 25,921 (the start),
+    0.90 of it at one row, 22,052 (below the start, though past 20,000) or 25,921 (the start),
     against the 0.98 floor.
 
     Expected outcome: the start is 25,921; L at 0.90 at 22,052 is not refused; at 25,921 it is,
@@ -4240,17 +4238,17 @@ def test_the_pair_search_chunks_hold_their_element_budget_and_change_no_pair(
     Sample: every 0.25 degree cell populated (every window cell a demand cell, the worst case
     for memory); the wide-view shell (1,200 km, a 5 degree mask), whose view near a pole spans
     the whole turn of longitude; 8 satellites at 70 degrees north; the budget lowered to
-    700,000 elements; then the central shell at 5,400 requested satellites at the default
+    700,000 elements; then the 53 degree shell at 5,400 requested satellites at the default
     budget.
 
     Expected outcome: the wide view's chunks tile the satellites in order, two to a chunk, each
     within the lowered budget; the pairs equal those of one unbudgeted chunk; the traced peak
     stays within 80 bytes a budgeted element plus 120 bytes a pair found, which one chunk of
-    all eight windows (2.6 million elements) would break; the central shell keeps chunks of
+    all eight windows (2.6 million elements) would break; the 53 degree shell keeps chunks of
     500 satellites (the last 402), well within the default budget.
 
-    The shell is pinned at 53 degrees (``PINNED_INCLINATION_DEG``), the central shell's: its chunks
-    of 500 are that shell's, as a polar shell's satellites near a pole bind the budget sooner.
+    That shell is pinned at 53 degrees (``PINNED_INCLINATION_DEG``): its chunks of 500 are its
+    own, as a polar shell's satellites near a pole bind the budget sooner.
     """
     cells = sat._demand_cells(synthetic_population_grid(0.25, everywhere_people), 1e-12)
     limit = sat._central_angle_limit(WIDE_VIEW_SHELL)
@@ -4276,10 +4274,10 @@ def test_the_pair_search_chunks_hold_their_element_budget_and_change_no_pair(
     one_chunk = satellites.count * window_rows * (2 * chunks[0][2] + 1)
     assert peak <= bound < one_chunk * BYTES_PER_WINDOW_ELEMENT
     monkeypatch.undo()
-    central_shell = ShellInputs(inclination_deg=PINNED_INCLINATION_DEG)
-    central = sat._walker_positions(central_shell, 5_400, 0.0)
-    central_chunks = sat._search_chunks(central, cells, sat._central_angle_limit(central_shell))
-    assert [stop - start for start, stop, _ in central_chunks] == [500] * 10 + [402]
+    pinned_shell = ShellInputs(inclination_deg=PINNED_INCLINATION_DEG)
+    pinned = sat._walker_positions(pinned_shell, 5_400, 0.0)
+    pinned_chunks = sat._search_chunks(pinned, cells, sat._central_angle_limit(pinned_shell))
+    assert [stop - start for start, stop, _ in pinned_chunks] == [500] * 10 + [402]
 
 
 # ---------------------------------------------------------------------------
