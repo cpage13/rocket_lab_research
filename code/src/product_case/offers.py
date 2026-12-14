@@ -359,7 +359,7 @@ def choice_grid(config: ProductCaseConfig) -> tuple[Choice, ...]:
         config: The scenario.
 
     Returns:
-        Every choice; the shipped scenario gives 5 x 3 x 1 x 5 x 4 = 300, 20 of them candidates.
+        Every choice; the shipped scenario gives 4 x 1 x 1 x 5 x 4 = 80, 20 of them candidates.
     """
     prices = config.prices
     usage = config.usage

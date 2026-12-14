@@ -46,10 +46,10 @@ reported_years: [2031, 2033, 2035, 2036]  # SCENARIO: the 2026-10-05 product-cas
 prices:
   small_terminal:
     start_usd_month: 10.0  # INVESTOR_SET 2026-10-07: "Yes, let's use the $10 and $50. Let's do that"
-    end_usd_month: [10.0, 9.0, 8.0, 7.0, 6.0]  # 10 held flat (INVESTOR_SET); 9 to 6 SCENARIO, the design's context rule
+    end_usd_month: [10.0, 9.0, 8.0, 7.0]  # 10 held flat (INVESTOR_SET); 9 to 7 SCENARIO, the design's context rule on the 2026-12-13 polar artifact
   mounted_terminal:
     start_usd_month: 50.0  # INVESTOR_SET 2026-10-07: "Yes, let's use the $10 and $50. Let's do that"
-    end_usd_month: [50.0, 45.0, 40.0]  # 50 held flat (INVESTOR_SET); 45 and 40 SCENARIO, the design's context rule
+    end_usd_month: [50.0]  # 50 held flat (INVESTOR_SET); no lower step: the design's context rule (SCENARIO) leaves none on the 2026-12-13 polar artifact
   minimal_packet_iot:
     start_usd_month: 2.0  # INVESTOR_SET 2026-12-13: "$2/month for minimal-packet IoT and $4/month for data IoT"; data IoT pays twice it
     end_usd_month: [2.0]  # INVESTOR_SET 2026-12-13: held flat, no lower IoT price
