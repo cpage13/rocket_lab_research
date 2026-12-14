@@ -4,6 +4,7 @@ Iridium owns a rare, globally coordinated slice of L-band spectrum that holds th
 
 - **$10,102.8M a year at an 84.6 percent margin** in FY2036 in the product case's typical market, at the investor's prices held flat (on 4,288 satellites flying at $1,554.4M a year), about four fifths from IoT.
 - In FY2036 the fleet would serve **19.7 million people ($2,366.8M a year, 34.3 percent own margin)** on the small terminal alone, or **2.7 million people ($1,647.1M, 5.6 percent own margin)** on the mounted terminal alone, in the engineering case.
+- **The modeled numbers leave out:** relay for other satellites (satellite to satellite, network to network), a backup to GPS (PNT: positioning, navigation and timing), government contracts, IoT over the open ocean and empty land, phones and voice (held for their own later model), and Rocket Lab's own plan for more than 1,000 beams a satellite (COMM-729). All of it is upside these numbers do not price ([the upside not priced](conclusion.md#the-upside-not-priced)).
 - **Read them side by side, never added:** Start with the visual story in **[conclusion.md](conclusion.md)**, then drill into the physics and math in **[how_it_works.md](how_it_works.md)**.
 
 ### Quick Links
