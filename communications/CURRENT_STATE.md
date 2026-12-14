@@ -47,7 +47,7 @@ fleet to one kind of customer at a time. In FY2036 the small terminal alone
 would serve 19,723,324 people for $2,366.8M a year, at a 34.3 percent margin of
 its own. The mounted terminal alone would serve 2,745,142 for $1,647.1M, at
 5.6 percent. On the investor's polar shell (86.4 degrees, 2026-12-13), with
-his prices unchanged, each satellite serves about a fifth fewer people at the
+the prices unchanged, each satellite serves about a fifth fewer people at the
 reported fleets than on the 53 degree shell (20 to 26 percent fewer, FY2031
 to FY2036). In FY2036 each class's break-even price is about a quarter
 higher: $6.57 for the small terminal, $47.19 for the mounted terminal and
