@@ -1,8 +1,8 @@
 """The product case's checks (``product_case.checks``, B4), on constructed outcomes.
 
-A believable three-year headline at the shipped scenario's prices (every check passes) is built
-here from plain numbers; each test changes one value and reads the result it moves. Each test
-names what it exercises, its sample and what counts as success.
+A believable three-year headline at $10, $50, $3 and $6 (every check passes on a scenario at those
+prices) is built here from plain numbers; each test changes one value and reads the result it
+moves. Each test names what it exercises, its sample and what counts as success.
 """
 
 from __future__ import annotations
@@ -153,7 +153,7 @@ def _headline(*, usable: bool = True, failing: tuple[UsableTest, ...] = ()) -> M
 def _summary(
     *, at_start: bool = True, mounted_end: float = 50.0, share: float = 0.872
 ) -> ChoiceSummary:
-    """The pick's summary: choice 12, by default at the shipped scenario's start prices."""
+    """The pick's summary: choice 12, by default at the headline's prices, $10, $50, $3 and $6."""
     choice = Choice(
         choice_id=12,
         end_prices={

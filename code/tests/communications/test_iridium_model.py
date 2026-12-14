@@ -25,12 +25,14 @@ own schema only.
 
 Where the targets come from. The fleets and costs are exact arithmetic, worked beside them. The
 people and revenue targets, the readings, the marginal verdicts and chords, and the worked capacity
-case are the module's own values on the committed curve at the shipped settings, frozen. Each
-class's rates (its pool and per-user rates) come from the usage check, an independent computation
-of the investor's usage (2026-10-04) made before the module was built
-(``check_usage_10_04_output.txt`` (local), in the investor's records); they do not depend on the
-shell. The bracket at 15 per launch comes from the investor's table of the new defaults
-(``revenue_new_defaults_10_03_output.txt`` (local)). The IoT usage's loads are worked by hand.
+case are the module's own values on the committed curve at the shipped settings, frozen: the
+usage check, an independent computation of the investor's usage (2026-10-04) made before the
+module was built (``check_usage_10_04_output.txt`` (local), in the investor's records), validated
+the module's people and revenue on the 53 degree shell within those tolerances, and the polar
+shell's targets are the module's own. Each class's rates (its pool and per-user rates) come from
+the usage check; they do not depend on the shell. The bracket at 15 per launch comes from the
+investor's table of the new defaults (``revenue_new_defaults_10_03_output.txt`` (local)). The IoT
+usage's loads are worked by hand.
 
 The values these tests freeze from the committed curve (people, the markers) move only with a
 re-promotion of the curve, which re-freezes them on purpose (the re-promotion rule). Each class's
@@ -247,15 +249,15 @@ launches at the FY2036 whole-fleet cadence's price (90 launches, $13.904M), froz
 # ---------------------------------------------------------------------------
 # The marginal intervals' verdicts at full price at the investor's prices of 2026-10-07, each
 # derived from the curve's people on consecutive rows x the price x 12 against $0.3625M a
-# satellite-year, and each class's chord over fixed first-stop endpoints (5,402 to 8,010 for a
-# terminal, 8,010 to 10,000 for the phone class): the module's own values on the committed curve,
-# frozen.
+# satellite-year, and each class's chord over fixed endpoints (5,402 to 8,010 for a terminal;
+# 8,010 to 10,000, its first stop, for the phone class): the module's own values on the committed
+# curve, frozen.
 # ---------------------------------------------------------------------------
 SMALL_MODULE_LAST_PAYING_ROW = 6_006  # the module's finer grid splits 5,402 to 8,010.
-SMALL_PROTOTYPE_LAST_PAYING_ROW = 5_402
+SMALL_ROW_BEFORE_LAST_PAYING = 5_402
 MOUNTED_LAST_PAYING_ROW = 3_025
 PHONE_LAST_PAYING_ROW = 8_010
-FIRST_STOP_CHORDS = (
+FIXED_ENDPOINT_CHORDS = (
     (SMALL, 5_402, 8_010, 0.3313),
     (MOUNTED, 5_402, 8_010, 0.2686),
     (PHONE, 8_010, 10_000, 0.3340),
@@ -857,7 +859,7 @@ def test_each_class_useful_beams_and_the_iot_room_in_every_year(
     above 0 after; each year's IoT block equals ``iot_room`` at its phone-class beams, the room
     0.0 at a fleet of 0; FY2026 to FY2030 publish the room with every class's five capacity
     fields null, FY2031 on both capacities; FY2036's beams and IoT block equal the horizon-end
-    reading's, both at 4,288 satellites (capacities 11,497,881,052 and 997,732,709).
+    reading's, both at 4,288 satellites (capacities 9,248,069,754 and 802,504,535).
     """
     run = run_iridium_model(load_comms_config(iridium_yaml), committed_saturation_curve)
     panel_factor = run.iridium.saturation.panel_factor
@@ -1946,7 +1948,7 @@ def test_the_marginal_interval_verdicts_on_the_committed_curve(
 ) -> None:
     """Objective: the published verdicts at full price on the curve's own rows at the investor's
     prices of 2026-10-07 (the small terminal $10, the mounted terminal $50, the phone class
-    $15), and the chords at fixed first-stop endpoints formed from the module's rows.
+    $15), and the chords at fixed endpoints formed from the module's rows.
 
     Expected outcome (each verdict derived from the curve's people x the price x 12 against the
     cost per satellite-year): the small terminal, on the module's finer grid, pays on every
@@ -1977,7 +1979,7 @@ def test_the_marginal_interval_verdicts_on_the_committed_curve(
     )
     assert phone_stop.upper_fleet == 10_000
     assert _within(phone_stop.revenue_per_satellite_year_musd, 0.3340, PHONE_TOLERANCE)
-    for device_class, lower, upper, frozen in FIRST_STOP_CHORDS:
+    for device_class, lower, upper, frozen in FIXED_ENDPOINT_CHORDS:
         people = [
             read_fleet(
                 committed_saturation_curve,
@@ -1995,7 +1997,7 @@ def test_the_marginal_interval_verdicts_on_the_committed_curve(
         (interval.lower_fleet, interval.upper_fleet)
         for interval in run.iridium.classes[0].marginal_intervals
     ]
-    assert (SMALL_PROTOTYPE_LAST_PAYING_ROW, SMALL_MODULE_LAST_PAYING_ROW) in bounds
+    assert (SMALL_ROW_BEFORE_LAST_PAYING, SMALL_MODULE_LAST_PAYING_ROW) in bounds
     assert (SMALL_MODULE_LAST_PAYING_ROW, 8_010) in bounds
 
 
@@ -2164,8 +2166,11 @@ def test_iridium_assumptions_states_ecosystem_and_ops(
     Expected outcome: the lines state the ecosystem assumption first, its MSS-lane statements among
     it (the phone class's tier is in-chipset, and no unmodified phone is reached), and operations
     at zero; the curve, the reuse calibration (0.15 at the 25 m^2 reference panel, an estimate,
-    COMM-410 and COMM-411), d (each people figure and each class's downlink pool scale with it, the
-    off-peak per-user rate follows the pool only where the pool caps it, and the satellite's peak
+    COMM-410 and COMM-411) with the beams it sets (150 at the reference panel, 92.4 at the
+    15.4 m^2 panel) beside the next-generation plan in Rocket Lab's letter to the FCC (more than
+    1,000 beams at 3:1 reuse, more than 333 each using the whole band, 3.6 times the 92.4;
+    COMM-729), d (each people figure and each class's downlink pool scale with it, the off-peak
+    per-user rate follows the pool only where the pool caps it, and the satellite's peak
     and the busy-hour per-user rates do not move; IoT's uplink, payload and single-tone rooms with
     1 - d and its random-access room with neither, so an IoT class's capacity follows its binding
     view), and the panel with the rule's measured limits (``PANEL_RULE_LIMITS_NOTE``: every class
@@ -2199,6 +2204,11 @@ def test_iridium_assumptions_states_ecosystem_and_ops(
         "promoted saturation curve (saturation-v2)",
         "the reuse calibration is 0.15 gbps per mhz per unit of spectral efficiency at the 25 "
         "m^2 reference panel, an estimate (comm-410, comm-411)",
+        "150 co-channel beams at the reference panel and 92.4 at the 15.4 m^2 panel, each using "
+        "the whole held band. rocket lab's letter to the fcc of 2026-12-09 plans more than 1,000 "
+        "beams a satellite at 3:1 reuse for the next generation, the equivalent of more than 333 "
+        "beams each using the whole band, 3.6 times the 92.4, at an antenna it does not state "
+        "(comm-729).",
         "the downlink share d is 0.67, the time-division duplex band's downlink time share (adr "
         "008): each people figure and each class's downlink pool (w x se x d) scale with it; each "
         "class's off-peak per-user rate follows the pool only where the pool caps it; the "
@@ -2373,9 +2383,9 @@ def test_promoted_json_export_writes_frozen_baseline(
     their prices and saturation numbers; ``iot_classes`` at the engineering usage (48, 0,
     130,560, 48 and 48; 48, 4, 3,330,560, 52 and 48); the years' fleet, cost and frozen people at
     FY2031, FY2033 and FY2036, each year's and each class line's fields in the foundation's
-    order; FY2031's and FY2036's IoT rooms and capacities, the build's own print's values, with
-    their binding views (1,965,864,139 and 170,588,558; 11,497,881,052 and 997,732,709; random
-    access, then payload bits); FY2036's phone class useful beams the print's; the steady
+    order; FY2031's and FY2036's IoT rooms and capacities, the worked capacity case's values, with
+    their binding views (1,468,547,684 and 127,433,746; 9,248,069,754 and 802,504,535; random
+    access, then payload bits); FY2036's phone class useful beams the worked case's; the steady
     state's frozen people; the saturation block's identity (the committed curve's path, schema,
     stamp and hash), d, the panel factor, the band saturation numbers and the curve's limits,
     its fields and each reading's in the foundation's order; none of the 28 key names the v6

@@ -1233,8 +1233,8 @@ IRIDIUM_NEXT_BEAMS_PER_SATELLITE: Final[int] = 48
 (Starlink's flying direct-to-cell array forms 48 too, COMM-408), which share the band at 12:1
 reuse (Rocket Lab's letter to the FCC of 2026-12-09, page 6, COMM-729), the equivalent of 4
 beams each using the whole band. The band point lights 48 co-channel beams, each using the
-whole held band as the curve's beams do: a low count against the 150 the calibration derives
-at the reference panel, 12 times Iridium NEXT's 4, never Iridium NEXT's capacity."""
+whole held band as the curve's beams do: 12 times Iridium NEXT's 4, never Iridium NEXT's
+capacity, and a low count against the 150 the calibration derives at the reference panel."""
 
 NEXT_GENERATION_BEAMS_PER_SATELLITE: Final[int] = 1_000
 """SOURCED_ESTIMATE (COMM-729, a ``projection`` row). The beams a satellite of Rocket Lab's

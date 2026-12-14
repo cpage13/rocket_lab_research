@@ -298,8 +298,9 @@ class OrbitScenarioBlock(BaseModel):
     )
     basis: str = Field(
         description=(
-            "The simulation support and its honest bounds (metric, phasing, "
-            "weighting, availability limitations), carried verbatim."
+            "Why the shell, its pattern and its floor, with the floor's honest bounds (the "
+            "inclination simulated, the band measured, the metric's weighting, availability), "
+            "carried verbatim."
         )
     )
 

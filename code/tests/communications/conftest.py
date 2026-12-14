@@ -305,6 +305,7 @@ class SaturationInputsBuilder(Protocol):
         fleets: tuple[int, ...],
         snapshots: int = ...,
         beams_per_satellite: float | None = ...,
+        inclination_deg: float | None = ...,
     ) -> SaturationInputs:
         """Return the inputs for a synthetic grid at the given sweep."""
         ...

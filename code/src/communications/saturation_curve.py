@@ -1411,8 +1411,9 @@ def check_curve_matches(inputs: SaturationInputs, curve: SaturationCurve) -> Non
     a different value. The loader ties the curve's input hash to its parameters; this check ties
     the parameters to the run. It compares inputs, never the geometry the code derives from
     them: the shell's Walker pattern and phasing come from the inclination in one function of
-    the saturation module, so a curve that code built with another shell at the same
-    inclination would pass here; its method text and the drift tests are what hold the shell.
+    the saturation module, so a curve that an earlier version of that function built with
+    another shell at the same inclination would pass here; its method text and the drift tests
+    are what hold the shell.
 
     Args:
         inputs: The run's curve inputs.

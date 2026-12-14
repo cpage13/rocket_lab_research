@@ -26,7 +26,7 @@ cells' area and people left, and the method text says so. The curve's parameters
 field, so its schema moves to saturation-v2, under which the polar curve of the next section
 is promoted.
 
-## The polar shell, its floor and the IoT prices (2026-12-13, no schema change)
+## The polar shell, its floor and the IoT prices (2026-12-13, no schema change of its own)
 
 On the investor's word of 2026-12-13, the Iridium model's shell moves from 53 to 86.4
 degrees, Iridium NEXT's polar inclination, to carry the pole-to-pole service Rocket Lab's
@@ -41,8 +41,8 @@ minimal-packet IoT price moves from $3 to $2 a month, so data IoT pays $4. The s
 follow the letter: the ecosystem note names NTN Direct, the reuse calibration's assumption
 states the curve's 150 co-channel beams (92.4 at the panel) beside the letter's next-generation
 plan, and the held spectrum's note gives the 8.725 MHz US authorization. The curve and both
-artifacts move with these values; their schemas (saturation-v1, iridium-v7, product-case-v1)
-do not change.
+artifacts move with these values; the change adds no schema of its own (the curve is promoted
+under saturation-v2, from the section above; iridium-v7 and product-case-v1 stay).
 
 ## The communications application, schemas saturation-v1, iridium-v6, iridium-v7 and product-case-v1 (2026-10-04 to 2026-10-13)
 
