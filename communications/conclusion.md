@@ -42,22 +42,22 @@ never add:
 The answer, in short:
 
 - **The fleet.** In this case every Neutron launch carries 16 of these
-  satellites. The fleet passes the 340-satellite coverage floor in FY2031, with
+  satellites. The fleet passes the 375-satellite coverage floor in FY2031, with
   528 satellites flying. By FY2036 it flies 4,288 satellites. Building,
   launching and replacing them costs $1,554.4M a year by then.
 - **The product case.** At the investor's prices the network would earn
-  **$13,156.2M a year in FY2036**. Less the fleet's $1,554.4M, that is
-  $11,601.8M of profit, an **88.2 percent margin**. About four fifths of the
+  **$10,102.8M a year in FY2036**. Less the fleet's $1,554.4M, that is
+  $8,548.4M of profit, an **84.6 percent margin**. About four fifths of the
   revenue is IoT. This is the typical market. It sits a little below the
-  median of the markets where the case works ($14,159.9M).
+  median of the markets where the case works ($10,299.9M).
 - **The engineering case.** Each people class could fill the whole fleet
-  alone. In FY2036 the small terminal alone would serve 24.6 million people
-  for $2,952.8M a year, at a 47.4 percent own margin. The mounted terminal
-  alone would serve 3.5 million for $2,116.3M, at 26.5 percent.
-- **IoT's room is large.** In FY2036 the fleet's IoT uplink fits 11.5 billion
+  alone. In FY2036 the small terminal alone would serve 19.7 million people
+  for $2,366.8M a year, at a 34.3 percent own margin. The mounted terminal
+  alone would serve 2.7 million for $1,647.1M, at 5.6 percent.
+- **IoT's room is large.** In FY2036 the fleet's IoT uplink fits 9.2 billion
   minimal-packet devices at 48 messages a day (that class alone: a capacity,
-  not a forecast). The product case's devices send more (768 messages a day),
-  and in the typical market they use less than a third of the room: 31.4
+  not a forecast). The product case's devices send more (384 messages a day),
+  and in the typical market they use less than two fifths of the room: 38.9
   percent of the uplink off-peak.
 
 The fleet by year, a shape and not a dated plan: the ramp is a scenario (14
@@ -76,10 +76,10 @@ The product case, in the typical market:
 
 | Year | Revenue a year | Margin | IoT's share of revenue |
 |---|---|---|---|
-| FY2031 | $2,194.6M | 91.3 percent | 79.4 percent |
-| FY2033 | $5,465.7M | 91.0 percent | 80.0 percent |
-| FY2035 | $10,527.3M | 89.4 percent | 79.6 percent |
-| FY2036 | $13,156.2M | 88.2 percent | 79.1 percent |
+| FY2031 | $1,742.0M | 89.0 percent | 80.5 percent |
+| FY2033 | $4,129.5M | 88.1 percent | 79.8 percent |
+| FY2035 | $7,935.8M | 86.0 percent | 78.9 percent |
+| FY2036 | $10,102.8M | 84.6 percent | 78.3 percent |
 
 The engineering case, each terminal alone. Each table is the whole fleet sold
 to that one class, so the two never add.
@@ -88,19 +88,19 @@ The small terminal alone, at $10 a month:
 
 | Year | People | Revenue a year | Own margin |
 |---|---|---|---|
-| FY2031 | 4,139,229 | $496.7M | 61.5 percent |
-| FY2033 | 9,941,462 | $1,193.0M | 58.7 percent |
-| FY2035 | 19,400,399 | $2,328.0M | 52.2 percent |
-| FY2036 | 24,607,046 | $2,952.8M | 47.4 percent |
+| FY2031 | 3,103,303 | $372.4M | 48.6 percent |
+| FY2033 | 7,579,298 | $909.5M | 45.8 percent |
+| FY2035 | 15,093,162 | $1,811.2M | 38.5 percent |
+| FY2036 | 19,723,324 | $2,366.8M | 34.3 percent |
 
 The mounted terminal alone, at $50 a month:
 
 | Year | People | Revenue a year | Own margin |
 |---|---|---|---|
-| FY2031 | 526,557 | $315.9M | 39.4 percent |
-| FY2033 | 1,289,233 | $773.5M | 36.3 percent |
-| FY2035 | 2,676,447 | $1,605.9M | 30.7 percent |
-| FY2036 | 3,527,090 | $2,116.3M | 26.5 percent |
+| FY2031 | 391,019 | $234.6M | 18.4 percent |
+| FY2033 | 987,409 | $592.4M | 16.8 percent |
+| FY2035 | 2,068,197 | $1,240.9M | 10.3 percent |
+| FY2036 | 2,745,142 | $1,647.1M | 5.6 percent |
 
 Four things never add:
 
@@ -116,9 +116,9 @@ Four things never add:
 
 | Item | File | What it is |
 |---|---|---|
-| The Iridium model (the engineering case) | [`communications/models/iridium/default.json`](models/iridium/default.json) | Each people class's people, revenue and own margin per year, IoT's room and capacity, and the readings (schema `iridium-v7`, stamp 2026-10-13) |
-| The saturation curve | [`communications/models/iridium/saturation_curve.json`](models/iridium/saturation_curve.json) | The useful beams each fleet keeps lit over places people live, per class, at the 25 m^2 reference panel (schema `saturation-v1`, stamp 2026-10-12) |
-| The product case | [`communications/models/product_case/default.json`](models/product_case/default.json) | The four classes per reported year in the typical market, the spreads over 2,000 drawn markets, and the checks (schema `product-case-v1`, stamp 2026-10-13) |
+| The Iridium model (the engineering case) | [`communications/models/iridium/default.json`](models/iridium/default.json) | Each people class's people, revenue and own margin per year, IoT's room and capacity, and the readings (schema `iridium-v7`, stamp 2026-12-13) |
+| The saturation curve | [`communications/models/iridium/saturation_curve.json`](models/iridium/saturation_curve.json) | The useful beams each fleet keeps lit over places people live, per class, at the 25 m^2 reference panel (schema `saturation-v2`, stamp 2026-12-13) |
+| The product case | [`communications/models/product_case/default.json`](models/product_case/default.json) | The four classes per reported year in the typical market, the spreads over 2,000 drawn markets, and the checks (schema `product-case-v1`, stamp 2026-12-13) |
 | The scenarios | [`code/scenarios/iridium.yaml`](../code/scenarios/iridium.yaml), [`code/scenarios/product_case.yaml`](../code/scenarios/product_case.yaml) | The settings each model reads |
 | Assumptions ledger | [`communications/assumptions.md`](assumptions.md) | Every default assumption, its source status, and where it comes from |
 | Design | [`communications/design.md`](design.md) | The application's architecture and how the models are built |
@@ -198,7 +198,7 @@ kbps for the small terminal, 500 kbps for the mounted terminal).
 As the fleet grows, satellites overlap over the same places, and each added
 satellite adds fewer people. Each class's **saturation number** marks where
 the curve flattens, where a 1 percent bigger fleet adds less than 0.1 percent
-more capacity: 19,995 satellites for the small terminal. The mounted
+more capacity: 26,171 satellites for the small terminal. The mounted
 terminal's curve has not flattened by 55,407 satellites, as far as the curve
 measures. These are spectrum bounds, reported beside the launch cadence. They
 are never caps on the build. Inside the horizon the launch cadence binds every
@@ -251,8 +251,8 @@ in 2023 with no phone adoption (COMM-666, COMM-670). So the phone is its own,
 later model.
 The investor: "This phone is its own model. We'll keep it out for now"
 (2026-10-07). The engineering model still sizes a phone class at its $15
-floor. Sold alone, the FY2036 fleet would serve 20,823,193 phones for $3,748.2M
-a year, at a 58.5 percent own margin.
+floor. Sold alone, the FY2036 fleet would serve 16,748,681 phones for $3,014.8M
+a year, at a 48.4 percent own margin.
 
 ## IoT: The Network's Focus
 
@@ -274,10 +274,10 @@ are low gain). The room grows with the fleet:
 
 | Year | Message payload a second | Access attempts a second | Message channels open at once |
 |---|---|---|---|
-| FY2031 | 6.6 Gbps | 1.1 million | 13.5 million |
-| FY2033 | 15.6 Gbps | 2.6 million | 32.1 million |
-| FY2035 | 30.2 Gbps | 5.0 million | 62.0 million |
-| FY2036 | 38.5 Gbps | 6.4 million | 78.9 million |
+| FY2031 | 4.9 Gbps | 0.8 million | 10.1 million |
+| FY2033 | 11.9 Gbps | 2.0 million | 24.3 million |
+| FY2035 | 23.8 Gbps | 4.0 million | 48.8 million |
+| FY2036 | 30.9 Gbps | 5.1 million | 63.5 million |
 
 The payload counts a 20 percent MAC efficiency (COMM-659). The access attempts
 count 57 devices a random-access window, the cautious end of 57 to 1,650
@@ -291,36 +291,36 @@ given the whole room, so the two never add:
 
 | Year | Minimal-packet IoT alone (48 messages of 340 bytes a day) | Data IoT alone (4 bursts of 100 KB a day, beside the 48 messages) |
 |---|---|---|
-| FY2031 | 1,965,864,139 | 170,588,558 |
-| FY2033 | 4,676,970,581 | 405,845,782 |
-| FY2035 | 9,037,946,324 | 784,271,000 |
-| FY2036 | 11,497,881,052 | 997,732,709 |
+| FY2031 | 1,468,547,684 | 127,433,746 |
+| FY2033 | 3,546,673,239 | 307,763,829 |
+| FY2035 | 7,113,747,360 | 617,297,952 |
+| FY2036 | 9,248,069,754 | 802,504,535 |
 
 Access attempts bind minimal-packet IoT. Payload binds data IoT. Below the
-340-satellite coverage floor the model publishes no capacity, since IoT needs
+375-satellite coverage floor the model publishes no capacity, since IoT needs
 the floor's coverage (95 percent of the band where people live, at every
 instant).
 
 **What the market would buy: the product case.** The product case sells IoT at
-its own, heavier usage (768 messages a day for minimal-packet IoT and 13 bursts
+its own, heavier usage (384 messages a day for minimal-packet IoT and 13 bursts
 for data IoT by FY2036), so its devices are never divided by the capacity
 above:
 
 | Year | Minimal-packet IoT devices | Data IoT devices | IoT revenue a year |
 |---|---|---|---|
-| FY2031 | 24,191,736 | 12,095,868 | $1,741.8M |
-| FY2033 | 72,183,871 | 24,664,672 | $4,374.5M |
-| FY2035 | 147,273,061 | 42,675,455 | $8,374.5M |
-| FY2036 | 184,890,668 | 52,087,110 | $10,406.3M |
+| FY2031 | 29,229,100 | 14,614,550 | $1,403.0M |
+| FY2033 | 76,993,078 | 30,189,799 | $3,296.9M |
+| FY2035 | 154,928,358 | 53,015,600 | $6,263.0M |
+| FY2036 | 197,366,971 | 66,122,192 | $7,910.7M |
 
 In the typical market those devices use a part of the uplink room:
 
 | Year | Used in the busy hours | Used off-peak |
 |---|---|---|
-| FY2031 | 14.5 percent | 14.5 percent |
-| FY2033 | 4.2 percent | 21.7 percent |
-| FY2035 | 9.9 percent | 28.8 percent |
-| FY2036 | 11.8 percent | 31.4 percent |
+| FY2031 | 23.4 percent | 23.4 percent |
+| FY2033 | 3.6 percent | 31.9 percent |
+| FY2035 | 7.0 percent | 36.7 percent |
+| FY2036 | 8.0 percent | 38.9 percent |
 
 Data IoT sends its bursts outside the busy hours from FY2033, so the busy-hour
 use drops that year.
@@ -331,19 +331,34 @@ sensors sit, are not counted.
 
 ## The Fleet: Orbit And The Coverage Floor
 
-The orbit is the model's own: about **450 kilometers at 53 degrees**
-inclination, chosen because people live at mid-latitudes. The covered band
-holds roughly 99.6 percent of the world's population, and the project's
-coverage simulation needs about 10 percent fewer satellites there than a polar
-fleet (341 versus 375 at the 95 percent threshold and a 25 degree mask, COMM-727). The
-honest bounds on that simulation: a fuller phasing search finds 320 satellites
-passing the same stored geographic metric, the saved 341 case is the robust
-one under equal-area weighting, and the metric is geographic rather than
-population-weighted. So 340 is a supported conservative scenario and the exact
-floor is an engineering decision. The promoted artifact carries this orbit
-posture as a labeled scenario block with those bounds attached.
+The orbit is the investor's (2026-12-13): about **450 kilometers at 86.4 degrees**
+inclination, Iridium NEXT's (COMM-635), a polar shell. It carries Iridium's
+pole-to-pole service, which Rocket Lab's letter to the FCC says it will keep
+(COMM-730). The project's coverage simulation needs 375 satellites in a polar
+shell to cover 95 percent of the band within 55 degrees of latitude at the
+worst instant, at a 25 degree mask, where a 53 degree shell needs 341
+(COMM-727), and a search of every integer phasing found no smaller polar shell.
+The honest bounds on that simulation: it was run for a 90 degree shell, not
+86.4; it measured only the band within 55 degrees of latitude, and a polar
+shell's planes converge toward the poles, so the caps above the band are
+covered at least as densely (an inference, not simulated); and the metric is
+geographic rather than population-weighted. So 375 is a supported conservative
+scenario and the exact floor is an engineering decision. The promoted artifact
+carries this orbit posture as a labeled scenario block with those bounds
+attached.
 
-340 satellites is the **coverage floor**. Nothing is sold in a year whose
+On the polar shell each satellite serves about a fifth to a quarter fewer
+people at the reported fleets than on the 53 degree shell (20 to 26 percent,
+FY2031 to FY2036), because the shell spends more of its satellites over the
+high latitudes. So each class's break-even price, the fleet's cost a seat, is
+24 to 28 percent higher in FY2036: $6.57 a month for the small terminal,
+$47.19 for the mounted terminal and $7.73 for the phone class. On the polar
+network the product case's context prices (the lower prices it tries beside
+the case, never the case's own) reach $7 for the small terminal and hold the
+mounted terminal at $50, the design's rule keeping every context price at or
+above break-even.
+
+375 satellites is the **coverage floor**. Nothing is sold in a year whose
 fleet is below it. The ramp passes it in FY2031, with 528 satellites flying.
 
 ## How It Deploys
@@ -355,7 +370,7 @@ flies 2, 3, 5, 9 and 14 launches from FY2027 to FY2031, then 22, 35, 51, 70 and
 90 from FY2032 to FY2036. Each satellite lives five years, so the fleet flying
 is the last five years' launches: 528 satellites in FY2031, 4,288 in FY2036.
 
-- The fleet passes the 340-satellite coverage floor in FY2031, the first year
+- The fleet passes the 375-satellite coverage floor in FY2031, the first year
   anything is sold.
 - Through FY2036 the ramp flies 301 launches. The first satellites retire in
   FY2032. In FY2036 the fleet replaces 224 satellites ($406.0M) and still
@@ -387,8 +402,8 @@ launch, and replacement cost, over revenue. Operations cost is held at zero by
 explicit assumption, a line to research and add later, stated in every model
 output. For scale, Iridium spends about $376M a year of real operating cost
 today (revenue $871.7M minus operational EBITDA $495.3M, COMM-615, COMM-616).
-Charged that much in FY2036, the product case's margin would read 85.3 percent,
-and the engineering view of the terminals (below) 29.8 percent.
+Charged that much in FY2036, the product case's margin would read 80.9 percent,
+and the engineering view of the terminals (below) 11.9 percent.
 
 ### The Engineering Case: Every Seat Sold
 
@@ -398,24 +413,29 @@ Stated plainly (the investor's yes, 2026-10-12):
 
 - Revenue rises every year in each class.
 - The fleet's cost a seat rises, because each added satellite reaches fewer
-  new people. A month, it rises from $3.85 to $5.26 for the small terminal and
-  from $30.29 to $36.73 for the mounted terminal (FY2031 to FY2036).
+  new people. A month, it rises from $5.14 to $6.57 for the small terminal and
+  from $40.79 to $47.19 for the mounted terminal (FY2031 to FY2036).
 - Each seat gets its class's set usage in every year. The service that
   improves with scale is the product case's.
 
-So each own margin falls as the fleet grows: 61.5 to 47.4 percent for the
-small terminal, 39.4 to 26.5 percent for the mounted terminal. The investor's
+So each own margin falls as the fleet grows: 48.6 to 34.3 percent for the
+small terminal, 18.4 to 5.6 percent for the mounted terminal. On the polar
+shell the mounted terminal's own margin is 5.6 percent in FY2036 and -5.5
+percent at the 7,200 steady state beyond the horizon, against 26.5 and 16.3
+percent on the 53 degree shell. The investor's
 test is carried by the product case: "With more scale, more time, and more
 satellites, your service should improve and your cost should come down. ... It
 should also do so in a way where revenue increases" (2026-10-06).
 
 **Where the next satellite stops paying.** Sold to one class alone at full
 price, an added satellite earns more than it costs until the fleet reaches
-about 6,006 satellites for the small terminal and about 5,402 for the mounted
+about 6,006 satellites for the small terminal and about 3,025 for the mounted
 terminal. These are rows of the curve: each crossing lies within a row's
 spacing. Past them an added satellite earns less than it costs. The FY2036
-fleet (4,288) is inside both. Each step compares two separately computed
-fleets, so the people added need not fall at every step.
+fleet (4,288) is below the small terminal's and past the mounted terminal's:
+the mounted terminal's first interval below cost, 3,025 to 3,969 satellites,
+lies inside the horizon, where FY2035 flies 3,072. Each step compares two
+separately computed fleets, so the people added need not fall at every step.
 
 **The terminals as one business.** To read the two terminals together, split
 the beams in today's mix: 75.7 percent to the small terminal and 24.3 percent
@@ -426,12 +446,12 @@ class's seats are its share of its people, rounded down:
 
 | Year | Small terminal seats | Mounted terminal seats | Revenue a year | Margin |
 |---|---|---|---|---|
-| FY2031 | 3,134,834 | 127,770 | $452.8M | 57.7 percent |
-| FY2033 | 7,529,140 | 312,835 | $1,091.2M | 54.8 percent |
-| FY2035 | 14,692,841 | 649,446 | $2,152.8M | 48.3 percent |
-| FY2036 | 18,636,082 | 855,857 | $2,749.8M | 43.5 percent |
+| FY2031 | 2,350,278 | 94,881 | $339.0M | 43.5 percent |
+| FY2033 | 5,740,161 | 239,597 | $832.6M | 40.8 percent |
+| FY2035 | 11,430,767 | 501,853 | $1,672.8M | 33.4 percent |
+| FY2036 | 14,937,408 | 666,115 | $2,192.2M | 29.1 percent |
 
-This view falls under 50 percent from FY2035. It leaves out IoT, which only
+This view is under 50 percent in every reported year. It leaves out IoT, which only
 the product case sells, and the phone. So it is not the whole business the
 investor's 50 percent floor names. It is published, never tested against the
 floor.
@@ -444,8 +464,8 @@ The product case is its own model, built on the engineering artifact
 1. **Demand.** Each class's customers start from Iridium today: 402,000
    voice-and-data customers at $47 a month, 16,100 broadband at $259, and
    1,998,000 IoT devices at $7.78 (COMM-617, COMM-618). A demand curve grows
-   them with the network's scale (7.8 times today's terminal network in
-   FY2031, 46.6 times in FY2036), with the price, and with the service.
+   them with the network's scale (5.8 times today's terminal network in
+   FY2031, 37.3 times in FY2036), with the price, and with the service.
 2. **Markets.** No market research sets how strongly customers respond. So
    the case draws 2,000 markets, each response drawn over a stated range
    (COMM-723).
@@ -456,29 +476,29 @@ The product case is its own model, built on the engineering artifact
 4. **The pick.** The prices are the investor's, held flat. The pick chooses
    only each IoT class's usage: the most median revenue among the usages
    usable in at least three quarters of the markets. It takes minimal-packet
-   IoT to eight times its usage path by FY2036, on a straight line from one
-   times in FY2031 (48, 274, 634 and 768 messages a day), and data IoT at its
-   path. It is usable in 1,744 of 2,000 markets (87.2 percent).
+   IoT to four times its usage path by FY2036, on a straight line from one
+   times in FY2031 (48, 158, 326 and 384 messages a day), and data IoT at its
+   path. It is usable in 1,698 of 2,000 markets (84.9 percent).
 
 The headline is the central market: each response at the middle of its range,
 the typical market. The four classes side by side (customers or devices;
 revenue a year):
 
-| Year | Small terminal ($10) | Mounted terminal ($50) | Minimal-packet IoT ($3) | Data IoT ($6) |
+| Year | Small terminal ($10) | Mounted terminal ($50) | Minimal-packet IoT ($2) | Data IoT ($4) |
 |---|---|---|---|---|
-| FY2031 | 3,134,834; $376.2M | 127,770; $76.7M | 24,191,736; $870.9M | 12,095,868; $870.9M |
-| FY2033 | 7,529,140; $903.5M | 312,835; $187.7M | 72,183,871; $2,598.6M | 24,664,672; $1,775.9M |
-| FY2035 | 14,692,841; $1,763.1M | 649,446; $389.7M | 147,273,061; $5,301.8M | 42,675,455; $3,072.6M |
-| FY2036 | 18,636,082; $2,236.3M | 855,857; $513.5M | 184,890,668; $6,656.1M | 52,087,110; $3,750.3M |
+| FY2031 | 2,350,278; $282.0M | 94,881; $56.9M | 29,229,100; $701.5M | 14,614,550; $701.5M |
+| FY2033 | 5,740,161; $688.8M | 239,597; $143.8M | 76,993,078; $1,847.8M | 30,189,799; $1,449.1M |
+| FY2035 | 11,430,767; $1,371.7M | 501,853; $301.1M | 154,928,358; $3,718.3M | 53,015,600; $2,544.7M |
+| FY2036 | 14,937,408; $1,792.5M | 666,115; $399.7M | 197,366,971; $4,736.8M | 66,122,192; $3,173.9M |
 
 What each customer gets, and the price per unit, at the same monthly prices:
 
 | Year | Small terminal | Mounted terminal | Minimal-packet IoT | Data IoT |
 |---|---|---|---|---|
-| FY2031 | 5.4 GB a month; $1.85 a GB | 54 GB; $0.93 a GB | 48 messages a day; 0.21 cents a message | 8 bursts a day; $0.25 a MB |
-| FY2033 | 6.7 GB; $1.49 a GB | 67 GB; $0.75 a GB | 274 messages; 0.036 cents | 10 bursts; $0.20 a MB |
-| FY2035 | 8.1 GB; $1.23 a GB | 81 GB; $0.62 a GB | 634 messages; 0.016 cents | 12 bursts; $0.16 a MB |
-| FY2036 | 9 GB; $1.11 a GB | 90 GB; $0.56 a GB | 768 messages; 0.013 cents | 13 bursts; $0.15 a MB |
+| FY2031 | 5.4 GB a month; $1.85 a GB | 54 GB; $0.93 a GB | 48 messages a day; 0.14 cents a message | 8 bursts a day; $0.16 a MB |
+| FY2033 | 6.7 GB; $1.49 a GB | 67 GB; $0.75 a GB | 158 messages; 0.042 cents | 10 bursts; $0.13 a MB |
+| FY2035 | 8.1 GB; $1.23 a GB | 81 GB; $0.62 a GB | 326 messages; 0.020 cents | 12 bursts; $0.11 a MB |
+| FY2036 | 9 GB; $1.11 a GB | 90 GB; $0.56 a GB | 384 messages; 0.017 cents | 13 bursts; $0.10 a MB |
 
 Data IoT also sends 48 messages a day in every year.
 
@@ -487,21 +507,21 @@ unit cost, rising revenue; the margin may fall):
 
 | Year | Revenue a year (margin) | Profit a year | The fleet's cost per GB carried |
 |---|---|---|---|
-| FY2031 | $2,194.6M (91.3 percent) | $2,003.2M | $0.66 |
-| FY2033 | $5,465.7M (91.0 percent) | $4,972.7M | $0.57 |
-| FY2035 | $10,527.3M (89.4 percent) | $9,413.7M | $0.53 |
-| FY2036 | $13,156.2M (88.2 percent) | $11,601.8M | $0.52 |
+| FY2031 | $1,742.0M (89.0 percent) | $1,550.6M | $0.88 |
+| FY2033 | $4,129.5M (88.1 percent) | $3,636.5M | $0.74 |
+| FY2035 | $7,935.8M (86.0 percent) | $6,822.2M | $0.68 |
+| FY2036 | $10,102.8M (84.6 percent) | $8,548.4M | $0.65 |
 
 **How firm the headline is.** The headline is the typical market, and it sits
 a little below the median of the markets where the case is usable. In FY2036
-the usable markets' revenue runs from $8,055.3M at the 10th percentile through
-$14,159.9M at the median to $26,338.7M at the 90th. The headline's $13,156.2M
-sits at the 44.5th percentile. Over all 2,000 markets the median is $13,517.2M
-($6,588.2M to $28,205.1M at the 10th and 90th), with the headline at the 48th.
-In 73 of the 2,000, the pick sells IoT past its room in some year. Both
+the usable markets' revenue runs from $6,024.9M at the 10th percentile through
+$10,299.9M at the median to $18,606.4M at the 90th. The headline's $10,102.8M
+sits at the 48.5th percentile. Over all 2,000 markets the median is $10,395.0M
+($5,086.7M to $21,839.1M at the 10th and 90th), with the headline at the 48th.
+In 163 of the 2,000, the pick sells IoT past its room in some year. Both
 terminals sell every seat in the typical market in every reported year.
 Across the usable markets in FY2036, the small terminal sells every seat in
-91.3 percent of them and the mounted terminal in 89.4 percent.
+91.6 percent of them and the mounted terminal in 90.3 percent.
 
 **Where IoT starts.** Iridium reports one commercial IoT segment: 1,998,000
 devices at $7.78 a month (COMM-617, COMM-618). Minimal-packet IoT takes it
@@ -528,11 +548,11 @@ model publishes IoT only as a capacity. Only the product case sells IoT.
 
 | FY2036 | The engineering view of the terminals | The product case (the typical market) |
 |---|---|---|
-| Small terminal | 18,636,082 seats; $2,236.3M | The same |
-| Mounted terminal | 855,857 seats; $513.5M | The same |
-| IoT | A capacity: 11,497,881,052 minimal-packet devices at 48 messages a day, or 997,732,709 data IoT devices at 4 bursts a day, each class alone | 184,890,668 minimal-packet devices at 768 messages a day and 52,087,110 data IoT devices at 13 bursts a day; $10,406.3M |
-| Revenue a year | $2,749.8M | $13,156.2M |
-| Margin | 43.5 percent | 88.2 percent |
+| Small terminal | 14,937,408 seats; $1,792.5M | The same |
+| Mounted terminal | 666,115 seats; $399.7M | The same |
+| IoT | A capacity: 9,248,069,754 minimal-packet devices at 48 messages a day, or 802,504,535 data IoT devices at 4 bursts a day, each class alone | 197,366,971 minimal-packet devices at 384 messages a day and 66,122,192 data IoT devices at 13 bursts a day; $7,910.7M |
+| Revenue a year | $2,192.2M | $10,102.8M |
+| Margin | 29.1 percent | 84.6 percent |
 
 The engineering case is a maximum for each people class. The product case is
 the market's view. They are never added.
@@ -541,8 +561,8 @@ the market's view. They are never added.
 
 The prices are the investor's: the small terminal $10 a month and the mounted
 terminal $50 (2026-10-07: "Yes, let's use the $10 and $50. Let's do that"),
-minimal-packet IoT $3 and data IoT $6 (2026-10-06: "Let's go with the three
-and six for now"). They are held flat in every year while the service
+minimal-packet IoT $2 and data IoT $4 (2026-12-13: "move IoT pricing down to
+more realistic scale prices"). They are held flat in every year while the service
 improves: "The prices will not go down, but they will not go up" (the
 investor, 2026-10-06 19:38). Over time inflation makes a flat price cheaper in
 real terms. Inflation is not modeled.
@@ -559,12 +579,12 @@ active, for $50.
 The investor: "I think about a 50% floor for margin ... You wouldn't want to
 go below that for sure" (2026-10-07). The floor is 50 percent on the whole
 business. The product case carries it: its usable test requires it in every
-year, and its headline reads 88.2 percent in FY2036. Each class alone stays at
-or above break-even. In the engineering case each terminal's own margin stays
-positive (26.5 to 61.5 percent). In the product case each IoT class's revenue
-alone covers the fleet's whole cost (in FY2036, $6,656.1M and $3,750.3M against
-$1,554.4M). The engineering model's own margins are published, never tested
-against 50 percent.
+year, and its headline reads 84.6 percent in FY2036. Each class alone stays at
+or above break-even in every reported year. In the engineering case each
+terminal's own margin stays positive (5.6 to 48.6 percent). In the product case
+each IoT class's revenue alone covers the fleet's whole cost (in FY2036,
+$4,736.8M and $3,173.9M against $1,554.4M). The engineering model's own
+margins are published, never tested against 50 percent.
 
 ### Government
 
@@ -577,7 +597,7 @@ reader can extrapolate. IoT and government are never added.
 
 The spectrum position came with the about $8.0B acquisition (COMM-602). The
 fleet that modernizes it costs $1,554.4M a year in FY2036, against the product
-case's $13,156.2M. The modernized fleet's book replaces today's
+case's $10,102.8M. The modernized fleet's book replaces today's
 $871.7M-a-year Iridium book (COMM-615) as the old fleet retires: the two are
 never summed, and neither are people and devices.
 
@@ -632,12 +652,13 @@ the link effect of another panel is not modeled.
 Inside the horizon the launch cadence, not the spectrum, binds every class.
 The fleet reaches 4,288 satellites in FY2036. At 90 launches a year held, it
 would settle at 7,200 beyond the horizon, still far below the small terminal's
-saturation number (19,995). Sold to one terminal class alone at full price,
-an added satellite stops paying from about 5,402 satellites (the mounted
+saturation number (26,171). Sold to one terminal class alone at full price,
+an added satellite stops paying from about 3,025 satellites (the mounted
 terminal) and about 6,006 (the small terminal), so each terminal's runway at
-full price ends there. The 7,200 steady state is past both, so its last
+full price ends there, for the mounted terminal inside the horizon: the fleet
+passes 3,025 in FY2035. The 7,200 steady state is past both, so its last
 satellites would not pay for a terminal class alone. IoT's room keeps growing with the fleet, and in the
-typical market the product case uses less than a third of it in FY2036 (31.4
+typical market the product case uses less than two fifths of it in FY2036 (38.9
 percent of the uplink off-peak).
 
 ## What Would Change The Verdict
@@ -657,12 +678,17 @@ percent of the uplink off-peak).
 - **The panel.** The linear rule, with the link effect of the smaller panel
   not modeled.
 - **The orbit metric.** A population-weighted coverage target and an
-  operational availability requirement could move the floor from 340.
+  operational availability requirement could move the floor from 375.
 - **IoT's access.** The random-access window rate (one a second, assumed; no
   source gives one) and a message's tone time (4 to 7 seconds, COMM-719) set
   how many devices the room holds.
 - **The market.** The product case's three response ranges are modeling
-  choices that no market research grounds (COMM-723).
+  choices that no market research grounds (COMM-723). For scale, IoT Analytics
+  counts 7.5 million satellite IoT connections worldwide in 2024 and projects
+  more than $4.7B of connectivity and equipment revenue by 2030, as Rocket Lab's
+  letter to the FCC cites it (COMM-731); in the typical market the product case
+  sells 29,229,100 minimal-packet and 14,614,550 data IoT devices in FY2031, for
+  $1,403.0M a year.
 - **Operations cost.** The explicit zero. A real operating line lowers every
   margin; Iridium's own operating cost, about $376M a year, is the scale hint.
 - **The manifest share.** All-in is a modeling scenario.
@@ -681,10 +707,11 @@ percent of the uplink off-peak).
   review of that part found as of 2026-11-16. If it were ever authorized, about
   31 percent more people and class revenue (10.5 / 8 = 1.3125); the fleet and
   its cost unmoved.
-- **IoT at $4 and $8, the investor's earlier prices.** The pick holds, and the
-  typical market's revenue is the same ($13,156.2M at 88.2 percent in FY2036):
-  the devices fall to three quarters (138,668,001 minimal-packet and 39,065,332
-  data IoT in FY2036), and 1,807 of 2,000 markets are usable.
+- **IoT at $3 and $6, the investor's price before 2026-12-13.** The pick does
+  not hold: at that price it takes minimal-packet IoT to eight times its usage
+  path, where the case's pick takes four, and the typical market's revenue is
+  $10,999.1M at 85.9 percent in FY2036, with 156,473,470 minimal-packet and
+  44,081,461 data IoT devices in FY2036; 1,784 of 2,000 markets are usable.
 
 ## Structural Context
 
