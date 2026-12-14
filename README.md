@@ -118,8 +118,9 @@ terminal, and $2 and $4 for the two IoT classes.
   95 percent of the band where people live at every instant (the coverage
   floor). The fleet passes
   that in FY2031, with 528 satellites. By FY2036 it flies 4,288. The
-  satellites fly a polar orbit, at 86.4 degrees. Each serves about a fifth
-  fewer people than on a 53 degree orbit.
+  satellites fly a polar orbit, at 86.4 degrees. Each serves a fifth to a
+  quarter fewer people than on the 53 degree orbit of the model's 2026-10-13
+  artifact.
 - **Two cases, never added.** The product case is what the network would
   sell. The table above is its typical market: each customer response at the
   middle of its range. It passes every test (at least a 50 percent margin, the

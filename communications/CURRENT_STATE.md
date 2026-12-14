@@ -47,10 +47,11 @@ fleet to one kind of customer at a time. In FY2036 the small terminal alone
 would serve 19,723,324 people for $2,366.8M a year, at a 34.3 percent margin of
 its own. The mounted terminal alone would serve 2,745,142 for $1,647.1M, at
 5.6 percent. On the investor's polar shell (86.4 degrees, 2026-12-13), with
-the prices unchanged, each satellite serves about a fifth fewer people at the
-reported fleets than on the 53 degree shell (20 to 26 percent fewer, FY2031
-to FY2036). In FY2036 each class's break-even price is about a quarter
-higher: $6.57 for the small terminal, $47.19 for the mounted terminal and
+the prices unchanged, each satellite serves a fifth to a quarter fewer people
+at the reported fleets than on the 53 degree shell of the 2026-10-13 artifact
+(25 to 26 percent fewer in FY2031, 20 to 22 in FY2036). In FY2036 each
+class's break-even price is 24 to 28 percent higher: $6.57 for the small
+terminal, $47.19 for the mounted terminal and
 $7.73 for the phone class a month. The mounted terminal's own margin falls
 to -5.5 percent at the steady state (7,200 satellites), and its first
 interval below cost, 3,025 to 3,969 satellites, is inside the window. IoT is

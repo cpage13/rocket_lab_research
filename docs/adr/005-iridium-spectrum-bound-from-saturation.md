@@ -67,4 +67,4 @@ The Consequences' "coordinated 10.5 MHz" is the span the satellites tune,
 not a holding (COMM-611, COMM-657). The held width beside the modeled
 8.0 MHz is the 8.725 MHz the FCC's notice DA 26-985 states (7.775 MHz
 dedicated plus about 0.95 MHz shared), linear in spectrum (about 9 percent
-more), a conclusions note, not an input. The decision itself is unchanged.
+more) and not an input. The decision itself is unchanged.

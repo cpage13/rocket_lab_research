@@ -169,8 +169,8 @@ uv run python -m communications.saturation scenarios/iridium.yaml \
 ```
 
 Its usage is `python -m communications.saturation [-h] [--version-stamp
-VERSION_STAMP] scenario output`. Its last measured run took about 30 minutes
-with a 14 GB peak-memory bound (the curve's `provenance.run_measurement`
+VERSION_STAMP] scenario output`. Its last measured run took about 52 minutes
+with an 11.2 GB peak-memory bound (the curve's `provenance.run_measurement`
 holds the figures), so it is never run casually: one at a time, on a machine
 with the memory for it.
 

@@ -348,16 +348,16 @@ carries this orbit posture as a labeled scenario block with those bounds
 attached.
 
 On the polar shell each satellite serves fewer people at the reported fleets
-than on the 53 degree shell: about a quarter fewer in FY2031 (25 to 26
-percent) and about a fifth fewer in FY2036 (20 to 22 percent), because the
-shell spends more of its satellites over the high latitudes. So each class's
-break-even price, the fleet's cost a seat, is
-24 to 28 percent higher in FY2036: $6.57 a month for the small terminal,
-$47.19 for the mounted terminal and $7.73 for the phone class. On the polar
-network the product case's context prices (the lower prices it tries beside
-the case, never the case's own) reach $7 for the small terminal and hold the
-mounted terminal at $50, the design's rule keeping every context price at or
-above break-even.
+than on the 53 degree shell of the 2026-10-13 artifact: about a quarter fewer
+in FY2031 (25 to 26 percent) and about a fifth fewer in FY2036 (20 to 22
+percent), because the shell spends more of its satellites over the high
+latitudes. So each class's break-even price, the fleet's cost a seat, is 24 to
+28 percent higher in FY2036: $6.57 a month for the small terminal, $47.19 for
+the mounted terminal and $7.73 for the phone class. On the polar network the
+product case's context prices (the lower prices it tries beside the case,
+never the case's own) reach $7 for the small terminal and hold the mounted
+terminal at $50, the design's rule keeping every context price at or above
+break-even.
 
 375 satellites is the **coverage floor**. Nothing is sold in a year whose
 fleet is below it. The ramp passes it in FY2031, with 528 satellites flying.
@@ -423,7 +423,7 @@ So each own margin falls as the fleet grows: 48.6 to 34.3 percent for the
 small terminal, 18.4 to 5.6 percent for the mounted terminal. On the polar
 shell the mounted terminal's own margin is 5.6 percent in FY2036 and -5.5
 percent at the 7,200 steady state beyond the horizon, against 26.5 and 16.3
-percent on the 53 degree shell. The investor's
+percent on the 53 degree shell of the 2026-10-13 artifact. The investor's
 test is carried by the product case: "With more scale, more time, and more
 satellites, your service should improve and your cost should come down. ... It
 should also do so in a way where revenue increases" (2026-10-06).
@@ -533,12 +533,13 @@ year against $186.5M. Iridium sells data services today too (Certus); data IoT
 is a device class of its own beside them.
 
 **What lower prices would do.** This is context, never the case. The model
-also tries terminal prices falling by FY2036, the small terminal to as low as
-$6 and the mounted terminal to $40. Lower prices make more markets usable and
-earn less. At $6 and $40 (with minimal-packet IoT at twice its usage path),
-1,934 of 2,000 markets are usable, but the median revenue summed over the four
-reported years falls to $26,807.2M, from the pick's $33,656.8M. The pick sits
-on that trade-off: no choice is both usable in more markets and earns more.
+also tries the small terminal's price falling by FY2036, to as low as $7. The
+mounted terminal stays at $50, since its next step down, $45, is under its
+break-even. Lower prices make more markets usable and earn less. At $7 (with
+each IoT class at its usage path), 1,851 of 2,000 markets are usable, but the
+median revenue summed over the four reported years falls to $20,566.2M, from
+the pick's $24,358.1M. The pick sits on that trade-off: no choice is both
+usable in more markets and earns more.
 
 ### The Two Cases Side By Side
 
@@ -614,9 +615,10 @@ why the design point is many small satellites rather than a few large ones.
 The saturation curve is computed at a 25 m^2 reference panel. The model scales
 it by the panel's area: 15.4 / 25 = 0.616 on people, useful beams, and
 capacity (ADR 005). Below the reference panel every class carries at least
-what this rule gives. Computed at 15.4 m^2 directly, the small terminal
-carries up to about 1.8 percent more people and the mounted terminal exactly
-what the rule gives. Each beam's rate is held at its reference-panel value:
+what this rule gives. Computed at 15.4 m^2 directly (measured on 2026-10-12,
+on the earlier 53 degree shell), the small terminal carries up to about 1.8
+percent more people and the mounted terminal exactly what the rule gives.
+Each beam's rate is held at its reference-panel value:
 the link effect of another panel is not modeled.
 
 ## The Upside Not Priced
@@ -633,7 +635,7 @@ the link effect of another panel is not modeled.
 - **Phones and voice.** A later, separate model, once a phone chip speaks the
   band.
 - **Government.** Left out of revenue; the EMSS contract is named above.
-- **Positioning, navigation and timing (PNT).** Iridium's PNT service is
+- **Positioning, navigation and timing (PNT), a backup to GPS.** Iridium's PNT service is
   operational on today's fleet: FrontierSI recognized it as the only fully
   operational U.S.-based commercial LEO PNT service as of the end of 2025, and
   Rocket Lab tells the FCC it will bring the service to more users and into
@@ -708,7 +710,7 @@ percent of the uplink off-peak).
   review of that part found as of 2026-11-16. If it were ever authorized, about
   31 percent more people and class revenue (10.5 / 8 = 1.3125); the fleet and
   its cost unmoved.
-- **IoT at $3 and $6, the investor's price before 2026-12-13.** The pick does
+- **IoT at $3 and $6, the investor's prices before 2026-12-13.** The pick does
   not hold: at that price it takes minimal-packet IoT to eight times its usage
   path, where the case's pick takes four, and the typical market's revenue is
   $10,999.1M at 85.9 percent in FY2036, with 156,473,470 minimal-packet and
