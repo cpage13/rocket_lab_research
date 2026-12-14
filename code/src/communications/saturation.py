@@ -148,12 +148,10 @@ alive at once: a pool's largest, as many as its workers).
     uv run python -m communications.saturation scenarios/iridium.yaml \\
         communications/models/iridium/saturation_curve.json --version-stamp <stamp>
 
-The full promotion of 2026-10-12 (the shipped scenario, 160 footprint bands, a shared machine
-of 16 CPUs and 32 GB, contended by other work: ``time -l`` counted 35.7 million involuntary
-context switches) measured 1,794.2 s of wall time, about 30 minutes, and a peak-memory bound of
-14,095 MB, under the 16 GB budget (the bound is the budget's figure; ``time -l`` reported a
-largest resident set of 3.29 GB); the curve's ``provenance.run_measurement`` carries the same
-two figures.
+A full promotion (the shipped scenario, 160 footprint bands) runs for up to about an hour on a
+shared machine of 16 CPUs and 32 GB, within the 16 GB memory budget; the curve's
+``provenance.run_measurement`` carries the wall time and the peak-memory bound measured by the
+run that wrote it.
 
 It loads the scenario, narrows it to its Iridium dials (a scenario without an ``iridium:``
 block is refused before anything runs), refuses a destination the shared writer would refuse
