@@ -1,5 +1,7 @@
 # The Coverage Simulation: How Many Satellites a Walker Shell Needs Over the Populated Band
 
+Noted 2026-12-13 (the FCC letter review, on the investor's go of that day): the Iridium model now flies the investor's polar shell at 86.4 degrees, and its coverage floor is this simulation's polar column, 375, which was simulated for a 90 degree shell over the band within 55 degrees of latitude; the 340, rounded from the 53 degree column, stays the on-hold cellular family's default.
+
 *A research record, landed 2026-11-16 from local research after a validation re-run (the research page's rule 8; the Iridium review's fix list, item B2). The simulation ran on 2026-06-23 and its full-phasing probe on 2026-07-11; both re-ran on 2026-11-16 with the same results. It is the basis of the Iridium model's 340-satellite coverage floor (COMM-727). Every number here is a derived estimate. No verdict.*
 
 ## Answer first
