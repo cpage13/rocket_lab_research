@@ -9,7 +9,7 @@
       "path": "communications/models/iridium/default.json",
       "schema_version": "iridium-v7",
       "version_stamp": "2026-12-13",
-      "sha256": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+      "sha256": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
     }
   },
   "inputs": {
@@ -1046,7 +1046,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2031].living_fleet",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1065,7 +1065,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2031].annual_cost_musd",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1084,7 +1084,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2031].classes[device_class=small_terminal_class].people_served",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1103,7 +1103,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2031].classes[device_class=mounted_terminal_class].people_served",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1122,7 +1122,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2031].classes[device_class=phone_class].useful_beams",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1141,7 +1141,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2031].iot.uplink_payload_bits_per_second",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1160,7 +1160,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2031].iot.access_attempts_per_second_low",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1179,7 +1179,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2031].iot.single_tone_seconds_per_second",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1198,7 +1198,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2033].living_fleet",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1217,7 +1217,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2033].annual_cost_musd",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1236,7 +1236,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2033].classes[device_class=small_terminal_class].people_served",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1255,7 +1255,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2033].classes[device_class=mounted_terminal_class].people_served",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1274,7 +1274,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2033].classes[device_class=phone_class].useful_beams",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1293,7 +1293,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2033].iot.uplink_payload_bits_per_second",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1312,7 +1312,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2033].iot.access_attempts_per_second_low",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1331,7 +1331,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2033].iot.single_tone_seconds_per_second",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1350,7 +1350,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2035].living_fleet",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1369,7 +1369,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2035].annual_cost_musd",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1388,7 +1388,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2035].classes[device_class=small_terminal_class].people_served",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1407,7 +1407,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2035].classes[device_class=mounted_terminal_class].people_served",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1426,7 +1426,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2035].classes[device_class=phone_class].useful_beams",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1445,7 +1445,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2035].iot.uplink_payload_bits_per_second",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1464,7 +1464,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2035].iot.access_attempts_per_second_low",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1483,7 +1483,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2035].iot.single_tone_seconds_per_second",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1502,7 +1502,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2036].living_fleet",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1521,7 +1521,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2036].annual_cost_musd",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1540,7 +1540,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2036].classes[device_class=small_terminal_class].people_served",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1559,7 +1559,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2036].classes[device_class=mounted_terminal_class].people_served",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1578,7 +1578,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2036].classes[device_class=phone_class].useful_beams",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1597,7 +1597,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2036].iot.uplink_payload_bits_per_second",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1616,7 +1616,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2036].iot.access_attempts_per_second_low",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1635,7 +1635,7 @@
             "ref_type": "model_derivation",
             "ref": "years[year=2036].iot.single_tone_seconds_per_second",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1654,7 +1654,7 @@
             "ref_type": "model_derivation",
             "ref": "classes[device_class=small_terminal_class].device_class",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1673,7 +1673,7 @@
             "ref_type": "model_derivation",
             "ref": "classes[device_class=small_terminal_class].beam_pool_mbps",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1692,7 +1692,7 @@
             "ref_type": "model_derivation",
             "ref": "classes[device_class=small_terminal_class].active_user_rate_mbps",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1711,7 +1711,7 @@
             "ref_type": "model_derivation",
             "ref": "classes[device_class=small_terminal_class].concurrency_peak",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1730,7 +1730,7 @@
             "ref_type": "model_derivation",
             "ref": "classes[device_class=mounted_terminal_class].device_class",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1749,7 +1749,7 @@
             "ref_type": "model_derivation",
             "ref": "classes[device_class=mounted_terminal_class].beam_pool_mbps",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1768,7 +1768,7 @@
             "ref_type": "model_derivation",
             "ref": "classes[device_class=mounted_terminal_class].active_user_rate_mbps",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1787,7 +1787,7 @@
             "ref_type": "model_derivation",
             "ref": "classes[device_class=mounted_terminal_class].concurrency_peak",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1806,7 +1806,7 @@
             "ref_type": "model_derivation",
             "ref": "iridium_physics.iot_message_bytes",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1825,7 +1825,7 @@
             "ref_type": "model_derivation",
             "ref": "iridium_physics.iot_burst_bytes",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1844,7 +1844,7 @@
             "ref_type": "model_derivation",
             "ref": "iridium_physics.iot_message_airtime_high_s",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -1863,7 +1863,7 @@
             "ref_type": "model_derivation",
             "ref": "trajectory_summary.coverage_floor_reached_year",
             "claim_id": null,
-            "note": "5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247"
+            "note": "f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe"
           }
         ],
         "rationale": "Read from the engineering model's promoted artifact (iridium-v7) at the SHA-256 in the note; the product case never feeds that model.",
@@ -12589,6 +12589,6 @@
     "The all-draw spreads cover every drawn market, the usable test not applied: in 163 of the 2,000 drawn markets the pick sells IoT past its uplink, access or single-tone room in some reported year.",
     "People and devices are never added: no total of customers is published; bytes add across the classes in the GB carried.",
     "Government is left out of revenue.",
-    "The engineering inputs are read from communications/models/iridium/default.json (iridium-v7, stamp 2026-12-13) at SHA-256 5a6f72aa5d7da4785434eee5c556ba7de991467fe59e491f53de49dbf08d2247; the product case never feeds the engineering model."
+    "The engineering inputs are read from communications/models/iridium/default.json (iridium-v7, stamp 2026-12-13) at SHA-256 f2be6e26cf309e9194394bf5236a8e66d0a1b6f60f88a9fd07877437cfd120fe; the product case never feeds the engineering model."
   ]
 }
