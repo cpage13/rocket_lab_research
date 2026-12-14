@@ -615,8 +615,8 @@ why the design point is many small satellites rather than a few large ones.
 The saturation curve is computed at a 25 m^2 reference panel. The model scales
 it by the panel's area: 15.4 / 25 = 0.616 on people, useful beams, and
 capacity (ADR 005). Below the reference panel every class carries at least
-what this rule gives. Computed at 15.4 m^2 directly (measured on 2026-10-12,
-on the earlier 53 degree shell), the small terminal carries up to about 1.8
+what this rule gives. Computed at 15.4 m^2 directly (measured on the earlier
+53 degree shell), the small terminal carries up to about 1.8
 percent more people and the mounted terminal exactly what the rule gives.
 Each beam's rate is held at its reference-panel value:
 the link effect of another panel is not modeled.
