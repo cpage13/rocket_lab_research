@@ -347,10 +347,11 @@ scenario and the exact floor is an engineering decision. The promoted artifact
 carries this orbit posture as a labeled scenario block with those bounds
 attached.
 
-On the polar shell each satellite serves about a fifth to a quarter fewer
-people at the reported fleets than on the 53 degree shell (20 to 26 percent,
-FY2031 to FY2036), because the shell spends more of its satellites over the
-high latitudes. So each class's break-even price, the fleet's cost a seat, is
+On the polar shell each satellite serves fewer people at the reported fleets
+than on the 53 degree shell: about a quarter fewer in FY2031 (25 to 26
+percent) and about a fifth fewer in FY2036 (20 to 22 percent), because the
+shell spends more of its satellites over the high latitudes. So each class's
+break-even price, the fleet's cost a seat, is
 24 to 28 percent higher in FY2036: $6.57 a month for the small terminal,
 $47.19 for the mounted terminal and $7.73 for the phone class. On the polar
 network the product case's context prices (the lower prices it tries beside
