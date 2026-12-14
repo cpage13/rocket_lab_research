@@ -69,7 +69,8 @@ read the resume point it names: it holds what is decided but not built.
   named in `.agent/INDEX.md` (local), through forge-recover. Then the
   folder's documents (`communications/CURRENT_STATE.md`,
   `communications/README.md`, `communications/assumptions.md`,
-  `communications/conclusion.md`, `communications/design.md`), which tell
+  `communications/conclusion.md`, its companion
+  `communications/how_it_works.md`, `communications/design.md`), which tell
   both built models, the engineering case and the product case.
 - **Work on the Electron study:** the electron-study page, then
   `electron/README.md`, `electron/conclusion.md` and `electron/tables.md`;
@@ -217,7 +218,8 @@ a communications family's steps.
   `inputs`, `network`, `choices`, `fronts`, `pick`, `headline`, `spreads`,
   `meta`, `assumptions`; schema `product-case-v1`); every numeric leaf under
   `headline.years` is a provenance cell, except each year's `year` index;
-  its four classes side by side, never added.
+  its four classes side by side, their people and devices never added (their
+  revenue sums to the headline).
 - `electron/tables.md` and `electron/conclusion.md`: the Electron study's
   tables, each row as its tables script prints it (`electron/measurements/`),
   and its verdict, reviewed against them; the study has no promoted JSON.

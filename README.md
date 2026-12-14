@@ -148,6 +148,7 @@ terminal, and $2 and $4 for the two IoT classes.
 The full case, with every number traced:
 
 - [communications/conclusion.md](communications/conclusion.md): the verdict, both cases side by side, IoT's room, and the fleet by year.
+- [communications/how_it_works.md](communications/how_it_works.md): the engine behind the verdict: the spectrum, the satellite, the capacity chain, the devices, IoT's room, the orbit, the costs, and the product case's method.
 - [communications/assumptions.md](communications/assumptions.md): every dial of both models with its source class, including the all-in deployment posture.
 - [communications/design.md](communications/design.md): the model-family structure, the saturation curve, and the promotion flow.
 - [`models/iridium/default.json`](communications/models/iridium/default.json) and [`models/product_case/default.json`](communications/models/product_case/default.json): the two cases' promoted artifacts.

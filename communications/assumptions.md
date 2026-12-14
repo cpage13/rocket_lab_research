@@ -7,17 +7,17 @@ The machine-readable scenarios are `code/scenarios/iridium.yaml` and
 `communications/models/iridium/default.json` (schema `iridium-v7`), the
 saturation curve it reads, `communications/models/iridium/saturation_curve.json`
 (schema `saturation-v2`), and `communications/models/product_case/default.json`
-(schema `product-case-v1`). The claim ledger is `research/SOURCE_INDEX.md`.
+(schema `product-case-v1`). The source ledger is `research/SOURCE_INDEX.md`.
 
 The project is not a DCF. It asks whether a Neutron-launched next-generation
 fleet on Iridium's owned L-band could serve people and IoT devices at visible
 cost under stated assumptions. The defaults are investor-set where the
 investor set them, reviewable, and expected to improve.
 
-The canonical outputs are the promoted JSON. The conclusion is static
-editorial prose tied to them. If a default changes, update this ledger and the
-promoted JSON, then review `communications/conclusion.md` before treating it
-as current.
+The canonical outputs are the promoted JSON. The conclusion and its companion
+are static editorial prose tied to them. If a default changes, update this
+ledger and the promoted JSON, then review `communications/conclusion.md` and
+`communications/how_it_works.md` before treating them as current.
 
 ## Source-Status Taxonomy
 
@@ -321,5 +321,5 @@ When a default assumption changes:
    it reads the engineering artifact and records its SHA-256.
 5. A terminal price is one price list: change it in both scenarios
    (`iridium.yaml` and `product_case.yaml`) and in both ledger rows.
-6. Then review `communications/conclusion.md`. Promotion does not rewrite the
-   static conclusion for you.
+6. Then review `communications/conclusion.md` and
+   `communications/how_it_works.md`. Promotion does not rewrite them for you.

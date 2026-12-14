@@ -50,6 +50,7 @@ How a new family gets added, in order:
 communications/                           the application's documents (this folder)
   README.md                               operating picture and reading path
   conclusion.md                           the static, reviewed verdict
+  how_it_works.md                         the engine behind the verdict, static and reviewed
   assumptions.md                          the default-assumption ledger
   design.md                               this document
   CURRENT_STATE.md                        short handoff
@@ -72,7 +73,7 @@ code/
   scenarios/product_case.yaml             the product case's settings
   tests/communications/                   the Iridium and cellular suites plus shared guards
   tests/product_case/                     the product case's suite
-research/                                 the evidence wiki (COMM-* claim ledger)
+research/                                 the evidence wiki (COMM-* source ledger)
 ```
 
 The data-center model is the sibling application under `data_center/` and
@@ -197,11 +198,13 @@ models/product_case/default.json      the promoted product case
         |
         v
 communications/conclusion.md          reviewed and updated deliberately
+communications/how_it_works.md        reviewed and updated deliberately
 ```
 
-Promotion refreshes the JSON only. The conclusion is static editorial prose:
-after any scenario change, a person reviews the promoted JSON and updates the
-conclusion by hand, then the ledger's maintenance rule applies
+Promotion refreshes the JSON only. The conclusion and its companion,
+`how_it_works.md`, are static editorial prose: after any scenario change, a
+person reviews the promoted JSON and updates both by hand, then the ledger's
+maintenance rule applies
 ([assumptions.md](assumptions.md)). Local experiment runs stay out of Git;
 only defaults worth publishing are promoted.
 
