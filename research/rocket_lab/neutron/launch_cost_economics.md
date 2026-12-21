@@ -275,7 +275,7 @@ Using the project's working SSO payload of **~9,500 kg reusable (DRL) to SSO** (
 
 4. **Electron is the cautionary contrast** — small-lift $/kg is 15–20× worse than medium-lift. This is the economy-of-scale argument *for* using Neutron rather than many small launchers for data-center mass: the entire $/kg advantage of Neutron over Electron is the payload-mass denominator.
 
-> **Verdict:** ~$1,000–2,000/kg internal is realistic for Neutron **to LEO across the cadence range**, and ~$1,400–2,600/kg **to SSO**. The valuation model should use the **SSO** figures and recognize that Neutron's internal $/kg is *modestly worse than Falcon 9's*, *vastly better than Electron's*, and *roughly half its own list price*.
+> **Verdict:** ~$1,000–2,000/kg internal is realistic for Neutron **to LEO across the cadence range**, and ~$1,400–2,600/kg **to SSO**. The valuation model should use the **SSO** figures and recognize that Neutron's internal $/kg is *modestly worse than Falcon 9's*, *vastly better than Electron's*, and *roughly half its own list price*. [corrected 2026-12-21 (decision 2's review): "roughly half" compares with the earlier $50M to $55M target; against the $70M base price (`ELE-064`), the table's ~$25M and ~$13.5M costs a launch are about 36% and 19% of it.]
 
 ---
 
