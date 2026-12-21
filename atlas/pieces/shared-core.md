@@ -1,6 +1,6 @@
 # Shared core
 
-**Maturity.** Stable. Checked against `main` at 5449106, 2026-10-14.
+**Maturity.** Stable. Checked against `main` at 7e44514, 2026-12-21.
 
 **Health.** Open: no module of `common` has been assessed. The assessed
 modules' findings that reach it are under Open.
@@ -65,43 +65,59 @@ The ceiling is a parameter of the ten-year window, not a cap on the system
   schema v8 dropped the `kw_on_orbit` and `pf_on_orbit` fields for
   `kw_living_fleet` and `pf_living_fleet`
   (`.agent/lifecycle/review_fixes_session_state_09_24.md` (local)).
-- Not assessed: its own Health, contracts and states wait for its first
-  assessment, which the report's order of work puts before the reshapes
-  below land here. The assessed modules' findings that reach it, each ranked
-  as a work item or held on one of the investor's decisions in
+- **Not assessed.** Its own Health, contracts and states wait for its first
+  assessment, the first step of the assessment's order of work, because the
+  reshapes below land here before any other.
+- **What new code needs first.** The work items (R) and the investor's
+  decisions (Q) are the assessment's, in full in
   `.agent/lifecycle/preanalysis_large_modules_12_21.md` (local):
-  - Its working contract is private: the cell builders and their kin in
+  - A new model package builds on R6, R4 and R7's items here (the product-case
+    page, Open, says what it copies without them).
+  - A launch price with new values (a Stage 2 study's, say): no box: the four
+    `LaunchCostDials` defaults and the data-center scenarios that repeat them
+    (the assumptions page, Data center, step 2). The Iridium scenario
+    overrides the two costs, its flat price held until the investor moves it
+    (Q10).
+  - A launch price of another shape (learning with the stages built, a
+    stage's reuse, the launch in lines): R5's box, after R6 and R4; then each
+    engine reads it: communications through its loop's launch allowance (R1,
+    on Q10), the data center by citing its cell (R15 first when the launch
+    splits into lines).
+- **The assessed modules' findings that land here**, each a reshape:
+  - R4, its working contract is private: the cell builders and their kin in
     `input_manifest.py` (`_cell`, `_spec_cell`, `_field_description` among
-    them) sit outside its `__all__`, yet the data center and the product case
-    import them; the config-to-input-cell walk is written in several homes
-    outside it: the builders published, one walk beside the override rule it
-    serves (R4).
-  - `provenance.py` holds the data center's catalog (`FORMULAS`) and binds
-    `cell` to it, so the product case keeps its own cell builder and its own
-    catalog type: a builder that takes its catalog, the data center's
-    catalog moving to `data_center` (R4).
-  - `meta.py` publishes two verdict types for one concept (`ValidationCheck`,
-    `ValidationResult`), and a check's effect at the gate is decided in
-    several places: one verdict helper, its effect at the gate as data (R4);
-    merging the two types is Q3.
-  - The launch price has no box: `compute_launch_cost_musd` returns a cell
-    whose uses are the four launch-cost dials alone, which the data center
-    rebuilds with other sources and communications drops to a number: a
-    launch-price box beneath both engines, if a Stage 2 study changes the
-    price's shape, its cell carrying everything the published cells state
-    today (R5).
-  - Generic jobs copied across packages, whose one home would be here: a
-    walker for non-finite values, the one-line reader of a validation error
+    them) sit outside its `__all__`, yet the data center, the product case and
+    tests import them, and the config-to-input-cell walk is written in several
+    homes outside it: the builders published, one walk beside the override
+    rule it serves.
+  - R4, one model's catalog: `provenance.py` holds the data center's
+    `FORMULAS` and binds `cell` to it, so the product case keeps its own cell
+    builder and catalog type: a builder that takes its catalog, the data
+    center's moving to `data_center`.
+  - R4, two verdict types for one concept: `meta.py` publishes
+    `ValidationCheck` and `ValidationResult`, and a check's effect at the gate
+    is decided in several places outside it: one verdict helper, that effect
+    as data; merging the two types is Q3.
+  - R5, the launch price has no box: `compute_launch_cost_musd` takes one
+    year's launches (a price that learns needs the ramp's history) and returns
+    a cell whose uses are the four launch-cost dials alone, which the data
+    center rebuilds with other sources and communications drops to a bare
+    number: if a study changes the price's shape, one launch-price box beneath
+    both engines, its cell carrying everything the published cells state today
+    (the year's launches among its uses, the data center's claim).
+  - R7, generic jobs copied across packages, their one home here: a walker
+    for non-finite values, the one-line reader of a validation error
     (`describe_failure` and its copies), a JSON reader that refuses repeated
     keys, the destination pre-flight (`file_io`'s refusals restated in the
-    saturation command), the reserved default path, the comparison kernel;
-    then margin, units and rounding (`round_half_up` beside two other
-    conventions), each published convention kept as a parameter (R7).
-  - The command convention treats every `ValueError` as an expected failure,
-    with no error base for a package's expected ones (R19).
-  - Its import guard (`test_no_venture_imports.py`) finds files by a
-    non-recursive glob and names the packages by hand (R6; the map, Open,
-    cross-cutting).
+    saturation command), the reserved default path (the two communications
+    commands have none) and the comparison kernel; then, with each model's
+    reshape, margin, units and rounding (`round_half_up` beside two other
+    conventions), each published convention kept as a parameter.
+  - R19, the four commands treat every `ValueError` as an expected failure, so
+    a code defect prints as one `ERROR` line: an error base per package, the
+    convention catching the expected types alone.
+  - R6, its import guard (`test_no_venture_imports.py`) sees only top-level
+    files and packages named by hand (the map, Open, cross-cutting).
 
 **Tests.** `code/tests/common/`: `test_cadence_move.py` (both configs hold
 these very classes, and the shared blocks refuse a YAML boolean or a quoted

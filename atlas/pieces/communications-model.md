@@ -10,8 +10,8 @@ at 5449106, 2026-10-14.
 
 **Health.** By module; the piece's own Health is open, since its other
 modules were never assessed:
-- `saturation.py`: unsound: sound, proven arithmetic, but a new class, tier
-  or geometry reader needs its redesign first.
+- `saturation.py`: unsound: its arithmetic is proven, but it breaks at both
+  places new code would attach, the set of curves and the shell's geometry.
 - `saturation_curve.py`: strained: a clean typed boundary that holds several
   concerns and restates the computation's rules.
 - `engine.py`: strained: a proven loop whose contract is the whole config,
@@ -72,12 +72,12 @@ assumptions).
   `run_comms_model(config)`, returns a `CellularRun` and has no command-line
   caller. All plain numbers, no provenance cells. The product case reads the
   Iridium artifact (its bytes, hashed) and never feeds this model (ADR 012).
-- Inside, imports run from the constants to the config, then the loop, the
-  ground comparison and the curve's contract, then the Iridium family, then
-  the two commands; the curve's producer imports the family that reads the
-  curve (`saturation.py` narrows its scenario through
-  `communications.iridium.iridium_dials_of`), and the curve's contract takes
-  that family's dials (`saturation_inputs_for` on `IridiumDials`) (Open: R1).
+- Inside, each module imports only those before it in this order:
+  `constants.py`; `config.py`; `engine.py`, `ground.py` and
+  `saturation_curve.py`; `iridium.py`; then the two commands,
+  `json_output.py` and `saturation.py`. So the curve's producer depends on
+  the family that reads the curve
+  (`communications.iridium.iridium_dials_of`; Open: R1).
 
 **Modules** (`code/src/communications/`):
 
@@ -95,8 +95,9 @@ assumptions).
 **Adding a family.** A family module whose deployment rule runs on the
 shared loop and whose record sits beside the shared one (the map's flow for
 a new application or family adds the thesis first);
-`communications/design.md` gives the steps. A market view is a separate
-model on the engineering artifact (ADR 012).
+`communications/design.md` gives the steps, and Open what must be reshaped
+before it. A market view is a separate model on the engineering artifact
+(ADR 012).
 
 **Patterns.** Kept: frozen typed records inside and Pydantic at the
 commands' edge; families on one shared loop, each by its deployment rule;
@@ -104,7 +105,7 @@ every promotion through the shared rollback writer; the curve read back
 through a strict loader and the identity check; determinism by seed; class
 order by `DeviceClass`. Broken, each in Open: generic jobs copied (R7);
 published texts restating numbers owned elsewhere (R10); the claim trail as
-docstring prose (R14); states decided in more than one module (R1, R3,
+docstring prose (R14); states decided in more than one module (R1, R3, R8,
 R13); the clock and the machine read in the computation (R18); every
 `ValueError` an expected failure (R19); history and local document codes in
 docstrings (R20).
@@ -171,11 +172,10 @@ deployment, equality tripwire, engineering case, product case (see
   `communications/how_it_works.md` states both: its section "Fleet Costs And
   Engineering Economics" and the product case's tables in "How The Product
   Case Models Demand".
-- Decided in more than one module, each in Open: the family (the config's
-  validator, `run_comms_model`, `iridium_dials_of`: R1); a curve's kind
-  (flags in `saturation.py`, again in `check_curve_complete`: R3); a null
-  marker, not reached or not measurable (R13); below the floor, a year's
-  people zero while a reading's are carried (R8).
+- States decided in more than one module, each in Open: which family runs
+  (R1), a curve's kind (R3), what a null marker means (R13), and people below
+  the coverage floor, zero in a year's record and carried in a reading's
+  (R8).
 
 **Size.** At c2d42f2, the last assessment's commit (`code/` unchanged at
 7e44514): past the second line, `saturation.py`, `saturation_curve.py`,
@@ -195,208 +195,219 @@ deployment, equality tripwire, engineering case, product case (see
   margin (`arpu_gross_margin_pct`, `cost_plus_gross_margin_pct`), outside
   the data-center rename.
 - The artifacts' shortfall against ADR 002: the map, Open.
-- **The assessment's findings**, each a reshape unless marked, ranked as
-  work items R1 to R24 beside the investor's decisions Q1 to Q14 in
+- **What new code here needs first**, by what it adds. The work items (R)
+  and the investor's decisions (Q) are the assessment's, in full in
   `.agent/lifecycle/preanalysis_large_modules_12_21.md` (local):
-  - `saturation.py` (its findings under R3 are its redesign):
-    - Several concerns in one module: the grid's boundary
-      (`load_population_grid`), the demand cells, the shell and beam geometry
-      with the pair search, the phone allocation, the directional rules, the
-      interference trim, process supervision, the curve's assembly, the
-      published texts and the command: each concern a module with its own
-      contract, the arithmetic moved unchanged (R3).
-    - A curve's kind is flags, decided in two modules (`_CurveKey`, a
-      `_CurvePlan`'s point beside its key, the branches of
-      `compute_saturation` and `_class_plan`; again in
-      `check_curve_complete`): one typed curve spec beneath both (R3).
-    - The tests reach private names past the module's declared seams (the
-      shared `conftest.py` builds the Iridium tests' curves through
-      `_markers`): the seams move into the boxes' contracts (R3).
-    - The markers' rule is pure Python behind numpy (`_markers`,
-      `_elasticity`), so the loader checks only necessary conditions
-      (`_check_markers_on_rows`): the rule beneath both modules, the loader
-      re-deriving it (R3).
-    - The command narrows its scenario through the family that reads the
-      curve (`iridium_dials_of`): the curve's inputs from a family-neutral way
-      in (R1).
-    - Process supervision, a memory-tiered process pool, is a private job of
-      the domain module (`_run_sweep`, `_run_pool`, `_worker_count`), reading
-      the machine where it decides: a generic sweep scheduler, its budget and
-      CPU count passed in (R3).
-    - A heavy run that cannot resume: `_run_sweep` holds every result in
-      memory and the checks run after the whole sweep: a per-task record
-      written at the edge (R3).
-    - The published texts are built inside the computation (`_method`,
-      `_stated_limits`, `_curve_limits`, `_unplaced_marker_limits`): texts that
-      read facts already decided (R3).
-    - A null marker with two meanings, not reached or not measurable
-      (`elasticity_under_0p25_fleet`, `fleet_at_90pct_of_maximum_use`),
-      re-decided for the texts: a typed marker state, a change to the curve's
-      schema (R13), on Q11.
-    - The clock and the process's memory read in the core and stored in the
-      curve (`compute_saturation`, `run_measurement`): the command measures
-      around a pure computation, the measurement still published (R18).
-    - A second home for the writer's refusals (`_check_destination`,
-      `_own_mode`, held equal to `common.file_io`'s by a test): one pre-flight
-      in `common` (R7).
-    - Domain checks in the spine, input checked after the boundary
-      (`compute_saturation` refuses what `SweepInputs` accepts): the checks
-      into the contract (R3).
-    - Docstrings past the standard, citing rules (D1 to D6 among them)
-      defined only in local documents: a public home for the rules, then the
-      planned cleanup (R20).
-    - Every `ValueError` an expected failure at the command (`main`): an error
-      base per package (R19).
-    - The curve's identity covers its inputs, not its rules (the thresholds
-      and `_WALKER_STAR_FROM_INCLINATION_DEG` sit outside `SaturationInputs`):
-      when curves are added, the rules' version named in the curve, or the
-      drift tests stated as the only guard (R3).
-    - Test-only serving rules (the main-satellite and any-share arms of
-      `_ServingRule`): their removal, on Q8 (R23).
-    - A band point's shell and beam disagree (`_band_limits` scales the beam,
-      `_band_plan` passes the central shell), latent: one shell a point in the
-      geometry box (R3).
-    - A frozen record mutated in place (`_Remaining`, drawn down by
-      `_fill_band`): a mutable accumulator local to the fill (R3).
-    - The grid's credit in two homes (`PopulationGrid` beside
-      `_GRID_CITATIONS`): the planned cleanup (R24).
-  - `saturation_curve.py`:
-    - Several concerns: the contract's types, the defaults assembled from the
-      constants, the file boundary (`load_saturation_curve`,
-      `check_curve_complete`, `check_curve_matches`) and the readings, a stage
-      of the Iridium model (`people_at`): three boxes, contract, boundary and
-      readings (R3).
-    - The contract binds the curve to whole enums, each class's usage inside
-      (`SaturationInputs` takes one entry per `DeviceClass` and `BandName`;
-      the readings take the load from the curve's parameters): a new class or
-      tier edits both modules (R2).
-    - The computation's rules restated (`check_curve_complete`,
-      `_check_markers_on_rows`, `_check_rows_bounded`): the rules beneath both
-      modules (R3).
-    - A class's description over parallel maps (`CLASS_USAGE` and
-      `CLASS_SE_CENTRAL` with two maps here, assembled by
-      `_default_class_inputs`; `ClassInputs` repeating `ClassUsage`): one class
-      profile (R2).
-    - Generic jobs held privately (`_validation_summary`, held equal to
-      `describe_failure` by a test; the strict reader
-      `_object_refusing_repeated_keys`): one home each in `common` (R7).
-    - The contract knows the Iridium family's config (`saturation_inputs_for`
-      takes `IridiumDials`): a family-neutral way in (R1).
-    - The shell geometry split across the two modules (`walker_shape` here;
-      the pattern rule and the positions in `saturation.py`): one
-      shell-geometry box, taking its observer points as input (R3).
-    - Inputs it accepts that the computation refuses (`SweepInputs`): both
-      checks into its validator (R3).
-    - Near-copy curve types (`ClassCurve`, `BandCurve`, one validator twice):
-      one curve type with a typed key, a change to the curve's schema (R3), on
-      Q11.
-    - Docstrings past the standard: the planned cleanup (R20).
-    - Test-only public readings (`useful_beams_at`, `capacity_gbps_at`):
-      their removal, their edge tests moved onto `people_at`, on Q8 (R23).
-  - `engine.py`:
-    - The loop's contract is the whole config, launch pricing inside:
-      `run_fleet_loop` takes a `CommsConfig` and reads its blocks, the
+  - A people class or a service tier, a backup phone sold at every seat among
+    them: R1, R2, then R8; R3 too, with a heavy re-promotion, if it needs
+    curve rows of its own (for a lighter phone load, a short coarse run
+    settles it: the report's O1). No model code for a backup phone until the
+    investor settles what sets its billed units (Q13).
+  - A service on the beams IoT rides: R8, whose first box, IoT's room, it
+    extends.
+  - A second fleet (a positioning fleet, say): R1, with R12's typed shell for
+    its orbit. To read the shell's geometry (satellites in view): R3's
+    geometry box too, with numpy outside the saturation module only on Q1.
+  - A payload on every living satellite, at one cost and one life: no
+    reshape: an addition on the published `living_fleet`, never a field on
+    `FleetYear`. One that changes the deployment, a cohort or a shared
+    resource: R1, since the shared record holds one fleet cost, the one the
+    product case's margin reads, and no line for a payload or a second fleet.
+  - A launch price of another shape: the price's box in `common` (R5, the
+    shared-core page), read through R1's launch allowance. The Iridium
+    scenario's flat price holds until the investor moves it (Q10).
+  - A demand curve, market draws, or a count, price or revenue of IoT or
+    positioning devices: never here (ADRs 011 and 012; for positioning, Q14's
+    default), but in a model on the promoted artifact (the product-case
+    page).
+- **The assessment's findings**, by work item in the order they land here;
+  a module past the second line takes new code only after its own. Each is a
+  reshape but R3's redesign of `saturation.py`:
+  - **R1, the loop's contract is the whole config, and it prices launches
+    itself** (`engine.py`); first, because a launch price, a payload's cost
+    and a second fleet all attach here:
+    - `run_fleet_loop` takes a `CommsConfig` and reads its blocks, the
       cellular coverage block among them, and `_comms_launches_for_year`
       prices each launch through `compute_launch_cost_musd`, keeping a bare
-      number: a typed fleet spec and a per-year launch allowance (each year's
-      fleet launches, the family's own and the price) passed in (R1).
-    - The loop and the on-hold cellular family in one module (`cellular_rule`,
-      `run_comms_model`, the treadmill), the family with no production
-      caller: the family its own module, its tripwire kept (R1).
-    - A cellular field on the shared record (`FleetYear.coverage_fraction`,
-      State): off the shared record (R1).
-    - The build-and-hold rule homed as cellular (`cellular_rule`), the
+      number: a typed fleet spec and a per-year launch allowance (the year's
+      fleet launches, the family's own and the price) passed in.
+    - The on-hold cellular family shares the module (`cellular_rule`,
+      `run_comms_model`, the treadmill) with no production caller: its own
+      module, its tripwire kept.
+    - The build-and-hold rule is homed as cellular (`cellular_rule`), its
       replacement split written again in `full_cadence_rule`; a target is a
-      count of satellites rounded up to whole launches
-      (`_is_whole_launches`), the loop inferring launches by division: one
-      generic rule that keeps planes, the payload limit, satellites and
-      flights apart, and one split (R1).
-    - One cohort held in three structures (the loop's lists, `_CohortBuild`,
-      `FleetCohortCost`): one cohort type with its locked cost (R1).
-    - Margin, rounding and units with several conventions (`margin_pct`
-      against `_cellular_margin_pct`; `round_half_up` beside
-      `_comms_launch_count`'s tolerance and the builtin rounding;
-      `MUSD_TO_USD`): one home each, every published convention kept as a
-      parameter (R7).
-    - An input checked twice: `run_fleet_loop` re-checks
-      `satellites_per_launch`, which the config bounds at load, and takes it
-      beside the config that holds it: typed once (R1).
-    - A limit logged, not carried (`build_cellular_record` warns when a served
-      override exceeds capacity): a typed state, with the cellular family
-      (R1).
-    - Vocabulary: "gross" in the cellular record (above), "subscribers", and
-      `comms_launches_flown_this_year` on the shared record for any fleet's
-      launches: names with the reshape (R21).
-  - `iridium.py`:
-    - Many boxes in one module: the IoT box out first, then one reading
-      concept, the stated assumptions to the view side, and the near-copy
-      merge or a records module with them, since the first two moves alone
-      leave it past the second line (R8).
-    - The stated assumptions are a view inside the core (`_assumptions`
-      composes the published paragraphs and alone reads many of the
-      constants the module imports): to the view side (R8); its literals,
-      R10.
-    - The device class is not one concept (`_class_price` matches over three
-      price fields; the class sentences in `_assumptions` by hand): one
-      profile (R2).
-    - Near-copy year and reading records (`_years`, `_reading`), "people"
-      meaning two things: below the floor a year's people are zero while a
-      reading's are carried: one reading-at-a-fleet concept, people carried
-      and people sold as two fields (R8).
-    - IoT capacity, a self-contained box housed in the family (`iot_room`,
-      `_iot_class_capacity`, `_binding_view`, `_iot_class_records`), its
-      capacity fields all None below the floor: its own module, first, since
-      sharing beside IoT extends it (R8).
-    - A generic guard written twice (`_first_non_finite`, and the same walk
-      in `code/src/product_case/checks.py`): one walker in `common` (R7).
-    - Family selection redone at each entry: `iridium_dials_of` re-validates
-      the whole config on purpose, a guarantee
+      count of satellites, rounded up to whole launches (`_ceil_to_launch`),
+      and the loop infers launches by division: one generic rule that keeps
+      planes, the payload limit, satellites and flights apart, and one split.
+    - One cohort is held in three structures (`LivedCohort`, `_CohortBuild`,
+      `FleetCohortCost`): one cohort type with its locked cost.
+    - A cellular field sits on the shared record
+      (`FleetYear.coverage_fraction`, State): off it.
+    - `run_fleet_loop` takes `satellites_per_launch` beside the config that
+      holds it, and checks again what the config bounds at load: typed once.
+    - A served override past capacity is logged, not carried
+      (`build_cellular_record`): a typed state, with the cellular family.
+    - The family is selected at each entry (the config's validator,
+      `run_comms_model`, `iridium_dials_of`, which re-validates the whole
+      config on purpose, the guarantee
       `test_every_iridium_path_refuses_a_setting_a_model_copy_slipped_past_the_validators`
-      holds: a config per family, selected once at load, the guarantee kept
-      (R1).
-    - Configuration reached for, not passed in (constants read as module
-      globals; the floor both passed and read): passed in with the class
-      profile (R2).
-    - Categories and one-of states held loosely (`ClassRecord`'s
-      `saturation_number` beside `saturation_not_reached_by`, the
-      `ReadingRecord` label a string, maps for keys known at design time):
-      typed states (R8).
-    - Two routes for constants into the artifact (`IridiumRecord` copies
-      some; `communications.json_output` reads others directly): one route
-      (R11).
-  - `constants.py`:
-    - Several concerns under banners alone (the domain keys, two usage
+      holds): a config per family, selected once at load, the guarantee kept.
+    - Both curve modules know the Iridium family (`saturation.py` calls
+      `iridium_dials_of`; `saturation_inputs_for` takes `IridiumDials`): the
+      curve's inputs from a family-neutral way in.
+  - **R2, a device class is not one concept:** one typed profile per device
+    class and per IoT class (its usage and load, spectral efficiency, price
+    and basis), passed in, before any class is added:
+    - Its values are prefixed scalars (`PHONE_CLASS_SE_CENTRAL` among them)
+      assembled into parallel maps in two modules (`CLASS_USAGE`,
+      `CLASS_SE_CENTRAL`, `_default_class_inputs`; `ClassInputs` repeats
+      `ClassUsage`), its price a match over three fields (`_class_price`),
+      its published sentences written by hand (`_assumptions`).
+    - The curve's contract takes one entry per `DeviceClass` and `BandName`,
+      each class's usage inside (`SaturationInputs`), and the readings take
+      the load from the curve's parameters: a new class or tier edits both
+      curve modules.
+    - A person's busy-hour load is computed apart by the curve, by its
+      readings and by the product case's reader (`_people_per_beam`,
+      `_busy_hour_load_mbps`, `TerminalPool`): a method of the profile.
+    - `iridium.py` reaches for constants as module globals, and reads the
+      coverage floor it is also passed: passed in with the profile.
+  - **R12, with R2, `constants.py` by concept,** the investor's values
+    unmoved:
+    - Its concerns stand under banners alone: the domain keys, two usage
       concepts, two other modules' state enums, the run window, the shell,
       the cellular dials, the physics, the prices, IoT, the grid's identity,
-      the curve's inputs, a long `__all__`): by concept, the investor's values
-      unmoved (R12).
-    - The device class a spread of prefixed scalars (`PHONE_CLASS_SE_CENTRAL`
-      among them), assembled into `CLASS_USAGE` and `CLASS_SE_CENTRAL`: one
-      typed profile per class (R2).
-    - Published texts restate other constants as literals
-      (`ORBIT_SCENARIO_BASIS`, `ECOSYSTEM_ASSUMPTION_NOTE`,
-      `PANEL_RULE_LIMITS_NOTE`), untested: each text interpolates its homes,
-      or a test ties each literal (R10).
+      the curve's inputs and a long `__all__`.
     - The shell and its floor are loose constants
       (`ORBIT_ALTITUDE_KM_SCENARIO`, `ORBIT_INCLINATION_DEG_SCENARIO`,
       `IRIDIUM_COVERAGE_FLOOR_SATELLITES`, `ELEVATION_MASK_DEG`,
       `ORBIT_SCENARIO_BASIS`), a second floor beside them
       (`SATELLITES_FOR_FULL_COVERAGE_DEFAULT`): a typed shell, so a second
-      shell is one more instance (R12).
-    - The claim trail as docstring prose in the source-class taxonomy, one
-      value typed in the other (`ORBIT_SCENARIO_SOURCE_STATUS`): a typed basis
-      (R14), on Q2.
-    - Shared facts in one family's file: `MIN_FY` and the base-year and
-      horizon defaults (`BASE_YEAR_DEFAULT`, `HORIZON_YEARS_DEFAULT`) match the
-      data center's with no shared home, and the unit constants recur in the
-      product case; `MAX_FY` and the horizon bounds differ by model, each for
-      its reason, so they stay per model: the shared ones to one home (R7),
-      the shared names a vocabulary item (R21).
-    - Small items: an unused logger, avoided words in docstrings, and the
-      Iridium scenario's defaults tied to the code in pieces, through test
-      literals: the planned cleanup, and a defaults guard for the Iridium
-      scenario that checks its inherited fields against the code and each
-      approved override against its ledger value (R12).
+      shell is one more instance.
+    - The Iridium scenario's defaults are tied to the code in pieces, through
+      test literals: a guard that checks its inherited fields against the
+      code and each approved override against its ledger value.
+  - **R3, `saturation.py` redesigned, `saturation_curve.py` reshaped beside
+    it:** only when a design adds a curve class, a tier or a variant, or
+    brings the shell's geometry into model code; after R6 (the map, Open,
+    cross-cutting), R2 and Q1, since its split spreads numpy. Contracts
+    first, then each concern a module, the arithmetic moved unchanged:
+    - A curve's kind is flags, decided in both modules (`_CurveKey`, a
+      `_CurvePlan`'s point beside its key, the branches of
+      `compute_saturation` and `_class_plan`; again in
+      `check_curve_complete`): one typed curve spec beneath both.
+    - The markers' rule is pure Python behind numpy (`_markers`,
+      `_elasticity`), so the loader restates the computation's rules and
+      checks only necessary conditions (`check_curve_complete`,
+      `_check_markers_on_rows`, `_check_rows_bounded`): the rules beneath
+      both, the loader re-deriving the markers.
+    - `SweepInputs` accepts what `compute_saturation` then refuses (a trim of
+      more snapshots than the phone class computes; fleets whose realized
+      layouts do not strictly increase): both checks into its validator.
+    - The shell's geometry is split (`walker_shape` in the contract; the
+      pattern rule and the positions in `saturation.py`): one shell-geometry
+      box that takes its observer points, since the pair search sees only
+      demand cells.
+    - `saturation.py` holds the grid's boundary (`load_population_grid`), the
+      demand cells, the shell and beam geometry with the pair search, the
+      phone allocation, the directional rules, the interference trim, the
+      processes, the curve's assembly, the published texts and the command;
+      `saturation_curve.py`, the types, the defaults assembled from the
+      constants, the file boundary (`load_saturation_curve`,
+      `check_curve_complete`, `check_curve_matches`) and the readings, a stage
+      of the Iridium model (`people_at`): there three boxes, contract,
+      boundary and readings.
+    - The process pool is a private job that reads the machine where it
+      decides and holds every result in memory, so a heavy run cannot resume
+      (`_run_sweep`, `_run_pool`, `_worker_count`): a generic sweep
+      scheduler, its budget and CPU count passed in, a record per task
+      written at the edge.
+    - The published texts are built inside the computation (`_method`,
+      `_stated_limits`, `_curve_limits`, `_unplaced_marker_limits`): texts
+      that read facts already decided.
+    - Near-copy curve types (`ClassCurve`, `BandCurve`, one validator twice):
+      one type with a typed key, a change of the curve's schema, on Q11.
+    - The curve's identity covers its inputs, not its rules (the thresholds
+      and `_WALKER_STAR_FROM_INCLINATION_DEG` sit outside `SaturationInputs`):
+      when curves are added, the rules' version named in the curve, or the
+      drift tests stated as the only guard.
+    - Latent: a band point scales the beam but keeps the central shell
+      (`_band_limits`, `_band_plan`): one shell a point.
+    - A frozen record is mutated in place (`_Remaining`, drawn down by
+      `_fill_band`): a mutable accumulator local to the fill.
+    - The tests reach private names past the module's declared seams (the
+      shared `conftest.py` builds the Iridium tests' curves through
+      `_markers`): the seams move into the boxes' contracts.
+    - Part of the heavy run feeds only the loader's checks, no model's
+      numbers (the trim, the directional diagnostics, the band points' rows,
+      each row's ceiling and supply): whether to keep computing it is the
+      design's question.
+  - **R8, after R1, `iridium.py`'s boxes,** IoT's out first. The first two
+    moves alone leave it past the second line, so the third, or a records
+    module, goes with them:
+    - IoT's capacity is a self-contained box inside the family (`iot_room`,
+      `_iot_class_capacity`, `_binding_view`, `_iot_class_records`), its
+      capacity fields all None below the floor: its own module.
+    - `_assumptions` composes the published paragraphs in the core and alone
+      reads many of the constants the module imports: to the view side, as
+      the product case keeps its own.
+    - Year and reading records are near-copies (`_years`, `_reading`) in which
+      "people" means two things (State): one reading-at-a-fleet concept,
+      people carried and people sold as two fields.
+    - One-of states are held loosely (`ClassRecord`'s `saturation_number`
+      beside `saturation_not_reached_by`, the `ReadingRecord` label a string,
+      maps for keys known at design time): typed states.
+  - **With the reshape of the module each sits in:**
+    - R7, generic jobs to their one home in `common`: the writer's refusals
+      restated (`_check_destination`, `_own_mode`) and the error reader
+      copied (`_validation_summary`), each held equal to the original by a
+      test; the strict JSON reader (`_object_refusing_repeated_keys`); the
+      non-finite walker (`_first_non_finite`, written again in
+      `code/src/product_case/checks.py`); margin, rounding and units with
+      several conventions (`margin_pct` against `_cellular_margin_pct`;
+      `round_half_up` beside `_comms_launch_count`'s tolerance and the
+      builtin rounding; `MUSD_TO_USD`), each published convention kept as a
+      parameter; and facts another model shares, homed here (`MIN_FY`,
+      `BASE_YEAR_DEFAULT`, `HORIZON_YEARS_DEFAULT`, the unit constants).
+      `MAX_FY` and the horizon bounds stay per model: each differs for its
+      reason.
+    - R10, published texts that restate constants as literals, no test tying
+      one to its home (`ORBIT_SCENARIO_BASIS`, `ECOSYSTEM_ASSUMPTION_NOTE`,
+      `PANEL_RULE_LIMITS_NOTE`, parts of `_assumptions`): each text
+      interpolates its homes, or a test ties each literal.
+    - R11, two routes for constants into the artifact (`IridiumRecord` copies
+      some; `communications.json_output` reads others directly): one route.
+    - R13, on Q11, a null marker that means not reached or not measurable
+      (`elasticity_under_0p25_fleet`, `fleet_at_90pct_of_maximum_use`),
+      decided again for the texts: a typed marker state, a change of the
+      curve's schema.
+    - R18, with R3, the clock and the process's memory read in the core and
+      stored in the curve (`compute_saturation`, `run_measurement`): the
+      command measures around a pure computation, the measurement still
+      published.
+    - R19, every `ValueError` an expected failure at both commands: an error
+      base per package (the shared-core page).
+    - R21, names: "gross" in the cellular record (above), "subscribers", and
+      `comms_launches_flown_this_year` on the shared record for any fleet's
+      launches.
+  - **The planned cleanup, last:**
+    - R14, on Q2 and before any docstring is trimmed: the claim trail is
+      docstring prose in the source-class taxonomy, one value typed in the
+      other (`ORBIT_SCENARIO_SOURCE_STATUS`): a typed basis.
+    - R20, docstrings past the standard in both curve modules.
+      `saturation.py`'s own is the one tracked text that states its
+      directional rules, D1 to D6, and the other codes it cites resolve only
+      in local documents: a public home for the rules first, then the trim.
+    - R22, tests that reach privates (`_binding_view`, `_class_record`) or
+      repeat an end-to-end check, and a second list of forbidden tokens kept
+      by hand (`test_subscribers.py`).
+    - R23, on Q8, production code only the tests use: two arms of
+      `_ServingRule` (the main satellite, any share) and two readings
+      (`useful_beams_at`, `capacity_gbps_at`), whose edge tests move onto
+      `people_at`: their removal.
+    - R24, the grid's credit in two homes (`PopulationGrid` beside
+      `_GRID_CITATIONS`), and in `constants.py` an unused logger and avoided
+      words.
 
 **Tests.** `code/tests/communications/`. The end-to-end specifications are
 `test_iridium_model.py` (the frozen run at the shipped scenario: fleets,
