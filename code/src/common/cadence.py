@@ -56,8 +56,8 @@ anchors FY2036 at about 90 launches."""
 
 FIRST_LAUNCH_YEAR_DEFAULT: Final[int] = 1
 """ESTIMATE/SCENARIO (NTR-011; v7 archaeology). First venture launch
-index (FY2027 if base_year=2026), downstream of Rocket Lab's forward-
-looking late-2026 Neutron first-flight target."""
+index (FY2027 if base_year=2026), the earliest year Neutron's first
+flight allows: no earlier than 2027."""
 
 LOW_CADENCE_COST_MUSD_DEFAULT: Final[float] = 25.0
 """ESTIMATE (NTR-009). Launch cost at low cadence (<=5 launches/yr).

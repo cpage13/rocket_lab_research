@@ -156,7 +156,7 @@ class CommsMetadataDials(BaseModel):
     base_year: WholeNumber = Field(
         ge=MIN_FY,
         le=MAX_FY,
-        description="Calendar year corresponding to model year 0 (Neutron first-flight year).",
+        description="Calendar year corresponding to model year 0.",
     )
     horizon_years: WholeNumber = Field(
         ge=MIN_HORIZON_YEARS,

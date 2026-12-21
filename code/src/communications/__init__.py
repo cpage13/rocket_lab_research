@@ -53,7 +53,7 @@ The live modules:
 * :mod:`communications.json_output`      -- the promoted Iridium JSON artifact writer.
 
 Units: money in $M; people in PEOPLE; time in project years. Year 0 = FY2026
-(Neutron first-flight year).
+(the base year).
 """
 
 from __future__ import annotations
