@@ -18,6 +18,11 @@
 
 10. **NTN Direct, activated** (Section 4's table; COMM-614, COMM-666, COMM-728). Rocket Lab's ex parte letter to the FCC of 2026-12-09 (GN Docket No. 26-257) says Iridium activated NTN Direct on 2026-11-17, with initial availability qualified and authorization set jurisdiction by jurisdiction (p. 4, n. 17); that Iridium certified Nordic Semiconductor's nRF9151 as the first non-terrestrial network module approved for NTN Direct; and that a firmware update planned for January 2027 would let existing nRF9151-based devices use the service without new hardware (n. 19). New in the letter, unverified by us. It supersedes item 8's "no launch report was found as of 2026-11-16".
 
+**Corrections 2026-12-20 (G2 wave 1, on the investor's go of 2026-12-21; dated notes, the text below unchanged):**
+
+11. **The deal closed** (Answer First 1, Section 1.2, Open Questions 1, Claims Ledger; COMM-606). The FCC granted the transfer of control on 2026-12-15 (DA 26-1346, with one condition) and the deal closed on 2026-12-17. This supersedes item 7's status, Answer First 1's expected close, Section 1.2's expected-close row, Open Questions 1's mid-2027 close and the claims ledger's "Expected close mid-2027".
+12. **Why this doc exists** (COMM-606): its "If that closes" is superseded; the deal closed on 2026-12-17, after the FCC's consent of 2026-12-15 (DA 26-1346).
+
 **Why this doc exists.** The Rocket Lab direct-to-cell thesis holds SPECTRUM out as a large, separate cost (the corpus prices a competitive owned cellular position at tens of billions; see grounding below). On June 29, 2026, Rocket Lab announced a definitive agreement to acquire Iridium Communications. If that closes, Rocket Lab would own an operating LEO constellation, a globally coordinated L-band spectrum position, a real subscriber and government and IoT business, and the ground infrastructure, all in-house. This doc verifies the deal and catalogs Iridium as an asset, then states the factual hooks (and the explicit non-hooks) for the cellular thesis. It renders no verdict.
 
 **Builds on / does not duplicate (cite, do not repeat):**

@@ -2,7 +2,7 @@
 
 Iridium holds one of the rarest assets in satellite communications: an exclusive, globally coordinated slice of L-band spectrum near 1.6 GHz that holds through rain and clouds, tolerates foliage, and reaches places where higher frequencies struggle (COMM-426, COMM-563, COMM-627). Today, Iridium serves that entire global footprint on just 66 satellites. Its broadband customers pay $259 a month on average, and its Certus broadband peaks at 704 kbps down (COMM-618, COMM-620).
 
-Rocket Lab has agreed to acquire Iridium, with closing expected in mid-2027 subject to the transaction's conditions (COMM-601, COMM-606). What happens if Neutron rebuilds that network at 16 flat-panel satellites per launch (with Neutron's assumed block upgrade) until 4,288 are flying in FY2036? Not a video-streaming rival: a global link for IoT sensors, vehicles, and machines that send little data from everywhere, AI agents trading small prompts and small answers, and people connecting a laptop in the field, a cabin, a boat, or a vehicle.
+Rocket Lab acquired Iridium on 2026-12-17, after the FCC's consent of 2026-12-15 (COMM-601, COMM-606). What happens if Neutron rebuilds that network at 16 flat-panel satellites per launch (with Neutron's assumed block upgrade) until 4,288 are flying in FY2036? Not a video-streaming rival: a global link for IoT sensors, vehicles, and machines that send little data from everywhere, AI agents trading small prompts and small answers, and people connecting a laptop in the field, a cabin, a boat, or a vehicle.
 
 **Key:** Blue bars show satellites flying in the modeled all-in launch ramp against Iridium's 66 today.
 
@@ -23,7 +23,7 @@ Two separate models stand side by side and never add: **the product case** model
 - **$10,102.8M a year in FY2036 at an 84.6 percent margin** in the product case's typical market, at the investor's prices held flat (against Iridium's $871.7M book today, COMM-615), about four fifths from IoT ([what it would earn](#what-it-would-earn-two-cases-side-by-side), [demand method](how_it_works.md#how-the-product-case-models-demand)).
 - In FY2036 the fleet would serve **19.7 million people ($2,366.8M a year, 34.3 percent own margin)** on the small terminal alone, or **2.7 million people ($1,647.1M, 5.6 percent own margin)** on the mounted terminal alone, in the engineering case ([each terminal alone](#the-plan-by-date-building-the-fleet), [engineering economics](how_it_works.md#fleet-costs-and-engineering-economics)).
 - **9.2 billion minimal-packet devices** at 48 messages a day of FY2036 uplink capacity (that class alone: a capacity, not a forecast). The product case's devices send more (384 messages a day) and use less than two fifths of it in the typical market: 38.9 percent of the uplink off-peak ([IoT's room and market](how_it_works.md#iots-room-and-what-the-market-buys)).
-- **The modeled numbers leave out:** relay for other satellites (satellite to satellite, network to network), a backup to GPS (PNT: positioning, navigation and timing), government contracts, IoT over the open ocean and empty land, phones and voice (held for their own later model), and Rocket Lab's own plan for more than 1,000 beams a satellite (COMM-729). All of it is upside these numbers do not price ([the upside not priced](#the-upside-not-priced)).
+- **The modeled numbers leave out:** relay for other satellites (satellite to satellite, network to network), assured positioning, navigation and timing beside GPS (PNT), government contracts, IoT over the open ocean and empty land, phones and voice (held for their own later model), and Rocket Lab's own plan for more than 1,000 beams a satellite (COMM-729). All of it is upside these numbers do not price ([the upside not priced](#the-upside-not-priced)).
 
 ### Quick Links
 
@@ -205,14 +205,14 @@ flowchart LR
 
 ## The Upside Not Priced
 
-None of the headline numbers count ships on the open ocean, GPS backup timing, relays for other satellites, government contracts, phones and voice as their own later model, or Rocket Lab's own plan for more than 1,000 beams a satellite.
+None of the headline numbers count ships on the open ocean, assured timing beside GPS, relays for other satellites, government contracts, phones and voice as their own later model, or Rocket Lab's own plan for more than 1,000 beams a satellite.
 
 - **IoT over oceans and empty land:** IoT's room counts only beams over places people live, leaving out ships, buoys, and remote sensors elsewhere.
 - **The full 10.5 MHz span:** Refused by the FCC on 2026-04-23 (DA 26-398), with no review of that part found as of 2026-11-16. If ever authorized, people and class revenue rise about 31 percent while the fleet and its cost stay unmoved.
 - **Rocket Lab's next-generation plan:** Rocket Lab's FCC filing targets more than 1,000 beams a satellite at a 3:1 reuse, equal to more than 333 beams each using the whole band against the modeled satellite's 92.4 (COMM-729). That stated plan is not modeled.
 - **Phones and voice:** Held for a separate later model once a phone chip speaks the band ([phone details](how_it_works.md#who-uses-it-the-devices)).
 - **Government:** Left out of revenue, with the $738.5M EMSS contract noted above.
-- **Positioning, navigation, and timing (PNT), a backup to GPS:** Iridium's PNT service already operates on today's fleet (COMM-732). FrontierSI recognized it as the only fully operational U.S.-based commercial LEO PNT service as of the end of 2025 (COMM-732). Rocket Lab tells the FCC it will bring the service to more users, critical infrastructure, and government applications including systems that depend on resilient timing (COMM-732). PNT waits for its own future model.
+- **Positioning, navigation, and timing (PNT), assured beside GPS:** Iridium's PNT service already operates on today's fleet (COMM-732). FrontierSI, announcing its 2025 market report, says Iridium PNT remains the only fully operational commercial LEO PNT service as of the end of 2025 (COMM-732). Rocket Lab tells the FCC it will bring the service to more users, critical infrastructure, and government applications including systems that depend on resilient timing (COMM-732). PNT waits for its own future model.
 - **Relay for other satellites:** Other low-orbit satellites could relay data through Iridium's L-band network instead of waiting to pass over a ground station. The FCC has already authorized such communications through Iridium's system, and the United States has proposed recognizing them internationally at the 2027 World Radiocommunication Conference (COMM-733). Rocket Lab says it is interested in exploring them (COMM-733). Relay also waits for a separate future model.
 
 ## The Runway
@@ -260,9 +260,9 @@ Change the block upgrade, panel size, spectrum width, or IoT pricing, and the he
 
 ## Structural Context
 
-This model exists because Rocket Lab has agreed to acquire Iridium. If the deal closes, Rocket Lab stops being a greenfield entrant and becomes an incumbent MSS operator.
+This model exists because Rocket Lab has acquired Iridium (closed 2026-12-17). With the close, Rocket Lab stops being a greenfield entrant and becomes an incumbent MSS operator.
 
-If the deal closes, Rocket Lab steps into owned, globally coordinated spectrum, an operating fleet, ground infrastructure, and about 2.7 million customers (IoT devices among them) at Iridium's third-quarter 2026 count (COMM-617, see [`research/rocket_lab/iridium_acquisition.md`](../research/rocket_lab/iridium_acquisition.md)). This model sizes what a modern rebuild of that network could deliver. For the broader argument on why Rocket Lab, almost alone, owns the parts, the rocket, and the production lines, read the data center's [structural case](../data_center/structural_case.md). This document holds the Iridium numbers.
+With the close, Rocket Lab steps into owned, globally coordinated spectrum, an operating fleet, ground infrastructure, and about 2.7 million customers (IoT devices among them) at Iridium's third-quarter 2026 count (COMM-617, see [`research/rocket_lab/iridium_acquisition.md`](../research/rocket_lab/iridium_acquisition.md)). This model sizes what a modern rebuild of that network could deliver. For the broader argument on why Rocket Lab, almost alone, owns the parts, the rocket, and the production lines, read the data center's [structural case](../data_center/structural_case.md). This document holds the Iridium numbers.
 
 This is a feasibility model, not a precision forecast, a DCF, Rocket Lab guidance, a demand forecast, a completed spacecraft design, or investment advice. Every number here comes from the promoted artifacts, a cited research claim, a setting the investor made, or simple arithmetic on them.
 

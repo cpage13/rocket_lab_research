@@ -59,7 +59,7 @@ Electron's airframe and tanks are fully carbon-composite (`electron/electron_spe
 
 ### 1.3 Neutron: large-scale automated composites and a production-line Archimedes (ANNOUNCED / STANDING UP)
 
-Neutron is pre-flight (maiden flight targeted Q4 2026, `rocket_lab/overview.md`), so its manufacturing is **announced and tooled, not yet flight-demonstrated**. But the *tooling itself* is installed and is direct evidence of how Rocket Lab intends to build large hardware.
+Neutron is pre-flight (maiden flight targeted Q4 2026, `rocket_lab/overview.md`) [corrected 2026-12-20 (G1): the first flight is now no earlier than 2027 (`ELE-064`)], so its manufacturing is **announced and tooled, not yet flight-demonstrated**. But the *tooling itself* is installed and is direct evidence of how Rocket Lab intends to build large hardware.
 
 **A 99-tonne automated fiber placement (AFP) machine [FACT].** Rocket Lab is installing a custom AFP machine built by **Electroimpact** (Mukilteo, Washington) at its **Space Structures Complex in Middle River, Maryland**. Key specs, confirmed across primary and trade sources:
 
@@ -169,7 +169,7 @@ The production-line thesis specifically wants "assemble near the pad, build, tes
 
 - **Rutherford production rate precision.** "~200 engines/year" and "~1 engine/month in 2017" come from trade-press coverage of the 1,000th-engine milestone, not a Rocket Lab datasheet. Treat the rate as a sourced order-of-magnitude, not an audited figure. Confirm against an investor presentation if a precise rate becomes load-bearing.
 - **EBM vs newer AM processes.** Rutherford has historically been electron-beam-melted; with EOS / Nikon SLM / Renishaw systems and a new ultra-large platform, the current process mix (EBM vs laser powder-bed fusion) per component is not fully specified publicly.
-- **Neutron manufacturing is unproven in flight.** The AFP machine specs and Archimedes "production line" are installed/announced; no Neutron has flown (Q4 2026 target). The 150,000-hour labor-saving figure is a Rocket Lab projection "at full-scale production," not a realized result.
+- **Neutron manufacturing is unproven in flight.** The AFP machine specs and Archimedes "production line" are installed/announced; no Neutron has flown (Q4 2026 target) [corrected 2026-12-20 (G1): now no earlier than 2027 (`ELE-064`)]. The 150,000-hour labor-saving figure is a Rocket Lab projection "at full-scale production," not a realized result.
 - **Electron build cadence figure.** "A rocket every ~18-20 days" is from secondary reporting; sources vary (18 vs 20 days) and the figure predates current tooling. The hard, defensible proxy is the *flight* record (21 launches in 2025).
 - **Flatellite production rate.** Rocket Lab says "high volumes" and "mass manufacture" but has not published a satellites-per-month rate or a per-unit build time. The 40+ spacecraft backlog validates it as a real program, not a stated throughput. (Bus-naming, COMM-269: the $816M SDA contract's 18 spacecraft are missile-tracking Lightning-bus satellites, not Flatellite, so they are not "Flatellite production.")
 - **Spacecraft Production Complex floor specs.** Cleanroom area is cited at both ~11,000 and ~12,000 sq ft across sources; the "high-volume spacecraft line" is described qualitatively without a stated unit throughput.

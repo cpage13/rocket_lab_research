@@ -41,7 +41,7 @@ Why does Neutron matter so much? Because **reusable medium-lift at low cost** ha
 
 ## Iridium: the communications application
 
-On June 29, 2026, Rocket Lab announced an agreement to acquire Iridium Communications, the satellite voice, data and IoT operator (COMM-601). The deal is expected to close in mid-2027, subject to its conditions (COMM-606). With it comes Iridium's owned, globally coordinated L-band spectrum. This repository's communications application asks what that spectrum could carry on a new fleet of Neutron-launched satellites, and what such a network would sell. It answers with two cases side by side, never added: an engineering case (every seat the fleet could carry) and a product case (what the network would sell at the investor's prices).
+On June 29, 2026, Rocket Lab announced an agreement to acquire Iridium Communications, the satellite voice, data and IoT operator (COMM-601). The FCC consented on 2026-12-15 and the deal closed on 2026-12-17 (COMM-606). With it comes Iridium's owned, globally coordinated L-band spectrum. This repository's communications application asks what that spectrum could carry on a new fleet of Neutron-launched satellites, and what such a network would sell. It answers with two cases side by side, never added: an engineering case (every seat the fleet could carry) and a product case (what the network would sell at the investor's prices).
 
 ## The arc, in one breath
 

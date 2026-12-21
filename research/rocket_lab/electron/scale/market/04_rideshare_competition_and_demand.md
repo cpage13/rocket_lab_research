@@ -8,6 +8,10 @@ Corrected 2026-12-08, lint 1 fix 7: Electron's price is 01's measure, $8.7M (9M 
 
 Corrected 2026-12-08, lint 2 fix d4 and a18 (d): the freeze's reports (five, three fetched); 2024's $6,000 and the rise nominal; the 2027 price's tag; Bandwagon's 2025 price; the LEO division; Launcher's list; the other launchers' status; Kuiper's date; the November Starlink row; Beck on Neutron; the backlog series; BIS and the GMI share; the dedicated buyers' multiple; dated notes at Key figures, § 1 and § 4.
 
+Corrected 2026-12-20 (G2 wave 1): the Rocket Lab-Iridium acquisition closed on 2026-12-17, after the FCC's consent of 2026-12-15 (section 6, Rocket Lab's own payloads; `COMM-606`).
+
+Corrected 2026-12-20 (G1): section 6's "What is booked" reads the 16 as Neutron's backlog and the more than $515M as Q3 2026's eight new Neutron missions.
+
 
 What Electron is measured against, and whether its market lasts. Evidence only,
 never a forecast: the study assumes demand (the investor's word). Tags:
@@ -518,12 +522,13 @@ every Western medium and heavy rocket it can, Falcon 9 included.
   superpower"; Rocket Lab plans "a next-gen constellation" (`COMM-607`;
   `research/rocket_lab/iridium_acquisition.md`, § 1.3; PR Newswire,
   2026-06-29). Iridium had "no committed next-generation build and no fixed
-  replacement date", need-by about 2035 (`COMM-644`); the close is expected in
-  mid-2027 (`COMM-606`). Flatellite is tied to "operating our own
+  replacement date", need-by about 2035 (`COMM-644`); the close came on
+  2026-12-17 (`COMM-606`). Flatellite is tied to "operating our own
   constellation and delivering services from space", with no funded
   own-constellation program on public record as of June 2026 (`COMM-261`).
-- What is booked: Neutron's backlog is 16 missions and more than $515M,
-  including Starcloud's orbital data center in 2029, and its base price rose
+- What is booked: Neutron's backlog is 16 missions and more than $515M
+  [corrected 2026-12-20 (G1): the backlog is 16 missions; the more than $515M is
+  the eight new Neutron missions booked in Q3 2026], including Starcloud's orbital data center in 2029, and its base price rose
   from $55M to $70M (Rocket Lab's Q3 2026 release as carried by
   [TechNews, 2026-11-10](https://finance.technews.tw/2026/11/10/rocket-lab-announces-third-quarter-2026-financial-results/);
   "117 missions, including 16 Neutron missions",

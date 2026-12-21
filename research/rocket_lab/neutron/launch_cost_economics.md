@@ -2,7 +2,7 @@
 
 **Research date:** 2026-05-18
 **Purpose:** Build a first-principles, bottom-up estimate of Rocket Lab Neutron's **internal (marginal / cost) per-flight cost** — NOT the customer list price — for the orbital AI-inference data-center valuation model. The model treats the venture as flying its OWN payloads on Neutron, so the relevant input is what a flight *costs Rocket Lab to produce*, not what a customer pays.
-**Vehicle status:** In development; has not flown as of May 2026. First flight targeted Q4 2026; early flights expendable, reusable downrange (DRL) operations realistically NET 2027.
+**Vehicle status:** In development; has not flown as of May 2026. First flight targeted Q4 2026 [corrected 2026-12-20 (G1): the first flight is now no earlier than 2027 (`ELE-064`)]; early flights expendable, reusable downrange (DRL) operations realistically NET 2027.
 
 **Tagging convention used throughout:**
 - **[FACT]** — company-disclosed or independently reported figure.
@@ -21,7 +21,7 @@
 |---|---|---|
 | **Low cadence (≤5 launches/yr)** | **~$23–27M** → central **$25M** | ~$2,400–2,800/kg |
 | **High cadence (≥100 launches/yr)** | **~$12–15M** → central **$13–14M** | ~$1,300–1,500/kg |
-| **Credible hard floor** (mature, very high cadence) | **~$10–11M** | ~$1,050–1,150/kg |
+| **Credible hard floor** (mature, very high cadence) [corrected 2026-12-20 (G1): an estimate, not a physical limit (section 5's analogue floor)] | **~$10–11M** | ~$1,050–1,150/kg |
 
 **Recommendation for the valuation model:** the current **$25M low-cadence / $13M high-cadence** anchors are **well-supported and should be kept**, with one nuance — the high-cadence dial is at the *optimistic* edge of the credible band. See §7 for the full recommendation.
 
@@ -45,7 +45,7 @@ Rocket Lab has **not disclosed** Neutron's propellant load or stage mass split, 
 
 **Stage split.** A 9:1 engine split and typical staged-combustion medium-lift staging put roughly **~88% of propellant in Stage 1, ~12% in Stage 2** [ESTIMATE]:
 - Stage 1 propellant ≈ **~382,000 kg**
-- Stage 2 propellant ≈ **~52,000 kg**
+- Stage 2 propellant ≈ **~52,000 kg** [Corrected 2026-12-20 (G1): 60 t to 80 t, derived from Archimedes Vacuum's thrust, specific impulse and burn time and from analogue upper stages.]
 
 ### 1.2 Methane / LOX mass split
 
@@ -77,19 +77,19 @@ Neutron's Stage 2 is **thrown away every flight**. Its build cost is the single 
 ### 2.1 What's in a Neutron Stage 2
 
 - **1 × Archimedes Vacuum engine** — 890 kN, methalox, oxidizer-rich staged combustion, vacuum-optimized nozzle. ~90% 3D-printed by mass [FACT].
-- **Carbon-composite propellant tanks** (LOX + methane, ~52 t propellant capacity) — uniquely, Stage 2 hangs *in tension* inside the Hungry Hippo fairing, so its structure can be relatively light (it is not a load-bearing column).
+- **Carbon-composite propellant tanks** (LOX + methane, ~52 t propellant capacity [corrected 2026-12-20 (G1): 60 t to 80 t (section 1.1)]): uniquely, Stage 2 hangs *in tension* inside the Hungry Hippo fairing, so its structure can be relatively light (it is not a load-bearing column).
 - **Avionics, flight computer, telemetry, GNC, batteries, reaction-control system.**
 - **Pressurization system, plumbing, thrust structure.**
 
 ### 2.2 Cost build-up
 
-**Anchor disclosure:** CNBC (Mar 2023) reported Rocket Lab's **cost of goods per Neutron vehicle at $20–25M, with "close to half" from the non-reusable second stage** [FACT]. "Close to half" of $20–25M ⇒ **Stage 2 ≈ $9–12M** at the time of that statement.
+**Anchor disclosure:** CNBC (Mar 2023) reported Rocket Lab's **cost of goods per Neutron vehicle at $20–25M, with "close to half" from the non-reusable second stage** [FACT] [corrected 2026-12-20 (G1): the figure is the CFO's, Adam Spice's, as CNBC reported it]. "Close to half" of $20–25M ⇒ **Stage 2 ≈ $9–12M** at the time of that statement.
 
 That 2023 figure is a *pre-production, pre-learning-curve* estimate. Two forces move it in opposite directions over the program:
 - **Down:** manufacturing learning curve, 3D-printing throughput, engine production scale (Archimedes is now in series production).
 - **Up:** the 2023 estimate predates known cost growth; first-article hardware always overruns.
 
-**Bottom-up component estimate (steady-state, post-learning):**
+**Bottom-up component estimate (steady-state, production unit not established):** [Corrected 2026-12-20 (G1): the label read "post-learning"; the estimate matches the pre-production 2023 figure.]
 
 | Stage 2 component | Cost estimate | Reasoning / cross-check |
 |---|---|---|
@@ -104,7 +104,7 @@ This **brackets the CNBC-implied $9–12M** and is consistent with Falcon 9's ex
 > **Stage 2 build cost: ~$10M central [ESTIMATE], range $8–13M.**
 > **Cadence sensitivity:** at ≤5/yr, expect the *high* end (~$12M) — first-article and low-rate production penalties. At ≥100/yr, expect ~$7–9M as the learning curve and 3D-printing throughput mature (Wright's-law learning at ~85–90% per doubling, applied over the ~4–5 doublings from 5→100/yr, comfortably supports a 25–35% unit-cost reduction). This single line item is the **largest swing** between the low- and high-cadence cases.
 
-**This is the cost floor.** No amount of reusability or cadence can take per-flight hardware cost below the price of one expendable Stage 2 plus propellant plus the minimum ops crew. At maturity that floor is roughly **$7–9M (Stage 2) + $0.3M (propellant) + $1.5–2M (irreducible ops) ≈ $9–11M**.
+**This is the cost floor.** No amount of reusability or cadence can take per-flight hardware cost below the price of one expendable Stage 2 plus propellant plus the minimum ops crew. At maturity that floor is roughly **$7–9M (Stage 2) + $0.3M (propellant) + $1.5–2M (irreducible ops) ≈ $9–11M**. [Corrected 2026-12-20 (G1): an estimate, not a physical limit; Stage 2's analogue floor is $750 to $1,860 a kg of stage hardware, $4.3M to $10.6M at a 5.7 t dry mass (section 5).]
 
 ---
 
@@ -127,7 +127,7 @@ From §2: total vehicle cost of goods $20–25M, Stage 2 ≈ half ⇒ **Stage 1 
 
 ### 3.2 Refurbishment (labor + parts per turnaround)
 
-**Falcon 9 benchmark [FACT]:** refurbishment cost has fallen dramatically as the pipeline matured — ~$3M (2022) → ~$1.5M (2024) → **~$0.8–1M (2026)**, i.e. **3–4% of new-build cost**. Musk's narrow "inspection-labor-only" figure is ~$0.25M; the realistic all-in turnaround (inspection + parts + minor repair + transport + re-acceptance) is **~$1M**.
+**Falcon 9 benchmark [ESTIMATE]:** refurbishment cost has fallen dramatically as the pipeline matured: ~$3M (2022) → ~$1.5M (2024) → **~$0.8–1M (2026)**, i.e. **3–4% of new-build cost**. Musk's narrow "inspection-labor-only" figure is ~$0.25M; the realistic all-in turnaround (inspection + parts + minor repair + transport + re-acceptance) is **~$1M**. [Corrected 2026-12-20 (G1): no source read supports the ladder's rungs (TheSpaceBucket, cited for the trajectory, gives no cost figure); 2026 analyst estimates put refurbishment near $0.3M a recovery cycle (Basson, Satnews 2026-08-27; TechTimes 2026-06-12 citing orbitalxploration, possibly one root); Musk's $0.25M is from May 2020 ($0.32M in 2026 dollars).]
 
 **Neutron-specific adjustments:**
 - **Worse than Falcon 9 early:** Neutron is new, low-cadence, RTLS or sea-recovery still being proven; early refurb will be slow and expensive (think Falcon 9 ~2018–2020, $3M+). Salt-water exposure on DRL recoveries adds corrosion-control work.
@@ -154,7 +154,7 @@ Fixed costs are spent whether you fly 5 or 100 times a year. Per-flight, they **
 ### 4.1 What's in the fixed bucket
 
 - **Launch site:** Launch Complex 3 at Wallops/MARS, Virginia — pad maintenance, propellant farm, cryo plant, ground systems, range interface. Plus the Return On Investment ocean recovery platform and its marine operations.
-- **Workforce (standing army):** the launch, integration, recovery, and sustaining-engineering teams that exist regardless of flight count. Rocket Lab total headcount is **~2,645 (Q4 2025)** [FACT] across the whole company; the Neutron-dedicated standing workforce is a subset — perhaps **~400–800 people** allocated to Neutron launch operations + sustaining engineering once operational [ESTIMATE].
+- **Workforce (standing army):** the launch, integration, recovery, and sustaining-engineering teams that exist regardless of flight count. Rocket Lab total headcount is 3,259 at the end of Q3 2026 (CFO, Q3 call, one transcript) [FACT, one source] [corrected 2026-12-20 (G1): was ~2,645 (Q4 2025)] across the whole company; the Neutron-dedicated standing workforce is a subset, perhaps **~400–800 people** allocated to Neutron launch operations + sustaining engineering once operational [ESTIMATE].
 - **Range & regulatory:** FAA licensing, range safety services, tracking. US range fees are modest per flight but there is a fixed support overhead.
 - **Insurance:** third-party liability (FAA mandates ~$80–200M coverage; premium ~1–2% of coverage ⇒ **~$1–2M/launch** [FACT — FAA/GAO data], though this is *per-launch* and partly variable). First-party "launch vehicle" insurance on an internal payload is the venture's choice.
 - **Sustaining engineering, tooling, facilities, G&A** allocable to the launch business.
@@ -181,7 +181,7 @@ This is an analyst estimate with wide error bars — Rocket Lab does not segment
 |---|---|---|
 | **5** | **$40M** | $28–56M |
 | 10 | $20M | $14–28M |
-| 24 (≈ "twice a month," Rocket Lab's stated target) | $8.3M | $5.8–11.7M |
+| 24 (≈ "twice a month," Rocket Lab's stated target [corrected 2026-12-20 (G1): unattributed as Neutron's target cadence]) | $8.3M | $5.8–11.7M |
 | 50 | $4.0M | $2.8–5.6M |
 | **100** | **$2.0M** | $1.4–2.8M |
 
@@ -220,12 +220,12 @@ Combining §1–§4, with **cadence-appropriate** fixed pools (a 5×/yr operatio
 ### The credible cost floor
 
 The **absolute floor** is set by what cannot be eliminated even at extreme cadence and full learning-curve maturity:
-- Expendable Stage 2 at its mature minimum: **~$7–8M** (one staged-combustion engine + composite tank + avionics — physically cannot be cheaper without redesigning the stage)
+- Expendable Stage 2 at its mature minimum: **~$7–8M** (an analogue floor of $750 to $1,860 a kg of stage hardware, $4.3M to $10.6M at a 5.7 t dry mass ($3.0M to $14.9M across 4 t to 8 t) [ESTIMATE]; the ~$7-8M sits inside that range, an estimate, not a physical limit) [Corrected 2026-12-20 (G1): the parenthesis said the stage physically cannot be cheaper without a redesign.]
 - Propellant: **~$0.3M**
 - Stage 1 amortization + refurb at best case: **~$1.5–2M**
 - Irreducible per-flight ops/range/integration crew: **~$1.5–2M**
 
-> **Credible hard floor ≈ $10–11M per flight.** Getting below ~$10M would require either making Stage 2 reusable (not in Neutron's design) or a Stage 2 redesign for radically lower cost. **The expendable second stage is the binding floor** — it alone is ~70% of the floor.
+> **Credible hard floor ≈ $10–11M per flight.** Getting below ~$10M would require either making Stage 2 reusable (not in Neutron's design) or a Stage 2 redesign for radically lower cost. **The expendable second stage is the binding floor**: it alone is ~70% of the floor. [Corrected 2026-12-20 (G1): an estimate, not a physical limit (section 5's analogue floor).]
 
 ### Cost curve summary
 
@@ -269,7 +269,7 @@ Using the project's working SSO payload of **~9,500 kg reusable (DRL) to SSO** (
 
 2. **The SSO penalty is real and must be applied.** SSO payload (~9.5 t) is ~25–30% below LEO (13 t), so **$/kg to SSO is ~35–40% higher than $/kg to LEO**. At high cadence, ~$1,420/kg to SSO; at low cadence, ~$2,630/kg to SSO. The valuation model should be explicit about whether its $/kg figure is LEO or SSO — for the data-center thesis it is **SSO**.
 
-3. **Internal economics are far below list price.** Neutron's ~$50–55M *list price* implies ~$4,000–5,800/kg to SSO. The venture flying its *own* payloads pays the **internal cost**, roughly **2× cheaper per kg** than a customer — this is precisely why the model is right to use marginal cost, and it is a material favorable input to the valuation.
+3. **Internal economics are far below list price.** Neutron's ~$50–55M *list price* [corrected 2026-12-20 (G1): the base price is $70M a launch (`ELE-064`)] implies ~$4,000–5,800/kg to SSO. The venture flying its *own* payloads pays the **internal cost**, roughly **2× cheaper per kg** than a customer: this is precisely why the model is right to use marginal cost, and it is a material favorable input to the valuation.
 
 4. **Electron is the cautionary contrast** — small-lift $/kg is 15–20× worse than medium-lift. This is the economy-of-scale argument *for* using Neutron rather than many small launchers for data-center mass: the entire $/kg advantage of Neutron over Electron is the payload-mass denominator.
 
@@ -292,13 +292,13 @@ The valuation model anchors launch cost on a cadence curve: **~$25M/flight at lo
 
 - **Low-cadence launch cost (internal, ≤5 launches/yr): $25M** — keep as-is (central). Sensitivity range **$23–28M**.
 - **High-cadence launch cost (internal, ≥100 launches/yr): $13.5M** — nudge up $0.5M from $13M to the bottom-up central estimate. Sensitivity range **$12–15M**.
-- **Credible hard floor: ~$10.5M** — useful as the optimistic asymptote; the model's curve should **not** drop below ~$11M at any cadence, because the expendable Stage 2 (~$7–8M mature) plus minimum ops physically prevents it.
+- **Credible hard floor: ~$10.5M**, useful as the optimistic asymptote; the model's curve should **not** drop below ~$11M at any cadence, because the expendable Stage 2 (~$7–8M mature) plus minimum ops physically prevents it. [Corrected 2026-12-20 (G1): an estimate, not a physical limit (section 5's analogue floor).]
 
 ### Caveats the model owner must carry forward
 
 1. **Every number below the propellant line is an ESTIMATE.** Rocket Lab has disclosed only "$20–25M cost of goods, ~half Stage 2." The bottom-up build is anchored to that one disclosure plus Falcon 9 analogs. Confidence: **Medium** on the shape of the curve, **Low–Medium** on point values.
-2. **The high-cadence case assumes ≥100 launches/yr — a heroic cadence.** Rocket Lab's *own stated target* is "twice a month" (~24/yr). At 24/yr the bottom-up cost is **~$16–17M**, not $13M. If the data-center venture's flight rate is more like 10–30 launches/yr, the model should use **$15–18M**, not the $13M high-cadence dial. **The $13M dial is only valid at genuine ≥100/yr scale** — flag this dependency prominently.
-3. **Stage 2 cost is the dominant uncertainty and the cost floor.** A reusable Neutron Stage 2 is not in the design; if Rocket Lab never makes Stage 2 reusable, ~$10–11M is a hard floor. A future expendable-Stage-2 cost reduction is the main upside lever.
+2. **The high-cadence case assumes ≥100 launches/yr, a heroic cadence.** Rocket Lab's *own stated target* is "twice a month" (~24/yr) [corrected 2026-12-20 (G1): unattributed as Neutron's target cadence]. At 24/yr the bottom-up cost is **~$16–17M**, not $13M. If the data-center venture's flight rate is more like 10–30 launches/yr, the model should use **$15–18M**, not the $13M high-cadence dial. **The $13M dial is only valid at genuine ≥100/yr scale**: flag this dependency prominently.
+3. **Stage 2 cost is the dominant uncertainty and the cost floor.** A reusable Neutron Stage 2 is not in the design; if Rocket Lab never makes Stage 2 reusable, ~$10–11M is a hard floor [corrected 2026-12-20 (G1): an estimate, not a physical limit (section 5's analogue floor)]. A future expendable-Stage-2 cost reduction is the main upside lever.
 4. **SSO vs. LEO.** The model's "12.5 t to SSO" basis is consistent with this project's ~9.5 t (reusable) – 11 t (expendable) SSO working range; 12.5 t would correspond to expendable mode or a block-upgraded Neutron. Ensure the payload basis used for $/kg matches the cost basis (reusable cost ⇒ reusable ~9.5 t SSO; expendable cost would be higher and is not modeled here).
 5. **First flight has not occurred.** All of this is pre-flight. Real cost data will not exist until reusable operations mature, realistically 2028+.
 
@@ -332,6 +332,6 @@ The valuation model anchors launch cost on a cadence curve: **~$25M/flight at lo
 3. **Fixed cost is semi-variable, not flat.** A 5×/yr operation runs a smaller standing army than a 100×/yr operation; the model should scale the fixed pool with the cadence regime rather than dividing one constant by flight count (which gives an absurd $40M/flight at 5×/yr).
 4. **Refurbishment cost trajectory.** Estimated $2.5–4M early → $0.8–1.5M mature, by analogy to Falcon 9's documented $3M→$0.8M decline. Neutron-specific: composite structure and de-stressed Archimedes help; salt-water DRL recovery hurts; captive fairing avoids a fairing-refurb workstream.
 5. **Booster flight life.** Assumed 10 (early) → 15–20 (mature) per Rocket Lab's stated "10–20" target. Higher reuse lowers amortization but is unproven for Neutron.
-6. **Cadence realism.** The $13M high-cadence dial requires ≥100 launches/yr. Rocket Lab's own stated target is ~24/yr ("twice a month"), at which the bottom-up cost is ~$16–17M. If the venture flies <50/yr, the high-cadence dial overstates the cost reduction.
+6. **Cadence realism.** The $13M high-cadence dial requires ≥100 launches/yr. Rocket Lab's own stated target is ~24/yr ("twice a month") [corrected 2026-12-20 (G1): unattributed as Neutron's target cadence], at which the bottom-up cost is ~$16–17M. If the venture flies <50/yr, the high-cadence dial overstates the cost reduction.
 7. **Propellant mass is derived, not disclosed.** ~434 t total (range 427–441 t) from a ~90.5% propellant fraction assumption. Propellant cost is tiny (~$0.3M) so this barely affects the result, but stage masses are genuinely undisclosed.
 8. **All figures are pre-first-flight.** Neutron has not flown; real cost data will not exist until reusable operations mature (NET 2028).

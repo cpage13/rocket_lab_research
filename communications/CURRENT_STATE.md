@@ -106,7 +106,7 @@ JSON and the static conclusion are the current communications output.
 - Operations cost: research the line and replace the explicit zero.
 - Keep the three lanes exact in all prose: cellular phones, broadband dish,
   MSS on Iridium L-band. Subscribers are people; IoT are devices.
-- Track the external clocks: the Rocket Lab-Iridium close (mid-2027), the
+- Track the external clocks: the Rocket Lab-Iridium close (done 2026-12-17), the
   Amazon-Globalstar close (2027), whether a new FCC rulemaking ever reopens Iridium's 1.6 GHz
   request (refused by the FCC on 2026-04-23, DA 26-398; no review of that part
   found as of 2026-11-16), and the Iridium replacement window (about 2035).

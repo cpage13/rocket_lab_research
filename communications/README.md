@@ -1,10 +1,10 @@
 # Communications
 
-Iridium owns a rare, globally coordinated slice of L-band spectrum that holds through rain and clouds and tolerates foliage, currently served by 66 satellites. Rocket Lab has agreed to acquire Iridium, and this folder models what happens if Neutron rebuilds that network on Iridium's owned 8 MHz and what that network would sell.
+Iridium owns a rare, globally coordinated slice of L-band spectrum that holds through rain and clouds and tolerates foliage, currently served by 66 satellites. Rocket Lab acquired Iridium on 2026-12-17, and this folder models what happens if Neutron rebuilds that network on Iridium's owned 8 MHz and what that network would sell.
 
 - **$10,102.8M a year at an 84.6 percent margin** in FY2036 in the product case's typical market, at the investor's prices held flat (on 4,288 satellites flying at $1,554.4M a year), about four fifths from IoT.
 - In FY2036 the fleet would serve **19.7 million people ($2,366.8M a year, 34.3 percent own margin)** on the small terminal alone, or **2.7 million people ($1,647.1M, 5.6 percent own margin)** on the mounted terminal alone, in the engineering case.
-- **The modeled numbers leave out:** relay for other satellites (satellite to satellite, network to network), a backup to GPS (PNT: positioning, navigation and timing), government contracts, IoT over the open ocean and empty land, phones and voice (held for their own later model), and Rocket Lab's own plan for more than 1,000 beams a satellite (COMM-729). All of it is upside these numbers do not price ([the upside not priced](conclusion.md#the-upside-not-priced)).
+- **The modeled numbers leave out:** relay for other satellites (satellite to satellite, network to network), assured positioning, navigation and timing beside GPS (PNT), government contracts, IoT over the open ocean and empty land, phones and voice (held for their own later model), and Rocket Lab's own plan for more than 1,000 beams a satellite (COMM-729). All of it is upside these numbers do not price ([the upside not priced](conclusion.md#the-upside-not-priced)).
 - **Read them side by side, never added:** Start with the visual story in **[conclusion.md](conclusion.md)**, then drill into the physics and math in **[how_it_works.md](how_it_works.md)**.
 
 ### Quick Links
@@ -48,7 +48,7 @@ Two published models size the Iridium rebuild side by side, while a third cellul
 
 **The Iridium model** (the engineering case) finds the most Iridium's owned 8 MHz of L-band can carry on a Neutron-launched next-generation fleet at full launch cadence. It has its own scenario, module, and two promoted artifacts under [models/iridium/](models/iridium/): the saturation curve and the model's artifact.
 
-It sells every seat of each people class (the small terminal, the mounted terminal, and a phone class waiting on a phone chip for the band) and publishes IoT's room and each IoT class's capacity beside them, never a count sold. The full 10.5 MHz span (COMM-611) was refused by the FCC on 2026-04-23 (DA 26-398), with no review of that part found as of 2026-11-16, so it appears as a linear note in the conclusion rather than a run. Rocket Lab's agreed acquisition of Iridium makes this the incumbent-modernization question.
+It sells every seat of each people class (the small terminal, the mounted terminal, and a phone class waiting on a phone chip for the band) and publishes IoT's room and each IoT class's capacity beside them, never a count sold. The full 10.5 MHz span (COMM-611) was refused by the FCC on 2026-04-23 (DA 26-398), with no review of that part found as of 2026-11-16, so it appears as a linear note in the conclusion rather than a run. Rocket Lab's acquisition of Iridium (closed 2026-12-17) makes this the incumbent-modernization question.
 
 **The product case** stands beside it, with its own scenario and artifact built on the Iridium artifact (and never feeding back into it). It models what that network would sell at the investor's prices held flat across four classes (the small terminal, the mounted terminal, minimal-packet IoT, and data IoT) over 2,000 drawn markets, reporting the typical market as its headline. The two cases stand side by side and never add.
 

@@ -5,6 +5,8 @@ Revision 1a). As of 2026-12-08. Status: reviewed (linted once; the sources behin
 
 Corrected 2026-12-08, lint 2 fixes d3 and a18 (c): "fitted in dollars" read as nominal (in 2026 dollars learning runs 7 to 16 points faster); R3's $19.1M stated in 2020 dollars with its 2026-dollar reading; the two or three conventions named; LC-2's licence resolved to 8 (08 § 1.2); "FACT-SS" for the 17 builds; the full-cost margin at scale on S2's deflated central (M13 § 9) and the margin today on the measures against the segment totals.
 
+Noted 2026-12-20 (G1): section 1.2's Reading takes the 24 a year as Electron's; that reading is open.
+
 
 Tags: [FACT] two or more independent sources agree (two separate filings,
 or a filing and a page that read it); [FACT-SS] one source (a filing number
@@ -265,7 +267,8 @@ of cost of revenue (the filings' "absorption"), and "target margins" are
 gross margins. It does not say how large Electron's operating costs are.
 Today's record agrees: at a 24-a-year pace (9M 2026) the measures' spread is
 43.7% and the segment's gross profit 41.0% (document 01), just under the
-target.
+target. [Noted 2026-12-20 (G1): the 24 a year is read here as Electron's;
+whether Rocket Lab's 24 is Electron's or Neutron's is open.]
 
 **HASTE's own cost and margin.** The CFO, Q4 2025 call, 2026-02-26 ([Motley
 Fool transcript][q4c]) [FACT-SS]: "I think margins are relatively consistent,

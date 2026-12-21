@@ -13,6 +13,10 @@
 7. **"Ka foothold" overstates it** (Section 4; COMM-705). Iridium's Ka feeder and cross-link bands carry its MSS service and give it standing in coordination, not broadband capacity: the FCC's Logos grant (DA 26-130, 2026-01-30) let Logos use 23.18-23.38 GHz only after a binding agreement with Iridium (Via Satellite, 2026-02-05). The exact cross-link band is unresolved (COMM-612).
 8. **Where the corrections live.** The claims ledger in Section 9 keeps its July text; the source ledger's rows (`research/SOURCE_INDEX.md`, COMM-687 to COMM-699, COMM-701 and COMM-710) carry these corrections. Each source above was re-read by the spectrum-market research wiki's validation of 2026-11-16, its MSS, cellular and broadband reports (`.agent/other/wiki_spectrum_market/synthesis/validation_1_*.md`, local).
 
+**Corrections 2026-12-21 (G2 wave 1's close, carried, on the investor's go of that day; dated notes, the text below unchanged):**
+
+9. **The deal closed** (the header; COMM-606): on 2026-12-17, after the FCC's consent of 2026-12-15 (DA 26-1346).
+
 **The founder's expected answer, stated up front so the doc can confirm or correct it:** there is NO more L-band MSS realistically available. This doc confirms that precisely (every usable slice of the L-band MSS allocation is already held by Iridium, Globalstar, Viasat-Inmarsat, or Ligado-leased-to-AST), names the exceptions exactly (two regulatory paths, neither a purchase), and then lays out the full expansion menu (more L-band, S-band/2 GHz MSS, cellular lease, cellular buy, Ku/Ka broadband) ranked by realism.
 
 **Grounds on / does not duplicate (cite, do not repeat):**
