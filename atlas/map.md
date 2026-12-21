@@ -24,17 +24,22 @@ mission, rules and goals; each piece has its own page in `atlas/pieces/`.
 
 ## The pieces
 
-| Piece | Holds | Page |
-|---|---|---|
-| Research wiki | `research/`: evidence, theses, catalogs, the source ledger | [research-wiki](pieces/research-wiki.md) |
-| Assumptions | the scenario files, the two assumptions ledgers, the stated assumptions | [assumptions](pieces/assumptions.md) |
-| Data-center model | `code/src/data_center/` | [data-center-model](pieces/data-center-model.md) |
-| Communications model | `code/src/communications/`: the Iridium model, its saturation curve, the on-hold cellular family | [communications-model](pieces/communications-model.md) |
-| Product case | `code/src/product_case/`: the communications market view on the Iridium artifact | [product-case](pieces/product-case.md) |
-| Shared core | `code/src/common/` | [shared-core](pieces/shared-core.md) |
-| Promotion | the publishing commands, the gate, the writer, the promoted JSON | [promotion](pieces/promotion.md) |
-| Conclusions | each application's verdict and its public documents | [conclusions](pieces/conclusions.md) |
-| Electron study | `electron/` and `research/rocket_lab/electron/scale/`: Electron's own launch prices at 24 to 400 launches a year, apart from the applications | [electron-study](pieces/electron-study.md) |
+| Piece | Holds | Page | Last assessed |
+|---|---|---|---|
+| Research wiki | `research/`: evidence, theses, catalogs, the source ledger | [research-wiki](pieces/research-wiki.md) | no code |
+| Assumptions | the scenario files, the two assumptions ledgers, the stated assumptions | [assumptions](pieces/assumptions.md) | no code |
+| Data-center model | `code/src/data_center/` | [data-center-model](pieces/data-center-model.md) | 2026-12-21, c2d42f2: its modules past the line check's second line; the rest never |
+| Communications model | `code/src/communications/`: the Iridium model, its saturation curve, the on-hold cellular family | [communications-model](pieces/communications-model.md) | 2026-12-21, c2d42f2: its modules past the second line; the rest never |
+| Product case | `code/src/product_case/`: the communications market view on the Iridium artifact | [product-case](pieces/product-case.md) | 2026-12-21, c2d42f2: its modules past the second line; the rest never |
+| Shared core | `code/src/common/` | [shared-core](pieces/shared-core.md) | never |
+| Promotion | the publishing commands, the gate, the writer, the promoted JSON | [promotion](pieces/promotion.md) | never as a piece |
+| Conclusions | each application's verdict and its public documents | [conclusions](pieces/conclusions.md) | no code |
+| Electron study | `electron/` and `research/rocket_lab/electron/scale/`: Electron's own launch prices at 24 to 400 launches a year, apart from the applications | [electron-study](pieces/electron-study.md) | never |
+
+Each assessed module's Health, Size and findings are on its piece's page.
+The assessment's report ranks the findings as work items
+R1 to R24, orders them and holds the investor's decisions Q1 to Q14:
+`.agent/lifecycle/preanalysis_large_modules_12_21.md` (local).
 
 ## Reading trails by task
 
@@ -79,6 +84,11 @@ read the resume point it names: it holds what is decided but not built.
 - **Touch shared code:** the shared-core page; the frozen baselines of the
   data center, the Iridium model and the product case (its regeneration
   test) must hold.
+- **Design new model code:** the pages of the pieces it touches, their
+  Health, Size and Open first (each finding with its work item); then the
+  order of work and the investor's decisions in the assessment's report
+  (`.agent/lifecycle/preanalysis_large_modules_12_21.md` (local)); the
+  architecture guards' reach under Open, cross-cutting, below.
 - **Review or test:** the invariants and their guards below, the suite view
   under Open, each page's Tests heading, and the charter's Quality bar.
 - **Local research wikis**, each a folder directly in `.agent/other/` (local)
@@ -91,10 +101,10 @@ read the resume point it names: it holds what is decided but not built.
   - `.agent/other/wiki_spectrum_market/` (local): who holds the spectrum a satellite communications business can use beyond Iridium's L-band (the MSS, cellular and broadband lanes, in the US and abroad), how each holder uses it and what it is worth, what is planned, and what could become available to Rocket Lab. Answer: see its front page's Status (open). Start at its LIBRARY.md.
   - `.agent/other/wiki_iridium_services/` (local): what services Iridium sells and how each works (what it carries, to which devices, on what frequency, with what bandwidth and data rate), above all Iridium NTN Direct, which Iridium activated on 2026-11-17. Answer: see its front page's Status (open). Start at its LIBRARY.md.
   - `.agent/other/feasibility_electron_scale/` (local): the working records (its ledger, charges, lint and validation reports) of the Electron study, which asks whether Electron at 100 to 400 launches a year brings its price a kilogram down to SpaceX's rideshare price; the study itself is in the repository, its research in `research/rocket_lab/electron/scale/` and its tables and conclusion in `electron/`. Answer: see `electron/conclusion.md`. Start at the electron-study page.
-  - `.agent/other/feasibility_neutron_scale/` (local): what Neutron's expendable second stage costs taken to scale, at 25 to 300 launches a year, and where Starship's cost-a-kilogram edge comes from, Starship an outside benchmark only. Answer so far (its thesis at Revision 1c, after its validation and review): on the central settings the Stage 2 floor, not the learning rate, sets Neutron's cost at scale, a launch falling from about $15.5M at 25 a year to about $12.8M at 300; at the range's 10% a doubling the learning rate still sets Stage 2 at 25 and 50 a year; the investor's settings decide the tables. Start at its README.md.
+  - `.agent/other/feasibility_neutron_scale/` (local): what Neutron's expendable second stage costs taken to scale, at 25 to 300 launches a year, and where Starship's cost-a-kilogram edge comes from, Starship an outside benchmark only. Answer so far (its thesis at Revision 2, its review corrections, Revision 2a, under way): Stage 2 is cheap in parts and costly to build, and no analogue floor decides its cost; on the central settings, learning on the work of making it and spreading the factory's fixed cost, each counted once, take it after ten years to about $8M to $11M at 25 launches a year and $4M to $7M at 300, above its parts at every rate, and a launch from about $15M to $20M at 25 a year to about $10M to $13M at 300; on constructed pairs at 100 a year a realistic, reflying Starship is about 6.7x cheaper a kilogram, and the 10x headline sets Neutron beside an idealized Starship; the investor's settings choose the level (its tables, `.agent/other/feasibility_neutron_scale/tables_12_21.md` (local)). Start at its README.md.
   - `.agent/other/research_fcc_beams_orbits/` (local): what Rocket Lab's and Iridium's FCC filings (GN Docket 26-257) say about the next-generation fleet (beams, reuse, orbits, fleet size, bands, PNT), beside the settled communications inputs. Answer so far (its thesis at Revision 1c, after its validation and review): the filings settle the deal (the FCC's consent of 2026-12-15, closed 2026-12-17), not the fleet; the band is E-UTRA band 249, NB-IoT only, by the 3GPP standard (TS 36.102), where the letter says 251; the beam plan is the only next-generation figure on record, no orbit, fleet size, antenna or mass was found in the filings reviewed, and every settled input holds. Start at its README.md.
-  - `.agent/other/feasibility_backup_phone/` (local): whether a backup phone service under $5 a month on Iridium's network, sold mostly through carriers, adds meaningful recurring revenue. Answer so far (its conclusion, version 2): a best-case path with no hard wall found; if phones carry a chip for Iridium's band, the network carries texts, SOS through a partner and short email under $5 a month, browser web does not fit the band as defined today (a soft wall), and the revenue rests on numbers the investor sets. Start at its README.md.
-  - `.agent/other/feasibility_leo_pnt/` (local): what high-resolution positioning, navigation and timing (PNT) from low orbit could earn on Iridium's network, and what fleet scale buys there. Answer so far (its conclusion, version 3): a leaning go as assured PNT, timing first with defense beside it, on the fleet Iridium already flies; scale buys availability, geometry and robustness, not revenue, and nothing read shows it buys precision beyond GPS on today's signal. Start at its README.md.
+  - `.agent/other/feasibility_backup_phone/` (local): whether "SOS made way better", a worldwide phone on the 450 km shell whose service steps down smoothly and shares the fleet beside IoT, sold mostly through carriers, adds meaningful recurring revenue at the investor's framing of $3 to $4 a month net to Rocket Lab. Answer so far (its conclusion, version 3, provisional until its topics 06 and 07 are linted and checked at source; its thesis at Revision 3a): a best-case path with no hard wall after three waves, on two stated assumptions, a phone radio for Iridium's band and a phone interface past NB-IoT (on today's band 249 it stays a messaging backup); every rung below music is a rounding error of the phone class's capacity on an ordinary day, music the rung that loads the network, and the 450 km shell keeps a call's delay budget; voice's uplink is the open side, the handset's uplink budget the one door to a hard wall; the net names no unit, and its revenue rests on counts the investor has not set. Start at its README.md.
+  - `.agent/other/feasibility_leo_pnt/` (local): what high-resolution positioning, navigation and timing (PNT) from low orbit could earn on Iridium's network, what fleet scale buys there, and whether a commercial device service at a dollar a month, government out, need not lose money. Answer so far (its conclusion, version 4a; its thesis at Revision 3a), two lines read side by side and never added: on today's signal, a leaning go as assured PNT, timing first with defense beside it, on the fleet Iridium already flies, where scale buys availability, geometry and robustness, not revenue, and nothing read shows it buys precision beyond GPS; the device service, a leaning yes on paper only on a new wideband signal, best in RNSS spectrum, which takes none of the communications band: a payload hosted on the communications satellites is the cheaper way while it costs under the bar its mass sets, otherwise about 256 dedicated satellites in 16 launches break even at about 7.77M paying devices at internal launch cost and $1.0M satellites, before operations, a what-if count no source sets. Start at its README.md.
 
 ## How the pieces connect
 
@@ -232,6 +242,48 @@ a communications family's steps.
 Each artifact states its schema version (`metadata.schema_version`; the
 Iridium artifact's `provenance.schema_version`; the curve's top-level
 `schema_version`); `code/CHANGELOG.md` records them.
+
+## Patterns across packages
+
+Kept, each on the pieces it shapes (each page's Patterns names its own):
+- Frozen typed records inside, Pydantic at the edges: the three models.
+- Side effects at the commands' edges, every promotion through
+  `common.file_io`'s rollback writer: the four commands.
+- One model reads another only through a promoted file, across a typed,
+  checked boundary: the curve's strict loader and identity check; the product
+  case's reader, its bytes hashed and its schema pinned.
+- One cadence spine and one cohort cliff, from `common`: the data center and
+  communications.
+- Determinism by seed: the saturation sweep and the Monte Carlo.
+- Refusals that name their field, and class order by enum (`DeviceClass`,
+  `ProductClass`): the three models.
+
+Broken across packages, each a finding on the pages it touches, with its
+work item: generic jobs copied (R7); published prose restating numbers owned
+elsewhere (R10); a value's basis kept as prose, with no investor-set status
+(R14); one model's catalog and a private working contract in `common` (R4);
+states decided in more than one module (R1, R2, R3, R13); the clock and the
+machine read in the core (R18); every `ValueError` an expected failure at
+the commands (R19); history and local document codes in code and published
+text (R20).
+
+## Vocabulary across pieces
+
+The glossary, `CONTEXT.md`, holds the words; across pieces:
+- A device class (`DeviceClass`, communications) and a product class
+  (`ProductClass`, the product case) meet at the product case's reader
+  (`product_case.engineering`), and the source's device-class keys travel
+  past it into the product case's bottom layer (`TERMINAL_DEVICE_CLASS`,
+  `PHONE_DEVICE_CLASS`): the product-case page, Open (R11).
+- The data center's dial block is `gospel` in the config and the scenarios
+  and `physical` in the artifact, mapped by hand at each literal path (the
+  data-center page, Open; R21).
+- One word for several things across packages: "band", "floor" and
+  "ceiling"; `MAX_FY` and the horizon bounds, one name each for different
+  values in two packages; "gross" for a full-cost profit in the data center's
+  published fields and in the cellular record (R21; the rename's reach, Q7).
+- Open: the glossary has no entry for "band point", "people cap",
+  "directional class" or `gospel` (R21); they belong in `CONTEXT.md`.
 
 ## Invariants, binding ADRs, and the guards that enforce them
 
@@ -383,7 +435,9 @@ Iridium artifact's `provenance.schema_version`; the curve's top-level
   `communications.saturation` and `product_case.monte_carlo` (ADR 010 as
   ADR 012 widens it, `docs/adr/010-numpy-runtime-dependency.md`;
   `test_numpy_stays_inside_the_saturation_module`,
-  `test_only_the_monte_carlo_imports_numpy`).
+  `test_only_the_monte_carlo_imports_numpy`). These guards reach only the
+  files and packages they list (Open, cross-cutting: The architecture
+  guards' reach).
 - The data-center and communications models run on one cadence spine
   (`test_cadence_move.py`), and the product case reads its fleet and cost
   from the Iridium artifact; how the applications' all-in cases relate is
@@ -455,7 +509,8 @@ Iridium artifact's `provenance.schema_version`; the curve's top-level
   gates (charter, Project rules). The guards
   check their own file lists, so they cannot pass vacuously (the em-dash
   guard and the documents guard fail on a missing path;
-  `test_comms_src_files_discovered`). Tests anchor every path
+  `test_comms_src_files_discovered`), though a file outside those lists goes
+  unchecked (The architecture guards' reach, below). Tests anchor every path
   to their own file and write only to temporary folders, so the suite runs
   from `code/` and from the root. No test checks that every module has a
   test file; each page's Tests heading names its own gaps. Fixtures sit in
@@ -463,6 +518,23 @@ Iridium artifact's `provenance.schema_version`; the curve's top-level
   data center's, communications' and the product case's); pytest runs in
   importlib mode, set in `code/pyproject.toml`, because the model test
   packages share module names.
+- **The architecture guards' reach.** The import, token and claim-citation
+  guards, and the product case's numpy guard, find files by a non-recursive
+  glob (`_COMMS_SRC_FILES` in `test_no_venture_cross_import.py`;
+  `test_no_venture_imports.py`, `test_package_imports.py`, both packages'
+  `test_claim_citations.py`, and the second token list's scan in
+  `test_subscribers.py`), so a file in a subpackage escapes them; the
+  packages are named by hand (`_REPOSITORY_PACKAGES`, `_ALLOWED_PACKAGES`,
+  and the asserts of `test_no_venture_imports.py` and
+  `test_no_venture_cross_import.py`), so a new top-level package enters with
+  no import, numpy, token or claim check; the communications numpy guard
+  imports a hand list (`NUMPY_FREE_MODULES`) and reaches only the `common`
+  modules those import, so no numpy guard checks `data_center` or
+  `common.meta`; and no guard draws the import order over every import with
+  a cycle check.
+  Today the order holds: no cycle, and each model package imports `common`
+  alone. One guard over every file of every package, found rather than
+  named, is work item R6, before any package is split or added.
 - **Artifact contracts.** The data-center artifacts meet ADR 002, and so
   does the product case's (its command builds every block ADR 002 names);
   the Iridium artifact and the saturation curve carry no

@@ -4,6 +4,19 @@
 tests stand, and a regeneration test guards its promoted artifact. Checked
 against `main` at 5449106, 2026-10-14.
 
+**Health.** By module; the piece's own Health is open, since its other
+modules were never assessed:
+- `constants.py`: strained: guarded, but its catalog spells other homes'
+  numbers and the artifact's layout.
+- `monte_carlo.py`: strained: a sound, deterministic core that reads classes
+  by tuple position.
+- `json_output.py`: strained: correct and guarded; several concerns, each
+  field's formula named by hand.
+- `config.py`: strained: a strict, sound config beside a second concern, its
+  input manifest.
+- `engineering.py`, `offers.py`, `checks.py`, `engine.py`: open, never
+  assessed.
+
 **Role.** The communications market view, its own model on the engineering
 artifact (ADR 012): what the network the Iridium model builds would sell at
 the investor's prices held flat, to four classes side by side: the small
@@ -47,13 +60,24 @@ side).
   the shipped scenario. In code,
   `run_product_case(config, engineering)` returns a `ProductCaseRun`.
 - It imports `common` alone (the shared-core page), never `communications` or
-  `data_center`, and none of those three imports it (ADR 012).
+  `data_center`, and none of those three imports it (ADR 012). From `common`
+  it imports private names of `common.input_manifest` (`_cell` and
+  `_spec_cell` in `json_output.py`, `_field_description` in `config.py`), and
+  keeps its own cell builder, since `common.provenance.cell` reads the data
+  center's catalog (Open: R4).
+- The reader parses the Iridium artifact untyped, then validates the slices
+  it reads, so a repeated year or class in valid JSON is not refused: the
+  year and class lookups keep the last (`by_year`, `by_class`), the terminal
+  pool the first (`_terminal_pool`), so repeated keys change a result by
+  their order (R11). It is a projection of the fields this model reads and
+  nothing else, in a package nothing may import, so a second model cannot
+  reuse it (Q5).
 
 **Modules** (`code/src/product_case/`):
 
 | Module | Owns |
 |---|---|
-| `constants.py` | the enums (`ProductClass`, `ClassKind`, `UsableTest`, `PickBasis`, `RunState`, `SpreadField`), the demand curve's anchors (`DEMAND_ANCHORS`), the conventions, every `*_DEFAULT`, the two schema versions and the formula catalog (`FORMULA_CATALOG`) |
+| `constants.py` | the enums (`ProductClass`, `ClassKind`, `UsableTest`, `PickBasis`, `RunState`, `SpreadField`, `SpreadNullReason`, `ProductCaseFormula`), the demand curve's anchors (`DEMAND_ANCHORS`), the conventions, every `*_DEFAULT`, the two schema versions and the formula catalog (`FORMULA_CATALOG`) |
 | `config.py` | the frozen `ProductCaseConfig`, `load_product_case_config`, and each input's cell spec (`SCENARIO_SPECS`, `CONSTANT_INPUTS`) |
 | `engineering.py` | the one reader of the Iridium artifact (`engineering_view_from_bytes`) and the network it gives each reported year (`EngineeringView`, `build_engineering_view`) |
 | `offers.py` | the choice grid (`choice_grid`) and each choice's prices, usage, service and per-device loads before any market (`choice_offers`) |
@@ -61,6 +85,15 @@ side).
 | `checks.py` | believability, the run's warnings and the invariants |
 | `engine.py` | the entry, `run_product_case` |
 | `json_output.py` | the artifact (`ProductCaseArtifact`, `build_product_case_artifact`) and its command |
+
+**Patterns.** Kept: frozen typed records inside and Pydantic at the
+artifact's edge; failures as values; determinism by seed; one evaluation for
+the headline and the draws; refusals that name their field; the engineering
+model read only through its promoted artifact, its bytes hashed and its
+schema pinned. Broken, each in Open: classes as tuple positions (R2); the
+source's keys past its mapper (R11); published prose restating numbers owned
+elsewhere, and a view that computes (R10); each value's basis kept twice, as
+prose (R14); history in docstrings (R20).
 
 **Terms.** product case, engineering case, device class, minimal-packet IoT,
 data IoT, margin, provenance cell, the typical market (the code's central
@@ -106,12 +139,101 @@ glossary.
 - The same scenario and Iridium artifact give the same bytes on this
   platform (the package docstring says why, and where another platform could
   differ).
+- Decided in more than one place, each in Open: the terminal-capped rule, in
+  `CLASS_KIND` and again by tuple position (R2); the run's state, a pick or
+  none, named `NO_USABLE_CHOICE` in `engine.py` and re-checked while the
+  artifact is built (R13); a class outcome as a kind beside optional blocks
+  (`ClassOutcome`), and a spread as nullable percentiles beside a reason
+  (`BasisSpread`) (R13).
+
+**Size.** At c2d42f2, the last assessment's commit (`code/` unchanged at
+7e44514): past the second line, `constants.py`, `monte_carlo.py`,
+`json_output.py` and `config.py`; past the first, `checks.py`; the rest
+under the first.
 
 **Open.**
 - **Boxes to come**, each in `.agent/LATER.md` (local): the phone as its own
   product model (L3); every year FY2031 to FY2036, where the scenario reports
   four (L4); the terminals' upload in IoT's room, which waits on the
   terminal-uplink research (L5).
+- **The assessment's findings**, each a reshape, ranked as work items R1 to
+  R24 beside the investor's decisions Q1 to Q14 in
+  `.agent/lifecycle/preanalysis_large_modules_12_21.md` (local):
+  - `constants.py`:
+    - The formula catalog restates numbers whose homes are elsewhere
+      (`FORMULA_CATALOG`: the demand anchors these constants own, and the
+      coverage floor, message size and airtime the Iridium artifact owns), and
+      no test ties a literal to its home: each text interpolates its homes, or
+      a test ties each literal (R10).
+    - Each value's basis kept in two homes, which have drifted (the
+      constants' docstrings against the cell specs' rationales in
+      `config.py`): one typed basis (R14), on Q2.
+    - The source's keys in the bottom layer (`TERMINAL_DEVICE_CLASS`,
+      `PHONE_DEVICE_CLASS`, read by `offers.py` and `json_output.py`): the
+      source's words in `engineering.py` alone (R11).
+    - `SpreadField` flattens class and metric, mapped back by hand
+      (`_SPREAD_FIELD_CLASS` in `checks.py`): class-and-metric data (R2).
+    - The source class as text: `SourceStatus` has no investor-set member, so
+      investor-set lives in docstrings: a typed basis (R14), on Q2.
+    - The default scenario in three homes (the `*_DEFAULT` constants, the
+      default factories in `config.py`, the YAML), tied by one test: one
+      default scenario object (R9).
+    - An unused logger: the planned cleanup (R24).
+  - `monte_carlo.py`:
+    - Classes as tuple positions (`_year_arrays`, `_year_outcome`,
+      `_field_values`, `_terminal_position`), the terminal-capped rule decided
+      in `CLASS_KIND` and again by position: classes keyed by `ProductClass`,
+      `ClassKind`'s rule dispatched, before any class is added (R2).
+    - The run's shared records (`DrawsFailing` among them) inside the module
+      that makes them, read by `checks.py`, `engine.py` and `json_output.py`:
+      a records module beneath them (R9).
+    - Several concerns in one file: the draws, the evaluation over the draws and
+      at the central market, the reductions, the fronts and the pick, the
+      spreads: concern modules behind today's functions (R9).
+    - One state as several fields (`ClassOutcome`, `BasisSpread`, the none
+      `pick_of` returns): a class outcome per kind, a spread that is
+      percentiles or a reason, a run result per state (R13).
+    - The enum-keyed frozen record written three times (`DrawsFailing`,
+      `_Failures`, and `EndPrices` in `offers.py`): one type (R7).
+    - Recomputation and joins: the pick evaluated at the central market more
+      than once (`central_market`, `spreads_of`): evaluated once (R9).
+    - The whole config passed where one block is read: each box takes its
+      block (R9).
+    - History in docstrings (round numbers, design decision IDs, review
+      codes): the planned cleanup (R20).
+  - `json_output.py`:
+    - Several concerns in one hub (the schema, the input cells, the mapping of
+      the run, the stated lines, the command): each apart (R9).
+    - Each published field's formula, sources and unit named by hand
+      (`_cell_of` calls, `_SOURCES`, units as strings): owned by the catalog
+      module (R9); the cell builder, `common`'s (R4).
+    - The Iridium artifact's places re-spelled (`_engineering_cells`): the
+      reader hands each value over with its typed place (R11).
+    - Private names from `common` (`_cell`, `_spec_cell`): public builders
+      (R4).
+    - The view computes, joins and searches (`_assumptions` computes the run
+      rates the constants and the config also state, joins the pick's
+      summary, searches the headline's IoT classes): computed once, where the
+      anchors live (R10).
+    - The run's state and the class kind re-decided while the artifact is
+      built: a run result typed per state (R13).
+    - A stringly rule: a kind's uses dropped by path prefix
+      (`_OTHER_KINDS_USES`), prose told from paths by a space: typed catalog
+      paths (R9).
+    - Review codes in docstrings: the planned cleanup (R20).
+  - `config.py`:
+    - Two concerns: the config and an input manifest (`SCENARIO_SPECS`,
+      `scenario_inputs`): the manifest its own module (R9).
+    - Each value's basis kept twice, drifted from the constants' (as above):
+      one typed basis (R14), on Q2.
+    - Investor-set only as prose: a typed basis (R14), on Q2.
+    - A private import from `common` (`_field_description`) and a workaround
+      for `_spec_cell`'s comparison (`ScenarioInput`): public builders (R4).
+    - Stringly paths, and the config-to-cells walk (`_leaf`,
+      `scenario_inputs`), one of several homes: one walk in `common` (R4).
+    - Minor near-copies: the two usage dials' validator
+      (`_scales_open_at_one_and_rise`) and the default factories: the planned
+      cleanup (R24).
 
 **Tests.** `code/tests/product_case/`. The end-to-end specification is
 `test_end_to_end.py`: a synthetic Iridium artifact and a small scenario
