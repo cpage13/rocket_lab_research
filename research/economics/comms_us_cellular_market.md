@@ -4,6 +4,10 @@
 
 **Builds on / does not duplicate:** [`research/laser_comms/rf_limited_service.md`](../laser_comms/rf_limited_service.md) (the AST SpaceMobile direct-to-device precedent and the Grain Management spectrum-leasing model). That doc treats spectrum access for a Rocket Lab RF sliver; this doc sizes the ground-side US cellular market those direct-to-cell deals plug into. The space-adjacent direct-to-cell players are covered here only as market context, not re-derived.
 
+**Corrections 2026-12-21 (G3's validation, on the investor's go of that day; dated notes, the text below unchanged):**
+
+1. **Starlink's direct-to-cell counts** (Summary / Verdict; section 5's table and its Details; the Claims Table's Starlink row, its internal COMM-032). The 16 million are cumulative unique users across the constellation (Nicolls, MWC, 2026-03-02) and the 10 million Starlink Mobile subscribers (SDxCentral), worldwide where stated, "monthly active" unconfirmed; no page read says US. Beside them stand the S-1's 7.4 million monthly unique devices (as of 2026-03-31) and the Q3 2026 call's 22 million monthly users (2026-09-30), not reconciled.
+
 ---
 
 ## Summary / Verdict

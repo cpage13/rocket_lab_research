@@ -7,6 +7,10 @@
 - [`research/economics/comms_space_tam_claims.md`](./comms_space_tam_claims.md) (the AST ~$1.1T cited TAM vs the ~$3-97B BofA bottoms-up, the Morningstar ~$129B served slice, and the ~$2.6-13.8B near-term D2D segment forecasts). This doc does not re-derive those TAMs; it adds the two newer independent forecast houses (Omdia, Juniper), sizes D2C ex-China against fixed broadband, and resolves the "is D2C the larger market" question the lead asked.
 - [`research/economics/comms_ground_vs_space_cost_ratio.md`](./comms_ground_vs_space_cost_ratio.md) (the two-flavor ground-vs-space cost ratio, and specifically OQ5: "mobile is the narrowest gap; is direct-to-cell the served sub-market where space is least disadvantaged on cost?"). This doc answers that open question directly with the D2C per-GB cost data.
 
+**Corrections 2026-12-21 (G3's validation, on the investor's go of that day; dated notes, the text below unchanged):**
+
+1. **Starlink's direct-to-cell counts** (section 1.3's table, the subscribers row; the claims ledger, item 13; COMM-146). No page read says US: the 16 million are cumulative unique users across the constellation (Nicolls, MWC, 2026-03-02) and the 10 million Starlink Mobile subscribers (SDxCentral), worldwide where stated, "monthly active" unconfirmed. Beside them stand the S-1's 7.4 million monthly unique devices (as of 2026-03-31) and the Q3 2026 call's 22 million monthly users (2026-09-30), not reconciled.
+
 > **Reading guide.** Every hard number is tagged **[FACT]** (sourced, 2+ independent sources), **[FACT, single-source]** (one source only), **[ESTIMATE]** (third-party model or sizing), or **[DERIVED]** (my own arithmetic on cited inputs). China is **excluded** from all market totals and appears only as a labelled aside. No verdict on the Rocket Lab business is rendered; this is a neutral market-and-physics base doc for the lead market of the comms model.
 
 ---

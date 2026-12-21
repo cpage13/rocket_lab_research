@@ -85,8 +85,9 @@ The full data-center case, with every number traced to a source:
 
 ## Communications: The Iridium Model
 
-In June 2026 Rocket Lab agreed to buy Iridium. The deal is expected to close
-in mid-2027. Iridium owns about 8 MHz of L-band radio spectrum near 1.6 GHz,
+In June 2026 Rocket Lab agreed to buy Iridium. The FCC approved the transfer on
+December 15, 2026. The deal closed on December 17. Iridium owns about 8 MHz of
+L-band radio spectrum near 1.6 GHz,
 coordinated worldwide (COMM-611). That band holds through rain, clouds and
 trees. It carries a decent, reliable link where higher frequencies struggle:
 voice, text, maps, photos, music, AI-agent traffic and IoT devices. It is not

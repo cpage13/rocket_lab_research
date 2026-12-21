@@ -2,7 +2,7 @@
 
 **Research date:** 2026-05-17
 **Purpose:** Feasibility input for launching AI-inference data-center hardware (dense compute racks) to orbit, with emphasis on **sun-synchronous orbit (SSO)** delivery.
-**Status of vehicle:** In development; **has not flown** as of May 2026. First flight targeted Q4 2026.
+**Status of vehicle:** In development; **has not flown** as of May 2026. First flight targeted Q4 2026 [corrected 2026-12-20 (G1): the first flight is now no earlier than 2027 (`ELE-064`)].
 
 ---
 
@@ -26,7 +26,7 @@
 | Liftoff thrust | **~6,610 kN (1,485,000 lbf)** | Sum of 9 engines | High |
 | Propellant | **LOX / liquid methane (methalox)** | Oxidizer-rich staged combustion | High |
 | Target launch price | **~$50–55 M per launch** | Company target (2023); not a published list price | Medium (company guidance) |
-| First flight | **Q4 2026 (targeted)** | FAA permit window Jul–Dec 2026 | Medium (schedule has slipped repeatedly) |
+| First flight | **Q4 2026 (targeted)** [corrected 2026-12-20 (G1): now no earlier than 2027 (`ELE-064`)] | FAA permit window Jul–Dec 2026 | Medium (schedule has slipped repeatedly) |
 
 > **Bottom line for the data-center thesis:** Neutron is a **Falcon-9-class medium-lift** vehicle. Baseline (reusable) capacity is **13 t to LEO**. SSO capacity is **not published** and should be treated as materially lower than LEO (high-inclination retrograde launches lose performance). The two most decision-critical numbers for rack-dense cargo — **SSO payload mass** and **usable fairing volume** — are **both undisclosed by Rocket Lab** and are the largest uncertainties in this research.
 
@@ -127,8 +127,8 @@ Rocket Lab has **not disclosed** a usable internal payload volume in cubic meter
 
 ## 5. Flight status & cadence (as of May 2026)
 
-- **Has not flown.** First flight **targeted for Q4 2026**. FAA launch permits filed for a window of **July 1 – December 31, 2026**.
-- The schedule has **slipped repeatedly** (originally 2024, then 2025, then 2026) — treat the Q4 2026 date as a **target, not a commitment**.
+- **Has not flown.** First flight **targeted for Q4 2026** [corrected 2026-12-20 (G1): now no earlier than 2027 (`ELE-064`)]. FAA launch permits filed for a window of **July 1 – December 31, 2026**.
+- The schedule has **slipped repeatedly** (originally 2024, then 2025, then 2026): treat the Q4 2026 date [corrected 2026-12-20 (G1): now no earlier than 2027 (`ELE-064`)] as a **target, not a commitment**.
 - **January 2026 setback:** a Stage 1 propellant tank **failed hydrostatic pressure testing (Jan 21, 2026)** and ruptured. Rocket Lab attributed it to a hand-lay manufacturing defect class and switched the replacement tank to an **automated fiber-placement** process to eliminate that defect class.
 - **Q1 2026 progress:** Archimedes qualification ongoing at Stennis; second stage and reusable fairing systems "cleared additional milestones"; first flight hardware coming together at the Assembly & Integration Complex in Virginia. CEO Peter Beck flagged "items placed on test stands" as the key progress benchmark.
 - **Manifest:** Neutron's commercial manifest is filling before first flight. In **May 2026**, Rocket Lab announced its **largest contract ever** — a confidential customer booked **5 dedicated Neutron launches + 3 dedicated Electron launches** (2026–2029). Total company launch manifest reported at **70+ missions**, backlog **$2.2 B+**. A U.S. Air Force **point-to-point cargo demonstration** is also manifested (reusable-profile mission).
@@ -156,8 +156,8 @@ Rocket Lab has **not disclosed** a usable internal payload volume in cubic meter
 | Fairing height | ~2.5 m | ~14 m (external) | ~13.1 m |
 | Usable fairing volume | small | **Not published** (est. ~150–230 m³) | ~145 m³ |
 | Reusability | Booster recovery attempted | Stage 1 + fairing reusable | Stage 1 + fairings reusable |
-| Price | ~$8 M | ~$50–55 M (target) | ~$67 M list (rideshare cheaper) |
-| Status | Operational | In development, first flight Q4 2026 target | Operational, high cadence |
+| Price | ~$8 M | ~$50–55 M (target) [corrected 2026-12-20 (G1): the base price is $70M a launch (`ELE-064`)] | ~$74M list (2026; Wikipedia, Satnews), rideshare cheaper [corrected 2026-12-20 (G1): was ~$67 M] |
+| Status | Operational | In development, first flight Q4 2026 target [corrected 2026-12-20 (G1): now no earlier than 2027 (`ELE-064`)] | Operational, high cadence |
 
 **Takeaways:**
 - Neutron is **squarely Falcon-9-class** but lands at roughly **55–65% of Falcon 9's LEO payload** (13 t vs. ~22.8 t reusable-class). It is **not** a Falcon Heavy / Starship competitor.
@@ -172,7 +172,7 @@ Rocket Lab has **not disclosed** a usable internal payload volume in cubic meter
 2. **The SSO number is the critical unknown.** Estimated ~8–10 t to SSO (DRL/reusable) is **inference, not official**. The whole feasibility envelope hinges on confirming this with Rocket Lab.
 3. **A single Neutron likely carries one or a few racks, not a full data center** — implying multi-launch campaigns and on-orbit aggregation, or per-launch self-contained "data-center module" spacecraft sized to ~8–13 t.
 4. **Schedule risk is real.** Neutron has not flown and has slipped repeatedly; a thesis depending on Neutron availability should assume **first operational reusable flights no earlier than 2027** and build in margin.
-5. **Cost.** At a ~$50–55 M target, Neutron's $/kg to SSO (if ~8–10 t) is on the order of **$5,000–7,000/kg** — competitive with Falcon 9 dedicated but well above Falcon 9/Starship rideshare economics. Treat as a target, not a quote.
+5. **Cost.** At a ~$50–55 M target, Neutron's $/kg to SSO (if ~8–10 t) is on the order of **$5,000–7,000/kg**, competitive with Falcon 9 dedicated but well above Falcon 9/Starship rideshare economics. Treat as a target, not a quote. [Corrected 2026-12-20 (G1): the base price is $70M a launch (`ELE-064`); the $/kg and the comparison above are the earlier target case.]
 
 ### Speculative — a hypothetical uprated / "block-upgraded" Neutron
 *(Clearly labeled SPECULATION — no Rocket Lab statement supports a specific uprated variant as of May 2026.)*
@@ -216,7 +216,7 @@ If baseline SSO capacity proves marginal, historical precedent (Falcon 9 grew ~v
 3. **Fairing diameter: 5.0 m vs. 5.5 m.** Sources disagree; 5.5 m (PUG v1.0, Jan 2025) is treated as current, older material says 5.0 m.
 4. **Rocket height: 40 m vs. 43 m.** Minor source disagreement; 43 m is the more recent figure.
 5. **One search snippet claimed "8,000 kg to LEO."** ✅ **RESOLVED** by `rocket_lab/neutron/payload_and_block_upgrade.md` §4: the 8,000 kg figure was the **original 2021 Neutron design payload** (the early-design Neutron, before the vehicle grew to its current ~13 t LEO downrange capacity) — it was neither an error nor a garbled SSO number. The current official LEO figures (13–15 t) stand and reflect the matured design.
-6. **Schedule confidence is low.** Q4 2026 is a target; Neutron has slipped from 2024 → 2025 → 2026. The Jan 2026 tank rupture adds risk. Operational reusable flights realistically NET 2027.
+6. **Schedule confidence is low.** Q4 2026 is a target [corrected 2026-12-20 (G1): now no earlier than 2027 (`ELE-064`)]; Neutron has slipped from 2024 → 2025 → 2026. The Jan 2026 tank rupture adds risk. Operational reusable flights realistically NET 2027.
 7. **Cost figures are company targets**, pre-first-flight, not validated transaction prices.
 8. **No announced uprated/block-upgrade Neutron variant** exists; any capacity-growth scenario in this document is explicitly speculative.
 9. **Payload-to-fairing geometry:** Stage 2 sits inside the Hungry Hippo fairing, so usable payload length is significantly less than the 14 m external height — exact usable envelope dimensions are not public.

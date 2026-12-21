@@ -18,7 +18,9 @@ assumption. But the engineering premises break in three material places, and in
 each case **the model is more optimistic than the project's own prior research**:
 
 1. The cadence ramp's **upper half is physically incredible** — it ends *above*
-   the three-pad theoretical ceiling of the most cadence-optimized rocket on Earth.
+   the three-pad theoretical ceiling of the most cadence-optimized rocket on Earth
+   [corrected 2026-12-20 (G1): the ~209/yr was a May 2026 planning figure, not a
+   physical ceiling (Finding 1's three-pad bullet)].
 2. The **5-year service life is the wrong number for the depreciation/attrition
    engine** — the reliability doc models a **3-year** GPU life; the project's
    "5-year life" is a *go/no-go unknown stated as a minimum requirement*, not a
@@ -56,7 +58,11 @@ its own anchor (unlimited demand), the ramp runs into a hard **supply-side / pad
   mature, deeply-reused vehicle and multiple pads.
 - **The *theoretical* three-pad Falcon 9 ceiling is ~209/yr** (assuming SpaceX's
   *record* 4-day pad turnaround, not its average) — per-pad turnaround is "the
-  fundamental limiting factor."
+  fundamental limiting factor." [Corrected 2026-12-20 (G1): the ~209/yr was a May
+  2026 planning figure (4-day turnarounds at two pads and 14 days at LC-39A, per
+  New Space Economy via `moonshot_50b.md` section 3.2), not a physical ceiling:
+  SpaceX's same-pad record is now 32 h 3 min (SLC-4E, 2026-11-22), and Falcon 9
+  flew 165 times in 2025 on three pads.]
 - A single pad supports **~40–55/yr at a realistic 7–10-day turnaround, ~90/yr at
   a heroic 4-day** turnaround.
 
@@ -66,7 +72,7 @@ Against those reference points, the ramp's later years are not credible:
 |---|---|---|
 | Year 10 (FY2036) | **100/yr** | ≈ `ambition_case.md`'s ~95/yr steady state — *aggressive but precedented in kind*. Needs **2–3 dedicated Neutron pads**, a hundreds/yr Archimedes line, an industrial 2nd-stage line. The credible upper edge. |
 | Year 12 (FY2038) | **165/yr** | Equals **the entire human launch record**, set by SpaceX with ~15 years of reuse maturity. Neutron would be ~10 years from first flight. Not credible. |
-| Year 13–15 | **205 → 250 → 285/yr** | **Above the ~209/yr three-pad theoretical Falcon 9 ceiling.** 285/yr ≈ one Neutron launch every ~1.3 days. Requires ~6–12+ Neutron pads on a finite set of US coastal SSO-capable ranges. **Physically incredible on Neutron within the model horizon.** |
+| Year 13–15 | **205 → 250 → 285/yr** | **Above the ~209/yr three-pad theoretical Falcon 9 ceiling.** [Corrected 2026-12-20 (G1): the ~209/yr was a May 2026 planning figure, not a physical ceiling (Finding 1's three-pad bullet).] 285/yr ≈ one Neutron launch every ~1.3 days. Requires ~6–12+ Neutron pads on a finite set of US coastal SSO-capable ranges. **Physically incredible on Neutron within the model horizon.** |
 
 `rklb_forward_trajectory.md` §5 independently confirms Rocket Lab's published
 Neutron plan tops out at ~12/yr ("monthly") and the contestable external market
@@ -78,7 +84,9 @@ case by ~3× at year 15.**
 **Where it breaks, and at what number.** It is defensible to ~100/yr (year 10)
 *if* the venture funds 2–3 pads and the engine/stage lines. It breaks somewhere
 in the **~150–200/yr band** — i.e. **years 12–13** — and is not physical above
-~209/yr (the three-pad ceiling) regardless of capital. Roughly **half of the
+~209/yr (the three-pad ceiling) regardless of capital [corrected 2026-12-20 (G1):
+the ~209/yr was a May 2026 planning figure, not a physical ceiling (Finding 1's
+three-pad bullet)]. Roughly **half of the
 year-11–15 ramp is unsupportable.**
 
 **Materiality.** Very high. The cadence ramp is the first-order driver of fleet
@@ -97,7 +105,9 @@ fully-reused Neutron) is the honest upper bound. If the model wants to show
 revenue above the ~$5–10B Neutron ceiling, it must explicitly invoke the
 `CONCLUSION.md` "Act II" bigger-rocket — and then it is no longer a Neutron model.
 At minimum, add a hard annotation that years 12–15 of the ramp exceed the all-time
-world launch record and the three-pad Falcon 9 theoretical ceiling, and treat
+world launch record and the three-pad Falcon 9 theoretical ceiling [corrected
+2026-12-20 (G1): the ~209/yr was a May 2026 planning figure, not a physical
+ceiling (Finding 1's three-pad bullet)], and treat
 those years as a labelled bigger-rocket scenario, not baseline.
 
 ---
@@ -224,7 +234,8 @@ Also note the **timeline**: a ~5-year window to *any* block-upgraded Neutron is
 itself optimistic. `payload_and_block_upgrade.md` §5 states no block upgrade is
 announced, there is no public Neutron growth roadmap, and Electron's one
 in-service uprate came **~3 years after its debut** — so a block upgrade ~5 years
-after a *first flight* that is itself NET Q4 2026 (i.e. block upgrade ~FY2031) is
+after a *first flight* that is itself NET Q4 2026 [corrected 2026-12-20 (G1):
+now no earlier than 2027 (`ELE-064`)] (i.e. block upgrade ~FY2031) is
 at the optimistic edge but not unreasonable *for a power uprate*. It is the
 "2 racks" content, not the year-5 timing, that is wrong.
 
@@ -364,7 +375,7 @@ whatever cadence ramp it lands on.
 
 | # | Finding | Verdict | Materiality | Fix |
 |---|---|---|---|---|
-| 1 | Cadence ramp 165→285/yr (yr 12–15) exceeds the all-time world launch record and the 3-pad Falcon 9 theoretical ceiling | **Physically incredible above ~150–200/yr** | **Critical** | Cap ramp at ~100–130/yr plateau from yr 10–11; or label yr 12+ a bigger-rocket scenario |
+| 1 | Cadence ramp 165→285/yr (yr 12–15) exceeds the all-time world launch record and the 3-pad Falcon 9 theoretical ceiling [corrected 2026-12-20 (G1): the ~209/yr was a May 2026 planning figure, not a physical ceiling (Finding 1's three-pad bullet)] | **Physically incredible above ~150–200/yr** | **Critical** | Cap ramp at ~100–130/yr plateau from yr 10–11; or label yr 12+ a bigger-rocket scenario |
 | 2 | `SERVICE_LIFE_YEARS = 5` tagged CITED, but it is an unproven "minimum requirement"; reliability doc models 3 yr | **Optimistic; mis-tagged** | **High** | Re-tag as ASSUMPTION; run 3-yr and 7-yr sensitivities (3-yr cuts fleet ~40%, raises depreciation ~67%) |
 | 3 | Block upgrade modelled as 2 racks/launch — contradicts `node_mass_model.md` / `simulations/REPORT.md` / `CONCLUSION.md` (2-rack node never flies) | **Wrong mechanism** | **High** | Model the upgrade as per-node power/revenue uplift on a 1-rack node, not `racks_after = 2` |
 | 4 | node = 1 rack = 1 satellite = 1 launch | **Sound** | — | None (but Finding 3 currently breaks it at yr 5) |

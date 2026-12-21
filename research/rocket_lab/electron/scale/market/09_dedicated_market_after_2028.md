@@ -4,6 +4,8 @@ Corrected 2026-12-08, lint 2 fix d6: the Space Systems Command contract's end (t
 
 Corrected 2026-12-08 (an outside review): The Defense Post ties the $266M to all 18 launches, "a $266-million contract to conduct up to 18 suborbital launches" (12 firm, up to 6 options), so the July order is $14.8M a launch; the $22.2M reading over the 12 firm launches, and "or more", are withdrawn (Summary 5, Key figures, section 2, the answer to open question 8, section 3.3). The measurement still prints both readings.
 
+Corrected 2026-12-20 (G2 wave 1): the Rocket Lab-Iridium acquisition closed on 2026-12-17, after the FCC's consent of 2026-12-15 (section 4.3; `COMM-606`).
+
 
 Status: reviewed (linted once; the sources behind the tables re-checked before the move (2026-12-08)); wave 2, written 2026-12-08. Measurement:
 `research/rocket_lab/electron/scale/measurements/dedicated_market_evidence_12_08.py`, writing
@@ -535,7 +537,7 @@ From the Q3 2026 call (Beck) [FACT-SS, the chief executive on one call]:
 So the investor's "Rocket Lab, at some point, is at least going to be using 50%
 of it" (document 04, § 6) is now Rocket Lab's stated long-term aim: an aim, not
 a booking. Iridium had no committed next-generation build, need-by about 2035
-(`COMM-644`), and the acquisition is expected to close in mid-2027
+(`COMM-644`), and the acquisition closed on 2026-12-17
 (`COMM-606`); no Neutron launch for Iridium's next fleet is booked or announced
 [UNKNOWN].
 

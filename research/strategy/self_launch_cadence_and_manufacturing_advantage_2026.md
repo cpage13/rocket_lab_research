@@ -61,7 +61,7 @@ Launch cost is fixed-cost-dominated at low flight rates. The project's own botto
 | Launches / yr | Fixed cost per flight (at ~$200M/yr pool) | Source |
 |---|---:|---|
 | 5 | **~$40M** | [launch_cost_economics.md §4.3](../rocket_lab/neutron/launch_cost_economics.md) |
-| 24 ("twice a month," Rocket Lab's stated target) | ~$8.3M | same |
+| 24 ("twice a month," Rocket Lab's stated target [corrected 2026-12-20 (G1): unattributed as Neutron's target cadence]) | ~$8.3M | same |
 | 50 | ~$4.0M | same |
 | 100 | **~$2.0M** | same |
 
@@ -69,7 +69,7 @@ Launch cost is fixed-cost-dominated at low flight rates. The project's own botto
 
 The net effect on total per-flight cost, from the same doc, is a curve that falls from **~$25M/flight at <=5/yr to ~$13-14M/flight at >=100/yr**, with the decline driven jointly by fixed-cost amortization and second-stage learning ([launch_cost_economics.md §5](../rocket_lab/neutron/launch_cost_economics.md)). The study's default high-cadence target is ~90 launches/yr by 2036 (claim `RLDC-CADENCE-90` / `NTR-010` in [SOURCE_INDEX.md](../SOURCE_INDEX.md)); reaching it is what amortizes the fixed pool and pulls unit cost down. **Cadence lowers cost.**
 
-> **Caution carried forward from the source doc:** the ~$13M high-cadence figure requires genuine >=100/yr scale. Rocket Lab's own stated near-term target is ~24/yr ("twice a month"), where the bottom-up cost is ~$16-17M. The cadence-lowers-cost mechanism is sound; the *specific* $13M endpoint is the optimistic edge of the band and depends on a flight rate Neutron has not demonstrated (Neutron has not flown; first flight targeted Q4 2026, claim `NTR-011`).
+> **Caution carried forward from the source doc:** the ~$13M high-cadence figure requires genuine >=100/yr scale. Rocket Lab's own stated near-term target is ~24/yr ("twice a month") [corrected 2026-12-20 (G1): unattributed as Neutron's target cadence], where the bottom-up cost is ~$16-17M. The cadence-lowers-cost mechanism is sound; the *specific* $13M endpoint is the optimistic edge of the band and depends on a flight rate Neutron has not demonstrated (Neutron has not flown; first flight targeted Q4 2026, claim `NTR-011`). [Corrected 2026-12-20 (G1): the first flight is now no earlier than 2027 (`ELE-064`).]
 
 ### 1.4 The cadence-cost virtuous cycle, as a Falcon 9 analogue
 
@@ -200,7 +200,7 @@ So the network-effect claim has two layers: (1) the *capability* to mesh nodes b
 - [laser_comms/constellation_mesh.md](../laser_comms/constellation_mesh.md) and [laser_comms/optical_comms.md](../laser_comms/optical_comms.md) : the laser-ISL capability behind Section 4.
 - [llm_compute/multi_rack_inference.md](../llm_compute/multi_rack_inference.md) and [llm_compute/inference_scaling.md](../llm_compute/inference_scaling.md) : whether multi-node clusters convert connectivity into value (the open question flagged in Section 4).
 - [rocket_lab/electron/electron_specs.md](../rocket_lab/electron/electron_specs.md) : Electron context (operational small-lift, ~21 launches in 2025) for the customer-paced-cadence baseline.
-- [SOURCE_INDEX.md](../SOURCE_INDEX.md) : claim ledger; relevant IDs `NTR-009` (internal launch cost), `NTR-010` (90-100/yr cadence scenario), `NTR-011` (Q4 2026 first flight), `RLDC-CADENCE-90`, and the `RLDC-GROUND-*` family.
+- [SOURCE_INDEX.md](../SOURCE_INDEX.md) : claim ledger; relevant IDs `NTR-009` (internal launch cost), `NTR-010` (90-100/yr cadence scenario), `NTR-011` (Q4 2026 first flight [corrected 2026-12-20 (G1): now no earlier than 2027 (`ELE-064`)]), `RLDC-CADENCE-90`, and the `RLDC-GROUND-*` family.
 
 ---
 

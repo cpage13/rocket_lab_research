@@ -212,7 +212,7 @@ and passes the floor later.
 | 33 | Satellite lifetime, the five-year cohort cliff | 5 years |
 | 34 | The purpose-built L-band satellite is priced investor-flat at 1.0 million dollars, 16 to a launch on the 15.4 m^2 panel; its cost-equivalence to the cellular family's satellite is asserted, not argued | carried |
 | 35 | The full 10.5 MHz span was refused by the FCC on 2026-04-23 (DA 26-398); no review of that part found as of 2026-11-16 (authorized today in the US: 7.775 plus 0.95 shared) | refused |
-| 36 | Deployment is the full cadence from 2026, not deal-timed (close mid-2027) | a shape, not a dated plan |
+| 36 | Deployment is the full cadence from 2026, not deal-timed (closed 2026-12-17) | a shape, not a dated plan |
 | 37 | No spares, no launch failures, no satellite failures inside the five-year life | perfect fleet |
 | 38 | The equality tripwire in its new form: an Iridium run and a cellular run whose fleet target the horizon never reaches share the fleet-and-cost record whole, and that record's values are frozen | tripwire |
 | 39 | IoT carries no people load: the people classes are sized on the downlink, IoT on the uplink's room, beside them | beside |

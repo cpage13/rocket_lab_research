@@ -13,7 +13,8 @@ investor analyzing Rocket Lab (RKLB) and published for anyone who wants to
 check the reasoning: what new orbital business could Rocket Lab build with
 the rockets and spacecraft it already makes? Two applications are modeled,
 both on Neutron: an orbital AI-inference data center, and, because Rocket Lab
-has agreed to acquire Iridium (`COMM-601`, `COMM-606`), communications: the
+has acquired Iridium (the FCC's consent, DA 26-1346, 2026-12-15; closed
+2026-12-17; `COMM-601`, `COMM-606`), communications: the
 most Iridium's owned L-band can carry on a next-generation fleet and, beside
 it, the product case: what that network would sell at the investor's prices.
 Each is a feasibility study: the investor's hypothesis is an append-only
