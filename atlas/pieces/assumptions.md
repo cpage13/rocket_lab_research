@@ -101,7 +101,9 @@ public source-status taxonomy (`CONTEXT.md`, Ambiguities).
      `_default_metadata` in `code/src/data_center/config.py`) and
      `code/scenarios/default.yaml`,
      mirrored into `code/scenarios/with_premium.yaml` and
-     `code/scenarios/upside_7yr.yaml`;
+     `code/scenarios/upside_7yr.yaml`, and, for each value it marks
+     unchanged from the default (launch cost and the cost dials among
+     them), into `code/scenarios/ai1_equivalent.yaml`;
    - the GPU roadmap: `KNOWN_GENS` in `code/src/data_center/generations.py`
      and `code/scenarios/generations.yaml`
      (`test_bundled_generations_yaml_matches_known_gens` ties them);
