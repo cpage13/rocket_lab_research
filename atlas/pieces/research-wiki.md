@@ -83,14 +83,14 @@ study (see `CONTEXT.md`).
   `research/RESEARCH_TRACKER.md` still say "founder"; the em-dash guard
   excludes them until the investor decides on a sweep.
 - The Neutron documents lag the payload user's guide as read by the local
-  Flatellite experiment (the 13 t reference orbit, the SSO curves, the
-  first-flight claim `NTR-011`, a dead guide link in the ledger); its
-  research B lists them for a fix at promotion, on the investor's go
+  Flatellite experiment (the 13 t reference orbit, the SSO curves, a dead
+  guide link in the ledger); its research B lists them for a fix at
+  promotion, on the investor's go
   (`.agent/other/flatellite_dimensions_09_29/RESEARCH_TRACKER.md` (local)).
-  The root `rocket_lab_primer.md` quotes the same 13 t and first-flight
-  figures. The experiment's panel and per-launch counts are now repo rows
-  (COMM-711 to COMM-713, `research/rocket_lab/flatellite_panel_and_stack.md`);
-  the Neutron items above stay open.
+  The root `rocket_lab_primer.md` quotes the same 13 t. The experiment's
+  panel and per-launch counts are now repo rows (COMM-711 to COMM-713,
+  `research/rocket_lab/flatellite_panel_and_stack.md`); the Neutron items
+  above stay open.
 - A low-priority follow-up from the 09-24 review: record the guide's
   Figure 13 volume read-off under `research/rocket_lab/neutron/`
   (`.agent/lifecycle/review_fixes_session_state_09_24.md` (local)).

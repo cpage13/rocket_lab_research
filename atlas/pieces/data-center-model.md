@@ -3,6 +3,18 @@
 **Maturity.** Stable: a frozen golden trajectory locks the default run.
 Checked against `main` at 5449106, 2026-10-14.
 
+**Health.** By module; the piece's own Health is open, since its other
+modules were never assessed:
+- `engine.py`: strained: locked by its golden trajectory; its provenance is
+  plumbed by hand.
+- `ground.py`: strained: typed boxes on one spine, but a whole model's layers
+  in one file.
+- `validation.py`: strained: pure typed rules, written as near-copies; two
+  verdict types published.
+- `config.py`, `generations.py`, `fleet.py`, `volume.py`, `input_manifest.py`,
+  `output.py`, `json_output.py`, `query_examples.py`, `text_report.py`,
+  `cli.py`, `constants.py`: open, never assessed.
+
 **Role.** Models a Neutron-launched orbital AI-inference data center, year
 by year. Each fiscal year it picks the frontier GPU package generation, fits
 as many packages as the Neutron mass envelope allows, prices the node
@@ -27,6 +39,11 @@ assumption-index entry for every input).
 - Out: the space artifact (`SpaceModelOutput`, defined in `output.py`) and
   the ground artifact (`GroundReferenceOutput`, in `ground.py`), published
   by promotion; a text report and a one-line `--brief` headline.
+- From `common` it also imports private names of `common.input_manifest`,
+  its cell builders `_cell` and `_spec_cell` among them (`input_manifest.py`,
+  `ground.py`), and takes each year's launch cost as the cadence spine's
+  cell (`compute_launch_cost_musd`), which `engine.py` unwraps and
+  `engine.py` and `fleet.py` restate with other sources (Open: R4, R5).
 
 **Modules** (`code/src/data_center/`; the per-node formulas are in the
 `engine.py` module docstring). The deep modules are the config boundary,
@@ -48,6 +65,15 @@ reference: callers never recreate their internal logic.
 | `ground.py` | the ground reference: anchor, inputs and their claim table `GROUND_INPUT_SPECS`, costs, comparison |
 | `text_report.py`, `cli.py`, `constants.py` | the human report, the `rklb-value` command, the defaults (to change one, the assumptions page's checklist) |
 
+**Patterns.** Kept: frozen typed records inside and Pydantic at the
+artifacts' edge; stages that add to a frozen record (`model_copy`); one
+cadence spine and cohort cliff from `common`; promotion gated by every check,
+through the shared rollback writer. Broken, each in Open: the launch price's
+provenance restated (R5); generic jobs copied (R7); an investor-set value's
+basis kept as prose (R14); provenance plumbed by hand (R15); the clock read in
+the core (R18); every `ValueError` an expected failure (R19); history and
+local document codes in docstrings and published text (R20).
+
 **Terms.** space model, ground reference model, node, deployed-year cohort
 versus living fleet, revenue multiple (R), margin (see `CONTEXT.md`).
 
@@ -65,14 +91,23 @@ versus living fleet, revenue multiple (R), margin (see `CONTEXT.md`).
   `NTR-007`).
 - The headline values live in the artifact; the promotion page's headline
   reads name the queries.
+- States decided in more than one place, each in Open: a check's effect at the
+  gate (R4); the R band, a string and a positional tuple (R15); a missing
+  anchor year, a failed rule or an exception (R17).
 
 **Invariants.** On the map: the ground anchor (ADR 003), whole counts,
 deployed-year versus living capacity, code defaults equal to the default
 scenario, and revenue coupled to cost, each with its guard.
 
+**Size.** At c2d42f2, the last assessment's commit (`code/` unchanged at
+7e44514): past the second line, `engine.py`, `ground.py` and
+`validation.py`; past the first, `input_manifest.py`; the rest under the
+first.
+
 **Open.**
 - The `gross_profit_*` rename is a charter goal (approved, not executed);
-  the word conflict is in `CONTEXT.md`.
+  the word conflict is in `CONTEXT.md`; how far the rename reaches is Q7
+  (below).
 - No test ties the ground's `DEFAULT_*` constants in `ground.py` to
   `code/scenarios/ground_default.yaml`, and none checks that the default
   ground artifact publishes no scenario override; the space side has both
@@ -83,7 +118,7 @@ scenario, and revenue coupled to cost, each with its guard.
   `test_ground_reference_contract_is_complete` asserts then fail; for the
   other six inputs nothing catches it (the ground invariant is re-recorded
   with each deliberate change, and a change to the code constant alone does
-  not move it). The guard is a test change for the investor.
+  not move it). The guard comes with R16 (below).
 - Undecided: a radiator floor for the deployed architecture in rule V17
   (decision D7 in `.agent/lifecycle/review_fixes_session_state_09_24.md` (local)).
 - The mass envelope sits above Neutron's published SSO curve by more than
@@ -100,6 +135,120 @@ scenario, and revenue coupled to cost, each with its guard.
 - Low-priority follow-ups from the 09-24 review: per-field citations for the
   GPU generation inputs; the emitted "Since v8" schema note
   (`code/src/data_center/json_output.py`); an absurd release-cadence input.
+- **What new code here needs first**, by what it changes. The work items (R)
+  and the investor's decisions (Q) are the assessment's, in full in
+  `.agent/lifecycle/preanalysis_large_modules_12_21.md` (local):
+  - The launch price's values: no reshape: the dial's homes on the
+    assumptions page and, when its claim ID changes, the sources this package
+    restates (R5).
+  - The launch price's shape: its box in `common` first (the shared-core
+    page), whose cell this package then cites (R5). When launch splits into
+    lines, R15 before it: the lines run through `engine.py`, the artifact's
+    schema and `ground.py`'s comparison.
+  - The `gross_profit_*` rename: R15, with R18; its reach is Q7.
+  - A comparison with another reference: the ratio and label kernel in
+    `common` first (R7), never a third copy.
+- **The assessment's findings**, by work item, each a reshape; a module past
+  the second line takes new code only after its own. R5, R15 and R18 land
+  only with a launch price of another shape or the rename:
+  - **R5, the launch price's provenance restated:** `compute_cadence_year`
+    takes the spine's cell, `compute_fleet_trajectory` unwraps it, and
+    `compute_fleet_year` and `compute_cost_per_node_breakdown` rebuild it
+    with other sources: the price box's one cell cited, if a Stage 2 study
+    changes the price's shape.
+  - **R15, `engine.py` plumbs provenance by hand:**
+    - Cell producers take values and their paths as parallel arguments
+      (`compute_cost_per_node_breakdown`), and each year's field paths are
+      written as strings: producers that take their upstream cells and derive
+      their uses, keeping each cost cell's first path, which readers read.
+    - The R band is three of everything, a `band` string, near-identical
+      calls per band and a positional tuple (`r_at_year`): a band triple; its
+      published half on Q7.
+    - One revenue is computed twice (`compute_revenue_annual_per_node`,
+      `_year_to_cohort`): once.
+    - Near-copy types and values held twice (`CostBreakdown` beside
+      `CostBreakdownBlock`; `YearComputation`): one breakdown type, each value
+      held once.
+    - Defensive zeros for states the config refuses at load
+      (`compute_n_packages`, `compute_mass_util`,
+      `compute_cost_annual_per_node`): a typed refusal naming the year.
+    - `run_valuation` defers its `json_output` import for a cycle that does
+      not exist: hoisted.
+  - **R18, the clock read in the core:** `run_valuation` stamps the current
+    time, which the ground artifact copies, so no re-run reads back the same
+    bytes: the command supplies the time.
+  - **R16, `ground.py` holds a whole model's layers,** the defaults guard
+    above with it:
+    - Config and defaults, the claim table, the input manifest, schema
+      models, metadata, the anchor, the costs, the orbital mirror, the
+      comparison, cell factories, checks and queries in one file: modules by
+      contract, the boxes it already has.
+    - Its inputs are listed in several homes (the `DEFAULT_*` constants,
+      `GroundReferenceConfig`, `GroundAssumptionInputTree`,
+      `GROUND_INPUT_SPECS`, `_default_ground_config`) and again in YAML: one
+      input table.
+    - Facts are computed or published twice (the anchor's kW, then checked
+      against the space artifact within `ANCHOR_KW_RELATIVE_TOLERANCE`; the
+      orbital-scope warning, in several places; `uses` against
+      `source_paths`): one home each, the published duplicates on Q7.
+    - Each stage reaches back into the space artifact (`_build_anchor`,
+      `_ground_components`, `_build_orbital_reference_result`,
+      `_anchor_validation_results`): the anchor carries what later stages
+      need.
+    - Component keys are strings, looked up by literal
+      (`_component_deltas`): an enum per component set.
+    - One role enum serves two artifact kinds (`ArtifactRole`, refused at run
+      time in `_build_ground_metadata`): a role type per kind.
+    - The conclusion label raises in the middle of assembly
+      (`_conclusion_label`): a typed state.
+    - A flag never varies and a field never fills (`CostComponent.included`,
+      `GroundCostResult.warnings`): dropped, on Q7.
+  - **R17, `validation.py`'s rules are near-copies:**
+    - They have three shapes (a per-year band, a consecutive-pair trend, a
+      single predicate): rules as data over three evaluators.
+    - One list holds three kinds of check (`_RULES`): rules that judge the
+      output, rules on inputs the config should refuse at load, and rules
+      that fire only on a code defect: the last two out of the published
+      list, on Q7.
+    - No type holds the assembly order (`build_output` builds the dictionary
+      before the rules and the rules before the results, every intermediate a
+      `SpaceModelOutput`): typed stage results.
+    - Rule V6 turns a missing anchor year into a failed check, while
+      `_model_invariant_results` and `_default_guard_results` would raise a
+      `KeyError`: a failed result in each.
+    - A generic walker sits in a rules module (`collect_provenance_cells`,
+      which `text_report.py` imports): beside the artifact type or in
+      `common.provenance`.
+    - Default-guard IDs spell the values they guard
+      (`default_revenue_multiple_is_1_5x`): renamed, on Q7.
+  - **With the reshape of the module each sits in:**
+    - R4, `common`'s private cell builders (Edges), and two verdict types for
+      one concept, both published (`ValidationCheck` and `ValidationResult`,
+      through `_rule_result`), a check's effect at the gate decided there, in
+      `ground.py` and in `cli.py`: `common`'s public builders, and one verdict
+      helper in `common.meta`; merging the types is Q3.
+    - R7, generic jobs to one home in `common`: a cell's status set by
+      `model_copy` (`_provenance_cell`); the comparison kernel (`_safe_ratio`,
+      `_conclusion_label`), copied into
+      `code/src/communications/ground.py`; dedupes and unit constants; and
+      year paths built by hand where `business_year_path` exists.
+    - R19, every `ValueError` an expected failure at the command (the
+      shared-core page).
+    - R21, names: two for one block (`gospel` in the config and scenarios,
+      `physical` in the artifact), `gpus_per_node` holding packages, "gross",
+      and "investor-selected" in the owner notes: internal names with the
+      reshape, published ones on Q7.
+  - **The planned cleanup, last:**
+    - R14, on Q2 and before any docstring is trimmed: which inputs the
+      investor set is docstring prose, since `SourceStatus` has no
+      investor-set member: a typed basis.
+    - R20, history and local documents in docstrings and published text (the
+      cycle plans, decision IDs, "cycle-1 engine formula", a plan's part in
+      the rule texts, the schema version notes, free-text sources): plain
+      reasons, the published decision IDs on Q6.
+    - R22, tests that pin one number in several places, or assert at two
+      layers that every rule passes on the default.
+    - R24, an unused logger in `validation.py`.
 
 **Tests.** `code/tests/data_center/`. The end-to-end specification is
 `test_parity.py`: `run_valuation` on `default.yaml` against a recorded

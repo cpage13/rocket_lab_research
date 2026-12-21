@@ -34,8 +34,8 @@ The public surface:
 * :mod:`data_center.text_report`: human-readable text rendering.
 * :mod:`data_center.cli`: the `rklb-value <config.yaml>` entry point.
 
-Units: money in $M; time in project years. Year 0 = FY2026 (Neutron's
-first-flight year).
+Units: money in $M; time in project years. Year 0 = FY2026 (the base
+year).
 """
 
 from __future__ import annotations

@@ -18,7 +18,7 @@
 # To run:   uv run rklb-value scenarios/default.yaml
 # To sweep: copy this file, override any block, re-run.
 #
-# Conventions: money in $M; year 0 = FY2026 (Neutron's first-flight year);
+# Conventions: money in $M; year 0 = FY2026 (the base year);
 # all per-package values are ALL-IN (incl. networking, cooling, NVLink fabric).
 # =============================================================================
 

@@ -196,8 +196,8 @@ build-and-hold trajectory is pure speculation."""
 # ===========================================================================
 
 BASE_YEAR_DEFAULT: Final[int] = 2026
-"""SCENARIO. Calendar year for model year 0 (Neutron first-flight year),
-matching the DC model's base year so the two share a timeline."""
+"""SCENARIO. Calendar year for model year 0, matching the DC model's base
+year so the two share a timeline."""
 
 HORIZON_YEARS_DEFAULT: Final[int] = 10
 """SCENARIO. Default analysis horizon (FY2026 + 10 = FY2036, the horizon's final

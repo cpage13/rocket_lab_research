@@ -45,7 +45,7 @@ prices never move, so it chooses only each IoT class's usage.
 - **Relates to:** usable market, the typical market, product case
 
 ### the Iridium model
-The communications family the repository publishes: the most the L-band Rocket Lab is acquiring with Iridium
+The communications family the repository publishes: the most the L-band Rocket Lab acquired with Iridium
 can carry, every seat of the small terminal, the mounted terminal and the phone class sold on the fleet the
 launch cadence builds.
 - **Avoid:** Model B, direct-to-cell model

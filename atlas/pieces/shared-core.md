@@ -1,6 +1,9 @@
 # Shared core
 
-**Maturity.** Stable. Checked against `main` at 5449106, 2026-10-14.
+**Maturity.** Stable. Checked against `main` at 7e44514, 2026-12-21.
+
+**Health.** Open: no module of `common` has been assessed. The assessed
+modules' findings that reach it are under Open.
 
 **Role.** The code the models import (`code/src/common/`: the data center,
 the communications model and the product case), one implementation per
@@ -10,7 +13,7 @@ helper:
 |---|---|
 | `cadence.py` | the cadence spine: the logistic whole-fleet launch ramp, the cadence-indexed launch cost, their dial blocks (`CadenceDials`, `LaunchCostDials`) and defaults, `WholeNumber` (a whole-number field that refuses a YAML boolean or a quoted number at load: the cadence's whole-number dials, and the communications metadata's and satellite block's) and `round_half_up` |
 | `cohort.py` | the service-life cohort cliff (`LivedCohort`, `cohort_is_alive_at`, `living_cohorts`) |
-| `provenance.py` | `ProvenanceCell`, the `FORMULAS` catalog, the `cell` factory, the strict readers `as_float` and `as_int` |
+| `provenance.py` | `ProvenanceCell`, the data center's `FORMULAS` catalog, the `cell` factory bound to that catalog, the strict readers `as_float` and `as_int` |
 | `input_manifest.py` | the input-cell vocabulary (`InputCell`, `SourceStatus`, `AssumptionRole`) and the default-versus-override rule |
 | `meta.py` | the meta-block types: validation checks and results, data dictionary, query examples, formula definitions; the data-dictionary walker `build_data_dictionary` and its unit constants, shared by the artifacts that meet ADR 002 |
 | `file_io.py` | the file boundary: `load_yaml_mapping`, `render_artifact_json`, `artifact_write` and its `PendingWrite`, `write_files_with_rollback`, `locate_source_checkout` and its `SourceCheckout`, whose `anchored` method anchors a relative path at the repository root (the rule the two communications commands anchor the curve, the grid and their outputs by, and the product case's command its Iridium artifact and its output; a scenario path resolves against the working directory), `ModelFileError` |
@@ -29,7 +32,8 @@ objective 2 through the provenance cells and source statuses.
   `SourceStatus` and the strict readers, not the provenance cells or the
   meta types (its artifacts are plain). `product_case` uses `round_half_up`,
   the file boundary and the command conventions (its command writes through
-  the one writer), the input-cell vocabulary and its cell builders, the meta
+  the one writer), the input-cell vocabulary and its cell builders (private
+  names of `input_manifest`, as the data center's are: Open), the meta
   types with the data-dictionary walker (`build_data_dictionary`,
   `QueryAppliesTo.PRODUCT_CASE`, `FormulaDefinition`) and `ProvenanceCell`;
   not the cohort cliff, nor the data center's `FORMULAS` catalog and `cell`
@@ -37,6 +41,7 @@ objective 2 through the provenance cells and source statuses.
 - numpy enters no `common` module: outside `communications.saturation` only
   the product case's Monte Carlo, `product_case.monte_carlo`, imports it
   (ADR 010 as ADR 012 widens it; the communications and product-case pages).
+  No numpy guard reaches `common.meta` (the map, Open, cross-cutting).
 - `common` imports no model package; callers import by submodule path
   (`from common.provenance import ...`), and the package `__init__`
   re-exports nothing.
@@ -50,12 +55,69 @@ guidance; launch cost is the cadence-indexed internal estimate (`NTR-009`).
 The ceiling is a parameter of the ten-year window, not a cap on the system
 (the charter's rule on caps): a longer horizon must re-set it.
 
-**Open.** A low-priority follow-up from the 09-24 review: the `FORMULAS`
-catalog still names the living-fleet formulas
-`kw_on_orbit_from_living_fleet` and `pf_on_orbit_from_living_fleet`, though
-schema v8 dropped the `kw_on_orbit` and `pf_on_orbit` fields for
-`kw_living_fleet` and `pf_living_fleet`
-(`.agent/lifecycle/review_fixes_session_state_09_24.md` (local)).
+**Size.** Every module under the line check's first line, at c2d42f2
+(`code/` unchanged at 7e44514).
+
+**Open.**
+- A low-priority follow-up from the 09-24 review: the `FORMULAS`
+  catalog still names the living-fleet formulas
+  `kw_on_orbit_from_living_fleet` and `pf_on_orbit_from_living_fleet`, though
+  schema v8 dropped the `kw_on_orbit` and `pf_on_orbit` fields for
+  `kw_living_fleet` and `pf_living_fleet`
+  (`.agent/lifecycle/review_fixes_session_state_09_24.md` (local)).
+- **Not assessed.** Its own Health, contracts and states wait for its first
+  assessment, the first step of the assessment's order of work, because the
+  reshapes below land here before any other.
+- **What new code needs first.** The work items (R) and the investor's
+  decisions (Q) are the assessment's, in full in
+  `.agent/lifecycle/preanalysis_large_modules_12_21.md` (local):
+  - A new model package builds on R6, R4 and R7's items here (the product-case
+    page, Open, says what it copies without them).
+  - A launch price with new values (a Stage 2 study's, say): no box: the four
+    `LaunchCostDials` defaults and the data-center scenarios that repeat them
+    (the assumptions page, Data center, step 2). The Iridium scenario
+    overrides the two costs, its flat price held until the investor moves it
+    (Q10).
+  - A launch price of another shape (learning with the stages built, a
+    stage's reuse, the launch in lines): R5's box, after R6 and R4; then each
+    engine reads it: communications through its loop's launch allowance (R1,
+    on Q10), the data center by citing its cell (R15 first when the launch
+    splits into lines).
+- **The assessed modules' findings that land here**, each a reshape:
+  - R4, its working contract is private: the cell builders and their kin in
+    `input_manifest.py` (`_cell`, `_spec_cell`, `_field_description` among
+    them) sit outside its `__all__`, yet the data center, the product case and
+    tests import them, and the config-to-input-cell walk is written in several
+    homes outside it: the builders published, one walk beside the override
+    rule it serves.
+  - R4, one model's catalog: `provenance.py` holds the data center's
+    `FORMULAS` and binds `cell` to it, so the product case keeps its own cell
+    builder and catalog type: a builder that takes its catalog, the data
+    center's moving to `data_center`.
+  - R4, two verdict types for one concept: `meta.py` publishes
+    `ValidationCheck` and `ValidationResult`, and a check's effect at the gate
+    is decided in several places outside it: one verdict helper, that effect
+    as data; merging the two types is Q3.
+  - R5, the launch price has no box: `compute_launch_cost_musd` takes one
+    year's launches (a price that learns needs the ramp's history) and returns
+    a cell whose uses are the four launch-cost dials alone, which the data
+    center rebuilds with other sources and communications drops to a bare
+    number: if a study changes the price's shape, one launch-price box beneath
+    both engines, its cell carrying everything the published cells state today
+    (the year's launches among its uses, the data center's claim).
+  - R7, generic jobs copied across packages, their one home here: a walker
+    for non-finite values, the one-line reader of a validation error
+    (`describe_failure` and its copies), a JSON reader that refuses repeated
+    keys, the destination pre-flight (`file_io`'s refusals restated in the
+    saturation command), the reserved default path (the two communications
+    commands have none) and the comparison kernel; then, with each model's
+    reshape, margin, units and rounding (`round_half_up` beside two other
+    conventions), each published convention kept as a parameter.
+  - R19, the four commands treat every `ValueError` as an expected failure, so
+    a code defect prints as one `ERROR` line: an error base per package, the
+    convention catching the expected types alone.
+  - R6, its import guard (`test_no_venture_imports.py`) sees only top-level
+    files and packages named by hand (the map, Open, cross-cutting).
 
 **Tests.** `code/tests/common/`: `test_cadence_move.py` (both configs hold
 these very classes, and the shared blocks refuse a YAML boolean or a quoted
