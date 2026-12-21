@@ -45,7 +45,9 @@ Rocket Lab has **not disclosed** Neutron's propellant load or stage mass split, 
 
 **Stage split.** A 9:1 engine split and typical staged-combustion medium-lift staging put roughly **~88% of propellant in Stage 1, ~12% in Stage 2** [ESTIMATE]:
 - Stage 1 propellant ≈ **~382,000 kg**
-- Stage 2 propellant ≈ **~52,000 kg** [Corrected 2026-12-20 (G1): 60 t to 80 t, derived from Archimedes Vacuum's thrust, specific impulse and burn time and from analogue upper stages.]
+- Stage 2 propellant ≈ **~52,000 kg**
+
+[Corrected 2026-12-20 (G1): the split above is this document's May 2026 illustration. G1's estimate of Stage 2's propellant (its section 2), 60 t to 80 t, derived from Archimedes Vacuum's thrust, specific impulse and burn time and from analogue upper stages, supersedes the ~12% and ~52 t allocation; no replacement split is set, and the ~434 t total that section 1.2 uses, and its pricing downstream, stand.]
 
 ### 1.2 Methane / LOX mass split
 
@@ -269,7 +271,7 @@ Using the project's working SSO payload of **~9,500 kg reusable (DRL) to SSO** (
 
 2. **The SSO penalty is real and must be applied.** SSO payload (~9.5 t) is ~25–30% below LEO (13 t), so **$/kg to SSO is ~35–40% higher than $/kg to LEO**. At high cadence, ~$1,420/kg to SSO; at low cadence, ~$2,630/kg to SSO. The valuation model should be explicit about whether its $/kg figure is LEO or SSO — for the data-center thesis it is **SSO**.
 
-3. **Internal economics are far below list price.** Neutron's ~$50–55M *list price* [corrected 2026-12-20 (G1): the base price is $70M a launch (`ELE-064`)] implies ~$4,000–5,800/kg to SSO. The venture flying its *own* payloads pays the **internal cost**, roughly **2× cheaper per kg** than a customer: this is precisely why the model is right to use marginal cost, and it is a material favorable input to the valuation.
+3. **Internal economics are far below list price.** Neutron's ~$50–55M *list price* implies ~$4,000–5,800/kg to SSO. The venture flying its *own* payloads pays the **internal cost**, roughly **2× cheaper per kg** than a customer: this is precisely why the model is right to use marginal cost, and it is a material favorable input to the valuation. [Corrected 2026-12-20 (G1): the base price is $70M a launch (`ELE-064`); the ~$50–55M, its $/kg and the 2× comparison above are the earlier target case.]
 
 4. **Electron is the cautionary contrast** — small-lift $/kg is 15–20× worse than medium-lift. This is the economy-of-scale argument *for* using Neutron rather than many small launchers for data-center mass: the entire $/kg advantage of Neutron over Electron is the payload-mass denominator.
 

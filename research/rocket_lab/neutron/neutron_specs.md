@@ -172,7 +172,7 @@ Rocket Lab has **not disclosed** a usable internal payload volume in cubic meter
 2. **The SSO number is the critical unknown.** Estimated ~8–10 t to SSO (DRL/reusable) is **inference, not official**. The whole feasibility envelope hinges on confirming this with Rocket Lab.
 3. **A single Neutron likely carries one or a few racks, not a full data center** — implying multi-launch campaigns and on-orbit aggregation, or per-launch self-contained "data-center module" spacecraft sized to ~8–13 t.
 4. **Schedule risk is real.** Neutron has not flown and has slipped repeatedly; a thesis depending on Neutron availability should assume **first operational reusable flights no earlier than 2027** and build in margin.
-5. **Cost.** At a ~$50–55 M target [corrected 2026-12-20 (G1): the base price is $70M a launch (`ELE-064`)], Neutron's $/kg to SSO (if ~8–10 t) is on the order of **$5,000–7,000/kg**, competitive with Falcon 9 dedicated but well above Falcon 9/Starship rideshare economics. Treat as a target, not a quote.
+5. **Cost.** At a ~$50–55 M target, Neutron's $/kg to SSO (if ~8–10 t) is on the order of **$5,000–7,000/kg**, competitive with Falcon 9 dedicated but well above Falcon 9/Starship rideshare economics. Treat as a target, not a quote. [Corrected 2026-12-20 (G1): the base price is $70M a launch (`ELE-064`); the $/kg and the comparison above are the earlier target case.]
 
 ### Speculative — a hypothetical uprated / "block-upgraded" Neutron
 *(Clearly labeled SPECULATION — no Rocket Lab statement supports a specific uprated variant as of May 2026.)*
