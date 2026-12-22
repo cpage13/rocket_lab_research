@@ -41,20 +41,32 @@ def _top(name: str) -> str:
     return name.partition(".")[0]
 
 
-def _reached_module(name: str, modules: Collection[str]) -> str:
-    """The deepest module of ours an imported name reaches, or an empty string."""
+def _modules_run(name: str, importer: str, modules: Collection[str]) -> Iterator[str]:
+    """Our modules that importing a name runs: the one it reaches, and each package it enters on the
+    way, whose ``__init__`` Python runs first (not those the importer already sits in)."""
     while name and name not in modules:
         name = name.rpartition(".")[0]
-    return name
+    if name:
+        yield name
+    while name := name.rpartition(".")[0]:
+        if name in modules and not f"{importer}.".startswith(f"{name}."):
+            yield name
 
 
 @pytest.fixture(scope="module")
 def imports(code_dir: Path) -> Mapping[str, frozenset[str]]:
     """Every module under ``code/src/`` with the names it imports."""
     src = code_dir / "src"
+    paths = sorted(src.rglob("*.py"))
+    names = [_module_name(path, src) for path in paths]
+    twice = [
+        str(p.relative_to(src)) for p, n in zip(paths, names, strict=True) if names.count(n) > 1
+    ]
+    assert twice == [], (
+        "a module and a package of one name: Python loads the package, hiding the file"
+    )
     return {
-        _module_name(path, src): frozenset(_imported_names(path, src))
-        for path in sorted(src.rglob("*.py"))
+        name: frozenset(_imported_names(path, src)) for name, path in zip(names, paths, strict=True)
     }
 
 
@@ -74,7 +86,7 @@ def test_a_package_imports_the_shared_core_and_itself_alone(
 
 def test_no_imports_run_in_a_circle(imports: Mapping[str, frozenset[str]]) -> None:
     graph = {
-        module: {_reached_module(name, imports) for name in names} - {"", module}
+        module: {run for name in names for run in _modules_run(name, module, imports)}
         for module, names in imports.items()
     }
     try:
