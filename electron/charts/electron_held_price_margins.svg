@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 395" width="820" height="395" role="img" aria-label="Electron Margin When Holding Today&#x27;s $8.7M Launch Price">
   <rect x="1" y="1" width="818" height="393" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Electron Margin When Holding Today&#x27;s $8.7M Launch Price</text>
-  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Demand assumed; after 10 years at each rate (no calendar year), R3 overhead held in 2026$ spreads across flights</text>
+  <text x="28" y="55" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Demand assumed; after 10 years at each rate (no calendar year), R3 overhead held in 2026$ spreads across flights</text>
   <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
   <line x1="28" y1="84" x2="48" y2="84" stroke="#1d4ed8" stroke-width="3"/>
   <circle cx="38" cy="84" r="4" fill="#1d4ed8"/>
@@ -46,5 +46,5 @@
   <text x="529.3" y="189.1" font-size="12" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">71.2%</text>
   <circle cx="732.0" cy="152.2" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
   <text x="732.0" y="174.2" font-size="12" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">77.6%</text>
-  <text x="28" y="381" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Full-cost margin charges $80.5M/yr R&amp;D and overhead (middle rule R3, held in 2026$). Source: electron/tables.md (ELE-112, ELE-114)</text>
+  <text x="28" y="381" font-size="10" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Full-cost margin charges $80.5M/yr R&amp;D and overhead (middle rule R3, held in 2026$). Source: electron/tables.md (ELE-112, ELE-114)</text>
 </svg>

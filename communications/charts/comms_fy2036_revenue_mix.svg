@@ -23,5 +23,5 @@
   <rect x="248" y="256" width="417" height="28" rx="6" fill="#f1f5f9"/>
   <rect x="248" y="256" width="16.5" height="28" rx="6" fill="#6d28d9"/>
   <text x="679" y="275" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$399.7M (4.0%)</text>
-  <text x="28" y="316" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Full grey track = 100% ($10,102.8M). Revenue adds across classes; people and IoT devices never add. Source: product_case/default.json</text>
+  <text x="28" y="316" font-size="10" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Full grey track = 100% ($10,102.8M). Revenue adds across classes; people and IoT devices never add. Source: product_case/default.json</text>
 </svg>

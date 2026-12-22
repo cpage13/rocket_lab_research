@@ -29,5 +29,5 @@
   <rect x="677.2" y="119.7" width="76.0" height="198.3" rx="5" fill="#1d4ed8"/>
   <text x="715.2" y="111.7" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">4,288</text>
   <text x="715.2" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">FY2036</text>
-  <text x="28" y="366" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">First sales open in FY2031 after passing the 375-satellite polar coverage floor. Source: communications/models/iridium/default.json</text>
+  <text x="28" y="366" font-size="10" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">First sales open in FY2031 after passing the 375-satellite polar coverage floor. Source: communications/models/iridium/default.json</text>
 </svg>
