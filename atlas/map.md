@@ -101,9 +101,9 @@ read the resume point it names: it holds what is decided but not built.
   - A launch price of another shape: the shared-core page, its one home, then
     the communications and data-center pages, whose engines read it.
 
-  Before any new package or split, the architecture guards' reach (R6; Open,
-  cross-cutting, below). Then the order of work and where each study's code
-  goes, in the assessment's report (its path is above).
+  The import guards already hold a new package or a split (Invariants, below).
+  The order of work and where each study's code goes: the assessment's report
+  (its path is above).
 - **Review or test:** the invariants and their guards below, the suite view
   under Open, each page's Tests heading, and the charter's Quality bar.
 - **Local research wikis**, each a folder directly in `.agent/other/` (local)
@@ -439,23 +439,22 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   `test_the_pick_invariants_refuse` (a pick off its start prices or off the
   candidates' front is refused) and
   `test_every_choice_reads_in_one_market_and_the_headline_is_the_pick_there`.
-- `common` imports no model package, and `communications` never imports
-  `data_center` or the product case, or carries Starship, market-share,
-  market-size, adoption, take-rate or uptake machinery
-  (`test_no_venture_imports.py`, `test_no_venture_cross_import.py`). The
-  demand curve and the market draws live only in `product_case`, which
-  imports `common` alone (`test_the_product_case_imports_common_alone`) and
-  which neither `communications`, `data_center` nor `common` imports
-  (`docs/adr/012-product-case-is-its-own-model.md`; no test checks the
-  `data_center` side). The shared fleet loop, `communications.engine`,
-  imports neither the Iridium family nor the curve's contract
-  (`test_engine_imports_no_family_module`). numpy is imported only by
+- The models stay apart: of the packages under `code/src/`, `common` imports
+  no other and every other imports `common` and itself alone
+  (`test_a_package_imports_the_shared_core_and_itself_alone`), and no imports run in a circle (`test_no_imports_run_in_a_circle`). So no
+  other package there imports the product case, and the demand curve and the market draws live only there
+  (`docs/adr/012-product-case-is-its-own-model.md`); `communications` carries
+  no Starship, market-share, market-size, adoption, take-rate or uptake
+  machinery (`test_no_forbidden_token_in_comms_src`). numpy is imported only by
   `communications.saturation` and `product_case.monte_carlo` (ADR 010 as
   ADR 012 widens it, `docs/adr/010-numpy-runtime-dependency.md`;
-  `test_numpy_stays_inside_the_saturation_module`,
-  `test_only_the_monte_carlo_imports_numpy`). These guards reach only the
-  files and packages they list (Open, cross-cutting: The architecture
-  guards' reach).
+  `test_numpy_enters_through_its_two_homes_alone`), and no other
+  communications module loads it even through another
+  (`test_numpy_stays_inside_the_saturation_module`). The guard,
+  `code/tests/test_package_boundaries.py`, reads the import statements of every file of every package there, so a
+  subpackage or a new package is held to these rules the day it lands.
+  The shared fleet loop, `communications.engine`, imports neither the Iridium
+  family nor the curve's contract (`test_engine_imports_no_family_module`).
 - The data-center and communications models run on one cadence spine
   (`test_cadence_move.py`), and the product case reads its fleet and cost
   from the Iridium artifact; how the applications' all-in cases relate is
@@ -527,8 +526,8 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   gates (charter, Project rules). The guards
   check their own file lists, so they cannot pass vacuously (the em-dash
   guard and the documents guard fail on a missing path;
-  `test_comms_src_files_discovered`), though a file outside those lists goes
-  unchecked (The architecture guards' reach, below). Tests anchor every path
+  `test_comms_src_files_discovered`; the package guard requires the four
+  packages). Tests anchor every path
   to their own file and write only to temporary folders, so the suite runs
   from `code/` and from the root. No test checks that every module has a
   test file; each page's Tests heading names its own gaps. Fixtures sit in
@@ -536,27 +535,10 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   data center's, communications' and the product case's); pytest runs in
   importlib mode, set in `code/pyproject.toml`, because the model test
   packages share module names.
-- **The architecture guards' reach** (R6). Today the import order holds: no
-  cycle, and each model package imports `common` alone. The guards would not
-  see it break in a new place:
-  - A file in a subpackage escapes the import, token and claim-citation
-    guards and the product case's numpy guard, which find files by a
-    non-recursive glob (`_COMMS_SRC_FILES` in
-    `test_no_venture_cross_import.py`; `test_no_venture_imports.py`,
-    `test_package_imports.py`, both packages' `test_claim_citations.py`, and
-    the second token list's scan in `test_subscribers.py`).
-  - A new top-level package enters with no import, numpy, token or claim
-    check, since the packages are named by hand (`_REPOSITORY_PACKAGES`,
-    `_ALLOWED_PACKAGES`, and the asserts of `test_no_venture_imports.py` and
-    `test_no_venture_cross_import.py`).
-  - No numpy guard checks `data_center` or `common.meta`: the communications
-    one imports a hand list (`NUMPY_FREE_MODULES`) and reaches only the
-    `common` modules those import.
-  - No guard draws the order over every import, with a cycle check.
-
-  One guard over every file of every package, found rather than named, comes
-  before any package is split or added; a new package that goes before it
-  carries its own import and numpy guards in its first change.
+- **What a new package still brings by hand.** The import, circle and numpy
+  guards find it (Invariants). The claim-citation scan does not: each names
+  its own package's folder (`test_claim_citations.py`, in the communications
+  and product-case tests), so a new package adds its own.
 - **Artifact contracts.** The data-center artifacts meet ADR 002, and so
   does the product case's (its command builds every block ADR 002 names);
   the Iridium artifact and the saturation curve carry no

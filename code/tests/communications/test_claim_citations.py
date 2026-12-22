@@ -32,12 +32,12 @@ def test_every_comm_claim_id_the_communications_code_cites_has_a_ledger_row(
     on nothing: the code cites dozens of IDs and the ledger holds hundreds of rows), and no cited
     ID lacks a row; a failure names each missing ID and the files citing it.
     """
-    sources = sorted((code_dir / "src" / "communications").glob("*.py"))
+    sources = sorted((code_dir / "src" / "communications").rglob("*.py"))
     assert sources, "no communications source file found"
     cited: dict[str, list[str]] = {}
     for source in sources:
         for claim_id in CITED_CLAIM_ID.findall(source.read_text(encoding="utf-8")):
-            cited.setdefault(claim_id, []).append(source.name)
+            cited.setdefault(claim_id, []).append(str(source.relative_to(code_dir)))
     rows = set(
         LEDGER_ROW_ID.findall((repo_dir / "research" / "SOURCE_INDEX.md").read_text("utf-8"))
     )
