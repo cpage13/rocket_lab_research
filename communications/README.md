@@ -1,6 +1,6 @@
 # Communications
 
-Iridium owns a rare, globally coordinated slice of L-band spectrum that holds through rain and clouds and tolerates foliage, currently served by 66 satellites. Rocket Lab acquired Iridium on 2026-12-17, and this folder models what happens if Neutron rebuilds that network on Iridium's owned 8 MHz and what that network would sell.
+Iridium holds a rare, globally coordinated slice of L-band spectrum (7.775 MHz exclusive plus 0.95 MHz shared in the US, modeled worldwide as 8 MHz, COMM-611) that holds through rain and clouds and tolerates foliage, currently served by 66 satellites. Rocket Lab acquired Iridium on 2026-12-17, and this folder models what happens if Neutron rebuilds that network on that modeled 8 MHz and what that network would sell.
 
 - **$10,102.8M a year at an 84.6 percent margin** in FY2036 in the product case's typical market, at the investor's prices held flat (on 4,288 satellites flying at $1,554.4M a year), about four fifths from IoT.
 - In FY2036 the fleet would serve **19.7 million people ($2,366.8M a year, 34.3 percent own margin)** on the small terminal alone, or **2.7 million people ($1,647.1M, 5.6 percent own margin)** on the mounted terminal alone, in the engineering case.
@@ -11,7 +11,7 @@ Iridium owns a rare, globally coordinated slice of L-band spectrum that holds th
 
 - **The verdict and story:** [conclusion.md](conclusion.md)
 - **How the network and models work:** [how_it_works.md](how_it_works.md)
-- **The promoted numbers and sources:** [Iridium artifact](models/iridium/default.json), [product-case artifact](models/product_case/default.json), and the `COMM-*` source ledger in [../research/README.md](../research/README.md)
+- **The promoted numbers and sources:** [Iridium artifact](models/iridium/default.json), [product-case artifact](models/product_case/default.json), and the `COMM-*` source ledger in [../research/SOURCE_INDEX.md](../research/SOURCE_INDEX.md)
 - **The assumptions and architecture:** [assumptions.md](assumptions.md) and [design.md](design.md)
 - **The model code:** [communications package](../code/src/communications/) and [product-case package](../code/src/product_case/)
 - **Running and promoting the models:** [commands below](#running-the-models)
@@ -20,15 +20,9 @@ Iridium owns a rare, globally coordinated slice of L-band spectrum that holds th
 
 Two active models run in sequence: the Iridium model on its scenario and the saturation curve, then the product case on the Iridium artifact and its own scenario. A person reviews both promoted files into the prose you read here:
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#dbeafe", "primaryBorderColor": "#1f6feb", "primaryTextColor": "#0f172a", "lineColor": "#475569"}}}%%
-flowchart LR
-    SCEN["iridium.yaml + saturation_curve.json"] --> IR["Iridium Artifact (Engineering Case)"]
-    IR --> PC["Product-Case Artifact (2,000 Drawn Markets)"]
-    PCS["product_case.yaml"] --> PC
-    IR -->|reviewed by hand| DOCS["conclusion.md + how_it_works.md"]
-    PC -->|reviewed by hand| DOCS
-```
+![Communications Model Flow: Scenarios to Static Prose](charts/comms_pipeline.svg)
+
+*[Open full-size chart](charts/comms_pipeline.svg)*
 
 ## The Three Lanes
 
@@ -36,17 +30,19 @@ Satellite communications runs in three separate lanes, kept strictly apart here 
 
 | Lane | Hardware and spectrum | Status in this folder |
 |---|---|---|
-| **Cellular** | Phones on cellular spectrum (phone already has the radio, spectrum must be leased or bought) | Documented and on hold (High-Bandwidth Cellular Pure Play model) |
-| **Broadband** | Dish on Ku or Ka spectrum (abundant spectrum and terminal-gain physics, Starlink's home market) | Deliberately out of scope (research scope choice, not a model verdict) |
-| **MSS** | Purpose-built or in-chipset devices on Iridium's owned, global, thin L-band | Active focus (the Iridium model and the product case) |
+| **Cellular** | Phones on leased or bought carrier spectrum | Documented and on hold (High-Bandwidth Cellular Pure Play) |
+| **Broadband** | Dish on Ku or Ka spectrum (Starlink's home market) | Out of scope (research scope choice, not a verdict) |
+| **MSS** | Purpose-built or chipset devices on owned L-band | Active focus (Iridium model and product case) |
 
-More lanes may follow. The broadband dish lane stays out of scope because abundant spectrum and established terminal physics make it a well-trodden problem, keeping this work focused on the thin-spectrum MSS constraint. People and IoT devices are always counted separately and never added.
+- **Cellular:** the phone already has the radio, while spectrum must be leased or bought (High-Bandwidth Cellular Pure Play model, on hold).
+- **Broadband:** abundant spectrum and established terminal-gain physics make it a well-trodden problem, so it stays deliberately out of scope to keep this work focused on the thin-spectrum MSS constraint.
+- **MSS:** Iridium's owned, global, thin L-band. More lanes may follow. People and IoT devices are always counted separately and never added.
 
 ## The Models
 
 Two published models size the Iridium rebuild side by side, while a third cellular model waits on hold.
 
-**The Iridium model** (the engineering case) finds the most Iridium's owned 8 MHz of L-band can carry on a Neutron-launched next-generation fleet at full launch cadence. It has its own scenario, module, and two promoted artifacts under [models/iridium/](models/iridium/): the saturation curve and the model's artifact.
+**The Iridium model** (the engineering case) finds the most Iridium's modeled 8 MHz of globally coordinated L-band can carry on a Neutron-launched next-generation fleet at full launch cadence. It has its own scenario, module, and two promoted artifacts under [models/iridium/](models/iridium/): the saturation curve and the model's artifact.
 
 It sells every seat of each people class (the small terminal, the mounted terminal, and a phone class waiting on a phone chip for the band) and publishes IoT's room and each IoT class's capacity beside them, never a count sold. The full 10.5 MHz span (COMM-611) was refused by the FCC on 2026-04-23 (DA 26-398), with no review of that part found as of 2026-11-16, so it appears as a linear note in the conclusion rather than a run. Rocket Lab's acquisition of Iridium (closed 2026-12-17) makes this the incumbent-modernization question.
 
@@ -60,19 +56,19 @@ Start with the conclusion for the story, then drill into the technical companion
 
 | Path | What it is |
 |---|---|
-| [conclusion.md](conclusion.md) | The verdict, charts, and headline numbers, both cases side by side. Start here. |
-| [how_it_works.md](how_it_works.md) | The full technical and modeling breakdown behind the conclusion. |
-| [assumptions.md](assumptions.md) | The default-assumption ledger and source-status taxonomy. |
-| [design.md](design.md) | The application's architecture: models, folders, saturation curve, readings, and promotion. |
-| [models/iridium/default.json](models/iridium/default.json) | The Iridium model's artifact (the engineering case), schema `iridium-v7`, with its stated assumptions. |
-| [models/iridium/saturation_curve.json](models/iridium/saturation_curve.json) | The saturation curve the Iridium model reads, schema `saturation-v2`. |
-| [models/product_case/default.json](models/product_case/default.json) | The product case's artifact, schema `product-case-v1`. |
+| [conclusion.md](conclusion.md) | Verdict, charts, and headline numbers, both cases side by side. Start here. |
+| [how_it_works.md](how_it_works.md) | Full technical and modeling breakdown behind the conclusion. |
+| [assumptions.md](assumptions.md) | Default-assumption ledger and source-status taxonomy. |
+| [design.md](design.md) | Architecture: models, folders, saturation curve, readings, promotion. |
+| [models/iridium/default.json](models/iridium/default.json) | Iridium artifact (engineering case), schema `iridium-v7`. |
+| [models/iridium/saturation_curve.json](models/iridium/saturation_curve.json) | Saturation curve read by the Iridium model, schema `saturation-v2`. |
+| [models/product_case/default.json](models/product_case/default.json) | Product-case artifact, schema `product-case-v1`. |
 | [CURRENT_STATE.md](CURRENT_STATE.md) | Short handoff. |
-| [../code/scenarios/iridium.yaml](../code/scenarios/iridium.yaml) | The Iridium scenario. |
-| [../code/scenarios/product_case.yaml](../code/scenarios/product_case.yaml) | The product case's scenario. |
-| [../code/src/communications/](../code/src/communications/) | The Iridium model, the saturation module, and the shared engine. |
-| [../code/src/product_case/](../code/src/product_case/) | The product case. |
-| [../research/README.md](../research/README.md) | The evidence wiki and the `COMM-*` source ledger. |
+| [../code/scenarios/iridium.yaml](../code/scenarios/iridium.yaml) | Iridium scenario. |
+| [../code/scenarios/product_case.yaml](../code/scenarios/product_case.yaml) | Product-case scenario. |
+| [../code/src/communications/](../code/src/communications/) | Iridium model, saturation module, and shared engine. |
+| [../code/src/product_case/](../code/src/product_case/) | Product-case model code. |
+| [../research/README.md](../research/README.md) | Evidence wiki and `COMM-*` source ledger. |
 
 ## Running The Models
 

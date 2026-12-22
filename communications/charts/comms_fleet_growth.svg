@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Modeled Satellites Flying: Today vs. Neutron Rebuild">
+  <rect x="1" y="1" width="818" height="378" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Modeled Satellites Flying: Today vs. Neutron Rebuild</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">All-in shared Neutron launch ramp (16 satellites per upgraded launch, 5-year life) vs. 66 today</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="20" y="207.0" font-size="11.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" transform="rotate(-90 20 207.0)">Satellites Flying</text>
+  <line x1="78" y1="318.0" x2="786" y2="318.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68" y="322.0" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">0</text>
+  <line x1="78" y1="271.8" x2="786" y2="271.8" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="275.8" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">1,000</text>
+  <line x1="78" y1="225.5" x2="786" y2="225.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="229.5" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">2,000</text>
+  <line x1="78" y1="179.2" x2="786" y2="179.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="183.2" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">3,000</text>
+  <line x1="78" y1="133.0" x2="786" y2="133.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="137.0" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">4,000</text>
+  <rect x="110.8" y="314.9" width="76.0" height="3.1" rx="5" fill="#64748b"/>
+  <text x="148.8" y="306.9" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">66</text>
+  <text x="148.8" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Today</text>
+  <rect x="252.4" y="293.6" width="76.0" height="24.4" rx="5" fill="#1d4ed8"/>
+  <text x="290.4" y="285.6" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">528</text>
+  <text x="290.4" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">FY2031</text>
+  <rect x="394.0" y="255.1" width="76.0" height="62.9" rx="5" fill="#1d4ed8"/>
+  <text x="432.0" y="247.1" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1,360</text>
+  <text x="432.0" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">FY2033</text>
+  <rect x="535.6" y="175.9" width="76.0" height="142.1" rx="5" fill="#1d4ed8"/>
+  <text x="573.6" y="167.9" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">3,072</text>
+  <text x="573.6" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">FY2035</text>
+  <rect x="677.2" y="119.7" width="76.0" height="198.3" rx="5" fill="#1d4ed8"/>
+  <text x="715.2" y="111.7" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">4,288</text>
+  <text x="715.2" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">FY2036</text>
+  <text x="28" y="366" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">First sales open in FY2031 after passing the 375-satellite polar coverage floor. Source: communications/models/iridium/default.json</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 314" width="820" height="314" role="img" aria-label="How The Iridium Engine Builds Capacity and Revenue">
+  <rect x="1" y="1" width="818" height="312" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">How The Iridium Engine Builds Capacity and Revenue</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Six steps from globally coordinated L-band (US: 7.775 MHz exclusive + 0.95 shared, COMM-611) to modeled demand.</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24.0" y="94.0" width="232.0" height="64.0" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+  <text x="140.0" y="122.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1. 8 MHz Modeled L-Band</text>
+  <text x="140.0" y="138.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.6 GHz globally coordinated</text>
+  <rect x="294.0" y="94.0" width="232.0" height="64.0" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="410.0" y="122.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2. 15.4 m^2 Flatellite</text>
+  <text x="410.0" y="138.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">16 per upgraded Neutron</text>
+  <rect x="564.0" y="94.0" width="232.0" height="64.0" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="680.0" y="122.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">3. 92.4 Co-Channel Beams</text>
+  <text x="680.0" y="138.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Raw 1,478/1,848 Mbps (10.72/13.4 DL)</text>
+  <rect x="24.0" y="198.0" width="232.0" height="64.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="140.0" y="226.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">4. World Population Grid</text>
+  <text x="140.0" y="242.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Useful beams over people only</text>
+  <rect x="294.0" y="198.0" width="232.0" height="64.0" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="410.0" y="226.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">5. Engineering Case</text>
+  <text x="410.0" y="242.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Each class alone + IoT room</text>
+  <rect x="564.0" y="198.0" width="232.0" height="64.0" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="680.0" y="226.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">6. Product Case (2,000 Draws)</text>
+  <text x="680.0" y="242.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">4 classes together: $10.1B/yr</text>
+  <line x1="256.0" y1="126.0" x2="290.0" y2="126.0" stroke="#64748b" stroke-width="2"/>
+  <polygon points="294.0,126.0 286.8,129.5 286.8,122.5" fill="#64748b"/>
+  <line x1="526.0" y1="126.0" x2="560.0" y2="126.0" stroke="#64748b" stroke-width="2"/>
+  <polygon points="564.0,126.0 556.8,129.5 556.8,122.5" fill="#64748b"/>
+  <path d="M 680 158 L 680 178 L 140 178 L 140 194" fill="none" stroke="#64748b" stroke-width="2"/>
+  <polygon points="140,198 135,190 145,190" fill="#64748b"/>
+  <line x1="256.0" y1="230.0" x2="290.0" y2="230.0" stroke="#64748b" stroke-width="2"/>
+  <polygon points="294.0,230.0 286.8,233.5 286.8,226.5" fill="#64748b"/>
+  <line x1="526.0" y1="230.0" x2="560.0" y2="230.0" stroke="#64748b" stroke-width="2"/>
+  <polygon points="564.0,230.0 556.8,233.5 556.8,226.5" fill="#64748b"/>
+  <text x="28" y="300" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Step 3 shows raw per-sat peak before 67% downlink time share; 10.72 / 13.4 Mbps per downlink beam after ADR 008.</text>
+</svg>

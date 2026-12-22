@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 395" width="820" height="395" role="img" aria-label="Inside Electron&#x27;s Launch Cost: Hardware vs. Fixed Costs">
+  <rect x="1" y="1" width="818" height="393" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Inside Electron&#x27;s Launch Cost: Hardware vs. Fixed Costs</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Wright&#x27;s law drives hardware to the $1.50M floor while scale spreads fixed costs from $1.62M to $0.25M</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="28" y1="84" x2="48" y2="84" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="38" cy="84" r="4" fill="#1d4ed8"/>
+  <text x="54" y="88" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Hardware per Launch (Upper)</text>
+  <line x1="261" y1="84" x2="281" y2="84" stroke="#ea580c" stroke-width="3"/>
+  <circle cx="271" cy="84" r="4" fill="#ea580c"/>
+  <text x="287" y="88" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Fixed Costs per Launch (Lower)</text>
+  <text x="20" y="223.5" font-size="11.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" transform="rotate(-90 20 223.5)">USD Millions (2026)</text>
+  <line x1="78" y1="333.0" x2="778" y2="333.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68" y="337.0" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$0</text>
+  <line x1="78" y1="276.8" x2="778" y2="276.8" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="280.8" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$1M</text>
+  <line x1="78" y1="220.7" x2="778" y2="220.7" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="224.7" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$2M</text>
+  <line x1="78" y1="164.5" x2="778" y2="164.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="168.5" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$3M</text>
+  <line x1="124.0" y1="114" x2="124.0" y2="333" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="124.0" y="353" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">24 (today)</text>
+  <line x1="326.7" y1="114" x2="326.7" y2="333" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="326.7" y="353" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">100 / yr</text>
+  <line x1="529.3" y1="114" x2="529.3" y2="333" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="529.3" y="353" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">200 / yr</text>
+  <line x1="732.0" y1="114" x2="732.0" y2="333" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="732.0" y="353" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">400 / yr</text>
+  <polyline points="124.0,148.8 326.7,228.0 529.3,243.2 732.0,248.8" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="124.0,242.0 326.7,299.9 529.3,304.9 732.0,319.0" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="124.0" cy="148.8" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="124.0" y="134.8" font-size="12" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$3.28M</text>
+  <circle cx="326.7" cy="228.0" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="326.7" y="214.0" font-size="12" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.87M</text>
+  <circle cx="529.3" cy="243.2" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="529.3" y="229.2" font-size="12" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.60M</text>
+  <circle cx="732.0" cy="248.8" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="732.0" y="234.8" font-size="12" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.50M (floor)</text>
+  <circle cx="124.0" cy="242.0" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <text x="124.0" y="264.0" font-size="12" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.62M</text>
+  <circle cx="326.7" cy="299.9" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <text x="326.7" y="321.9" font-size="12" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.59M</text>
+  <circle cx="529.3" cy="304.9" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <text x="529.3" y="326.9" font-size="12" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.50M</text>
+  <circle cx="732.0" cy="319.0" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <text x="732.0" y="305.0" font-size="12" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.25M</text>
+  <text x="28" y="381" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Fixed pool grows from $39M today to $100M/yr at 200-400/yr; R&amp;D/overhead spreads separately. Source: electron/tables.md (ELE-102, ELE-103)</text>
+</svg>

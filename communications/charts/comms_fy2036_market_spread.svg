@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="FY2036 Product-Case Revenue Across 1,698 Usable Drawn Markets">
+  <rect x="1" y="1" width="818" height="378" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">FY2036 Product-Case Revenue Across 1,698 Usable Drawn Markets</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Typical market ($10,102.8M, 48.5th pct) sits right beside the usable median ($10,299.9M)</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="20" y="207.0" font-size="11.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" transform="rotate(-90 20 207.0)">USD Millions / Year</text>
+  <line x1="78" y1="318.0" x2="786" y2="318.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68" y="322.0" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$0</text>
+  <line x1="78" y1="265.1" x2="786" y2="265.1" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="269.1" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$5B</text>
+  <line x1="78" y1="212.3" x2="786" y2="212.3" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="216.3" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$10B</text>
+  <line x1="78" y1="159.4" x2="786" y2="159.4" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="163.4" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$15B</text>
+  <line x1="78" y1="106.6" x2="786" y2="106.6" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="110.6" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$20B</text>
+  <rect x="128.5" y="254.3" width="76.0" height="63.7" rx="5" fill="#64748b"/>
+  <text x="166.5" y="246.3" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$6,025M</text>
+  <text x="166.5" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">10th Percentile</text>
+  <rect x="305.5" y="211.2" width="76.0" height="106.8" rx="5" fill="#1d4ed8"/>
+  <text x="343.5" y="203.2" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$10,103M</text>
+  <text x="343.5" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Typical Market</text>
+  <rect x="482.5" y="209.1" width="76.0" height="108.9" rx="5" fill="#15803d"/>
+  <text x="520.5" y="201.1" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$10,300M</text>
+  <text x="520.5" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Usable Median</text>
+  <rect x="659.5" y="121.3" width="76.0" height="196.7" rx="5" fill="#6d28d9"/>
+  <text x="697.5" y="113.3" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$18,606M</text>
+  <text x="697.5" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">90th Percentile</text>
+  <text x="28" y="366" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">1,698 of 2,000 drawn markets (84.9%) pass all four usable tests every reported year. Source: product_case/default.json</text>
+</svg>

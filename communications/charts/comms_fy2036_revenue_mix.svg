@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="FY2036 Product-Case Revenue Breakdown ($10,102.8M Total)">
+  <rect x="1" y="1" width="818" height="328" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">FY2036 Product-Case Revenue Breakdown ($10,102.8M Total)</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Typical market across four classes (0-100% full-track scale): IoT generates 78.3% ($7,910.7M) of annual revenue</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="111" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Minimal-Packet IoT ($2/mo)</text>
+  <text x="28" y="128" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">197.4M devices (384 msgs/day)</text>
+  <rect x="248" y="100" width="417" height="28" rx="6" fill="#f1f5f9"/>
+  <rect x="248" y="100" width="195.5" height="28" rx="6" fill="#ea580c"/>
+  <text x="679" y="119" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$4,736.8M (46.9%)</text>
+  <text x="28" y="163" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Data IoT ($4/mo)</text>
+  <text x="28" y="180" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">66.1M devices (13 bursts/day)</text>
+  <rect x="248" y="152" width="417" height="28" rx="6" fill="#f1f5f9"/>
+  <rect x="248" y="152" width="131.0" height="28" rx="6" fill="#15803d"/>
+  <text x="679" y="171" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$3,173.9M (31.4%)</text>
+  <text x="28" y="215" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Small Terminal ($10/mo)</text>
+  <text x="28" y="232" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">14.9M people (9 GB/mo)</text>
+  <rect x="248" y="204" width="417" height="28" rx="6" fill="#f1f5f9"/>
+  <rect x="248" y="204" width="74.0" height="28" rx="6" fill="#1d4ed8"/>
+  <text x="679" y="223" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$1,792.5M (17.7%)</text>
+  <text x="28" y="267" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Mounted Terminal ($50/mo)</text>
+  <text x="28" y="284" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">0.67M people (90 GB/mo)</text>
+  <rect x="248" y="256" width="417" height="28" rx="6" fill="#f1f5f9"/>
+  <rect x="248" y="256" width="16.5" height="28" rx="6" fill="#6d28d9"/>
+  <text x="679" y="275" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$399.7M (4.0%)</text>
+  <text x="28" y="316" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Full grey track = 100% ($10,102.8M). Revenue adds across classes; people and IoT devices never add. Source: product_case/default.json</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 395" width="820" height="395" role="img" aria-label="Living Fleet Annual Revenue vs. Profit (2030, 2033, 2036)">
+  <rect x="1" y="1" width="818" height="393" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Living Fleet Annual Revenue vs. Profit (2030, 2033, 2036)</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Living fleet climbs 4.47x (2030-&gt;2033) then 3.15x (2033-&gt;2036) inside the 5-year window at a flat 33.3% margin</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="28" y="78" width="14" height="12" rx="3" fill="#1d4ed8"/>
+  <text x="48" y="88" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Living-Fleet Annual Revenue ($B)</text>
+  <line x1="292" y1="84" x2="312" y2="84" stroke="#ea580c" stroke-width="3"/>
+  <circle cx="302" cy="84" r="4" fill="#ea580c"/>
+  <text x="318" y="88" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Living-Fleet Annual Profit ($B)</text>
+  <text x="20" y="223.5" font-size="11.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" transform="rotate(-90 20 223.5)">USD Billions / Year</text>
+  <line x1="78" y1="333.0" x2="786" y2="333.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68" y="337.0" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$0B</text>
+  <line x1="78" y1="282.1" x2="786" y2="282.1" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="286.1" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$2B</text>
+  <line x1="78" y1="231.1" x2="786" y2="231.1" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="235.1" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$4B</text>
+  <line x1="78" y1="180.2" x2="786" y2="180.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="184.2" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$6B</text>
+  <line x1="78" y1="129.3" x2="786" y2="129.3" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="133.3" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$8B</text>
+  <rect x="158.0" y="321.0" width="76.0" height="12.0" rx="5" fill="#1d4ed8" fill-opacity="0.88"/>
+  <text x="196.0" y="313.0" font-size="12" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.47B</text>
+  <text x="196.0" y="353" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2030 (19 nodes)</text>
+  <rect x="394.0" y="275.4" width="76.0" height="57.6" rx="5" fill="#1d4ed8" fill-opacity="0.88"/>
+  <text x="432.0" y="267.4" font-size="12" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$2.26B</text>
+  <text x="432.0" y="353" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2033 (85 nodes)</text>
+  <rect x="630.0" y="144.0" width="76.0" height="189.0" rx="5" fill="#1d4ed8" fill-opacity="0.88"/>
+  <text x="668.0" y="136.0" font-size="12" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$7.42B</text>
+  <text x="668.0" y="353" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2036 (268 nodes)</text>
+  <polyline points="196.0,328.9 432.0,313.9 668.0,270.1" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="196.0" cy="328.9" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <rect x="234.0" y="320.9" width="52.0" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="260.0" y="332.9" font-size="11.5" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.16B</text>
+  <circle cx="432.0" cy="313.9" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <rect x="406.0" y="288.9" width="52.0" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="432.0" y="300.9" font-size="11.5" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.75B</text>
+  <circle cx="668.0" cy="270.1" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <rect x="642.0" y="245.1" width="52.0" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="668.0" y="257.1" font-size="11.5" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$2.47B</text>
+  <text x="28" y="381" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Revenue rises 4.79x then 3.29x (separate from deployed-year cohorts); 268 live nodes = ~200 MW. Source: space/default.json</text>
+</svg>

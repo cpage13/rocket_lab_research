@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Electron Price per kg to SSO vs. SpaceX 2026 Rideshare ($7,000/kg)">
+  <rect x="1" y="1" width="818" height="378" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Electron Price per kg to SSO vs. SpaceX 2026 Rideshare ($7,000/kg)</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">At today&#x27;s 43.7% margin (200 kg to 500 km SSO), price falls from 6.21x to 2.22x Transporter rideshare</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="20" y="207.0" font-size="11.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" transform="rotate(-90 20 207.0)">USD / kg (2026)</text>
+  <line x1="78" y1="318.0" x2="786" y2="318.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68" y="322.0" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$0</text>
+  <line x1="78" y1="272.7" x2="786" y2="272.7" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="276.7" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$10k</text>
+  <line x1="78" y1="227.4" x2="786" y2="227.4" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="231.4" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$20k</text>
+  <line x1="78" y1="182.1" x2="786" y2="182.1" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="186.1" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$30k</text>
+  <line x1="78" y1="136.8" x2="786" y2="136.8" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="140.8" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$40k</text>
+  <rect x="128.5" y="120.9" width="76.0" height="197.1" rx="5" fill="#64748b"/>
+  <text x="166.5" y="112.9" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$43,500 (6.2x)</text>
+  <text x="166.5" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">24 (today)</text>
+  <rect x="305.5" y="219.3" width="76.0" height="98.7" rx="5" fill="#1d4ed8"/>
+  <text x="343.5" y="211.3" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$21,789 (3.1x)</text>
+  <text x="343.5" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">100 / yr</text>
+  <rect x="482.5" y="233.4" width="76.0" height="84.6" rx="5" fill="#1d4ed8"/>
+  <text x="520.5" y="225.4" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$18,678 (2.7x)</text>
+  <text x="520.5" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">200 / yr</text>
+  <rect x="659.5" y="247.6" width="76.0" height="70.4" rx="5" fill="#1d4ed8"/>
+  <text x="697.5" y="239.6" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$15,536 (2.2x)</text>
+  <text x="697.5" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">400 / yr</text>
+  <line x1="78" y1="286.3" x2="786" y2="286.3" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="595.0" y="262.3" width="189.0" height="20" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+  <text x="777" y="276.3" font-size="11.5" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">2026 Rideshare: $7,000/kg</text>
+  <text x="28" y="366" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">45-deg LEO (265-276 kg) 400/yr cost $6,337-$6,612/kg (ELE-107); price 1.61x-1.68x Bandwagon est. (1 source); SSO vs Transporter (ELE-108/109).</text>
+</svg>

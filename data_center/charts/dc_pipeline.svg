@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 294" width="820" height="294" role="img" aria-label="Data Center Model Flow: One Scenario to Space and Ground Outputs">
+  <rect x="1" y="1" width="818" height="292" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Data Center Model Flow: One Scenario to Space and Ground Outputs</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">One promotion runs both models together; prose is updated deliberately after review.</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="28.0" y="134.0" width="210.0" height="72.0" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+  <text x="133.0" y="158.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Single Scenario File</text>
+  <text x="133.0" y="174.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">code/scenarios/default.yaml</text>
+  <text x="133.0" y="190.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Shared dials and cadence</text>
+  <rect x="290.0" y="92.0" width="226.0" height="68.0" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="403.0" y="114.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Space Model JSON</text>
+  <text x="403.0" y="130.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">models/space/default.json</text>
+  <text x="403.0" y="146.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2027-2036 cohorts &amp; fleet</text>
+  <rect x="290.0" y="186.0" width="226.0" height="68.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="403.0" y="208.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Ground Reference JSON</text>
+  <text x="403.0" y="224.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">models/ground/default.json</text>
+  <text x="403.0" y="240.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Same 2036 cohort on Earth</text>
+  <rect x="582.0" y="134.0" width="210.0" height="76.0" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="687.0" y="152.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Static Public Prose</text>
+  <text x="687.0" y="168.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">conclusion.md</text>
+  <text x="687.0" y="184.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">structural_case.md</text>
+  <text x="687.0" y="200.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">ai1_comparison.md</text>
+  <line x1="238.0" y1="158.0" x2="286.6" y2="128.1" stroke="#64748b" stroke-width="2"/>
+  <polygon points="290.0,126.0 285.7,132.7 282.0,126.8" fill="#64748b"/>
+  <line x1="238.0" y1="182.0" x2="286.8" y2="217.6" stroke="#64748b" stroke-width="2"/>
+  <polygon points="290.0,220.0 282.1,218.6 286.2,212.9" fill="#64748b"/>
+  <line x1="516.0" y1="126.0" x2="578.4" y2="156.3" stroke="#64748b" stroke-width="2"/>
+  <polygon points="582.0,158.0 574.0,158.0 577.0,151.7" fill="#64748b"/>
+  <rect x="519.2" y="121.0" width="59.6" height="15" rx="3" fill="#ffffff"/>
+  <text x="549.0" y="132.0" font-size="10.5" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">reviewed</text>
+  <line x1="516.0" y1="220.0" x2="578.4" y2="187.8" stroke="#64748b" stroke-width="2"/>
+  <polygon points="582.0,186.0 577.2,192.4 574.0,186.2" fill="#64748b"/>
+  <rect x="519.2" y="208.0" width="59.6" height="15" rx="3" fill="#ffffff"/>
+  <text x="549.0" y="219.0" font-size="10.5" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">reviewed</text>
+  
+</svg>

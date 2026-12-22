@@ -1,180 +1,88 @@
 # Rocket Lab Research
 
-Rocket Lab Research asks one practical question: what new orbital business could
-Rocket Lab build with the rockets and spacecraft it already makes? Each
-candidate application gets its own honest, source-linked feasibility study.
+Rocket Lab Research asks one practical question: what new orbital business could Rocket Lab build with the rockets and spacecraft it already makes? Each candidate application gets its own honest, source-linked feasibility study.
 
-The recurring answer across applications is not sunlight or altitude. Space
-wins where it converts construction into manufacturing. Ground data centers
-and ground networks are built site by site, constrained by regulations, labor
-markets, grid queues, and geography. An orbital fleet is standardized units
-off an assembly line, launched on a repeating cadence, the way data centers
-and large communications networks already standardize their racks and cells,
-applied to the whole facility. Economies of scale and repeatability are the
-product; orbit is where they run.
+The recurring answer across applications is not sunlight or altitude. Space wins where it converts construction into manufacturing. Ground data centers and ground networks are built site by site, constrained by regulations, labor markets, grid queues, and geography. An orbital fleet is standardized units off an assembly line, launched on a repeating cadence, the way data centers and large communications networks already standardize their racks and cells, applied to the whole facility. Economies of scale and repeatability are the product; orbit is where they run.
 
 New to Rocket Lab, Electron, or Neutron? Start with the [primer](rocket_lab_primer.md), a one-page catch-up on the company and its rockets.
 
-## Applications
+## The Three Pillars
 
-| Application | Vehicle | Status |
-|---|---|---|
-| Orbital AI-inference data center | Neutron | Modeled (current) |
-| Communications: the Iridium model and the product case | Neutron | Modeled (current) |
+The repository covers two Neutron-launched orbital applications plus a standalone launch-scale feasibility study on Electron. The two Neutron applications share the same 301-launch ramp through FY2036; each runs as if it had the ramp to itself, so their headlines never add.
 
-Two applications are modeled today. The communications application asks what
-Iridium's owned L-band could carry on a Neutron-launched next-generation fleet,
-and what that network would sell. Start with
-[communications/conclusion.md](communications/conclusion.md); the promoted
-artifacts are under `communications/models/`. The two applications' headlines
-never add: each runs as if it had the shared launch ramp to itself.
+| Pillar | Vehicle | Headline (Promoted Default / Study) | Start Here |
+|---|---|---|---|
+| Communications (Iridium L-band) | Neutron | $10.10B/yr revenue, $8.55B/yr profit (84.6% margin) in FY2036 | [Conclusion](communications/conclusion.md) |
+| Orbital AI-inference data center | Neutron | $7.42B/yr living-fleet rev (33% margin); 2036 cohort 1.28x ground | [Conclusion](data_center/conclusion.md) |
+| Electron at Scale (launch study) | Electron | $1.75M/launch cost at 400/yr ($3.48B/yr held, $1.24B/yr passed on) | [Conclusion](electron/conclusion.md) |
 
-## Launch Services
+![Rocket Lab Research: Three Pillars at Scale](charts/rklb_three_pillars_fy2036.svg)
 
-[Electron at Scale](#electron-at-scale-a-feasibility-study) studies launch
-economics at 100 to 400 flights a year. [Model and tables](electron/README.md).
+*[Open full-size chart](charts/rklb_three_pillars_fy2036.svg)*
 
-## Data Center
+## Communications: The Iridium Model
 
-The first application is a Neutron-launched orbital AI-inference data center.
-The operating idea is concrete: integrate GPUs and networking on the ground,
-package them into rack-like orbital nodes, attach each node to a Rocket Lab bus
-with solar, radiators, thermal, and communications, launch on Neutron, and
-operate the result as laser-linked orbital compute.
+In June 2026 Rocket Lab agreed to buy Iridium. The FCC approved the transfer on December 15, 2026. The deal closed on December 17. Iridium holds a globally coordinated slice of L-band radio spectrum near 1.6 GHz (7.775 MHz exclusive plus 0.95 MHz shared in the US, modeled worldwide as 8 MHz, COMM-611). That band holds through rain, clouds and trees. It carries a decent, reliable link where higher frequencies struggle: voice, text, maps, photos, music, AI-agent traffic and IoT devices. It is not built for video. It is first an IoT network.
 
-## Data Center Bottom Line
+The model asks what that spectrum could do on a new fleet launched by Neutron. Each satellite has a flat antenna panel of 15.4 square meters and laser links to the others. Sixteen fit on one Neutron launch, with Neutron's block upgrade assumed. Today's Iridium fleet is 66 satellites, launched 2017 to 2019. Together they move about 174 Mbps, less than one home internet connection (COMM-639).
 
-The model ramps for years, but **2036** is the takeoff. That year Rocket Lab
-launches **90 Neutron missions**, deploys **90 new orbital nodes**, and adds
-about **68 MW** of new orbital compute power. That is the cadence story.
+The answer for FY2036, in the typical market:
 
-Each cohort then earns a flat **33% margin** for its full five-year life, and
-the cohorts compound. The 2036 launches alone earn about **$2.5B a year** in
-revenue and about **$840M of profit a year**, and the living fleet reads about
-**$7.4B a year**. The build-and-launch program runs about **1.28x** the cost
-of an equivalent ground data center: not parity, but a quarter more, before
-any space-native design iteration.
+| FY2036 (Product Case, Typical Market) | Amount |
+|---|---:|
+| Revenue a year | $10,102.8M |
+| Fleet cost a year (build, launch and replace) | $1,554.4M |
+| Profit a year | $8,548.4M |
+| Margin | 84.6 percent |
 
-The 1.28x stands on the architecture the industry itself validated: the model
-semi-copies the deployed, double-sided, run-hot radiator SpaceX revealed on
-its AI-1 satellite (June 2026), within 10 percent of AI-1's implied radiator
-mass, and prices solar and thermal hardware at assembly-line scale ($20k/kW
-each, investor-set with sourced directional support). Run the same model at
-AI-1's full spec on the same dials and it reads about **0.91x, cheaper than
-ground**. The old heavy-radiator posture at $40k/kW reads **1.92x** and is
-kept as the labeled conservative exception. See
-[the AI-1 comparison](data_center/ai1_comparison.md).
+About four fifths of the revenue is IoT. The prices are the investor's, and they stay flat: $10 a month for the small terminal, $50 for the mounted terminal, and $2 and $4 for the two IoT classes.
 
-And the window understates the curve. The model stops at 2036 with cadence
-still climbing: extended on the same dials, 2040 reads about **$17.7B a year**
-(labeled extrapolation). The 2036 fleet is two tenths of a percent of the
-AI-capacity market reference, and the cost dials sit flat across a decade in
-which a real production line learns. The upside case, stated and labeled, is
-[the structural case](data_center/structural_case.md).
+- **The fleet.** In this case every Neutron launch carries these satellites. Neutron's launch rate ramps up to 90 a year by FY2036. Each satellite lasts five years. Nothing is sold until 375 satellites are flying (the sales-gate coverage floor: 95 percent of a sampled geographic grid within +-55 degrees on a 90-degree proxy for 86.4 degrees, COMM-727, not measured universal service availability). The fleet passes that in FY2031, with 528 satellites. By FY2036 it flies 4,288. The satellites fly a polar orbit, at 86.4 degrees. Each serves a fifth to a quarter fewer people than on the 53 degree orbit of the model's 2026-10-13 artifact.
+- **Two cases, never added.** The product case is what the network would sell. The table above is its typical market: each customer response at the middle of its range. It passes every test (at least a 50 percent margin, at least 75 percent of busy-hour terminal beams filled, IoT within its room, revenue rising across each of the four reported years) in 1,698 of the 2,000 markets the model draws. The engineering case is the most the fleet could carry. It gives the whole fleet to one kind of customer at a time. In FY2036 the small terminal alone would serve 19.7 million people for $2,366.8M a year, and the mounted terminal alone 2.7 million for $1,647.1M.
+- **IoT's room.** In FY2036 the fleet's IoT capacity alone fits about 9.2 billion minimal-packet devices at 48 messages a day (an access-limited capacity, not a forecast). The product case sells both IoT classes at heavier usage (384 messages a day plus data IoT) and uses 38.9 percent of combined off-peak payload uplink (8.0 percent busy-hour payload, 18.0 percent access, 10.1 percent tone).
+- **The devices.** The small terminal gets 2 Mbps while in use (about 10 off-peak). The mounted terminal gets 5 Mbps (about 13.4 off-peak). Rocket Lab can build and sell both, and the IoT modules, without waiting on a phone chipmaker (subject to normal national service authorizations). Phones and voice need a phone chip that speaks this band, so they are a later, separate model.
+- **Room to grow.** Through FY2036 the launch rate, not the spectrum, limits the fleet. For the small terminal, adding satellites keeps adding capacity, more slowly: by about 26,171 satellites a 1 percent bigger fleet adds less than 0.1 percent more (its saturation number).
+- **Never added.** The two cases never add. Neither do the two applications: both use the same 301 Neutron launches through FY2036, each as if it had them all.
 
-## Where To Read It
+The full communications case, with every number traced:
+
+- [communications/conclusion.md](communications/conclusion.md): the verdict, both cases side by side, IoT's room, and the fleet by year.
+- [communications/how_it_works.md](communications/how_it_works.md): the engine behind the verdict: the spectrum, the satellite, the capacity chain, the devices, IoT's room, the orbit, the costs, and the product case's method.
+- [communications/README.md](communications/README.md): quick start, layout, and promotion commands for the communications models.
+- [communications/assumptions.md](communications/assumptions.md): every dial of both models with its source class, including the all-in deployment posture.
+- [communications/design.md](communications/design.md): the model-family structure, the saturation curve, and the promotion flow.
+- [`models/iridium/default.json`](communications/models/iridium/default.json) and [`models/product_case/default.json`](communications/models/product_case/default.json): the two cases' promoted artifacts.
+
+## Orbital AI Data Center
+
+The first application is a Neutron-launched orbital AI-inference data center. The operating idea is concrete: integrate GPUs and networking on the ground, package them into orbital nodes, attach each node to a Rocket Lab bus with solar, radiators, thermal, and communications, launch on Neutron, and operate the result as laser-linked orbital compute.
+
+### Data Center Bottom Line
+
+The model ramps for years, but **2036** is the takeoff. That year Rocket Lab launches **90 Neutron missions**, deploys **90 new orbital nodes**, and adds about **68 MW** of new orbital compute power. That is the cadence story.
+
+Each cohort then earns a flat **33% margin** for its full five-year life, and the cohorts compound. The 2036 launches alone earn about **$2.5B a year** in revenue and about **$840M of profit a year**, and the living fleet reads about **$7.4B a year**. The modeled five-year build-and-launch program (orbital operations beyond build and launch are excluded) runs about **1.28x** the cost of an equivalent ground data center: not cheaper than ground yet, but a quarter more, before any space-native design iteration.
+
+The 1.28x follows the thermal direction seen in SpaceX's unflown June 2026 AI-1 design reveal: the model semi-copies AI-1's deployed, double-sided, run-hot radiator within 10 percent of AI-1's implied radiator mass, and prices solar and thermal hardware at assembly-line scale ($20k/kW each, investor-set with sourced directional support). Run the same model at AI-1's full spec (pinned 2026 silicon plus lighter solar and bus) on the same dials and it reads about **0.91x, cheaper than ground**. The old heavy-radiator posture at $40k/kW reads **1.92x** and is kept as the labeled conservative exception. See [the AI-1 comparison](data_center/ai1_comparison.md).
+
+And the window understates the curve. The model stops at 2036 with cadence still climbing: extended on the same dials, 2040 reads about **$17.7B a year** (labeled extrapolation). The 2036 fleet is two tenths of a percent of the AI-capacity market reference, and the cost dials sit flat across a decade in which a real production line learns. The upside case, stated and labeled, is [the structural case](data_center/structural_case.md).
 
 The full data-center case, with every number traced to a source:
 
-- [conclusion.md](data_center/conclusion.md): the verdict and the headline numbers.
+- [data_center/conclusion.md](data_center/conclusion.md): the verdict and the headline numbers.
 - [data_center/structural_case.md](data_center/structural_case.md): the structural case, the pitch: the engine, what the numbers refuse to count, and the runway.
 - [data_center/ai1_comparison.md](data_center/ai1_comparison.md): the AI-1 comparison, SpaceX's June 2026 satellite design run through this same model.
 - [data_center/README.md](data_center/README.md): how the application works and how to run the model.
 - [`models/space/default.json`](data_center/models/space/default.json): every number with its formula, units, and source.
 - [Rocket Lab Primer](rocket_lab_primer.md): a one-page catch-up on Rocket Lab, Electron, and Neutron for readers new to the company.
 
-## Communications: The Iridium Model
-
-In June 2026 Rocket Lab agreed to buy Iridium. The FCC approved the transfer on
-December 15, 2026. The deal closed on December 17. Iridium owns about 8 MHz of
-L-band radio spectrum near 1.6 GHz,
-coordinated worldwide (COMM-611). That band holds through rain, clouds and
-trees. It carries a decent, reliable link where higher frequencies struggle:
-voice, text, maps, photos, music, AI-agent traffic and IoT devices. It is not
-built for video. It is first an IoT network.
-
-The model asks what that spectrum could do on a new fleet launched by Neutron.
-Each satellite has a flat antenna panel of 15.4 square meters and laser links
-to the others. Sixteen fit on one Neutron launch, with Neutron's block upgrade
-assumed. Today's Iridium fleet is 66 satellites, launched 2017 to 2019.
-Together they move about 174 Mbps, less than one home internet connection
-(COMM-639).
-
-The answer for FY2036, in the typical market:
-
-| FY2036 | Amount |
-|---|---:|
-| Revenue a year | $10,102.8M |
-| What the fleet costs a year (build, launch and replace) | $1,554.4M |
-| Profit a year | $8,548.4M |
-| Margin | 84.6 percent |
-
-About four fifths of the revenue is IoT. The prices are the investor's, and
-they stay flat: $10 a month for the small terminal, $50 for the mounted
-terminal, and $2 and $4 for the two IoT classes.
-
-- **The fleet.** In this case every Neutron launch carries these satellites.
-  Neutron's launch rate ramps up to 90 a year by FY2036. Each satellite lasts
-  five years. Nothing is sold until 375 satellites are flying, enough to cover
-  95 percent of the band where people live at every instant (the coverage
-  floor). The fleet passes
-  that in FY2031, with 528 satellites. By FY2036 it flies 4,288. The
-  satellites fly a polar orbit, at 86.4 degrees. Each serves a fifth to a
-  quarter fewer people than on the 53 degree orbit of the model's 2026-10-13
-  artifact.
-- **Two cases, never added.** The product case is what the network would
-  sell. The table above is its typical market: each customer response at the
-  middle of its range. It passes every test (at least a 50 percent margin, the
-  terminals filled, IoT within its room, revenue rising) in 1,698 of the 2,000
-  markets the model draws. The engineering case is the most the fleet could
-  carry. It gives the whole fleet to one kind of customer at a time. In FY2036
-  the small terminal alone would serve 19.7 million people for $2,366.8M a
-  year, and the mounted terminal alone 2.7 million for $1,647.1M.
-- **IoT's room.** In FY2036 the fleet's IoT capacity alone fits about 9.2
-  billion minimal-packet devices. That is a capacity, not a forecast. The
-  product case's devices use less than two fifths of it.
-- **The devices.** The small terminal gets 2 Mbps while in use (about 10
-  off-peak). The mounted terminal gets 5 Mbps (about 13.4 off-peak). Rocket Lab
-  can build and sell both, and the IoT modules, without anyone's permission.
-  Phones and voice need a phone chip that speaks this band, so they are a
-  later, separate model.
-- **Room to grow.** Through FY2036 the launch rate, not the spectrum, limits
-  the fleet. For the small terminal, adding satellites keeps adding capacity,
-  more slowly: by about 26,171 satellites a 1 percent bigger fleet adds less
-  than 0.1 percent more (its saturation number).
-- **Never added.** The two cases never add. Neither do the two applications:
-  both use the same 301 Neutron launches through FY2036, each as if it had
-  them all.
-
-The full case, with every number traced:
-
-- [communications/conclusion.md](communications/conclusion.md): the verdict, both cases side by side, IoT's room, and the fleet by year.
-- [communications/how_it_works.md](communications/how_it_works.md): the engine behind the verdict: the spectrum, the satellite, the capacity chain, the devices, IoT's room, the orbit, the costs, and the product case's method.
-- [communications/assumptions.md](communications/assumptions.md): every dial of both models with its source class, including the all-in deployment posture.
-- [communications/design.md](communications/design.md): the model-family structure, the saturation curve, and the promotion flow.
-- [`models/iridium/default.json`](communications/models/iridium/default.json) and [`models/product_case/default.json`](communications/models/product_case/default.json): the two cases' promoted artifacts.
-
 ## Electron At Scale: A Feasibility Study
 
-Electron is the rocket Rocket Lab flies today. The investor asked what it
-becomes taken to its limits: built and launched at 100, then 200 to 400 a
-year, with demand assumed, does its price per kilogram come down to where
-SpaceX's rideshare price is now? No application in this repository flies on
-Electron; this is a study of Electron's own launch business.
+Electron is the rocket Rocket Lab flies today. The investor asked what it becomes taken to its limits: built and launched at 100, then 200 to 400 a year, with demand assumed, does its price per kilogram come down to where SpaceX's rideshare price is now? No application in this repository flies on Electron; this is a study of Electron's own launch business.
 
-Electron's small size lends itself to a repeatable production line. Steady
-volume makes it worthwhile to automate more assembly and test steps, buy
-parts in larger batches, and add stations or duplicate a line. Amortization
-spreads the fixed cost of factories, pads, and crews over more flights.
-Wright's law captures the gains from experience as more rockets are built.
-[Electron production research](research/rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md#3-the-factory)
+Electron's small size lends itself to a repeatable production line. Steady volume makes it worthwhile to automate more assembly and test steps, buy parts in larger batches, and add stations or duplicate a line. Amortization spreads the fixed cost of factories, pads, and crews over more flights. Wright's law captures the gains from experience as more rockets are built. [Electron production research](research/rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md#3-the-factory)
 
-Each scenario shows what happens after ten years at that launch rate, beside
-today's pace of 24 a year. The cost of building a rocket falls 15% each time
-the total built doubles, down to $1.5M. The model uses $39M a year in fixed
-costs today and $100M at 200 or 400 flights a year. The prices below assume
-Rocket Lab passes the savings on and keeps about 44% of the selling price
-after paying to build and launch the rocket. All figures are in 2026 dollars.
+Each scenario shows what happens after ten years at that launch rate, beside today's pace of 24 a year. The cost of building a rocket falls 15% each time the total built doubles, down to $1.5M. The model uses $39M a year in fixed costs today and $100M at 200 or 400 flights a year. The prices below assume Rocket Lab passes the savings on and keeps about 44% of the selling price after paying to build and launch the rocket. All figures are in 2026 dollars.
 
 | Launches a year | Rocket Lab's cost per launch | Customer price per kg to LEO | Customer price per kg to SSO |
 |---|---|---|---|
@@ -183,33 +91,13 @@ after paying to build and launch the rocket. All figures are in 2026 dollars.
 | 200 | $2.10M | $13,527 to $14,114 | $18,678 |
 | 400 | $1.75M | $11,251 to $11,739 | $15,536 |
 
-- **About $3M for a whole launch.** At 400 flights a year, the model puts
-  the price of a dedicated Electron at about $3M. With roughly 270 kg on
-  board, that's about $11,000 per kg to low Earth orbit. The whole flight
-  costs the customer the same with a lighter payload, so the price per kg
-  goes up. Rocket Lab's own cost is $1.75M per flight, or about $6,500 per kg
-  at 270 kg. Scale narrows the price gap with rideshare. The premium buys a
-  dedicated flight to the customer's orbit on their schedule.
-- **Scale can turn into margin.** If Rocket Lab keeps charging $8.7M a
-  launch, its margin after $80.5M a year in overhead and R&D rises from
-  5.1% today to about 78% at 400 flights a year. On launch costs alone, it
-  rises from 43.7% to about 80%. With demand assumed, after ten years at
-  400 launches a year Electron brings in $3.48B a year at that price, with
-  about $2.7B in profit after overhead and R&D. At about $3M per launch,
-  annual revenue is $1.24B.
-- **The dedicated market holds.** Dedicated launch contracts already run
-  past 2028, with the furthest to 2031. The market case assumes SpaceX uses
-  Starship mainly for its own missions, with limited room for small-satellite
-  customers. A regular Starship rideshare service could change prices and
-  availability.
+- **About $3M for a whole launch.** At 400 flights a year, the model puts the price of a dedicated Electron at about $3M. With roughly 270 kg on board, that's about $11,000 per kg to low Earth orbit. The whole flight costs the customer the same with a lighter payload, so the price per kg goes up. Rocket Lab's own cost is $1.75M per flight, or about $6,500 per kg at 270 kg. Scale narrows the price gap with rideshare. The premium buys a dedicated flight to the customer's orbit on their schedule.
+- **Scale can turn into margin.** If Rocket Lab keeps charging $8.7M a launch, its margin after $80.5M a year in overhead and R&D rises from 5.1% today to about 78% at 400 flights a year. On launch costs alone, it rises from 43.7% to about 80%. With demand assumed, after ten years at 400 launches a year Electron brings in $3.48B a year at that price, with about $2.7B in profit after overhead and R&D. At about $3M per launch, annual revenue is $1.24B.
+- **The dedicated market holds.** Dedicated launch contracts already run past 2028, with the furthest to 2031. The market case assumes SpaceX uses Starship mainly for its own missions, with limited room for small-satellite customers. A regular Starship rideshare service could change prices and availability.
 
-The table compares two orbits at 500 km. Electron carries an estimated 265 to
-276 kg to low Earth orbit (LEO) at 45 degrees and 200 kg to sun-synchronous
-orbit (SSO). SpaceX's 2026 Transporter benchmark is $7,000 per kg to SSO. The
-$7,000 estimate for Bandwagon to LEO comes from one source. Its 2025 price was
-$6,000 per kg.
+The table compares two orbits at 500 km. Electron carries an estimated 265 to 276 kg to low Earth orbit (LEO) at 45 degrees and 200 kg to sun-synchronous orbit (SSO). SpaceX's 2026 Transporter benchmark is $7,000 per kg to SSO. The $7,000 estimate for Bandwagon to LEO comes from one source. Its 2025 price was $6,000 per kg.
 
-The full case, every number traced to its script or an `ELE` claim ID:
+The full Electron case, every number traced to its script or an `ELE` claim ID:
 
 - [electron/conclusion.md](electron/conclusion.md): the verdict, why the cost falls, the market, the limits and the upside.
 - [electron/tables.md](electron/tables.md): the tables, each row as its script prints it; [electron/README.md](electron/README.md) says how to re-run them.
@@ -221,10 +109,11 @@ These are ballpark estimates for the launch rates modeled above.
 
 ```text
 rklb_space_data_center/
-├── README.md            # this file: the program and its applications
-├── data_center/         # the data-center application (conclusion, structural case, guide, models)
-├── communications/      # the communications application (conclusion, assumptions, design, promoted artifacts)
-├── electron/            # the Electron study (conclusion, tables, the scripts that make them)
+├── README.md            # this file: the program and its three pillars
+├── charts/              # overview charts referenced by the root README
+├── communications/      # the communications application (conclusion, how_it_works, charts, models)
+├── data_center/         # the data-center application (conclusion, structural case, charts, models)
+├── electron/            # the Electron launch-scale study (conclusion, tables, charts, scripts)
 ├── research/            # shared evidence wiki and source ledger
 ├── code/                # the model engine (rklb-value)
 ├── atlas/               # the agent map: pieces, flows, invariants (start at AGENTS.md)
@@ -240,16 +129,9 @@ uv run rklb-value scenarios/default.yaml --json | tee /tmp/rklb_model_output.jso
 uv run rklb-value --promote 2>&1 | tee /tmp/rklb_promote.txt
 ```
 
-Pipe only stdout when saving the JSON; status and errors go to stderr.
-`--promote` refreshes the JSON under `data_center/models/` and refuses, writing
-nothing, if any validation check fails; the name `default` belongs to
-`code/scenarios/default.yaml`, and any other scenario needs its own lowercase
-`--output-name`. Promotion does not rewrite the
-[conclusion](data_center/conclusion.md); after a model change, review the
-artifacts and update the conclusion deliberately.
+Pipe only stdout when saving the JSON; status and errors go to stderr. `--promote` refreshes the JSON under `data_center/models/` and refuses, writing nothing, if any validation check fails; the name `default` belongs to `code/scenarios/default.yaml`, and any other scenario needs its own lowercase `--output-name`. Promotion does not rewrite the [conclusion](data_center/conclusion.md); after a model change, review the artifacts and update the conclusion deliberately.
 
-The communications models promote from `code/` too, the Iridium model first
-and then the product case, which reads it:
+The communications models promote from `code/` too, the Iridium model first and then the product case, which reads it:
 
 ```sh
 uv run python -m communications.json_output scenarios/iridium.yaml \
@@ -258,21 +140,13 @@ uv run python -m product_case.json_output scenarios/product_case.yaml \
     communications/models/product_case/default.json
 ```
 
-The Iridium command reads the promoted saturation curve; the curve's own
-command, a long run, is in [communications/README.md](communications/README.md).
+The Iridium command reads the promoted saturation curve; the curve's own command, a long run, is in [communications/README.md](communications/README.md).
 
 ## Disclaimer
 
-This is an independent research project with **no affiliation with, sponsorship
-by, or endorsement from Rocket Lab**. "Rocket Lab", "Neutron" and "Electron"
-name the real-world company and vehicles the analysis reasons about; all trademarks belong
-to their respective owners.
+This is an independent research project with **no affiliation with, sponsorship by, or endorsement from Rocket Lab**. "Rocket Lab", "Neutron" and "Electron" name the real-world company and vehicles the analysis reasons about; all trademarks belong to their respective owners.
 
-Nothing here is a Rocket Lab plan, guidance, or official figure. The numbers are
-source-linked feasibility estimates and chosen scenario assumptions, not
-predictions, forecasts, or financial projections. **Do not use this repository
-as investment advice or as a basis for any investment decision.** It is provided
-"as is" under the [MIT License](LICENSE), for research and discussion only.
+Nothing here is a Rocket Lab plan, guidance, or official figure. The numbers are source-linked feasibility estimates and chosen scenario assumptions, not predictions, forecasts, or financial projections. **Do not use this repository as investment advice or as a basis for any investment decision.** It is provided "as is" under the [MIT License](LICENSE), for research and discussion only.
 
 ## License
 
