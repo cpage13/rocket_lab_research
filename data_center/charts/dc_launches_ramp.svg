@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Modeled Annual Neutron Launches and New Nodes (2027 to 2036)">
+  <rect x="1" y="1" width="818" height="378" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Modeled Annual Neutron Launches and New Nodes (2027 to 2036)</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">One new orbital node per launch on the shared S-curve ramp (301 total launches; scenario, not guidance)</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="20" y="207.0" font-size="11.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" transform="rotate(-90 20 207.0)">Launches / New Nodes</text>
+  <line x1="78" y1="318.0" x2="786" y2="318.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68" y="322.0" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">0</text>
+  <line x1="78" y1="265.1" x2="786" y2="265.1" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="269.1" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">25</text>
+  <line x1="78" y1="212.3" x2="786" y2="212.3" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="216.3" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">50</text>
+  <line x1="78" y1="159.4" x2="786" y2="159.4" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="163.4" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">75</text>
+  <line x1="78" y1="106.6" x2="786" y2="106.6" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="110.6" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">100</text>
+  <rect x="93.6" y="313.8" width="39.6" height="4.2" rx="5" fill="#1d4ed8"/>
+  <text x="113.4" y="305.8" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2</text>
+  <text x="113.4" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2027</text>
+  <rect x="164.4" y="311.7" width="39.6" height="6.3" rx="5" fill="#1d4ed8"/>
+  <text x="184.2" y="303.7" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">3</text>
+  <text x="184.2" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2028</text>
+  <rect x="235.2" y="307.4" width="39.6" height="10.6" rx="5" fill="#1d4ed8"/>
+  <text x="255.0" y="299.4" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">5</text>
+  <text x="255.0" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2029</text>
+  <rect x="306.0" y="299.0" width="39.6" height="19.0" rx="5" fill="#1d4ed8"/>
+  <text x="325.8" y="291.0" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">9</text>
+  <text x="325.8" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2030</text>
+  <rect x="376.8" y="288.4" width="39.6" height="29.6" rx="5" fill="#1d4ed8"/>
+  <text x="396.6" y="280.4" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">14</text>
+  <text x="396.6" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2031</text>
+  <rect x="447.6" y="271.5" width="39.6" height="46.5" rx="5" fill="#1d4ed8"/>
+  <text x="467.4" y="263.5" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">22</text>
+  <text x="467.4" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2032</text>
+  <rect x="518.4" y="244.0" width="39.6" height="74.0" rx="5" fill="#1d4ed8"/>
+  <text x="538.2" y="236.0" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">35</text>
+  <text x="538.2" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2033</text>
+  <rect x="589.2" y="210.2" width="39.6" height="107.8" rx="5" fill="#1d4ed8"/>
+  <text x="609.0" y="202.2" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">51</text>
+  <text x="609.0" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2034</text>
+  <rect x="660.0" y="170.0" width="39.6" height="148.0" rx="5" fill="#1d4ed8"/>
+  <text x="679.8" y="162.0" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">70</text>
+  <text x="679.8" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2035</text>
+  <rect x="730.8" y="127.7" width="39.6" height="190.3" rx="5" fill="#1d4ed8"/>
+  <text x="750.6" y="119.7" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">90</text>
+  <text x="750.6" y="338" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2036</text>
+  <text x="28" y="366" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">2036 is the steep middle of the S-curve; the next year pushes past 100 launches. Source: data_center/models/space/default.json</text>
+</svg>

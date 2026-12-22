@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" role="img" aria-label="Electron Study Flow: Launch Record to Verified Tables">
+  <rect x="1" y="1" width="818" height="258" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Electron Study Flow: Launch Record to Verified Tables</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Deterministic scripts rebuild every table row; pytest checks launch-rate rows byte for byte.</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24.0" y="128.0" width="168.0" height="72.0" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+  <text x="108.0" y="152.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Launch CSV</text>
+  <text x="108.0" y="168.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">electron_launch_series</text>
+  <text x="108.0" y="184.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Rocket Lab filings</text>
+  <rect x="216.0" y="128.0" width="192.0" height="72.0" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="312.0" y="152.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">M13 Arithmetic</text>
+  <text x="312.0" y="168.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">tier_arithmetic_w2_12_08.py</text>
+  <text x="312.0" y="184.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">97 checks, 0 failed</text>
+  <rect x="432.0" y="128.0" width="164.0" height="72.0" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="514.0" y="152.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">M14 Tables</text>
+  <text x="514.0" y="168.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">tables_12_08.py</text>
+  <text x="514.0" y="184.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">49 checks -&gt; tables.md</text>
+  <rect x="620.0" y="128.0" width="176.0" height="72.0" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="708.0" y="152.0" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Public Verdict</text>
+  <text x="708.0" y="168.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">conclusion.md</text>
+  <text x="708.0" y="184.0" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">23 pinned table rows</text>
+  <line x1="192.0" y1="164.0" x2="212.0" y2="164.0" stroke="#64748b" stroke-width="2"/>
+  <polygon points="216.0,164.0 208.8,167.5 208.8,160.5" fill="#64748b"/>
+  <line x1="408.0" y1="164.0" x2="428.0" y2="164.0" stroke="#64748b" stroke-width="2"/>
+  <polygon points="432.0,164.0 424.8,167.5 424.8,160.5" fill="#64748b"/>
+  <line x1="596.0" y1="164.0" x2="616.0" y2="164.0" stroke="#64748b" stroke-width="2"/>
+  <polygon points="620.0,164.0 612.8,167.5 612.8,160.5" fill="#64748b"/>
+  
+</svg>
