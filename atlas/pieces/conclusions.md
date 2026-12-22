@@ -3,7 +3,8 @@
 **Maturity.** Stable discipline; the prose is reviewed by hand whenever a
 default changes. Checked against `main` at 5449106 with its documents,
 2026-10-14; its Electron study lines against the working tree at e19bb39,
-2026-12-08.
+2026-12-08; its documents table and its charts against the rewritten
+documents, 2026-12-22.
 
 **Role.** Each application's feasibility verdict and the public documents
 around it, and the Electron study's verdict: static prose a person writes
@@ -39,6 +40,7 @@ output-anchor sections of both assumptions ledgers.
 | `electron/conclusion.md` | the Electron study's verdict: Electron's price a kilogram at 24 to 400 launches a year against SpaceX's rideshare, both orbits and both pricing settings side by side; unmarked, since it quotes its tables, not a model, and the stale check below reviews it |
 | `electron/tables.md` | the tables that conclusion picks from, each row as its script prints it |
 | `electron/README.md` | the Electron folder's front page: where to start and how to re-run the scripts |
+| `charts/` *, `data_center/charts/` *, `communications/charts/` *, `electron/charts/` | the documents' charts: standalone SVG files, static like the prose, each shown by a document beside it; the applications' plot promoted numbers, the Electron study's its tables |
 | `rocket_lab_primer.md` | a one-page catch-up on Rocket Lab and its rockets, linked from the README; it quotes Neutron's published figures (the research page, Open) and names the communications application |
 
 **Rules.**
@@ -55,7 +57,8 @@ output-anchor sections of both assumptions ledgers.
   `communications/conclusion.md`, `communications/how_it_works.md` and
   `communications/README.md`; the Electron study: the same over
   `electron/measurements/`, `electron/tables.md` and
-  `electron/conclusion.md`.
+  `electron/conclusion.md`. A chart goes stale with the document that shows
+  it: nothing regenerates one, so a number that moves means redrawing it.
 - **Source rules.** A model output cites its promoted JSON path and, in
   public prose, its claim ID. A scenario or source assumption cites its
   claim ID and the source ledger or research path. A derived
@@ -135,10 +138,11 @@ that every launch-rate row of the Electron conclusion's tables and of the
 README's Electron section is one of them;
 `code/tests/data_center/test_cli_promote.py` checks that promotion leaves
 `data_center/conclusion.md` untouched. Missed: no test checks the numbers,
-links or claim IDs the prose cites.
+links or claim IDs the prose cites, or the numbers a chart plots, and the
+em-dash guard reads the charts in `electron/` alone.
 
-**If this changes, update here.** A document added or retired; a rule; a
-guardrail.
+**If this changes, update here.** A document or a folder of charts added or
+retired; a rule; a guardrail.
 
 **Drill down.** The documents above;
 `docs/adr/001-static-conclusion-dynamic-models.md`;
