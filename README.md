@@ -6,19 +6,25 @@ The recurring answer across applications is not sunlight or altitude. Space wins
 
 New to Rocket Lab, Electron, or Neutron? Start with the [primer](rocket_lab_primer.md), a one-page catch-up on the company and its rockets.
 
-## The Three Pillars
+## Orbital Applications
 
-The repository covers two Neutron-launched orbital applications plus a standalone launch-scale feasibility study on Electron. The two Neutron applications share the same 301-launch ramp through FY2036; each runs as if it had the ramp to itself, so their headlines never add.
+Two Neutron-launched orbital businesses are modeled here: **Communications** (Iridium's owned L-band spectrum) and an **Orbital AI-inference data center**. Both share the same 301-launch Neutron ramp through FY2036; each runs as if it had the ramp to itself, so their headlines never add.
 
-| Pillar | Vehicle | Headline (Promoted Default / Study) | Start Here |
+| Application | Vehicle | FY2036 Headline (Promoted Default) | Conclusion |
 |---|---|---|---|
-| Communications (Iridium L-band) | Neutron | $10.10B/yr revenue, $8.55B/yr profit (84.6% margin) in FY2036 | [Conclusion](communications/conclusion.md) |
-| Orbital AI-inference data center | Neutron | $7.42B/yr living-fleet rev (33% margin); 2036 cohort 1.28x ground | [Conclusion](data_center/conclusion.md) |
-| Electron at Scale (launch study) | Electron | $1.75M/launch cost at 400/yr ($3.48B/yr held, $1.24B/yr passed on) | [Conclusion](electron/conclusion.md) |
+| **Communications (Iridium L-band)** | Neutron | $10.10B/yr revenue, $8.55B/yr profit (84.6% margin) | [communications/conclusion.md](communications/conclusion.md) |
+| **Orbital AI-inference data center** | Neutron | $7.42B/yr living-fleet rev (33% margin); 2036 cohort 1.28x ground | [data_center/conclusion.md](data_center/conclusion.md) |
 
-![Rocket Lab Research: Three Pillars at Scale](charts/rklb_three_pillars_fy2036.svg)
+![Rocket Lab Research: Two Orbital Applications at FY2036](charts/rklb_applications_fy2036.svg)
 
-*[Open full-size chart](charts/rklb_three_pillars_fy2036.svg)*
+*[Open full-size chart](charts/rklb_applications_fy2036.svg)*
+
+## Supporting Launch And Vehicle Scale Studies
+
+Separate from the two orbital markets above, two supporting studies examine how Rocket Lab's launch vehicles scale in cost and how Neutron compares to Starship. Neither is a modeled orbital market; these links point straight to their conclusions and tables:
+
+- **[Neutron at Scale & Starship Comparison](neutron/conclusion.md)** ([tables](neutron/tables.md), [overview](neutron/README.md)): how Neutron's expendable second stage scales with cadence (`$11.48M` to `$5.70M` at 100/yr and `$4.63M` at 300/yr), full internal launch cost (`$9.93M` to `$10.38M` at 100/yr; `$8.06M` to `$8.21M` at 300/yr), and a like-for-like size and reuse comparison against Starship (`4.22x` to `4.41x` as designed, `3.04x` to `3.47x` ideally reusable; roughly 77% to 84% of the gap is vehicle size).
+- **[Electron at Scale](electron/conclusion.md)** ([tables](electron/tables.md), [overview](electron/README.md), [summary below](#electron-at-scale-a-feasibility-study)): how Electron's own launch cost drops from `$4.90M` today (24/yr) to `$1.75M` at 400/yr against SpaceX rideshare. No orbital application in this repository flies on Electron.
 
 ## Communications: The Iridium Model
 
@@ -55,7 +61,7 @@ The full communications case, with every number traced:
 
 ## Orbital AI Data Center
 
-The first application is a Neutron-launched orbital AI-inference data center. The operating idea is concrete: integrate GPUs and networking on the ground, package them into orbital nodes, attach each node to a Rocket Lab bus with solar, radiators, thermal, and communications, launch on Neutron, and operate the result as laser-linked orbital compute.
+The second application is a Neutron-launched orbital AI-inference data center. The operating idea is concrete: integrate GPUs and networking on the ground, package them into orbital nodes, attach each node to a Rocket Lab bus with solar, radiators, thermal, and communications, launch on Neutron, and operate the result as laser-linked orbital compute.
 
 ### Data Center Bottom Line
 
@@ -76,9 +82,23 @@ The full data-center case, with every number traced to a source:
 - [`models/space/default.json`](data_center/models/space/default.json): every number with its formula, units, and source.
 - [Rocket Lab Primer](rocket_lab_primer.md): a one-page catch-up on Rocket Lab, Electron, and Neutron for readers new to the company.
 
+## Neutron At Scale And Starship Comparison
+
+Separate from the two orbital markets above, this supporting study tests how Neutron's expendable second stage and full launch cost decline at 25 to 300 launches a year (after ten years at each rate, in 2026 dollars), and compares Neutron against Starship strictly like for like. It is a launch-economics reference; no settled launch cost inside the promoted application JSONs moves here.
+
+| Held Rate (10 Years) | Stage 2 Alone | Full Internal Launch Cost (Tooling Out To In) | Cost / kg (13 t LEO, `NTR-001`) |
+|---|---:|---:|---:|
+| 25 launches / year | $8.47M | $17.00M to $18.80M | $1,307 to $1,446 |
+| 100 launches / year | $5.70M | $9.93M to $10.38M | $764 to $798 |
+| 300 launches / year | $4.63M | $8.06M to $8.21M | $620 to $632 |
+| FY2036 ramp state (90/yr, 301 built) | $6.66M | $11.10M to $11.60M | cross-check vs. $13.0M / $13.904M settled |
+
+- **Why Starship is cheaper per kg:** At 100 launches a year with matched booster refurbishment (6.7% of booster build per flight) and no common orbit established, Neutron runs **4.22x to 4.41x** Starship's cost per kg as designed (`$3M` Falcon 9 ground ops; **3.62x to 3.78x** at `$6M`, **3.04x to 3.18x** at `$10M`), or **3.04x to 3.47x** if both were ideally reusable. Roughly **77% to 84%** of the realistic gap is pure vehicle size rather than upper-stage reuse.
+- **Read the full study:** [neutron/conclusion.md](neutron/conclusion.md), [neutron/tables.md](neutron/tables.md), and [neutron/README.md](neutron/README.md).
+
 ## Electron At Scale: A Feasibility Study
 
-Electron is the rocket Rocket Lab flies today. The investor asked what it becomes taken to its limits: built and launched at 100, then 200 to 400 a year, with demand assumed, does its price per kilogram come down to where SpaceX's rideshare price is now? No application in this repository flies on Electron; this is a study of Electron's own launch business.
+Electron is the rocket Rocket Lab flies today. The investor asked what it becomes taken to its limits: built and launched at 100, then 200 to 400 a year, with demand assumed, does its price per kilogram come down to where SpaceX's rideshare price is now? No application in this repository flies on Electron; this is a supporting study of Electron's own launch business, separate from the orbital markets above.
 
 Electron's small size lends itself to a repeatable production line. Steady volume makes it worthwhile to automate more assembly and test steps, buy parts in larger batches, and add stations or duplicate a line. Amortization spreads the fixed cost of factories, pads, and crews over more flights. Wright's law captures the gains from experience as more rockets are built. [Electron production research](research/rocket_lab/electron/scale/cadence/08_licences_sites_and_supply_at_scale.md#3-the-factory)
 
@@ -109,11 +129,12 @@ These are ballpark estimates for the launch rates modeled above.
 
 ```text
 rklb_space_data_center/
-├── README.md            # this file: the program and its three pillars
-├── charts/              # overview charts referenced by the root README
-├── communications/      # the communications application (conclusion, how_it_works, charts, models)
-├── data_center/         # the data-center application (conclusion, structural case, charts, models)
-├── electron/            # the Electron launch-scale study (conclusion, tables, charts, scripts)
+├── README.md            # this file: the two orbital applications and supporting launch studies
+├── charts/              # overview chart for the two orbital applications
+├── communications/      # orbital application 1: Communications (Iridium L-band, charts, models)
+├── data_center/         # orbital application 2: Orbital AI Data Center (charts, models)
+├── neutron/             # supporting launch study: Neutron at scale and Starship comparison
+├── electron/            # supporting launch study: Electron at scale (tables, charts, scripts)
 ├── research/            # shared evidence wiki and source ledger
 ├── code/                # the model engine (rklb-value)
 ├── atlas/               # the agent map: pieces, flows, invariants (start at AGENTS.md)

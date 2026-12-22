@@ -40,6 +40,7 @@ output-anchor sections of both assumptions ledgers.
 | `electron/conclusion.md` | the Electron study's verdict: Electron's price a kilogram at 24 to 400 launches a year against SpaceX's rideshare, both orbits and both pricing settings side by side; unmarked, since it quotes its tables, not a model, and the stale check below reviews it |
 | `electron/tables.md` | the tables that conclusion picks from, each row as its script prints it |
 | `electron/README.md` | the Electron folder's front page: where to start and how to re-run the scripts |
+| `neutron/conclusion.md`, `neutron/tables.md`, `neutron/README.md` | the supporting Neutron Stage 2 scale and like-for-like Starship comparison study, separate from the two orbital applications |
 | `charts/` *, `data_center/charts/` *, `communications/charts/` *, `electron/charts/` | the documents' charts: standalone SVG files, static like the prose, each shown by a document beside it; the applications' plot promoted numbers, the Electron study's its tables |
 | `rocket_lab_primer.md` | a one-page catch-up on Rocket Lab and its rockets, linked from the README; it quotes Neutron's published figures (the research page, Open) and names the communications application |
 
