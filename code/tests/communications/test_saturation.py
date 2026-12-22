@@ -1757,16 +1757,16 @@ def test_the_byte_identity_helper_refuses_another_byte_form(
 # numpy confinement, the arithmetic and the constants
 # ---------------------------------------------------------------------------
 
-NUMPY_FREE_MODULES = (
-    "communications.config",
-    "communications.engine",
-    "communications.ground",
-    "communications.iridium",
-    "communications.json_output",
-    "communications.saturation_curve",
+_SRC = Path(__file__).resolve().parents[2] / "src"
+
+NUMPY_FREE_MODULES = tuple(
+    name
+    for path in sorted((_SRC / "communications").rglob("*.py"))
+    if (name := ".".join(path.relative_to(_SRC).with_suffix("").parts).removesuffix(".__init__"))
+    and not f"{name}.".startswith("communications.saturation.")
 )
-"""The communications modules that must load without numpy (ADR 010): the ones the Iridium
-command loads and the cellular family's ground comparison, every one but the saturation module."""
+"""The communications modules that must load without numpy (ADR 010): every one but the
+saturation module, found and never listed, subpackages included."""
 
 
 def _loaded_after_each_import(
@@ -1797,9 +1797,8 @@ def test_numpy_stays_inside_the_saturation_module(code_dir: Path) -> None:
     """Objective: numpy stays inside ``communications.saturation`` (ADR 010), transitive
     imports included, which a grep would miss.
 
-    Sample: one fresh interpreter importing ``communications.config``, ``.engine``, ``.ground``,
-    ``.iridium``, ``.json_output`` and ``.saturation_curve``; then, in the same interpreter,
-    ``communications.saturation`` too, the control.
+    Sample: one fresh interpreter importing every other communications module; then, in the same
+    interpreter, ``communications.saturation`` too, the control.
 
     Expected outcome: numpy is not in ``sys.modules`` after the first step, and is after the
     control (so the probe can see it).

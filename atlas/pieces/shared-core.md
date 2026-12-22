@@ -71,7 +71,7 @@ The ceiling is a parameter of the ten-year window, not a cap on the system
 - **What new code needs first.** The work items (R) and the investor's
   decisions (Q) are the assessment's, in full in
   `.agent/lifecycle/preanalysis_large_modules_12_21.md` (local):
-  - A new model package builds on R6, R4 and R7's items here (the product-case
+  - A new model package builds on R4 and R7's items here (the product-case
     page, Open, says what it copies without them).
   - A launch price with new values (a Stage 2 study's, say): no box: the four
     `LaunchCostDials` defaults and the data-center scenarios that repeat them
@@ -79,7 +79,7 @@ The ceiling is a parameter of the ten-year window, not a cap on the system
     overrides the two costs, its flat price held until the investor moves it
     (Q10).
   - A launch price of another shape (learning with the stages built, a
-    stage's reuse, the launch in lines): R5's box, after R6 and R4; then each
+    stage's reuse, the launch in lines): R5's box, after R4; then each
     engine reads it: communications through its loop's launch allowance (R1,
     on Q10), the data center by citing its cell (R15 first when the launch
     splits into lines).
@@ -116,15 +116,13 @@ The ceiling is a parameter of the ten-year window, not a cap on the system
   - R19, the four commands treat every `ValueError` as an expected failure, so
     a code defect prints as one `ERROR` line: an error base per package, the
     convention catching the expected types alone.
-  - R6, its import guard (`test_no_venture_imports.py`) sees only top-level
-    files and packages named by hand (the map, Open, cross-cutting).
 
 **Tests.** `code/tests/common/`: `test_cadence_move.py` (both configs hold
 these very classes, and the shared blocks refuse a YAML boolean or a quoted
 number in both models), `test_cohort.py`, `test_file_io.py` (the loader,
 the writer and its rollback, the anchoring), `test_input_manifest_move.py`,
-`test_meta_move.py`, `test_provenance_move.py`, and
-`test_no_venture_imports.py` (the import guard). The data-dictionary walker
+`test_meta_move.py` and `test_provenance_move.py`; that `common` imports no
+other package is `code/tests/test_package_boundaries.py`'s to hold. The data-dictionary walker
 is tested end to end through the data center's `test_output.py` (each cell
 entry's unit is its cells' own), `test_ground_reference.py` (the ground
 dictionary) and `test_committed_meta.py` (both committed dictionaries equal a

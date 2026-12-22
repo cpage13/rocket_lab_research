@@ -38,7 +38,7 @@ def test_every_comm_claim_id_the_product_case_cites_has_a_ledger_row(
     ledger holds hundreds of rows); the five product-case rows are among the IDs cited; no cited
     ID lacks a row, and a failure names each missing ID and the files citing it.
     """
-    sources = sorted((code_dir / "src" / "product_case").glob("*.py"))
+    sources = sorted((code_dir / "src" / "product_case").rglob("*.py"))
     assert sources, "no product-case source file found"
     sources.append(code_dir / "scenarios" / "product_case.yaml")
     cited: dict[str, list[str]] = {}

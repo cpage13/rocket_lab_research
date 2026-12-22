@@ -289,8 +289,9 @@ deployment, equality tripwire, engineering case, product case (see
       code and each approved override against its ledger value.
   - **R3, `saturation.py` redesigned, `saturation_curve.py` reshaped beside
     it:** only when a design adds a curve class, a tier or a variant, or
-    brings the shell's geometry into model code; after R6 (the map, Open,
-    cross-cutting), R2 and Q1, since its split spreads numpy. Contracts
+    brings the shell's geometry into model code; after R2 and Q1, since its
+    split spreads numpy (the package guard takes any file beneath
+    `communications.saturation` as its home). Contracts
     first, then each concern a module, the arithmetic moved unchanged:
     - A curve's kind is flags, decided in both modules (`_CurveKey`, a
       `_CurvePlan`'s point beside its key, the branches of
@@ -421,7 +422,7 @@ a coarse setting, the drift tests on the committed curve, the command's
 refusals, numpy's confinement). Around them: `test_engine.py` (the shared
 loop and the treadmill), `test_subscribers.py` (the cellular sizing and
 served base), `test_config.py`, `test_ground.py`, `test_promotion_cli.py`,
-`test_no_venture_cross_import.py` and `test_claim_citations.py` (every
+`test_forbidden_tokens.py` and `test_claim_citations.py` (every
 `COMM-*` claim ID the communications code cites has its source-ledger
 row). Missed: the suite never runs the
 saturation command in full (the drift tests rebuild the committed curve's

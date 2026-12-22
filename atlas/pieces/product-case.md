@@ -158,9 +158,9 @@ under the first.
   - Another model on the Iridium artifact (the backup phone as its own
     product, L3; what positioning receivers pay): a new package beside this
     one, on `common` alone, that touches no assessed module:
-    - R6 first, or its own import and numpy guards in its first change (the
-      map, Open, cross-cutting).
-    - Then R4 and R7's items in `common` (the shared-core page), or it
+    - The import and numpy guards find it the day it lands; it brings its own
+      claim-citation scan (the map, Open, cross-cutting).
+    - First R4 and R7's items in `common` (the shared-core page), or it
       writes one more copy each of the cell builder, the config-to-cells
       walk, the finite walker, the error reader and the reserved-path rule.
     - Its own reader of the artifact, with a test against the writer and
@@ -270,15 +270,11 @@ The code defaults equal the shipped scenario
 (`test_the_code_defaults_equal_the_shipped_scenario_file`); no IoT count is
 ever set (`test_an_iot_count_in_the_scenario_is_refused_naming_the_field`,
 `test_iot_customers_move_with_the_draw_and_the_year`); the package stays
-apart (`test_the_product_case_imports_common_alone`,
-`test_only_the_monte_carlo_imports_numpy`,
-`test_comms_src_does_not_import_the_product_case`,
-`test_common_modules_do_not_import_the_product_case`). Around them:
+apart (`test_a_package_imports_the_shared_core_and_itself_alone`,
+`test_numpy_enters_through_its_two_homes_alone`). Around them:
 `test_config.py`, `test_engineering.py`, `test_offers.py`,
 `test_monte_carlo.py`, `test_fronts_and_spreads.py`, `test_checks.py`,
-`test_run_product_case.py` and `test_claim_citations.py`. Missed: no test
-checks that `data_center`
-never imports the product case; no test ties the terminals' prices to the
+`test_run_product_case.py` and `test_claim_citations.py`. Missed: no test ties the terminals' prices to the
 Iridium scenario's (one price list, the assumptions page).
 
 **If this changes, update here.** A module, a step of the method or the

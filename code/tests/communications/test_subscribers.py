@@ -18,8 +18,6 @@ capacity enters the mapping only as the ceiling on that base.
 from __future__ import annotations
 
 import math
-import re
-from pathlib import Path
 
 import pytest
 
@@ -76,23 +74,6 @@ EXPECTED_FLEET_TARGET_100M = 1_334
 # absolute pin on the shared loop's cadence-indexed launch price: a launch priced at another
 # year's cadence moves it.
 DEFAULT_FINAL_YEAR_CASH_COST_PER_SUBSCRIBER_USD = 7.951337204338448
-
-
-# The same forbidden config-time / demand-lever tokens the architecture guard
-# locks out (kept in sync with tests/communications/test_no_venture_cross_import.py),
-# re-checked here against the capacity-dimension code specifically.
-_FORBIDDEN_TOKENS = [
-    "starship",
-    "capture_share",
-    "share_pct",
-    "market_share",
-    "market_size",
-    "market_growth",
-    "compute_market_size",
-    "adoption",
-    "take_rate",
-    "uptake",
-]
 
 
 # ---------------------------------------------------------------------------
@@ -470,18 +451,3 @@ def test_override_above_capacity_is_capped_and_warned(caplog: pytest.LogCaptureF
     capacity = EXPECTED_FLEET_TARGET_10M * SUBSCRIBERS_PER_SATELLITE_DEFAULT
     assert cellular.subscribers_served == capacity
     assert "subscribers_served_override" in caplog.text
-
-
-# ---------------------------------------------------------------------------
-# The forbidden-token guard, re-checked against the comms src.
-# ---------------------------------------------------------------------------
-
-
-@pytest.mark.parametrize("token", _FORBIDDEN_TOKENS)
-def test_no_forbidden_token_in_comms_src(token: str, code_dir: Path) -> None:
-    """No forbidden demand-lever / market token appears in any comms src file."""
-    pattern = re.compile(token, re.IGNORECASE)
-    src_files = sorted((code_dir / "src" / "communications").glob("*.py"))
-    assert src_files, "no comms src file found"
-    for src_file in src_files:
-        assert not pattern.search(src_file.read_text()), f"{token} found in {src_file.name}"
