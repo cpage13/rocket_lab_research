@@ -1,8 +1,8 @@
 # Orbital AI Data Center: Conclusion
 
-At 2036 scale, a Neutron-launched orbital AI-inference fleet reaches **$7.42B a year in revenue** and **$2.47B in annual profit (33.3% margin)**, roughly 12 times Rocket Lab's entire FY2025 revenue, at **1.28x** the five-year build-and-launch cost of an equivalent ground data center.
+Building a data center in space sounds like science fiction until you look at where the money actually goes. Nearly half the five-year cost of an orbital AI node is the **GPUs themselves**, the exact same chips you have to buy on Earth, while launching the node on Neutron is a modest slice of the bill.
 
-**Why space lands within ~28% of Earth before any space-native design iteration:** nearly half the entire five-year orbital bill (**45.5%**, `$3.82B` of `$8.40B`) is the **GPUs themselves**, the exact same silicon you have to buy on Earth anyway. Neutron launch is only **14.9%** (`$13.9M` per node). Once compute dominates the bill, standardized nodes off an assembly line put orbital inference in the same cost ballpark as ground infrastructure, with solar and radiator hardware (`$2.71B`) holding the main remaining lever.
+Instead of fighting years of land, water, permitting, and grid-queue bottlenecks site by site, Rocket Lab can build standardized compute nodes on an assembly line and launch them on a repeating cadence. By 2036, that fleet reaches **$7.4B a year in revenue** and **$2.5B in annual profit**, landing within **1.28x** of ground cost before any space-native design iteration.
 
 ## The Bottom Line (FY2036 Promoted Baseline)
 

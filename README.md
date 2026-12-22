@@ -28,9 +28,9 @@ Separate from the two orbital markets above, two supporting studies examine how 
 
 ## Communications: The Iridium Model
 
-In June 2026 Rocket Lab agreed to buy Iridium. The FCC approved the transfer on December 15, 2026. The deal closed on December 17. Iridium holds a globally coordinated slice of L-band radio spectrum near 1.6 GHz (7.775 MHz exclusive plus 0.95 MHz shared in the US, modeled worldwide as 8 MHz, COMM-611). That band holds through rain, clouds and trees. It carries a decent, reliable link where higher frequencies struggle: voice, text, maps, photos, music, AI-agent traffic and IoT devices. It is not built for video. It is first an IoT network.
+Rocket Lab closed its acquisition of Iridium in December 2026 (FCC consent Dec 15, closed Dec 17), gaining a globally coordinated slice of L-band spectrum near 1.6 GHz that cuts through rain, clouds, and trees (`7.775 MHz` exclusive plus `0.95 MHz` shared in the US, modeled worldwide as `8 MHz`, `COMM-611`). Instead of chasing high-bandwidth video, it is an IoT-first global link for sensors, AI agents, voice, text, maps, and compact terminals.
 
-The model asks what that spectrum could do on a new fleet launched by Neutron. Each satellite has a flat antenna panel of 15.4 square meters and laser links to the others. Sixteen fit on one Neutron launch, with Neutron's block upgrade assumed. Today's Iridium fleet is 66 satellites, launched 2017 to 2019. Together they move about 174 Mbps, less than one home internet connection (COMM-639).
+Today's legacy fleet is 66 satellites moving about 174 Mbps total (`COMM-639`). Rebuilding it on Neutron at 16 flat-panel satellites per launch (with Neutron's assumed block upgrade, `15.4 m^2` antenna panel and laser links) scales the fleet to 4,288 satellites by FY2036:
 
 The answer for FY2036, in the typical market:
 
@@ -61,17 +61,16 @@ The full communications case, with every number traced:
 
 ## Orbital AI Data Center
 
-The second application is a Neutron-launched orbital AI-inference data center. The operating idea is concrete: integrate GPUs and networking on the ground, package them into orbital nodes, attach each node to a Rocket Lab bus with solar, radiators, thermal, and communications, launch on Neutron, and operate the result as laser-linked orbital compute.
+The second application turns Neutron into an assembly line for orbital AI inference: integrate GPUs on the ground, bolt them onto a Rocket Lab bus with solar, radiators, and laser links, and launch standardized nodes on a repeating cadence. Nearly half the five-year cost (**45.5%**) is the GPUs themselves, the exact same chips you buy on Earth, while launch is only **14.9%**.
 
-### Data Center Bottom Line
+| FY2036 (Promoted Default) | Amount | Notes |
+|---|---:|---|
+| Living fleet revenue a year | **$7.42B** | 268 active nodes (~200 MW); 2040 same-dial extrapolation: `$17.7B/yr` |
+| Living fleet profit a year | **$2.47B** | Flat **33.3% margin** (`2036` single cohort: 90 nodes, 68 MW, `$2.52B/yr` rev, `$840M` profit) |
+| Orbital vs. ground 5-year cost | **1.28x** | `$8.40B` build-and-launch vs. `$6.56B` ground (orbital ops excluded) |
+| Alternative brackets | **0.91x** / **1.92x** | Full SpaceX AI-1 spec reads **0.91x** ([ai1_comparison.md](data_center/ai1_comparison.md)); prior heavy-radiator fallback reads **1.92x** |
 
-The model ramps for years, but **2036** is the takeoff. That year Rocket Lab launches **90 Neutron missions**, deploys **90 new orbital nodes**, and adds about **68 MW** of new orbital compute power. That is the cadence story.
-
-Each cohort then earns a flat **33% margin** for its full five-year life, and the cohorts compound. The 2036 launches alone earn about **$2.5B a year** in revenue and about **$840M of profit a year**, and the living fleet reads about **$7.4B a year**. The modeled five-year build-and-launch program (orbital operations beyond build and launch are excluded) runs about **1.28x** the cost of an equivalent ground data center: not cheaper than ground yet, but a quarter more, before any space-native design iteration.
-
-The 1.28x follows the thermal direction seen in SpaceX's unflown June 2026 AI-1 design reveal: the model semi-copies AI-1's deployed, double-sided, run-hot radiator within 10 percent of AI-1's implied radiator mass, and prices solar and thermal hardware at assembly-line scale ($20k/kW each, investor-set with sourced directional support). Run the same model at AI-1's full spec (pinned 2026 silicon plus lighter solar and bus) on the same dials and it reads about **0.91x, cheaper than ground**. The old heavy-radiator posture at $40k/kW reads **1.92x** and is kept as the labeled conservative exception. See [the AI-1 comparison](data_center/ai1_comparison.md).
-
-And the window understates the curve. The model stops at 2036 with cadence still climbing: extended on the same dials, 2040 reads about **$17.7B a year** (labeled extrapolation). The 2036 fleet is two tenths of a percent of the AI-capacity market reference, and the cost dials sit flat across a decade in which a real production line learns. The upside case, stated and labeled, is [the structural case](data_center/structural_case.md).
+The default semi-copies SpaceX's unflown June 2026 AI-1 double-sided run-hot radiator (within 10% of implied mass) and prices solar and thermal hardware at assembly-line scale (`$20k/kW` each, investor-set). For the unpriced upside (learning curve, no grid queues or permitting delays, runway past 2036), read [the structural case](data_center/structural_case.md).
 
 The full data-center case, with every number traced to a source:
 

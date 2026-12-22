@@ -1,6 +1,8 @@
 # Electron at 100 to 400 Launches a Year: Conclusion
 
-If Rocket Lab scales Electron from 24 launches a year today to 100, 200, or 400 launches a year (demand assumed), launch cost falls **64%**, from **$4.90M** today to **$1.75M** (2026 dollars, after ten years at 400/yr). That cost lands near SpaceX's `$7,000/kg` LEO rideshare price, yet passing savings on at today's 43.7% margin still leaves Electron **1.6x to 2.2x** rideshare. The bigger payoff is holding today's **$8.7M** dedicated price, lifting full-cost margin (after R&D and overhead) from **5.1%** today to **77.6%**.
+Electron proved Rocket Lab can build and fly a dedicated small rocket reliably at high cadence. This study asks what happens if Rocket Lab pushes that production line to its limits, scaling from 24 launches a year today to 100, 200, or 400 launches a year with demand assumed.
+
+At 400 flights a year, factory learning and fixed-cost spreading cut Electron's internal launch cost by **64%** (down to **$1.75M**), bringing raw cost close to SpaceX rideshare. Rather than racing rideshare to the bottom on price, the sharper payoff is holding Electron's dedicated price, lifting full-cost margin from **5.1%** today to **78%**.
 
 *Supporting launch study only: no orbital application in this repository flies on Electron (both applications stay on Neutron). Numbers come from deterministic scripts (`M13`/`M14`) in 2026 dollars at ten years per held rate, in no specific calendar year (`ELE-023`, `ELE-066`, `ELE-067`).*
 

@@ -1,25 +1,24 @@
 # Conclusion: Neutron's Second Stage Taken To Scale And Starship Comparison
 
-> Supporting launch-economics study (version 2, 2026-12-21). Separate from the two modeled orbital markets ([Communications](../communications/conclusion.md) and [Orbital AI Data Center](../data_center/conclusion.md)). Every figure traces to [tables.md](tables.md), the promoted application models, or the repository's `NTR-*` / `ELE-*` source ledger ([research/SOURCE_INDEX.md](../research/SOURCE_INDEX.md)). No settled launch cost in the promoted JSON files changes here.
+Neutron reuses its booster and fairings, throwing away only a lightweight carbon-fiber-and-metal second stage with a single engine. Raw materials are only a small fraction of what a rocket costs; what keeps early launch prices high is small-batch labor, factory overhead, and a standing launch organization.
 
-## The Core Question, Answered
+Push Neutron to high cadence and those fixed costs drop fast. At 300 launches a year, Stage 2 falls by roughly **60%** (down to **$4.6M**), bringing total internal launch cost down to roughly **$8M** (and **$10M** at 100/year). And compared strictly like for like against Starship, roughly **four-fifths** of Starship's cost-per-kilogram advantage comes from sheer vehicle size rather than upper-stage reuse.
 
-Why would an expendable carbon-fiber-and-metal second stage cost millions of dollars?
+## The Bottom Line (Lead Case, Ten Years At Each Rate, 2026 Dollars)
 
-**Not because of raw materials.** Metal, carbon fiber, and bought parts come to roughly **$0.5M to $2.5M** per Stage 2 at volume prices: about `$0.24M` to `$1.02M` for composite tanks, `$0.03M` to `$0.20M` for engine alloy, and `$0.22M` to `$1.30M` for bought ready-made parts (mostly study estimates; several unpriced items such as engine accessories, sensors, valves, and thermal protection push the true parts bill somewhat higher).
+| Metric | Result | Context |
+|---|---|---|
+| **Stage 2 cost alone** | **$11.48M -> $5.70M** (100/yr) -> **$4.63M** (300/yr) | ~60% drop at scale; stays above `$1.50M` volume parts bill |
+| **Full internal launch cost** | **$17.00M-$18.80M** (25/yr) -> **$9.93M-$10.38M** (100/yr) -> **$8.06M-$8.21M** (300/yr) | Tooling line out to in; Stage 1 reuse (`$2.00M`) held flat |
+| **FY2036 ramp cross-check** | **$11.10M to $11.60M** (90/yr, 301 built) | Below settled `$13.0M` (Comms) & `$13.904M` (DC); settled JSONs untouched |
+| **Vs. Starship (like-for-like, 100/yr)** | **4.22x to 4.41x** as designed; **3.04x to 3.47x** both ideally reusable | Matched 6.7% booster refurb, `$3M` ops (falls to `3.04x-3.18x` at `$10M` ops); **77%-84%** is vehicle size; no common orbit established |
+| **Impact on orbital services** | **Small** on DC & Comms Product Case; **large** on single-class terminals | Best-to-worst corner swings DC `10.3 pts` and Product Case `7.7 pts` |
 
-**What costs millions is conversion work and factory overhead.** Starting from an estimated **$11.48M** Stage 2 cost, the lead case sets volume parts at **$1.50M**, factory fixed overhead at **$2.30M** (20% share at 25 stages/year), and the remaining **$7.68M** as building, engine fabrication, integration, and test work (plus small-order premiums and unpriced hardware). Scale shrinks the conversion work through learning and spreads the factory overhead across more units, while volume parts stay flat. After ten years at 300 launches a year, Stage 2 falls to **$4.63M** (about 60% cheaper than where it starts), with `$1.50M` of that still parts.
+*Supporting launch-economics study (version 2, 2026-12-21), strictly separate from the two orbital markets ([Communications](../communications/conclusion.md) and [Orbital AI Data Center](../data_center/conclusion.md)). Every figure traces to [tables.md](tables.md), the promoted application models, or `NTR-*` / `ELE-*` in [research/SOURCE_INDEX.md](../research/SOURCE_INDEX.md). Confidence: medium on the cost-curve shape, low on the exact starting level (anchored to one March 2023 CFO disclosure before first flight).*
 
-## Verdict
+## Why Raw Materials Are Not The Cost
 
-**A leaning yes: Neutron gets substantially cheaper with cadence, and no artificial floor blocks it.**
-
-- **Stage 2 alone:** falls from about **$11.5M** (`$11.48M`) to **$8.47M** after ten years at 25 launches/year, **$5.70M** at 100/year, and **$4.63M** at 300/year, staying above its `$1.50M` volume parts bill at every rate.
-- **Full Neutron launch cost (internal):** with Stage 1 reuse and the launch organization added on top, a launch costs **$17.00M to $18.80M** at 25/year, **$9.93M to $10.38M** at 100/year, and **$8.06M to $8.21M** at 300/year (tooling line out to in). Spreading the launch organization (salaried crew, pads, range, and recovery) carries slightly more than half of the drop from 25 to 300/year, and Stage 2 carries the rest.
-- **Beside Starship (at 100/year, matched booster refurbishment, no common orbit established):** a kilogram on Neutron costs **4.22x to 4.41x** as much as on Starship when each flies as designed (Starship ground operations borrowed at Falcon 9's `$3M`/flight), falling to **3.62x to 3.78x** if Starship ground operations cost `$6M`/flight and **3.04x to 3.18x** at `$10M`/flight. If both rockets were ideally reusable, the gap is **3.04x to 3.47x** (`$3M` ops) down to **1.85x to 2.11x** (`$10M` ops). Roughly **77% to 84%** of the realistic gap is pure vehicle size, not upper-stage reuse alone.
-- **Effect on Rocket Lab's orbital businesses:** launch cost is a small swing for both the Orbital AI Data Center and the Communications Product Case (moving FY2036 margins by 10.3 and 7.7 percentage points from best corner to worst corner), while single-class communications sold without IoT are far more sensitive (25.7 to 47.0 points). Sold externally at Neutron's `$70M` base price with demand assumed, launches cover internal cost several times over, though no source counts that many external buyers.
-
-**Confidence:** medium on the shape (Rocket Lab's own management points to facilities, headcount, and overhead rather than raw materials), low on the exact starting level (anchored to one March 2023 CFO disclosure before Neutron has flown).
+Metal, carbon fiber, and bought parts total roughly **$0.5M to $2.5M** per Stage 2 at volume prices (`$0.24M-$1.02M` composite tanks, `$0.03M-$0.20M` engine alloy, `$0.22M-$1.30M` bought hardware; unpriced engine accessories, sensors, valves, and thermal protection push the true parts bill somewhat higher). What costs millions is conversion work (`$7.68M` at the start) and fixed factory overhead (`$2.30M`/stage at 25/yr). Learning shrinks conversion work and cadence spreads factory overhead, while volume parts (`$1.50M` in the lead case) stay flat.
 
 ## How To Read The Numbers
 

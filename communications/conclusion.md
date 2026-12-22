@@ -1,8 +1,8 @@
 # The Iridium Model: Conclusion
 
-Rocket Lab acquired Iridium on 2026-12-17 (FCC consent 2026-12-15, COMM-601, COMM-606), picking up a globally coordinated slice of L-band spectrum near 1.6 GHz that cuts through rain, clouds, and trees (7.775 MHz exclusive plus 0.95 MHz shared in the US, modeled worldwide as 8 MHz, COMM-611; COMM-426, COMM-563, COMM-627). Rebuilding that 66-satellite legacy network on Neutron at 16 flat-panel satellites per launch (4,288 flying by FY2036) turns an `$871.7M` legacy book (COMM-615) into a **$10.10B a year** IoT-first global communications business earning **$8.55B a year in profit (84.6% margin)**.
+Rocket Lab closed its acquisition of Iridium in December 2026, gaining one of the rarest assets in satellite communications: globally coordinated L-band spectrum that cuts straight through rain, clouds, and trees. Today, Iridium serves the entire planet on just 66 aging satellites built for expensive, slow voice and narrowband links.
 
-It is not a video-streaming rival: it is a reliable, low-power global link for IoT devices, AI agents trading small prompts and answers, and compact terminals in the field, on boats, or on vehicles.
+Rebuilding that network on Neutron with thousands of modern flat-panel satellites turns it into a global IoT, AI-agent, and compact-terminal utility (not a video-streaming rival). In the typical modeled market, annual revenue climbs from under a billion dollars today to **$10.1B a year** by FY2036 at an **85% margin**, driven roughly four-fifths by IoT devices.
 
 ## The Verdict Up Front (FY2036 Promoted Baseline)
 
@@ -10,7 +10,7 @@ Two separate models stand side by side and never add: **the product case** model
 
 | Metric (FY2036, Promoted Default) | Figure | Context |
 |---|---:|---|
-| **Product case annual revenue** | **$10,102.8M / yr** | Typical market, investor prices flat (~11.6x Iridium's `$871.7M` book today, COMM-615) |
+| **Product case annual revenue** | **$10,102.8M / yr** | Typical market, investor prices flat (~11.6x Iridium's `$871.7M` book today, `COMM-615`) |
 | **Product case annual profit & margin** | **$8,548.4M / yr (84.6%)** | After `$1,554.4M/yr` annualized build, launch, and 5-yr replacement cost |
 | **IoT share of revenue** | **78.3%** (~four fifths) | Uses 38.9% off-peak payload uplink (8.0% busy-hour, 18.0% access, 10.1% tone) |
 | **Active fleet & opening year** | **4,288 satellites** | Opens FY2031 at 528 sats (above 375-sat coverage floor); 16/launch on Neutron |
@@ -18,7 +18,7 @@ Two separate models stand side by side and never add: **the product case** model
 | **Engineering case: mounted terminal alone** | **2.7M people** (`$1,647.1M/yr`) | `$50/mo`, 5.6% own margin (whole fleet given to this class alone) |
 | **IoT capacity ceiling (access-limited)** | **9.2B minimal-packet devices** | At 48 messages/day alone (capacity ceiling, never a forecast) |
 
-*Unpriced upside left out of the model: satellite-to-satellite relay, assured positioning/navigation/timing (PNT), government contracts, open-ocean and empty-land IoT, phones and voice (a separate later model), and Rocket Lab's >1,000 beams/satellite plan (COMM-729; see [the upside not priced](#the-upside-not-priced)). Today's 66-satellite fleet averages `$259/mo` on Certus broadband peaking at 704 kbps down (COMM-618, COMM-620).*
+*Acquisition & spectrum basis: FCC consent 2026-12-15, deal closed 2026-12-17 (`COMM-601`, `COMM-606`); L-band near 1.6 GHz (`7.775 MHz` exclusive plus `0.95 MHz` shared in the US, modeled worldwide as `8 MHz`, `COMM-611`; propagation `COMM-426`, `COMM-563`, `COMM-627`). Today's 66-satellite fleet averages `$259/mo` on Certus broadband peaking at `704 kbps` down (`COMM-618`, `COMM-620`). Left out as unpriced upside: satellite-to-satellite relay, assured PNT, government contracts, open-ocean and empty-land IoT, phones and voice (held for a separate later model), and Rocket Lab's >1,000 beams/satellite plan (`COMM-729`; see [the upside not priced](#the-upside-not-priced)).*
 
 ![Product Case Revenue vs. Annual Fleet Cost (FY2031 to FY2036)](charts/comms_product_revenue_vs_cost.svg)
 
