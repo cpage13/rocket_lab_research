@@ -113,7 +113,7 @@ Nodes earn for five years and then retire out of the living fleet. From 2030 to 
 | 2030 | 19 | 19 | ~12 MW | $0.47B | $0.16B |
 | 2033 | 90 | 85 | ~61 MW | $2.26B | $0.75B |
 | **2036** | **301** | **268** | **~200 MW** | **$7.42B** | **$2.47B** |
-| *2040 (extrapolation)* | *850+* | *591* | *~448 MW* | *$17.7B* | *$5.9B* |
+| *2040 (extrapolation)* | *802* | *591* | *~448 MW* | *$17.7B* | *$5.9B* |
 
 *The 301 cumulative launches through FY2036 are the exact same Neutron cadence ramp modeled for Communications. Each application runs as if it had the ramp to itself, so their headlines never add. The 2040 row changes only the model horizon (`RLDC-FORWARD-WINDOW-2040`, 139 launches/yr, ~29x Rocket Lab's FY2025 revenue of `$602M`, [`hyperscaler_margins.md`](../research/economics/hyperscaler_margins.md)); because 2036 already uses extrapolated silicon (Gen+4), 2040 illustrates direction rather than promoted output.*
 
