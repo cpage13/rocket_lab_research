@@ -1,23 +1,23 @@
 # Electron at 100 to 400 Launches a Year: Conclusion
 
-What happens if Rocket Lab pushes Electron from 24 launches a year today to 100, 200, or 400 launches a year? Does a small dedicated rocket ever get cheap enough to match Falcon 9 rideshare, or does scale turn Electron into a high-margin cash machine for buyers who refuse to wait on a rideshare bus?
+If Rocket Lab scales Electron from 24 launches a year today to 100, 200, or 400 launches a year (demand assumed), launch cost falls **64%**, from **$4.90M** today to **$1.75M** (2026 dollars, after ten years at 400/yr). That cost lands near SpaceX's `$7,000/kg` LEO rideshare price, yet passing savings on at today's 43.7% margin still leaves Electron **1.6x to 2.2x** rideshare. The bigger payoff is holding today's **$8.7M** dedicated price, lifting full-cost margin (after R&D and overhead) from **5.1%** today to **77.6%**.
 
-On the investor's settings (2026-12-08, with demand assumed and every projected dollar in 2026 dollars, ELE-023, ELE-066, ELE-067), ten years at **400 launches a year** drive Electron's launch cost down from **$4.90M today** (ELE-001) to about **$1.75M** (ELE-104), stopped by a **$1.5M hardware floor** far above raw materials (ELE-028, ELE-069). On a full rocket to a 500 km low Earth orbit (LEO) at 45 degrees (the inclination of SpaceX's Bandwagon rideshare, whose 2026 price rests on one source), that launch **cost** lands near SpaceX's 2026 **$7,000/kg** rideshare price (and **1.25 times** it to a 500 km sun-synchronous orbit, SSO, ELE-107). The **price** does not: keeping today's 43.7% margin puts Electron at **1.6 to 1.7 times** rideshare to LEO and **2.2 times** to SSO (ELE-109). Because Rocket Lab's own margin drives most of that gap (ELE-111), the sharper payoff is holding today's **$8.7M** price (ELE-072), lifting full-cost margin with R&D and overhead from **5.1%** today to about **78%** (77.6% exact, ELE-114).
+*Supporting launch study only: no orbital application in this repository flies on Electron (both applications stay on Neutron). Numbers come from deterministic scripts (`M13`/`M14`) in 2026 dollars at ten years per held rate, in no specific calendar year (`ELE-023`, `ELE-066`, `ELE-067`).*
 
-This feasibility study stands apart from the repository's two applications (no application flies on Electron: both applications stay on Neutron). It is research and arithmetic (M13, rebuilt and checked by M14), not a model and not a forecast, and every launch rate is read after ten years at that rate, in no calendar year (ELE-067).
+## The Verdict Up Front
+
+Both orbits (SSO vs. SpaceX Transporter; 45-degree LEO vs. Bandwagon) and both pricing choices (margin held at 43.7% vs. price held at `$8.7M`) stand side by side and never add:
+
+| Headline (400 Launches / Year, Ten Years Held) | Result | Basis / Context |
+|---|---|---|
+| **Internal launch cost** | **$1.75M / launch** | Down from `$4.90M` today (`ELE-001`, `ELE-104`); stopped by `$1.5M` hardware floor + `$0.25M` fixed (`ELE-028`, `ELE-069`) |
+| **Price held at `$8.7M` (demand assumed)** | **77.6% full-cost margin** | `$3.48B/yr` rev, `~$2.7B/yr` profit after `$80.5M` R&D/overhead (80% launch-only margin; `ELE-072`, `ELE-112`, `ELE-114`, `ELE-119`) |
+| **Margin held at 43.7% (savings passed on)** | **`$3.11M` launch / `$1.24B/yr`** | **1.6x to 1.7x** Bandwagon LEO (`$6,337-$6,612/kg` cost) & **2.2x** Transporter SSO (`$8,750/kg` cost, never <1.46x; `ELE-107`, `ELE-109`, `ELE-123`) |
+| **Dedicated demand durability** | **Contracts past 2028 to 2031** | Dedicated Electron & HASTE customers pay for custom planes and schedules (`ELE-054`) |
 
 ![Electron Launch Cost vs. Price at Today's 43.7% Margin](charts/electron_cost_vs_price.svg)
 
 *[Open full-size chart](charts/electron_cost_vs_price.svg)*
-
-## The Verdict Up Front
-
-Both orbits (SSO against Transporter, 45-degree LEO against Bandwagon) and both pricing settings (margin held at 43.7% vs. price held at $8.7M) sit side by side below and never add:
-
-- **Launch cost falls to about $1.75M at 400 launches a year (after ten years, 2026 dollars):** Down from $4.90M today (ELE-001, ELE-104), the same order of magnitude as the investor's earlier estimate of $1.0M to $1.5M (ELE-073) and a little above it because a $1.5M hardware floor plus $0.25M of fixed costs stop the decline far above materials (ELE-028, ELE-069).
-- **Cost reaches rideshare to LEO, but price stays above on both orbits (at today's 43.7% margin):** Full-rocket launch cost hits **$6,337 to $6,612/kg** to LEO (about SpaceX's 2026 $7,000 rideshare price, Bandwagon price on one source) and **$8,750/kg** to SSO (1.25 times rideshare, ELE-107). At today's margin, price is **1.6 to 1.7 times** rideshare to LEO and **2.2 times** to SSO, down from 4.5 to 4.7 and 6.2 times today (ELE-109), and to SSO no grounded setting brings price below **1.46 times** at these rates (ELE-123).
-- **Scale shines brighter as margin when today's $8.7M price holds (demand assumed):** Holding $8.7M lifts full-cost margin with R&D and overhead from **5.1%** today to about **78%** (77.6%, ELE-114) and launch-cost margin from **43.7%** to about **80%** (79.9%, ELE-112), generating **$3.48B a year** at 400 launches (against $1.24B if savings are passed on, ELE-119).
-- **Dedicated demand holds past 2028:** Buyers paying for their own orbital plane and launch schedule already hold Electron and HASTE contracts past 2028, the furthest running to **2031** (ELE-054).
 
 ### Quick Links
 

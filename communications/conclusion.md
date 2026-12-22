@@ -1,22 +1,28 @@
 # The Iridium Model: Conclusion
 
-Iridium holds one of the rarest assets in satellite communications: a globally coordinated slice of L-band spectrum near 1.6 GHz (7.775 MHz exclusive plus 0.95 MHz shared in the US, modeled worldwide as 8 MHz, COMM-611) that holds through rain and clouds, tolerates foliage, and reaches places where higher frequencies struggle (COMM-426, COMM-563, COMM-627). Today, Iridium serves that entire global footprint on just 66 satellites. Its broadband customers pay $259 a month on average, and its Certus broadband peaks at 704 kbps down (COMM-618, COMM-620).
+Rocket Lab acquired Iridium on 2026-12-17 (FCC consent 2026-12-15, COMM-601, COMM-606), picking up a globally coordinated slice of L-band spectrum near 1.6 GHz that cuts through rain, clouds, and trees (7.775 MHz exclusive plus 0.95 MHz shared in the US, modeled worldwide as 8 MHz, COMM-611; COMM-426, COMM-563, COMM-627). Rebuilding that 66-satellite legacy network on Neutron at 16 flat-panel satellites per launch (4,288 flying by FY2036) turns an `$871.7M` legacy book (COMM-615) into a **$10.10B a year** IoT-first global communications business earning **$8.55B a year in profit (84.6% margin)**.
 
-Rocket Lab acquired Iridium on 2026-12-17, after the FCC's consent of 2026-12-15 (COMM-601, COMM-606). What happens if Neutron rebuilds that network at 16 flat-panel satellites per launch (with Neutron's assumed block upgrade) until 4,288 are flying in FY2036? Not a video-streaming rival: a global link for IoT sensors, vehicles, and machines that send little data from everywhere, AI agents trading small prompts and small answers, and people connecting a laptop in the field, a cabin, a boat, or a vehicle.
+It is not a video-streaming rival: it is a reliable, low-power global link for IoT devices, AI agents trading small prompts and answers, and compact terminals in the field, on boats, or on vehicles.
 
-![Modeled Satellites Flying: Today vs. Neutron Rebuild](charts/comms_fleet_growth.svg)
+## The Verdict Up Front (FY2036 Promoted Baseline)
 
-*[Open full-size chart](charts/comms_fleet_growth.svg)*
+Two separate models stand side by side and never add: **the product case** models what the network sells across four classes in the typical market (tested across 2,000 drawn markets), while **the engineering case** fills the entire fleet with one terminal class at a time and reports IoT strictly as capacity.
 
-## The Verdict Up Front
+| Metric (FY2036, Promoted Default) | Figure | Context |
+|---|---:|---|
+| **Product case annual revenue** | **$10,102.8M / yr** | Typical market, investor prices flat (~11.6x Iridium's `$871.7M` book today, COMM-615) |
+| **Product case annual profit & margin** | **$8,548.4M / yr (84.6%)** | After `$1,554.4M/yr` annualized build, launch, and 5-yr replacement cost |
+| **IoT share of revenue** | **78.3%** (~four fifths) | Uses 38.9% off-peak payload uplink (8.0% busy-hour, 18.0% access, 10.1% tone) |
+| **Active fleet & opening year** | **4,288 satellites** | Opens FY2031 at 528 sats (above 375-sat coverage floor); 16/launch on Neutron |
+| **Engineering case: small terminal alone** | **19.7M people** (`$2,366.8M/yr`) | `$10/mo`, 34.3% own margin (whole fleet given to this class alone) |
+| **Engineering case: mounted terminal alone** | **2.7M people** (`$1,647.1M/yr`) | `$50/mo`, 5.6% own margin (whole fleet given to this class alone) |
+| **IoT capacity ceiling (access-limited)** | **9.2B minimal-packet devices** | At 48 messages/day alone (capacity ceiling, never a forecast) |
 
-Two separate models stand side by side and never add: **the product case** models what the network would sell across four classes in the typical market (beside 2,000 drawn markets), while **the engineering case** (the Iridium model) fills the entire fleet with each people class, each class alone, and reports IoT only as capacity.
+*Unpriced upside left out of the model: satellite-to-satellite relay, assured positioning/navigation/timing (PNT), government contracts, open-ocean and empty-land IoT, phones and voice (a separate later model), and Rocket Lab's >1,000 beams/satellite plan (COMM-729; see [the upside not priced](#the-upside-not-priced)). Today's 66-satellite fleet averages `$259/mo` on Certus broadband peaking at 704 kbps down (COMM-618, COMM-620).*
 
-- **4,288 satellites in FY2036** (opening for service in FY2031 with 528 flying), costing **$1,554.4M a year** to build, launch, and replace ([the plan by date](#the-plan-by-date-building-the-fleet), [fleet costs](how_it_works.md#fleet-costs-and-engineering-economics)).
-- **$10,102.8M a year in FY2036 at an 84.6 percent margin** in the product case's typical market, at the investor's prices held flat (against Iridium's $871.7M book today, COMM-615), about four fifths from IoT ([what it would earn](#what-it-would-earn-two-cases-side-by-side), [demand method](how_it_works.md#how-the-product-case-models-demand)).
-- In FY2036 the fleet would serve **19.7 million people ($2,366.8M a year, 34.3 percent own margin)** on the small terminal alone, or **2.7 million people ($1,647.1M, 5.6 percent own margin)** on the mounted terminal alone, in the engineering case ([each terminal alone](#the-plan-by-date-building-the-fleet), [engineering economics](how_it_works.md#fleet-costs-and-engineering-economics)).
-- **9.2 billion minimal-packet devices** at 48 messages a day of FY2036 uplink capacity (that class alone: an access-limited capacity, not a forecast). The product case sells both IoT classes at heavier usage (384 messages a day plus data IoT) and uses 38.9 percent of combined off-peak payload uplink in the typical market (8.0 percent busy-hour payload, 18.0 percent access, 10.1 percent tone; [IoT's room and market](how_it_works.md#iots-room-and-what-the-market-buys)).
-- **The modeled numbers leave out:** relay for other satellites (satellite to satellite, network to network), assured positioning, navigation and timing beside GPS (PNT), government contracts, IoT over the open ocean and empty land, phones and voice (held for their own later model), and Rocket Lab's own plan for more than 1,000 beams a satellite (COMM-729). All of it is upside these numbers do not price ([the upside not priced](#the-upside-not-priced)).
+![Product Case Revenue vs. Annual Fleet Cost (FY2031 to FY2036)](charts/comms_product_revenue_vs_cost.svg)
+
+*[Open full-size chart](charts/comms_product_revenue_vs_cost.svg)*
 
 ### Quick Links
 
@@ -66,9 +72,9 @@ Annual launches, flying fleet, and annualized fleet cost:
 | FY2035 | 70 | 3,072 | $1,113.6M |
 | FY2036 | 90 | 4,288 | $1,554.4M |
 
-![Product Case Revenue vs. Annual Fleet Cost (FY2031 to FY2036)](charts/comms_product_revenue_vs_cost.svg)
+![Modeled Satellites Flying: Today vs. Neutron Rebuild](charts/comms_fleet_growth.svg)
 
-*[Open full-size chart](charts/comms_product_revenue_vs_cost.svg)*
+*[Open full-size chart](charts/comms_fleet_growth.svg)*
 
 | Year | Revenue a year | Margin | IoT share of revenue |
 |---|---:|---:|---:|
