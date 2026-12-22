@@ -1759,11 +1759,18 @@ def test_the_byte_identity_helper_refuses_another_byte_form(
 
 _SRC = Path(__file__).resolve().parents[2] / "src"
 
-NUMPY_FREE_MODULES = tuple(
-    name
+_COMMUNICATIONS_MODULES = tuple(
+    ".".join(path.relative_to(_SRC).with_suffix("").parts).removesuffix(".__init__")
     for path in sorted((_SRC / "communications").rglob("*.py"))
-    if (name := ".".join(path.relative_to(_SRC).with_suffix("").parts).removesuffix(".__init__"))
-    and not f"{name}.".startswith("communications.saturation.")
+)
+
+SATURATION_MODULES = tuple(
+    name for name in _COMMUNICATIONS_MODULES if f"{name}.".startswith("communications.saturation.")
+)
+"""The saturation module, or every module beneath it once it is split into a package."""
+
+NUMPY_FREE_MODULES = tuple(
+    name for name in _COMMUNICATIONS_MODULES if name not in SATURATION_MODULES
 )
 """The communications modules that must load without numpy (ADR 010): every one but the
 saturation module, found and never listed, subpackages included."""
@@ -1804,7 +1811,7 @@ def test_numpy_stays_inside_the_saturation_module(code_dir: Path) -> None:
     control (so the probe can see it).
     """
     assert _loaded_after_each_import(
-        (NUMPY_FREE_MODULES, ("communications.saturation",)), ("numpy",), code_dir
+        (NUMPY_FREE_MODULES, SATURATION_MODULES), ("numpy",), code_dir
     ) == [[], ["numpy"]]
 
 

@@ -37,7 +37,7 @@ def test_every_comm_claim_id_the_communications_code_cites_has_a_ledger_row(
     cited: dict[str, list[str]] = {}
     for source in sources:
         for claim_id in CITED_CLAIM_ID.findall(source.read_text(encoding="utf-8")):
-            cited.setdefault(claim_id, []).append(source.name)
+            cited.setdefault(claim_id, []).append(str(source.relative_to(code_dir)))
     rows = set(
         LEDGER_ROW_ID.findall((repo_dir / "research" / "SOURCE_INDEX.md").read_text("utf-8"))
     )

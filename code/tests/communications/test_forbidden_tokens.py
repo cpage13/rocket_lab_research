@@ -44,7 +44,8 @@ def test_no_forbidden_token_in_comms_src(token: str) -> None:
     """
     pattern = re.compile(token, re.IGNORECASE)
     for src_file in _COMMS_SRC_FILES:
-        assert not pattern.search(src_file.read_text()), f"{token} found in {src_file.name}"
+        found = pattern.search(src_file.read_text(encoding="utf-8"))
+        assert not found, f"{token} found in {src_file.relative_to(_COMMS_SRC)}"
 
 
 @pytest.mark.parametrize("token", _FORBIDDEN_TOKENS)

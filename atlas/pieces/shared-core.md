@@ -121,8 +121,8 @@ The ceiling is a parameter of the ten-year window, not a cap on the system
 these very classes, and the shared blocks refuse a YAML boolean or a quoted
 number in both models), `test_cohort.py`, `test_file_io.py` (the loader,
 the writer and its rollback, the anchoring), `test_input_manifest_move.py`,
-`test_meta_move.py` and `test_provenance_move.py`; that `common` imports no
-other package is `code/tests/test_package_boundaries.py`'s to hold. The data-dictionary walker
+`test_meta_move.py` and `test_provenance_move.py`; that `common` imports no other package under `code/src/` is
+`code/tests/test_package_boundaries.py`'s to hold. The data-dictionary walker
 is tested end to end through the data center's `test_output.py` (each cell
 entry's unit is its cells' own), `test_ground_reference.py` (the ground
 dictionary) and `test_committed_meta.py` (both committed dictionaries equal a

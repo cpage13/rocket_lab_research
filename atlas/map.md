@@ -439,11 +439,10 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   `test_the_pick_invariants_refuse` (a pick off its start prices or off the
   candidates' front is refused) and
   `test_every_choice_reads_in_one_market_and_the_headline_is_the_pick_there`.
-- The models stay apart: `common` imports no other package, every other package
-  imports `common` and itself alone
-  (`test_a_package_imports_the_shared_core_and_itself_alone`), and no imports
-  run in a circle (`test_no_imports_run_in_a_circle`). So nothing imports the
-  product case, and the demand curve and the market draws live only there
+- The models stay apart: of the packages under `code/src/`, `common` imports
+  no other and every other imports `common` and itself alone
+  (`test_a_package_imports_the_shared_core_and_itself_alone`), and no imports run in a circle (`test_no_imports_run_in_a_circle`). So no
+  other package there imports the product case, and the demand curve and the market draws live only there
   (`docs/adr/012-product-case-is-its-own-model.md`); `communications` carries
   no Starship, market-share, market-size, adoption, take-rate or uptake
   machinery (`test_no_forbidden_token_in_comms_src`). numpy is imported only by
@@ -452,8 +451,8 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   `test_numpy_enters_through_its_two_homes_alone`), and no other
   communications module loads it even through another
   (`test_numpy_stays_inside_the_saturation_module`). The guard,
-  `code/tests/test_package_boundaries.py`, finds every file of every package,
-  so a subpackage or a new package is held to these rules the day it lands.
+  `code/tests/test_package_boundaries.py`, reads the import statements of every file of every package there, so a
+  subpackage or a new package is held to these rules the day it lands.
   The shared fleet loop, `communications.engine`, imports neither the Iridium
   family nor the curve's contract (`test_engine_imports_no_family_module`).
 - The data-center and communications models run on one cadence spine

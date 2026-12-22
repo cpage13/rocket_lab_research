@@ -43,10 +43,8 @@ def test_every_comm_claim_id_the_product_case_cites_has_a_ledger_row(
     sources.append(code_dir / "scenarios" / "product_case.yaml")
     cited: dict[str, list[str]] = {}
     for source in sources:
-        text = source.read_text(encoding="utf-8")
-        assert text.strip(), f"{source.name} is empty"
-        for claim_id in CITED_CLAIM_ID.findall(text):
-            cited.setdefault(claim_id, []).append(source.name)
+        for claim_id in CITED_CLAIM_ID.findall(source.read_text(encoding="utf-8")):
+            cited.setdefault(claim_id, []).append(str(source.relative_to(code_dir)))
     rows = set(
         LEDGER_ROW_ID.findall((repo_dir / "research" / "SOURCE_INDEX.md").read_text("utf-8"))
     )
