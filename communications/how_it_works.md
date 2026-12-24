@@ -41,7 +41,7 @@ Each spacecraft is a flat-panel phased array with digital beamforming, Ka feeder
 | Beams | 48 at 12:1 reuse (COMM-640, COMM-729) | 92.4 co-channel beams (whole 8 MHz each) |
 | Peak throughput | ~2.64 Mbps voice payload | 1,478.4 Mbps small; 1,848 Mbps mounted |
 
-At the small terminal's peak, that is about 560 times today's per-satellite payload. Today's incumbent figure is reproducible, but rests on a single-lineage input (COMM-639), so treat the comparison as a tensioned estimate, not a certified fleet total. The same peak is about 29 times the 50.4 Mbps that today's channels could carry in theory on one satellite (1,478.4 / 50.4, COMM-640).
+At the small terminal's peak, that is about 560 times today's per-satellite payload. Today's incumbent figure is reproducible, but rests on a single-lineage input (COMM-639), so treat the comparison as a tensioned estimate, not a certified fleet total. The same peak, on 8 MHz, is about 29 times the 50.4 Mbps that one of today's satellites could carry in theory on the full 10.5 MHz (1,478.4 / 50.4, COMM-640).
 
 Rocket Lab's own letter to the FCC targets an even bigger leap: more than 1,000 beams a satellite sharing the band at a 3:1 reuse (COMM-729). That equals more than 333 beams each using the whole band, 3.6 times the modeled 92.4, for a roughly three-order-of-magnitude (thousandfold) increase in single-satellite capacity (COMM-729). That is Rocket Lab's stated plan, on a satellite whose size the letter does not give, not a modeled number.
 
@@ -194,7 +194,7 @@ The cost model is deliberately flat (an investor simplification, 2026-07-09):
 | Spent through FY2036 | $8,729.0M | 301 launches |
 | Annual fleet cost | $191.4M to $1,554.4M | FY2031 to FY2036 living fleet x $0.3625M |
 
-Every margin here is a full-cost margin: revenue less annualized fleet build, launch, and replacement cost, over revenue. Operations cost is held at zero by explicit assumption, a line to research and add later, stated in every model output. For scale, Iridium spent about $376M of real operating cost in FY2025 (revenue $871.7M minus operational EBITDA $495.3M, COMM-615, COMM-616). Charging $376M in FY2036 brings the product case's margin to 80.9 percent, and the terminals-only view (the table below) to 11.9 percent.
+Every margin here is a full-cost margin: revenue less annualized fleet build, launch, and replacement cost, over revenue. Operations cost is held at zero by explicit assumption, a line to research and add later, stated in every model output. For scale, Iridium's own operating cost was about $376M in FY2025, taken as revenue ($871.7M) less operational EBITDA ($495.3M) (COMM-615, COMM-616). Charging $376M in FY2036 brings the product case's margin to 80.9 percent, and the terminals-only view (the table below) to 11.9 percent.
 
 **What happens when terminals try to carry the fleet alone?** Sold to one class alone at flat prices, revenue rises every year while usage stays fixed, and monthly seat costs climb because each added satellite reaches fewer new people (the investor's yes, 2026-10-12):
 
@@ -209,7 +209,7 @@ Every margin here is a full-cost margin: revenue less annualized fleet build, la
 
 Because marginal crossings come from separately computed curve rows, each crossing sits within one row's spacing and people added need not fall at every step. The product case is what carries the investor's test: "With more scale, more time, and more satellites, your service should improve and your cost should come down. ... It should also do so in a way where revenue increases" (2026-10-06).
 
-**Combining both terminals in today's mix.** Splitting the beams 75.7 percent to the small terminal and 24.3 percent to the mounted terminal matches Iridium's 402,000 voice-and-data and 16,100 broadband customers at year-end 2025 as busy-hour beams (COMM-617). The product case publishes that split and, in the typical market, sells these same terminal seats in every reported year (each class's share rounded down):
+**Combining both terminals in Iridium's year-end 2025 mix.** Splitting the beams 75.7 percent to the small terminal and 24.3 percent to the mounted terminal matches Iridium's 402,000 voice-and-data and 16,100 broadband customers at year-end 2025 as busy-hour beams (COMM-617). The product case publishes that split and, in the typical market, sells these same terminal seats in every reported year (each class's share rounded down):
 
 | Year | Small terminal seats | Mounted terminal seats | Revenue/yr | Margin |
 |---|---:|---:|---:|---:|
@@ -224,7 +224,7 @@ This terminals-only view stays under 50 percent in every reported year. Because 
 
 How do you model demand when no market research pins down how buyers react? Built separately on the engineering artifact (ADR 012) without feeding back into it, the product case draws 2,000 markets and picks the IoT usage with the most median revenue among options usable in at least three quarters of them.
 
-1. **Demand:** Starts from Iridium at year-end 2025, at its FY2025 prices: 402,000 voice-and-data customers at $47 a month, 16,100 broadband at $259, and 1,998,000 IoT devices at $7.78 (COMM-617, COMM-618). A demand curve scales customers with network size (5.8 times today's terminal network in FY2031, 37.3 times in FY2036), price, and service.
+1. **Demand:** Starts from Iridium at year-end 2025, at its average revenue per user in FY2025: 402,000 voice-and-data customers at $47 a month, 16,100 broadband at $259, and 1,998,000 IoT devices at $7.78 (COMM-617, COMM-618). A demand curve scales customers with network size (5.8 times the year-end 2025 terminal network in FY2031, 37.3 times in FY2036), price, and service.
 2. **Markets:** Draws 2,000 markets, pulling each customer response over a stated range (COMM-723).
 3. **The usable test:** An offer works in a market when four tests hold in every reported year: whole-business margin at least 50 percent, terminals filling at least three quarters of busy-hour beams, IoT fitting its room, and rising revenue (COMM-725).
 4. **The pick:** Prices stay at the investor's flat levels, so the pick selects only IoT usage. It scales minimal-packet IoT on a straight line from one times its usage path in FY2031 to four times by FY2036 (48, 158, 326, and 384 messages a day) while holding data IoT at its path. It is usable in 1,698 of 2,000 drawn markets (84.9 percent).

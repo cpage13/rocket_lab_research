@@ -75,7 +75,7 @@ Comparing the exact same 2036 cohort (**90 nodes, 5,940 GPU packages, 67.7 MW** 
 |---|---|---|
 | **1. Halving Neutron launch cost** | Moves `1.28x` only to **1.18x** | Proves launch is not the main bottleneck |
 | **2. Full AI-1 equivalence** | Drops `1.28x` to **0.91x (cheaper than ground)** | Separate bracket: pinned 2026 silicon + AI-1 lighter solar & bus ([ai1_comparison.md](ai1_comparison.md)) |
-| **3. Seven-year service life** | Cuts annual price ~**30%** at equal margin: spreading the build over 7 yrs instead of 5 is 1 less 5/7, 28.6%. The `1.28x` itself does not move | Unmodeled pricing lever; the payload cost is a single-digit % of payload mass ([lifetime synthesis](../research/synthesis/orbital_lifetime_5v7yr_synthesis.md)) |
+| **3. Seven-year service life** | Cuts annual price ~**30%** at equal margin (the build spread over 7 yrs, not 5: 1 less 5/7, 28.6%). The `1.28x` itself does not move | Unmodeled pricing lever; it costs a single-digit % of payload mass ([lifetime synthesis](../research/synthesis/orbital_lifetime_5v7yr_synthesis.md)) |
 | **4. Conservative fallback dials** | Moves `1.28x` to **1.69x** (`$40k/kW`) or **1.92x** (old heavy radiator) | Separate sensitivities kept under **2x** ([The One Hedge](#the-one-hedge-the-conservative-exception)) |
 
 ---

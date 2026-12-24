@@ -5,7 +5,7 @@ Numerical tables supporting [conclusion.md](conclusion.md) (lead case on 2026 do
 **Lead-case basis:**
 1. Salaried launch crew sits inside the annual launch organization (`$200M/yr` on one pad, `+$35M/yr` per additional pad), not charged per flight.
 2. Third-party liability insurance is stated outside per-flight totals (`$0.40M`, `$0.10M`, and `$0.03M` per launch at 25, 100, and 300/yr per `$10M/yr` of fleet cover).
-3. Starship comparisons apply one matched booster refurbishment share on both rockets (`6.7%` of booster build per flight), with Starship ground operations shown at `$3M` (Falcon 9), `$6M`, and `$10M`.
+3. Starship comparisons apply one matched booster refurbishment share on both rockets (`6.7%` of booster build per flight; the ideally reusable pair, none), with Starship ground operations shown at `$3M` (Falcon 9), `$6M`, and `$10M`.
 
 ---
 
@@ -51,7 +51,9 @@ At the applications' FY2036 state (`90/yr`, `301` cumulative Stage 2s built): **
 | Input | Low Corner | Lead Case | High Corner |
 |---|---:|---:|---:|
 | Stage 2 start | `$9.84M` | `$11.48M` | `$13.12M` |
-| Fall per doubling of stages built (learning and scale together) | 20% | 15% | 10% |
+| Fall per doubling of stages built (learning and scale together, on Falcon 9's record) | 20% | 15% | 10% |
+| Falcon 9's record, which splits that fall in two | 87.5 to 728 upper stages built, 26 to 165 launches a year | The same | The same |
+| Learning alone, on the build and conversion work | 17.9% | 12.4% | 2.7% |
 | Stage the start describes | 5th | 20th | 50th |
 | Yearly rate the start holds at | 25 | 25 | 25 |
 | Factory's fixed share of the start | 15.2% | 20% | 30% |
@@ -64,7 +66,7 @@ At the applications' FY2036 state (`90/yr`, `301` cumulative Stage 2s built): **
 | Booster refurbishment per flight | `$0.30M` | `$1.00M` | `$1.50M` |
 | Launch organization per year, crew included | `$140.00M` | `$200.00M` | `$280.00M` |
 | Its tooling line, inside that total | `$30.00M` | `$45.00M` | `$60.00M` |
-| How that total grows with the rate | Flat | A step for each further pad | In step past 100 a year |
+| How that total grows with the rate | Flat (its two pad rows are not used) | A step for each further pad | The larger of two: a step for each further pad, or the whole total (tooling line too) in step with launches past 100 a year |
 | Launches per pad per year | 90 | 50 | 50 |
 | Each further pad per year | `$25.00M` | `$35.00M` | `$45.00M` |
 | Propellant per flight | `$0.30M` | `$0.30M` | `$0.30M` |
@@ -85,7 +87,7 @@ At the applications' FY2036 state (`90/yr`, `301` cumulative Stage 2s built): **
 
 ## 5. Starship Comparison: Neutron Cost/kg Over Starship Cost/kg (100 Launches / Year)
 
-**Orbit caveat:** Neutron's 13 t is reported at 500 km, 40 degrees (`NTR-001`). Starship's 100 t quote carries no stated orbit (flights to date: ~50 t to 260 to 270 km). Both sides omit FAA fees and insurance; both boosters use Neutron's `6.7%` refurbishment share.
+**Orbit caveat:** Neutron's 13 t is reported at 500 km, 40 degrees (`NTR-001`). Starship's 100 t quote carries no stated orbit (flights to date: ~50 t to 260 to 270 km). Both sides omit FAA fees and insurance; both boosters use Neutron's `6.7%` refurbishment share, except in the idealized pair, which charges none.
 
 | Comparison Pair | Vehicles Compared | Starship Ops `$3M` | Starship Ops `$6M` | Starship Ops `$10M` |
 |---|---|---:|---:|---:|
@@ -127,7 +129,7 @@ The size share holds everything the pair does not hold equal (the orbit, the cos
 | 200 | `$8.60M` to `$8.82M` | 87.7% to 87.4% | `$14.00B` | `$12.28B` to `$12.24B` |
 | 300 | `$8.06M` to `$8.21M` | 88.5% to 88.3% | `$21.00B` | `$18.58B` to `$18.54B` |
 
-The margin and the profit are revenue less the launch cost alone: R&D, overhead and liability cover are not in them.
+Profit here is revenue less the launch cost alone, and the margin is that profit over revenue. The launch cost holds the factory's overhead and the launch organization; nothing is charged separately for corporate overhead, R&D or liability cover.
 
 ---
 

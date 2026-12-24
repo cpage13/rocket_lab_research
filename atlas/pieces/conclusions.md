@@ -125,7 +125,9 @@ AI-1 comparison beside it; the communications one was rewritten against the
 Iridium artifact (`iridium-v7`) and the product case's (`product-case-v1`),
 the two cases side by side (2026-10-13), and names all three promoted files
 in its Source Snapshot. The Electron study's is reviewed against its scripts'
-outputs and names them in its Source Snapshot.
+outputs and names them in its Source Snapshot. The Neutron study's names its
+tables and the promoted files it quotes there, and says that its script and
+research are not in this repository.
 
 **Open.** Nothing open on this page: the product case's artifact the
 communications documents cite is promoted (stamp 2026-12-13), and their links

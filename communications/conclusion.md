@@ -120,7 +120,7 @@ Four pairs of numbers never add:
 
 In the typical market, the product case earns $10,102.8M a year in FY2036 at an 84.6 percent margin ($8,548.4M of profit after the fleet's $1,554.4M cost), beside $2,192.2M at 29.1 percent for the engineering view of the terminals. One difference drives the entire gap: IoT.
 
-The engineering view of the terminals below is the engineering case with both terminals sharing the fleet in today's Iridium beam mix (75.7 percent small terminal and 24.3 percent mounted terminal, giving 14,937,408 and 666,115 seats rather than the 19.7 million people the small terminal alone would serve in FY2036, above), the exact same terminal seats the product case sells in the typical market ([combining both terminals](how_it_works.md#fleet-costs-and-engineering-economics)).
+The engineering view of the terminals below is the engineering case with both terminals sharing the fleet in Iridium's year-end 2025 beam mix (75.7 percent small terminal and 24.3 percent mounted terminal, giving 14,937,408 and 666,115 seats rather than the 19.7 million people the small terminal alone would serve in FY2036, above), the exact same terminal seats the product case sells in the typical market ([combining both terminals](how_it_works.md#fleet-costs-and-engineering-economics)).
 
 Four classes build the product case's $10,102.8M in FY2036 (each class rounded; revenue adds across the four classes inside the product case, while people and devices never add):
 
@@ -179,7 +179,7 @@ How does 8 MHz of L-band turn into $10,102.8M in the product case's FY2036 reven
 | Costs and engineering | $1.8125M/sat in orbit ($0.3625M/yr); zero modeled ops (Iridium ~$376M in FY2025) | [Costs](how_it_works.md#fleet-costs-and-engineering-economics) |
 | Product-case method | 2,000 draws, 1,698 usable (84.9%); FY36 usable P10-P90 spread $6,024.9M to $18,606.4M | [Demand](how_it_works.md#how-the-product-case-models-demand) |
 
-*\*Notes: The US petition for full 10.5 MHz access was dismissed on 2026-04-23 (DA 26-398, COMM-657), with no review of that part found as of 2026-11-16. The ~560x payload multiple is a tensioned estimate. The 9.2 billion minimal-packet figure is that class alone (a capacity, not a forecast). The 375-satellite floor is a supported conservative scenario; the usable FY2036 spread spans the 10th percentile ($6,024.9M) to the 90th percentile ($18,606.4M). \*\*From the [assumptions ledger](assumptions.md#the-engineering-case-key-sourced-and-derived-dials), its Orbit row.*
+*\*Notes: The US petition for full 10.5 MHz access was dismissed on 2026-04-23 (DA 26-398, COMM-657), with no review of that part found as of 2026-11-16. The ~560x payload multiple is a tensioned estimate. The 9.2 billion minimal-packet figure is that class alone (a capacity, not a forecast). The 375-satellite floor is a supported conservative scenario; the usable FY2036 spread spans the 10th percentile ($6,024.9M) to the 90th percentile ($18,606.4M). \*\*The comparison with the 53 degree shell is in the [assumptions ledger](assumptions.md#the-engineering-case-key-sourced-and-derived-dials), Orbit row.*
 
 ## The Upside Not Priced
 

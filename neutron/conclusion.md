@@ -11,7 +11,7 @@ Push Neutron to high cadence and those fixed costs drop fast. At 300 launches a 
 | **Stage 2 cost alone** | **$11.48M -> $5.70M** (100/yr) -> **$4.63M** (300/yr) | ~60% drop at scale; stays above `$1.50M` volume parts bill |
 | **Full internal launch cost** | **$17.00M-$18.80M** (25/yr) -> **$9.93M-$10.38M** (100/yr) -> **$8.06M-$8.21M** (300/yr) | Tooling line out to in; Stage 1 reuse (`$2.00M`) held flat |
 | **FY2036 ramp cross-check** | **$11.10M to $11.60M** (90/yr, 301 built) | Below settled `$13.0M` (Comms) & `$13.904M` (DC); settled JSONs untouched |
-| **Vs. Starship (like-for-like, 100/yr)** | **4.22x to 4.41x** as designed; **3.04x to 3.47x** both ideally reusable | Matched 6.7% booster refurb, `$3M` ops (falls to `3.04x-3.18x` at `$10M` ops); at `$3M`, **77%-84%** of the gap is vehicle size together with the orbit and the cost basis, which are not equalized; no common orbit established |
+| **Vs. Starship (like-for-like, 100/yr)** | **4.22x to 4.41x** as designed; **3.04x to 3.47x** both ideally reusable | At `$3M` ops; 6.7% booster refurb on both as designed, none in the ideal pair (at `$10M` ops, `3.04x-3.18x` and `1.85x-2.11x`). **77%-84%** of the gap is size, orbit and cost basis together (no common orbit established) |
 | **Impact on orbital services** | **Small** on DC & Comms Product Case; **large** on single-class terminals | Best-to-worst corner swings DC `10.3 pts` and Product Case `7.7 pts` |
 
 *Supporting launch-economics study (version 2, 2026-12-21), strictly separate from the two orbital markets ([Communications](../communications/conclusion.md) and [Orbital AI Data Center](../data_center/conclusion.md)). The study's figures and its [tables](tables.md) come from a script and research not yet in this repository; the [Source Snapshot](#source-snapshot) names their inputs. The applications' figures trace to their promoted models, and `NTR-*` / `ELE-*` to [research/SOURCE_INDEX.md](../research/SOURCE_INDEX.md). Confidence: medium on the cost-curve shape, low on the exact starting level (anchored to one March 2023 CFO disclosure before first flight).*
@@ -23,7 +23,7 @@ Metal, carbon fiber, and bought parts total roughly **$0.5M to $2.5M** per Stage
 ## How To Read The Numbers
 
 - **Internal costs, 2026 dollars:** Every cost figure is Rocket Lab's internal cost in 2026 dollars unless noted otherwise. Each steady launch rate is evaluated after ten years at that rate, in no specific calendar year.
-- **Lead-case rulings:** Salaried launch crew sits inside the annual launch organization (spreading with cadence rather than charged per flight), third-party liability insurance is stated outside per-flight totals, and Starship comparisons use one matched booster refurbishment share on both rockets (`6.7%` of booster build per flight).
+- **Lead-case rulings:** Salaried launch crew sits inside the annual launch organization (spreading with cadence rather than charged per flight), third-party liability insurance is stated outside per-flight totals, and Starship comparisons use one matched booster refurbishment share on both rockets (`6.7%` of booster build per flight; the ideally reusable pair, none).
 - **Tooling-line range:** Every full launch cost prints as a range (`tooling line out` to `tooling line in`) because `$45.00M/yr` of sustaining engineering, tooling, and facilities may already sit inside Stage 2's factory overhead. Showing both avoids double-counting without hiding the line.
 
 ---
@@ -43,7 +43,7 @@ The starting figure (`$11.48M`, midpoint of `$9.84M` to `$13.12M`) comes from Ro
 | Ten years at 100/yr (`$5.70M`) | `$1.50M` | `$3.62M` | `$0.57M` |
 | Ten years at 300/yr (`$4.63M`) | `$1.50M` | `$2.94M` | `$0.19M` |
 
-Source: [tables.md](tables.md), Table 1b, its start row first (lead case). Rows round to the cent.
+Source: [tables.md](tables.md), Table 1b, its start row first (lead case). Each figure is rounded on its own to the nearest `$0.01M`.
 
 - **At 25/yr, learning does all the work.** The factory runs at its starting rate, so factory overhead stays at `$2.30M`/stage while build work falls from `$7.68M` to `$4.67M`.
 - **At 300/yr, both pull together.** Build work falls to `$2.94M` and the same `$57.4M/yr` factory spreads over 300 stages, cutting overhead per stage from `$2.30M` to `$0.19M`.
@@ -105,7 +105,7 @@ Source: [tables.md](tables.md), Tables 1b, 4a, 7, and 8. This study lands `$1.40
 
 **Read first: no common orbit is established for the two payloads.** Neutron's 13 t LEO figure is reported at 500 km and 40 degrees (`NTR-001`). Starship's 100 t figure is a design quote with no orbit stated; flights to date have carried roughly 50 t to ~260 to 270 km, and no Starship ship has flown twice, and no booster 20 times. Every Starship row below is a design-to-design comparison, and Starship is an outside benchmark only.
 
-**At 100 launches a year, with both boosters given the same refurbishment share (6.7% of booster build per flight), a kilogram on Neutron costs 4.22x to 4.41x as much as on Starship as designed, or 3.04x to 3.47x if both rockets were ideally reusable (with Starship ground ops at Falcon 9's `$3M`/flight).**
+**At 100 launches a year, a kilogram on Neutron costs 4.22x to 4.41x as much as on Starship as designed, with both boosters given the same refurbishment share (6.7% of booster build per flight), or 3.04x to 3.47x if both rockets were ideally reusable, with none (Starship ground ops at Falcon 9's `$3M`/flight in both).**
 
 | Neutron Cost/kg Divided By Starship Cost/kg (100 Launches / Year) | Starship Ground Ops `$3M` (Falcon 9) | Starship Ops `$6M` (No Source) | Starship Ops `$10M` (No Source) |
 |---|---:|---:|---:|
@@ -117,7 +117,7 @@ Source: [tables.md](tables.md), Table 5 (tooling line out to in; FAA fee omitted
 
 In dollars per kilogram at 100 launches/year: Neutron as designed runs **`$761` to `$796`/kg** on 13 t (without the FAA fee, as in the Starship pairs; `$764` to `$798` with it, Table 4b), while a realistic Starship runs **`$180`/kg** on 100 t at `$3M` ops (`$210`/kg at `$6M`, `$250`/kg at `$10M`), and an idealized Starship runs **`$82`/kg** on 133.4 t.
 
-- **Size, with the orbit and the cost basis, is most of the gap (77% to 84%).** In logarithmic decomposition, rocket size (spreading fixed flight operations over roughly 8x to 10x the payload) together with what the pair does not equalize, the orbit and the cost basis, explains **77% to 84%** of the realistic cost-per-kg gap (76% to 78% with size taken first). The share leans on the borrowed `$3M` of Starship ground operations. Upper-stage reuse and the booster split the rest about evenly: 13% and 9% with the tooling line out, 8% and 9% with it in (Table 5b). Separately, matching the booster refurbishment (`$4.69M`/flight on Starship's `$70.4M` booster vs. `$1.00M` on Neutron's `$15M` booster) narrows Starship's edge (Table 5a).
+- **Size, with the orbit and the cost basis, is most of the gap (77% to 84%).** In logarithmic decomposition, rocket size (spreading fixed flight operations over roughly 8x to 10x the payload) together with what the pair does not equalize, the orbit and the cost basis, explains **77% to 84%** of the realistic cost-per-kg gap (76% to 78% with size taken first). The share leans on the borrowed `$3M` of Starship ground operations. Upper-stage reuse and the booster split the rest about evenly: 13% and 9% with the tooling line out, 8% and 9% with it in (Table 5b). Separately, charging both boosters `6.7%` of build a flight (`$4.69M` on Starship's `$70.4M` booster, `$1.00M` on Neutron's `$15M` one) rather than `2%` narrows Starship's edge, from **4.79x to 5.03x** down to **4.22x to 4.41x** (Table 5a).
 - **Equal booster lives and payload sensitivities (at `$3M` ops):** Setting both boosters to 15 flights gives **3.96x to 4.14x** (both at 20 flights: **4.11x to 4.30x**). At 90 t Starship payload the gap is **3.80x to 3.97x**; at 50 t (roughly what has flown) it is **2.11x to 2.21x**.
 - **Why the popular "10x" headline is misleading:** Comparing a realistic Neutron to an idealized, zero-refurbishment Starship produces **9.31x to 9.74x** ([tables.md](tables.md), Table 5a, last row). That mixes a real-world cost basis on one rocket with a frictionless theoretical paper design on the other.
 - **Why `$/kg` is not the whole business:** For high-value orbital payloads such as AI compute nodes (where GPUs, solar, and radiators dominate node cost) or dedicated orbital deployments, launch cost per kg is a modest slice of system economics rather than the deciding factor.
@@ -140,7 +140,7 @@ Source: [tables.md](tables.md), Tables 7 and 8. Each communications engineering 
 
 - **Data Center:** Launch is only **12.3% to 12.7%** of a node's 5-year build-and-launch cost on this study's launch cost (`14.9%` at settled `$13.904M`). Holding the 33.3% margin flat, orbit-to-ground cost moves from **1.28x** (settled) to **1.24x to 1.25x** (`1.17x` to `1.37x` across corners). Even at `$0` launch cost, the promoted baseline would still sit at **1.09x** ground, proving that cheaper launch alone does not close the data-center gap.
 - **Communications:** Launch is **41.0% to 42.0%** of the fleet's annual cost (`44.8%` settled), yet only **6.9%** of Product Case revenue at `$13.0M`/launch. Product Case margin barely budges (`84.6%` to `85.4%-85.6%`).
-- **Sold as standalone launches (demand assumed):** At Rocket Lab's `$70M` base Neutron price (`ELE-064`), the margin on the launch cost alone runs **73.1% to 75.7%** at 25/yr (`$1.75B` rev), **85.2% to 85.8%** at 100/yr (`$7.00B` rev), and **88.3% to 88.5%** at 300/yr (`$21.00B` rev). R&D, overhead and liability cover are not in it. No source establishes external demand at 100 to 300 launches a year; Rocket Lab's own orbital fleets are what realistically drive high cadence.
+- **Sold as standalone launches (demand assumed):** At Rocket Lab's `$70M` base Neutron price (`ELE-064`), the margin on the launch cost alone runs **73.1% to 75.7%** at 25/yr (`$1.75B` rev), **85.2% to 85.8%** at 100/yr (`$7.00B` rev), and **88.3% to 88.5%** at 300/yr (`$21.00B` rev). Nothing is charged separately for corporate overhead, R&D or liability cover. No source establishes external demand at 100 to 300 launches a year; Rocket Lab's own orbital fleets are what realistically drive high cadence.
 
 ---
 
@@ -165,7 +165,7 @@ Neutron has not flown, and every cost level in this study traces back to a singl
 
 ## Source Snapshot
 
-Reviewed on 2026-12-24 against these files. The script that prints the tables, and the research behind its inputs, are not yet in this repository: a reader can check this page against the tables, but cannot re-run the tables.
+Reviewed on 2026-12-24 against these files. The script that prints the tables, and the research behind its inputs, are not yet in this repository: a reader can check most of this page against the tables, but cannot re-run them.
 
 | Item | File | What It Is |
 |---|---|---|
@@ -177,7 +177,7 @@ Reviewed on 2026-12-24 against these files. The script that prints the tables, a
 
 **What a reader would need to rebuild the tables:**
 
-- **Neutron:** the Stage 2 start and the stage and yearly rate it holds at, the learning rate, the factory's share, the parts bill, the booster's build, flights and refurbishment, the launch organization with its pads and tooling line, propellant and the FAA fee. The values are under [Table 4a](tables.md#4a-full-internal-launch-cost-at-year-10-lead-case-and-corners).
+- **Neutron:** the Stage 2 start and the stage and yearly rate it holds at, the fall per doubling with Falcon 9's record that splits it into learning and scale, the factory's share, the parts bill, the booster's build, flights and refurbishment, the launch organization with its pads and tooling line, propellant and the FAA fee. The values are under [Table 4a](tables.md#4a-full-internal-launch-cost-at-year-10-lead-case-and-corners).
 - **Starship and Falcon 9:** each one's payload, build cost, flights a stage, refurbishment, propellant and ground operations. Their sources are in the research not yet here.
 
-Some figures on this page are in no table here and come from the same script and research: among them the 12.4% learning split, the dropped `$6.58M` floor, the `$8.80M` to `$8.95M` crew stress, the `$10.17M` launch with a growing factory, Starship's `$70.4M` booster, and the 435 to 570 engines a year.
+Some figures on this page are in no table here and come from the same script and research: among them the dropped `$6.58M` floor, the `$8.80M` to `$8.95M` crew stress, the `$10.17M` launch with a growing factory, Starship's `$70.4M` booster, and the 435 to 570 engines a year.

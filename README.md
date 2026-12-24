@@ -23,7 +23,7 @@ Two Neutron-launched orbital businesses are modeled here: **Communications** (Ir
 
 Separate from the two orbital markets above, two supporting studies examine how Rocket Lab's launch vehicles scale in cost and how Neutron compares to Starship. Neither is a modeled orbital market; these links point straight to their conclusions and tables:
 
-- **[Neutron at Scale & Starship Comparison](neutron/conclusion.md)** ([tables](neutron/tables.md), [overview](neutron/README.md)): how Neutron's expendable second stage scales with cadence (`$11.48M` to `$5.70M` at 100/yr and `$4.63M` at 300/yr), full internal launch cost (`$9.93M` to `$10.38M` at 100/yr; `$8.06M` to `$8.21M` at 300/yr), and a like-for-like size and reuse comparison against Starship (at `$3M` of Starship ground operations, `4.22x` to `4.41x` as designed and `3.04x` to `3.47x` ideally reusable; roughly 77% to 84% of the gap is vehicle size together with what the pair does not equalize, the orbit and the cost basis).
+- **[Neutron at Scale & Starship Comparison](neutron/conclusion.md)** ([tables](neutron/tables.md), [overview](neutron/README.md)): how Neutron's expendable second stage scales with cadence (`$11.48M` to `$5.70M` at 100/yr and `$4.63M` at 300/yr), full internal launch cost (`$9.93M` to `$10.38M` at 100/yr; `$8.06M` to `$8.21M` at 300/yr), and a like-for-like size and reuse comparison against Starship (at `$3M` of Starship ground operations, `4.22x` to `4.41x` as designed and `3.04x` to `3.47x` ideally reusable; roughly 77% to 84% of the gap is vehicle size, orbit and cost basis together).
 - **[Electron at Scale](electron/conclusion.md)** ([tables](electron/tables.md), [overview](electron/README.md), [summary below](#electron-at-scale-a-feasibility-study)): how Electron's own launch cost drops from `$4.90M` today (24/yr) to `$1.75M` at 400/yr against SpaceX rideshare. No orbital application in this repository flies on Electron.
 
 ## Communications: The Iridium Model
@@ -83,7 +83,7 @@ The full data-center case, with every number traced to a source:
 
 ## Neutron At Scale And Starship Comparison
 
-Separate from the two orbital markets above, this supporting study tests how Neutron's expendable second stage and full launch cost decline at 25 to 300 launches a year (after ten years at each rate, in 2026 dollars), and compares Neutron against Starship, like for like in launch rate, propellant prices and booster refurbishment share: each as designed (Neutron expends Stage 2, Starship reflies its ship), beside pairs with equal reuse. It is a launch-economics reference; no settled launch cost inside the promoted application JSONs moves here.
+Separate from the two orbital markets above, this supporting study tests how Neutron's expendable second stage and full launch cost decline at 25 to 300 launches a year (after ten years at each rate, in 2026 dollars), and compares Neutron against Starship at the same launch rate and propellant prices. The main pair is each rocket as designed (Neutron expends Stage 2, Starship reflies its ship), with one booster refurbishment share on both; pairs with equal reuse stand beside it. It is a launch-economics reference; no settled launch cost inside the promoted application JSONs moves here.
 
 | Held Rate (10 Years) | Stage 2 Alone | Full Internal Launch Cost (Tooling Out To In) | Cost / kg (13 t LEO, `NTR-001`) |
 |---|---:|---:|---:|
@@ -92,7 +92,7 @@ Separate from the two orbital markets above, this supporting study tests how Neu
 | 300 launches / year | $4.63M | $8.06M to $8.21M | $620 to $632 |
 | FY2036 ramp state (90/yr, 301 built) | $6.66M | $11.10M to $11.60M | cross-check vs. $13.0M / $13.904M settled |
 
-- **Why Starship is cheaper per kg:** At 100 launches a year with matched booster refurbishment (6.7% of booster build per flight) and no common orbit established, Neutron runs **4.22x to 4.41x** Starship's cost per kg as designed (`$3M` Falcon 9 ground ops; **3.62x to 3.78x** at `$6M`, **3.04x to 3.18x** at `$10M`), or **3.04x to 3.47x** at `$3M` if both were ideally reusable (**2.39x to 2.72x** at `$6M`, **1.85x to 2.11x** at `$10M`). At `$3M`, roughly **77% to 84%** of the realistic gap (in logarithms) is vehicle size together with what the pair does not equalize, the orbit and the cost basis; **76% to 78%** with size taken first.
+- **Why Starship is cheaper per kg:** At 100 launches a year, with no common orbit established, Neutron runs **4.22x to 4.41x** Starship's cost per kg as designed, both boosters charged 6.7% of their build per flight (`$3M` Falcon 9 ground ops; **3.62x to 3.78x** at `$6M`, **3.04x to 3.18x** at `$10M`), or **3.04x to 3.47x** at `$3M` if both were ideally reusable, with no refurbishment. So at `$3M`, roughly **77% to 84%** of the gap (in logarithms) would stay with ideal reuse: vehicle size, orbit and cost basis together (**76% to 78%** with size taken first).
 - **Read the full study:** [neutron/conclusion.md](neutron/conclusion.md), [neutron/tables.md](neutron/tables.md), and [neutron/README.md](neutron/README.md).
 
 ## Electron At Scale: A Feasibility Study
@@ -110,7 +110,7 @@ Each scenario shows what happens after ten years at that launch rate, beside tod
 | 200 | $2.10M | $13,527 to $14,114 | $18,678 |
 | 400 | $1.75M | $11,251 to $11,739 | $15,536 |
 
-- **About $3M for a whole launch.** At 400 flights a year, the model puts the price of a dedicated Electron at about $3M. With roughly 270 kg on board, that's about $11,500 per kg to low Earth orbit. The whole flight costs the customer the same with a lighter payload, so the price per kg goes up. Rocket Lab's own cost is $1.75M per flight, or about $6,500 per kg at 270 kg. Scale narrows the price gap with rideshare. The premium buys a dedicated flight to the customer's orbit on their schedule.
+- **About $3M for a whole launch.** At 400 flights a year, the model puts the price of a dedicated Electron at about $3.1M. With roughly 270 kg on board, that's about $11,500 per kg to low Earth orbit. The whole flight costs the customer the same with a lighter payload, so the price per kg goes up. Rocket Lab's own cost is $1.75M per flight, or about $6,500 per kg at 270 kg. Scale narrows the price gap with rideshare. The premium buys a dedicated flight to the customer's orbit on their schedule.
 - **Scale can turn into margin.** If Rocket Lab keeps charging $8.7M a launch, its margin after $80.5M a year in overhead and R&D rises from 5.1% today to about 78% at 400 flights a year. On launch costs alone, it rises from 43.7% to about 80%. With demand assumed, after ten years at 400 launches a year Electron brings in $3.48B a year at that price, with about $2.7B in profit after overhead and R&D. At about $3M per launch, annual revenue is $1.24B.
 - **The dedicated market holds.** Dedicated launch contracts already run past 2028, with the furthest to 2031. The market case assumes SpaceX uses Starship mainly for its own missions, with limited room for small-satellite customers. A regular Starship rideshare service could change prices and availability.
 

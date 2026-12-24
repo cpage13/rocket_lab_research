@@ -14,8 +14,8 @@ Both orbits (SSO vs. SpaceX Transporter; 45-degree LEO vs. Bandwagon) and both p
 |---|---|---|
 | **Internal launch cost** | **$1.75M / launch** | Down from `$4.90M` today (`ELE-001`, `ELE-104`); stopped by `$1.5M` hardware floor + `$0.25M` fixed (`ELE-028`, `ELE-069`) |
 | **Price held at `$8.7M` (demand assumed)** | **77.6% full-cost margin** | `$3.48B/yr` rev, `~$2.7B/yr` profit after `$80.5M` R&D/overhead (80% launch-only margin; `ELE-071`, `ELE-072`, `ELE-112`, `ELE-114`, `ELE-119`, `ELE-120`) |
-| **Margin held at 43.7% (savings passed on)** | **`$3.11M` launch / `$1.24B/yr`** | **1.6x to 1.7x** Bandwagon LEO (`$6,337-$6,612/kg` cost) & **2.2x** Transporter SSO (`$8,750/kg` cost, 1.25x; price no lower than 1.46x on any grounded setting at today's margin; `ELE-105`, `ELE-107`, `ELE-109`, `ELE-119`, `ELE-123`) |
-| **Dedicated demand durability** | **Contracts past 2028 to 2031** | Dedicated Electron customers pay for custom orbits and schedules (`ELE-054`); HASTE's suborbital launches are booked past 2028 too (`ELE-059`) |
+| **Margin held at 43.7% (savings passed on)** | **`$3.11M` launch / `$1.24B/yr`** | **1.6x to 1.7x** Bandwagon LEO (`$6,337-$6,612/kg` cost) & **2.2x** Transporter SSO (`$8,750/kg` cost, 1.25x; price no lower than 1.46x at today's margin on any setting the research supports; `ELE-105`, `ELE-107`, `ELE-109`, `ELE-119`, `ELE-123`) |
+| **Dedicated demand durability** | **Contracts past 2028 to 2031** | Synspective booked 20 dedicated Electron launches for 2028 to 2031 (`ELE-054`); dedicated customers pay for their own orbit and schedule (`ELE-060`); HASTE's suborbital launches are booked past 2028 too (`ELE-059`) |
 
 ![Electron Launch Cost vs. Price at Today's 43.7% Margin](charts/electron_cost_vs_price.svg)
 
