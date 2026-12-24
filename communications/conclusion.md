@@ -120,7 +120,7 @@ Four pairs of numbers never add:
 
 In the typical market, the product case earns $10,102.8M a year in FY2036 at an 84.6 percent margin ($8,548.4M of profit after the fleet's $1,554.4M cost), beside $2,192.2M at 29.1 percent for the engineering view of the terminals. One difference drives the entire gap: IoT.
 
-The engineering view of the terminals below is the engineering case with both terminals sharing the fleet in Iridium's year-end 2025 beam mix (75.7 percent small terminal and 24.3 percent mounted terminal, giving 14,937,408 and 666,115 seats rather than the 19.7 million people the small terminal alone would serve in FY2036, above), the exact same terminal seats the product case sells in the typical market ([combining both terminals](how_it_works.md#fleet-costs-and-engineering-economics)).
+The engineering view of the terminals below is the engineering case with both terminals sharing the fleet in a beam split modeled from Iridium's year-end 2025 customer counts (75.7 percent small terminal and 24.3 percent mounted terminal, giving 14,937,408 and 666,115 seats rather than the 19.7 million people the small terminal alone would serve in FY2036, above), the exact same terminal seats the product case sells in the typical market ([combining both terminals](how_it_works.md#fleet-costs-and-engineering-economics)).
 
 Four classes build the product case's $10,102.8M in FY2036 (each class rounded; revenue adds across the four classes inside the product case, while people and devices never add):
 

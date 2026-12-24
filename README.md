@@ -92,7 +92,7 @@ Separate from the two orbital markets above, this supporting study tests how Neu
 | 300 launches / year | $4.63M | $8.06M to $8.21M | $620 to $632 |
 | FY2036 ramp state (90/yr, 301 built) | $6.66M | $11.10M to $11.60M | cross-check vs. $13.0M / $13.904M settled |
 
-- **Why Starship is cheaper per kg:** At 100 launches a year, with no common orbit established, Neutron runs **4.22x to 4.41x** Starship's cost per kg as designed, both boosters charged 6.7% of their build per flight (`$3M` Falcon 9 ground ops; **3.62x to 3.78x** at `$6M`, **3.04x to 3.18x** at `$10M`), or **3.04x to 3.47x** at `$3M` if both were ideally reusable, with no refurbishment. So at `$3M`, roughly **77% to 84%** of the gap (in logarithms) would stay with ideal reuse: vehicle size, orbit and cost basis together (**76% to 78%** with size taken first).
+- **Why Starship is cheaper per kg:** At 100 launches a year, with no common orbit established, Neutron runs **4.22x to 4.41x** Starship's cost per kg as designed, both boosters charged 6.7% of their build per flight (`$3M` Falcon 9 ground ops; **3.62x to 3.78x** at `$6M`, **3.04x to 3.18x** at `$10M`), or **3.04x to 3.47x** at `$3M` if both were ideally reusable, with no refurbishment (**2.39x to 2.72x** at `$6M`, **1.85x to 2.11x** at `$10M`). So at `$3M`, roughly **77% to 84%** of the gap (in logarithms) would stay with ideal reuse: vehicle size, orbit and cost basis together (**76% to 78%** with size taken first).
 - **Read the full study:** [neutron/conclusion.md](neutron/conclusion.md), [neutron/tables.md](neutron/tables.md), and [neutron/README.md](neutron/README.md).
 
 ## Electron At Scale: A Feasibility Study
