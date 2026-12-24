@@ -4,7 +4,7 @@ Electron proved Rocket Lab can build and fly a dedicated small rocket reliably a
 
 At 400 flights a year, factory learning and fixed-cost spreading cut Electron's internal launch cost by **64%** (down to **$1.75M**), bringing raw cost close to SpaceX rideshare. Rather than racing rideshare to the bottom on price, the sharper payoff is holding Electron's dedicated price, lifting full-cost margin from **5.1%** today to **78%**.
 
-*Supporting launch study only: no orbital application in this repository flies on Electron (both applications stay on Neutron). Numbers come from deterministic scripts (`M13`/`M14`) in 2026 dollars at ten years per held rate, in no specific calendar year (`ELE-023`, `ELE-066`, `ELE-067`).*
+*Supporting launch study only: no orbital application in this repository flies on Electron (both applications stay on Neutron). The tables come from deterministic scripts (`M13`/`M14`) in 2026 dollars at ten years per held rate, in no specific calendar year (`ELE-023`, `ELE-066`, `ELE-067`).*
 
 ## The Verdict Up Front
 
@@ -13,9 +13,9 @@ Both orbits (SSO vs. SpaceX Transporter; 45-degree LEO vs. Bandwagon) and both p
 | Headline (400 Launches / Year, Ten Years Held) | Result | Basis / Context |
 |---|---|---|
 | **Internal launch cost** | **$1.75M / launch** | Down from `$4.90M` today (`ELE-001`, `ELE-104`); stopped by `$1.5M` hardware floor + `$0.25M` fixed (`ELE-028`, `ELE-069`) |
-| **Price held at `$8.7M` (demand assumed)** | **77.6% full-cost margin** | `$3.48B/yr` rev, `~$2.7B/yr` profit after `$80.5M` R&D/overhead (80% launch-only margin; `ELE-072`, `ELE-112`, `ELE-114`, `ELE-119`) |
-| **Margin held at 43.7% (savings passed on)** | **`$3.11M` launch / `$1.24B/yr`** | **1.6x to 1.7x** Bandwagon LEO (`$6,337-$6,612/kg` cost) & **2.2x** Transporter SSO (`$8,750/kg` cost, never <1.46x; `ELE-107`, `ELE-109`, `ELE-123`) |
-| **Dedicated demand durability** | **Contracts past 2028 to 2031** | Dedicated Electron & HASTE customers pay for custom planes and schedules (`ELE-054`) |
+| **Price held at `$8.7M` (demand assumed)** | **77.6% full-cost margin** | `$3.48B/yr` rev, `~$2.7B/yr` profit after `$80.5M` R&D/overhead (80% launch-only margin; `ELE-071`, `ELE-072`, `ELE-112`, `ELE-114`, `ELE-119`, `ELE-120`) |
+| **Margin held at 43.7% (savings passed on)** | **`$3.11M` launch / `$1.24B/yr`** | **1.6x to 1.7x** Bandwagon LEO (`$6,337-$6,612/kg` cost) & **2.2x** Transporter SSO (`$8,750/kg` cost, 1.25x; price no lower than 1.46x on any grounded setting at today's margin; `ELE-105`, `ELE-107`, `ELE-109`, `ELE-119`, `ELE-123`) |
+| **Dedicated demand durability** | **Contracts past 2028 to 2031** | Dedicated Electron customers pay for custom orbits and schedules (`ELE-054`); HASTE's suborbital launches are booked past 2028 too (`ELE-059`) |
 
 ![Electron Launch Cost vs. Price at Today's 43.7% Margin](charts/electron_cost_vs_price.svg)
 
@@ -160,7 +160,7 @@ His earlier analysis (kept with the study's working records, not published here)
 | Price/kg to SSO, 400/yr | $12,500 (39% margin) | $15,536 (43.7%) |
 | Price/kg to LEO, 400/yr | $8,300 (on 300 kg) | $11,251 to $11,739 (265-276 kg, 45 deg) |
 
-At 100 a year his analysis holds ($2.45M sits at the low edge of $2.5M to $2.7M). At 400 a year, three concrete differences lift this study above his figures:
+At 100 a year his analysis holds ($2.45M sits just under $2.5M to $2.7M). At 400 a year, three concrete differences lift this study above his figures:
 
 - **Cost floor plus fixed pool:** His $1.0M to $1.5M is whole launch cost, whereas this study puts hardware alone at his $1.5M floor and adds $0.25M of fixed costs (ELE-104, M13 § 4).
 - **Margin and reference price:** His prices use a 39% margin on an unsourced $8.0M reference price (ELE-074), while Rocket Lab's reported measures give 43.7% on $8.7M (ELE-001, ELE-002).
@@ -190,11 +190,11 @@ The investor assumed demand. The research tested the narrower question underneat
 
 *[Open full-size chart](charts/electron_annual_revenue.svg)*
 
-For scale, Rocket Lab's launch business earned **$199.0M** on 21 launches in 2025 (ELE-006). Three market studies (counting different scopes without stating dollar years) forecast **$1.16B** in 2035 for small launch vehicles (GMI), **$7.05B** in 2035 for rockets up to 2,200 kg (BIS), and **$6.4B** in 2034 for dedicated small-satellite launches (Market Intelo) (ELE-065, document 09). At 400 a year, Electron alone would equal about **a fifth to a half** of either larger forecast and **one to three times** the smallest (ELE-121) [DERIVED: $1.24B and $3.48B over $7.05B, $6.4B and $1.16B].
+For scale, Rocket Lab's launch business took **$199.0M** of revenue on 21 launches in 2025 (ELE-006). Three market studies (counting different scopes without stating dollar years) forecast **$1.16B** in 2035 for small launch vehicles (GMI), **$7.05B** in 2035 for rockets up to 2,200 kg (BIS), and **$6.4B** in 2034 for dedicated small-satellite launches (Market Intelo) (ELE-065, document 09). At 400 a year, Electron alone would equal about **a fifth to a half** of either larger forecast and **one to three times** the smallest (ELE-121) [DERIVED: $1.24B and $3.48B over $7.05B, $6.4B and $1.16B].
 
 ## The Limits
 
-No physical or engineering wall stops Electron below 200 launches a year: every bottleneck at 200 to 400 launches is a licence, a lease, a debris cap, or a factory line, each with a path past it.
+The research found no hard limit that holds Electron far below 200 launches a year: every bottleneck at 200 to 400 launches is a licence, a lease, a debris cap, or a factory line, each with a path past it.
 
 The investor's setting carries the build-out: "We will put the pads where they need to be" (ELE-066). Every limit found is scoped to this ten-year window (document 08, S2 § 3). What each rate takes (ELE-122, on ELE-037, ELE-039, ELE-040, ELE-044 and ELE-047, M13 § 10):
 
@@ -210,14 +210,14 @@ The investor's setting carries the build-out: "We will put the pads where they n
 - **New Zealand's debris total:** Allows **1,000 launches in all** (counted since 2016) dropping stages in New Zealand waters without a marine consent, raised from 100 in February 2026 (ELE-048). At 120 launches a year from New Zealand that total arrives during **2034**, and at 100 a year by the end of **2035** (ELE-049). Beyond 1,000, each launch needs a marine consent costing **NZD 180,000 to 630,000** and up to **9 months** (ELE-050, S2 § 3).
 - **Mahia's lease:** Ends on **30 November 2036** at the latest if every renewal is taken, one month before the ten-year window closes (ELE-051).
 - **Wallops' range agreement:** Covers range, safety, and NASA support through **28 September 2028** (ELE-075), inside the window, so the 200 and 400 rows (counting Wallops' 8 launches a year) assume renewal.
-- **The factory:** Built for **52 rockets a year**, running at a **22.7-a-year** pace in the first nine months of 2026 (ELE-037, ELE-038). Rocket Lab's CEO says higher volume takes no technical feat, just copying factory lines at an estimated **$10M to $50M** per line for equipment and fit-out, with no named supply-chain wall at 1,000 to 4,000 engines a year (ELE-039, S2 § 2).
+- **The factory:** Built for **52 rockets a year**, running at a **22.7-a-year** pace in the first nine months of 2026 (ELE-037, ELE-038). Rocket Lab's CEO says higher volume takes no technical feat, just copying factory lines. The study estimates **$10M to $50M** a line for equipment and fit-out, and found no named supply-chain wall at 1,000 to 4,000 engines a year (ELE-039, S2 § 2).
 - **New site costs:** Each new site costs an estimated **$10M to $20M** to build and **$3M to $10M a year** to run before unpublished range fees and insurance (ELE-047). These sit inside the investor's $100M fixed pool at 200 and 400 a year, not on top of it (ELE-070). 100 a year needs no new site, carrying $58.8M under the study's straight-line rule from $39M at 52 launches to $100M at 200 (ELE-031).
 
 ## The Upside
 
 The tables freeze both SpaceX's and Rocket Lab's prices at 2026 levels, leaving five major forces leaning the investor's way:
 
-- **Rideshare prices are climbing:** SpaceX's SSO rideshare rose from **$6,000/kg** in 2024 to **$6,500** in late 2025, **$7,000** in 2026, and **$7,500** for 2027: $500 a year in nominal dollars (in 2026 dollars, 2019's $5,000 equals **$6,515**, about a **7%** real rise to 2026, ELE-017, ELE-018, ELE-014, ELE-016, document 07). Against 2027's $7,500 price, Electron's 400-a-year SSO multiple drops from 2.22 to **2.07 times** (ELE-109, M13 § 6.1). No SpaceX price is published past 2027, five reports say SpaceX stopped booking rideshares past late 2028 (unconfirmed by SpaceX, ELE-019), and aggregators chartering whole rockets for 2027 to 2030 (like **SEOPS**) say rides will likely cost more than SpaceX's past rideshares (ELE-020, document 07).
+- **Rideshare prices are climbing:** SpaceX's SSO rideshare rose from **$6,000/kg** in 2024 to **$6,500** in late 2025, **$7,000** in 2026, and **$7,500** for 2027: $500 a year in nominal dollars (in 2026 dollars, 2019's $5,000 equals **$6,515**, about a **7%** real rise to 2026, ELE-017, ELE-018, ELE-014, ELE-016, document 07). Against 2027's $7,500 price, Electron's 400-a-year SSO multiple drops from 2.22 to **2.07 times** (ELE-109, M13 § 6.1). No SpaceX price is published past 2027, five reports say SpaceX stopped booking rideshares past late 2028 (unconfirmed by SpaceX, ELE-019), and aggregators are chartering whole rockets for 2027 to 2030: one of them, **SEOPS**, says its rides will likely cost more than SpaceX's past rideshares (ELE-020, document 07).
 - **Rocket Lab expects Electron's price to rise:** The CFO expects price increases across Electron and HASTE (no figure stated), and 2026's two HASTE orders priced at **$9.5M** a launch (March) and **$14.8M** (July: $266M for up to 18 launches, 12 firm and 6 options, ELE-059, document 09). Because the tables hold $8.7M, any price increase adds directly to margin.
 - **Room to meet rideshare to LEO:** Because cost to LEO lands near rideshare, the gap is mostly margin. At 400 a year, selling a full LEO launch at 2026's $7,000/kg (Bandwagon's price, on one source) brings in **$1.85M to $1.93M** against $1.75M of launch cost, just **$0.02M to $0.10M** short of breaking even once $0.20M of R&D and overhead is charged (ELE-124) [DERIVED: $7,000 times 264.68 to 276.16 kg (M13 § 1), against $1.75M plus $0.20M]. It covers launch cost from **250 kg** sold (**91% to 94%** of the rocket) and covers R&D and overhead too only from about **279 kg**, more than it carries (ELE-124) [DERIVED: $1.75M and $1.95M over $7,000]. So Rocket Lab could match LEO rideshare on a nearly full rocket while covering launch cost, just shy of covering R&D and overhead.
 - **Far cheaper for dedicated buyers:** At 400 a year with savings passed on, a lone 100 kg satellite pays **4.44 times** a 2026 rideshare instead of 12.43 times today (ELE-117, M13 § 6.3). Electron's $15,536/kg to SSO sits at **0.56 to 1.11 times** today's flying dedicated small launchers ($14,000 to $27,937, ELE-118, ELE-021, M13 § 6.2), right beside the cheapest of them (SSLV, Spectrum, and Ceres-1 at $14,000 to $15,000, ELE-021, document 07).

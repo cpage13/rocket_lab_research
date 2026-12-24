@@ -1,6 +1,6 @@
 # Neutron At Scale And Starship Comparison: Reference Tables
 
-Complete verified numerical tables supporting [conclusion.md](conclusion.md) (lead case on 2026 dollars, 428/428 internal consistency checks passing on the underlying calculation script). Every steady rate (`25` to `300` launches/year) is evaluated after ten years at that rate, in no specific calendar year.
+Numerical tables supporting [conclusion.md](conclusion.md) (lead case on 2026 dollars). They come from a calculation script (428/428 internal consistency checks passing) and research not yet in this repository; the inputs are named under Table 4a and in the conclusion's [Source Snapshot](conclusion.md#source-snapshot). Every steady rate (`25` to `300` launches/year) is evaluated after ten years at that rate, in no specific calendar year.
 
 **Lead-case basis:**
 1. Salaried launch crew sits inside the annual launch organization (`$200M/yr` on one pad, `+$35M/yr` per additional pad), not charged per flight.
@@ -25,6 +25,7 @@ At the applications' FY2036 state (`90/yr`, `301` cumulative Stage 2s built): **
 
 | Launches / Year | Volume Parts (Flat) | Conversion Work (Learns) | Factory Fixed / Stage (Spreads) | Total Stage 2 | Share Of Launch (Tooling Out To In) |
 |---|---:|---:|---:|---:|---:|
+| Start (stage 20, on a 25/yr line; before the ten years) | `$1.50M` | `$7.68M` | `$2.30M` | `$11.48M` | |
 | 25 | `$1.50M` | `$4.67M` | `$2.30M` | `$8.47M` | 50% to 45% |
 | 50 | `$1.50M` | `$4.12M` | `$1.15M` | `$6.77M` | 55% to 52% |
 | 100 | `$1.50M` | `$3.62M` | `$0.57M` | `$5.70M` | 57% to 55% |
@@ -44,6 +45,30 @@ At the applications' FY2036 state (`90/yr`, `301` cumulative Stage 2s built): **
 | 200 | `$4.97M` | `$2.00M` | `$1.30M` to `$1.52M` | `$0.33M` | `$8.60M` to `$8.82M` | `$3.72M` to `$3.87M` | `$18.46M` to `$19.06M` |
 | 300 | `$4.63M` | `$2.00M` | `$1.10M` to `$1.25M` | `$0.33M` | `$8.06M` to `$8.21M` | `$3.31M` to `$3.41M` | `$18.41M` to `$19.01M` |
 | FY2036 state | `$6.66M` | `$2.00M` | `$2.11M` to `$2.61M` | `$0.33M` | `$11.10M` to `$11.60M` | `$5.64M` to `$5.98M` | `$19.43M` to `$20.10M` |
+
+**The inputs, by case.** Each corner is a selected scenario, never every input at its end.
+
+| Input | Low Corner | Lead Case | High Corner |
+|---|---:|---:|---:|
+| Stage 2 start | `$9.84M` | `$11.48M` | `$13.12M` |
+| Fall per doubling of stages built (learning and scale together) | 20% | 15% | 10% |
+| Stage the start describes | 5th | 20th | 50th |
+| Yearly rate the start holds at | 25 | 25 | 25 |
+| Factory's fixed share of the start | 15.2% | 20% | 30% |
+| Stage 2 factory's fixed cost | Flat | Flat | Grows in step with the rate |
+| Stage 2 dry mass | 4 t | 5.7 t | 8 t |
+| Volume parts | `$0.37M` | `$1.50M` | `$3.00M` |
+| Least labor a mature stage needs | 0 hours | 0 hours | 20,000 hours at `$127.2` |
+| Booster build | `$10.94M` | `$15.00M` | `$18.00M` |
+| Flights per booster | 20 | 15 | 10 |
+| Booster refurbishment per flight | `$0.30M` | `$1.00M` | `$1.50M` |
+| Launch organization per year, crew included | `$140.00M` | `$200.00M` | `$280.00M` |
+| Its tooling line, inside that total | `$30.00M` | `$45.00M` | `$60.00M` |
+| How that total grows with the rate | Flat | A step for each further pad | In step past 100 a year |
+| Launches per pad per year | 90 | 50 | 50 |
+| Each further pad per year | `$25.00M` | `$35.00M` | `$45.00M` |
+| Propellant per flight | `$0.30M` | `$0.30M` | `$0.30M` |
+| FAA fee per flight | `$0.01M` | `$0.03M` | `$0.04M` |
 
 ### 4b. Internal Cost Per Kilogram By Payload Basis (Lead Case; Corners In Parentheses)
 
@@ -83,22 +108,26 @@ At the applications' FY2036 state (`90/yr`, `301` cumulative Stage 2s built): **
 
 ### 5b. Logarithmic Decomposition Of The Realistic Gap (Lead Case, `$3M` Ops)
 
-| Decomposition Ordering | Size Share | Upper-Stage Reuse Share | Booster Share |
+| Decomposition Ordering | Size Share (With Orbit And Cost Basis) | Upper-Stage Reuse Share | Booster Share |
 |---|---:|---:|---:|
 | Stated order (tooling out to in) | 77% to 84% | 13% to 8% | 9% |
 | Size first (tooling out to in) | 76% to 78% | 14% | 9% |
+
+The size share holds everything the pair does not hold equal (the orbit, the cost basis) beside the vehicles' size, and it leans on the borrowed `$3M` of Starship ground operations.
 
 ---
 
 ## 6. Standalone Launch Reading At `$70.0M` Base Price (`ELE-064`, Demand Assumed)
 
-| Launches / Year (Out To In) | Internal Cost / Launch | Margin On `$70M` Price | Annual Revenue (All Sold) | Annual Profit (All Sold) |
+| Launches / Year (Out To In) | Internal Cost / Launch | Margin On The Launch Cost Alone, At `$70M` | Annual Revenue (All Sold) | Annual Profit On The Launch Cost Alone (All Sold) |
 |---|---:|---:|---:|---:|
 | 25 | `$17.00M` to `$18.80M` | 75.7% to 73.1% | `$1.75B` | `$1.33B` to `$1.28B` |
 | 50 | `$12.20M` to `$13.10M` | 82.6% to 81.3% | `$3.50B` | `$2.89B` to `$2.85B` |
 | 100 | `$9.93M` to `$10.38M` | 85.8% to 85.2% | `$7.00B` | `$6.01B` to `$5.96B` |
 | 200 | `$8.60M` to `$8.82M` | 87.7% to 87.4% | `$14.00B` | `$12.28B` to `$12.24B` |
 | 300 | `$8.06M` to `$8.21M` | 88.5% to 88.3% | `$21.00B` | `$18.58B` to `$18.54B` |
+
+The margin and the profit are revenue less the launch cost alone: R&D, overhead and liability cover are not in them.
 
 ---
 
@@ -111,7 +140,7 @@ At the applications' FY2036 state (`90/yr`, `301` cumulative Stage 2s built): **
 | Promoted model settled (`$13.904M`) | 14.9% | 1.28x | 33.3% |
 | High corner (`$19.43M` to `$20.10M`) | 19.7% to 20.2% | 1.36x to 1.37x | 29.4% to 28.9% |
 
-At `$0` launch cost, the promoted baseline would still sit at `1.09x` ground (`$8,396.6M` orbital vs. `$6,558.8M` ground).
+At `$0` launch cost, the promoted baseline would still sit at `1.09x` ground (orbit `$8,396.6M` less 90 x `$13.90M` of launch, over ground `$6,558.8M`).
 
 ## 8. FY2036 Communications Cross-Check (4,288 Living Satellites, 16 / Launch)
 

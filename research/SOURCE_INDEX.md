@@ -2,7 +2,7 @@
 
 **Status:** draft public claim ledger
 **Created:** 2026-05-25
-**Updated:** 2026-12-21
+**Updated:** 2026-12-24
 **Scope:** Rocket Lab Research source ledger: the data-center investigation, the communications application (the Iridium model) and the Electron study (Electron at 100 to 400 launches a year)
 
 This file is the query surface for hard-number source status. It does not
@@ -174,7 +174,7 @@ default model outputs belong under `data_center/`.
 
 | ID | Claim or value | Source status | Role | Source trail | Uncertainty notes |
 |---|---|---|---|---|---|
-| `NTR-001` | Neutron is a medium-lift launch vehicle with `13,000 kg` reusable payload to low Earth orbit. | `certified` | Supporting source claim | [Rocket Lab Neutron](https://www.rocketlabusa.com/launch/neutron/); [Neutron Payload User's Guide](https://www.rocketlabusa.com/assets/Uploads/Rocket-Lab-Neutron-Payload-Users-Guide.pdf) | Official LEO value, not an SSO value. |
+| `NTR-001` | Neutron is a medium-lift launch vehicle with `13,000 kg` reusable payload to low Earth orbit: `500 km` at `40 degrees`, the booster landing downrange. | `certified` | Supporting source claim | [Rocket Lab Neutron](https://www.rocketlabusa.com/launch/neutron/); [Neutron Payload User's Guide v1.0 (Jan 2025)](https://rocketlabcorp.com/assets/Uploads/Rocket-Lab-Neutron-PUG-reduced-final.pdf), Table 2, as read in [rocket_lab/flatellite_panel_and_stack.md](rocket_lab/flatellite_panel_and_stack.md) | Official LEO value, not an SSO value. Corrected 2026-12-24: the row gave no orbit, and its guide link was dead; the guide's Table 2 states the orbit. |
 | `NTR-002` | Neutron RTLS LEO payload is `8,500 kg`. | `sourced_estimate` | Supporting source claim | [Neutron PUG](https://www.rocketlabusa.com/assets/Uploads/Rocket-Lab-Neutron-Payload-Users-Guide.pdf); [Rocket Lab reusable rockets](https://www.rocketlabusa.com/launch/reusable-rockets/) | The PUG lists `8.5t`; Rocket Lab's reusable-rocket page has also used `8.0t`, so cite the PUG when using `8.5t`. |
 | `NTR-003` | Neutron expendable LEO payload is `15,000 kg`. | `certified` | Supporting source claim | [Rocket Lab Neutron](https://www.rocketlabusa.com/launch/neutron/); [Neutron PUG](https://www.rocketlabusa.com/assets/Uploads/Rocket-Lab-Neutron-Payload-Users-Guide.pdf) | Official LEO value, not an SSO value. |
 | `NTR-004` | Official `500 km` polar payload values are RTLS `6.2t`, DRL `10.1t`, and expendable `11.8t`. | `certified` | Supporting source claim; public doc claim: Neutron's polar lift behind the Iridium count per launch | [Neutron PUG](https://www.rocketlabusa.com/assets/Uploads/Rocket-Lab-Neutron-Payload-Users-Guide.pdf) | Closest official proxy for SSO, but not itself an SSO number. |
@@ -214,7 +214,7 @@ default model outputs belong under `data_center/`.
 | `REV-005` | Gross IaaS revenue can reach about `$15-20B` per GW-year. | `derived_estimate` | Supporting source claim | [economics/revenue_per_watt.md](economics/revenue_per_watt.md) | Derived planning band from GPU density, utilization, and market price assumptions. |
 | `REV-006` | Inference-service revenue can reach about `$25-50B` per GW-year. | `scenario` | Supporting source claim | [economics/revenue_per_watt.md](economics/revenue_per_watt.md) | Conditional owner-operator inference scenario, not a general data-center revenue fact. |
 | `REV-007` | One orbital rack can produce about `$13M` per year. | `scenario` | Supporting source claim | [economics/revenue_per_watt.md](economics/revenue_per_watt.md) | High-end owner-operator scenario. Prefer `$10-13M` per rack-year, with `$11-12M` central and `$13M` optimistic. |
-| `REV-008` | Orbital compute can command a `+50-100%` premium. | `scenario` | Supporting source claim | [economics/revenue_per_watt.md](economics/revenue_per_watt.md); premium analogs from [BCG sovereign cloud work](https://www.bcg.com/) | Unproven premium hypothesis supported by analogy, not observed market pricing. |
+| `REV-008` | Orbital compute can command a `+50-100%` premium. | `scenario` | Supporting source claim | [economics/hyperscaler_margins.md](economics/hyperscaler_margins.md) Section 3; premium analogs from [BCG, Cloud Cover](https://www.bcg.com/publications/2025/cloud-cover-price-sovereignty-demands-waste) | Unproven premium hypothesis supported by analogy, not observed market pricing. Section 3's nearest analog, sovereign or government cloud, runs `+10%` to `+30%`, below this range. |
 | `REV-009` | A `$5B` annual revenue case is feasible under the ambition model. | `scenario` | Supporting source claim | [economics/ambition_case.md](economics/ambition_case.md) | Target-driven ambition case; use as stress test of fleet size, launch cadence, capex, and payback. |
 | `REV-010` | `$50B` and `$150B` annual revenue cases are moonshot cases. | `scenario` | Supporting source claim | [economics/moonshot_50b.md](economics/moonshot_50b.md); [economics/moonshot_150b.md](economics/moonshot_150b.md) | Stress tests that expose bigger-rocket and capital constraints; not baseline forecasts. |
 | `REV-011` | GPU-hour market prices are valid pricing anchors. | `sourced_estimate` | Supporting source claim | [AWS EC2 pricing](https://aws.amazon.com/ec2/pricing/); [CoreWeave pricing](https://www.coreweave.com/pricing) | Quote with provider, date, hardware class, and billing model. |

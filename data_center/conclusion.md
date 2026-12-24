@@ -38,7 +38,7 @@ The single most important table in the model is where the **$93.3M per-node cost
 | Solar arrays (`$20k/kW` dial) | $15.1M | $1.35B | 16.1% |
 | Radiators (`$20k/kW` dial) | $15.1M | $1.35B | 16.1% |
 | Neutron launch (cadence-indexed) | $13.9M | $1.25B | 14.9% |
-| Spacecraft bus & integration | $6.9M | $0.62B | 7.4% |
+| Spacecraft bus | $6.9M | $0.62B | 7.4% |
 | **Total 5-year build & launch** | **$93.3M** | **$8.40B** | **100.0%** |
 
 *Source: `data_center/models/space/default.json` (`physical.years."2036".cost_breakdown`; individual lines round to the nearest `$0.01B`, summing to `$8.397B` exact).*
@@ -63,7 +63,7 @@ Comparing the exact same 2036 cohort (**90 nodes, 5,940 GPU packages, 67.7 MW** 
 | **Neutron launch** | $0.00B | $1.25B | **+$1.25B** (orbital-only) |
 | **Total five-year cohort cost** | **$6.56B** | **$8.40B** | **+$1.84B (1.28x ground)** |
 
-*Source: `data_center/models/ground/default.json` (`comparison.component_deltas`). The ground reference is a rough cost screen, not a site-specific quote, and the default never claims ground parity: it reads `1.28x` (~28% token premium at equal margin), while only the labeled AI-1-equivalent bracket reads below ground (`0.91x`).*
+*Source: `data_center/models/ground/default.json` (`comparison.component_deltas`); differences are taken before rounding. The ground reference is a rough cost screen, not a site-specific quote, and the default never claims ground parity: it reads `1.28x` (`RLDC-GROUND-ORBIT-RATIO-2036`), a ~28% token premium at equal margin (`RLDC-ORBITAL-TOKEN-PREMIUM-2036`), while only the labeled AI-1-equivalent bracket reads below ground (`0.91x`, `RLDC-AI1-EQUIVALENT`).*
 
 ![Orbital-to-Ground Five-Year Cost Ratio Across Modeled Postures](charts/dc_ground_ratio_postures.svg)
 
@@ -75,7 +75,7 @@ Comparing the exact same 2036 cohort (**90 nodes, 5,940 GPU packages, 67.7 MW** 
 |---|---|---|
 | **1. Halving Neutron launch cost** | Moves `1.28x` only to **1.18x** | Proves launch is not the main bottleneck |
 | **2. Full AI-1 equivalence** | Drops `1.28x` to **0.91x (cheaper than ground)** | Separate bracket: pinned 2026 silicon + AI-1 lighter solar & bus ([ai1_comparison.md](ai1_comparison.md)) |
-| **3. Seven-year service life** | Cuts annual price ~**30%** at equal margin | Unmodeled pricing lever: spreads build over 7 yrs vs. 5 yrs for single-digit % payload mass ([lifetime synthesis](../research/synthesis/orbital_lifetime_5v7yr_synthesis.md)) |
+| **3. Seven-year service life** | Cuts annual price ~**30%** at equal margin: spreading the build over 7 yrs instead of 5 is 1 less 5/7, 28.6%. The `1.28x` itself does not move | Unmodeled pricing lever; the payload cost is a single-digit % of payload mass ([lifetime synthesis](../research/synthesis/orbital_lifetime_5v7yr_synthesis.md)) |
 | **4. Conservative fallback dials** | Moves `1.28x` to **1.69x** (`$40k/kW`) or **1.92x** (old heavy radiator) | Separate sensitivities kept under **2x** ([The One Hedge](#the-one-hedge-the-conservative-exception)) |
 
 ---
@@ -90,8 +90,8 @@ Rocket Lab is its own customer across almost the entire stack: integrate GPUs an
 
 | Stack Line | How The Default Prices It | Bookkeeping Effect |
 |---|---|---|
-| **GPUs** | Outside purchase (`$42.4M`/node) | Main external purchase; identical on Earth |
-| **Bus, networking & integration** | Outsider buy-rates (`$6.9M`/node) | Rocket Lab builds these: captured supplier margin is **uncounted headroom** |
+| **Compute line: GPUs, with networking and integration** | All-in (`$42.4M`/node) | GPUs and some networking are the main outside purchases, identical on Earth; Rocket Lab builds the rest of the networking and the integration, so that margin is **uncounted headroom** |
+| **Bus** | Outsider buy-rate (`$6.9M`/node) | Rocket Lab builds this: captured supplier margin is **uncounted headroom** |
 | **Solar & radiator** | `$20k/kW` each (`$30.1M`/node combined) | Already assumes own scale pricing: **no second margin claimed** |
 | **Neutron launch** | `$13.9M` in 2036 (`RLDC-LAUNCH-COST-2036`) | Cadence learning is **already inside the dial** |
 | **On-orbit operations** | Unmodeled (held at zero) | **Stated risk**, never counted as upside |
@@ -176,26 +176,28 @@ The modeled product is **orbital AI inference**, not frontier training, translat
 
 ## The Upside Not Priced: Why A Customer Might Care
 
-The 2036 deployment (`67.7 MW`, rounded elsewhere to ~68 to 70 MW/year) is roughly **0.07%** of a rough **100 GW** expected global AI-capacity market (`RLDC-MARKET-100GW-2036`). Rocket Lab does not need hyperscaler market share to fill this ramp, and **none** of orbit's structural advantages are priced as a revenue premium:
+The 2036 deployment (`67.7 MW`, rounded elsewhere to ~68 MW) is roughly **0.07%** of a rough **100 GW** AI-capacity reference (`RLDC-MARKET-100GW-2036`). Rocket Lab does not need hyperscaler market share to fill this ramp, and **none** of orbit's structural advantages are priced as a revenue premium:
 
 - **No grid queues or permitting battles:** relief from multi-year land, water, transmission, and local siting delays.
 - **Direct solar power once deployed:** zero recurring terrestrial utility bill once on orbit.
 - **Physical isolation:** sovereign, defense, and high-security inference workloads physically separated from terrestrial networks.
 - **Native orbital connectivity:** direct laser, narrowband, or RF links to orbital and remote sensors.
 
-**What sharpens the baseline next:** refreshed bottom-up solar and radiator BOM audits (`RLDC-SOLAR-RADIATOR-COST`), launch and payload sensitivities (`RLDC-LAUNCH-COST-2036`, `RLDC-PAYLOAD-SSO-UPGRADE`), reconciled 2036 ground costs and time-to-power drag (`RLDC-GROUND-COST-BASIS`, `RLDC-MARKET-100GW-2036`), and chip-to-coolant-to-panel thermal/shielding engineering.
+**What sharpens the baseline next:** a vendor quote for the radiator (`RLDC-SOLAR-RADIATOR-COST`), launch and payload sensitivities (`RLDC-LAUNCH-COST-2036`, `RLDC-PAYLOAD-SSO-UPGRADE`), reconciled 2036 ground costs and time-to-power drag (`RLDC-GROUND-COST-BASIS`, `RLDC-MARKET-100GW-2036`), and chip-to-coolant-to-panel thermal/shielding engineering.
 
 ---
 
 ## The One Hedge: The Conservative Exception
 
-Even if both of the model's key investor-set bets fail completely and the model falls back to its deliberately pessimistic pre-July-2026 posture, orbital cost still stays under **2x** ground:
+If both of the model's key investor-set bets fall back to their old values, the deliberately pessimistic pre-July-2026 posture, orbital cost reads **1.92x** ground, still under **2x**:
 
 | Posture | What Changes | Orbital vs. Ground (5-Yr) |
 |---|---|---:|
 | **Baseline default** | AI-1 radiator (`1.65 kg/kW`) + `$20k/kW` solar & radiator | **about 1.28x** |
 | **Cost sensitivity** | Both cost dials returned to old `$40k/kW` | **about 1.69x** |
 | **Prior conservative posture** | Heavy co-mounted radiator (`12 kg/kW`) + `$40k/kW` dials | **about 1.92x** |
+
+*Both fallback ratios are claim `RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`.*
 
 The two bets stated plainly: (1) the run-hot `1.65 kg/kW` radiator relies on real temperature-to-the-fourth-power radiation physics, yet its chip-to-coolant-to-panel loop is engineering rather than flight heritage; (2) `$20k/kW` solar has strong directional support from silicon-array programs, while `$20k/kW` radiators have no public `$/kW` benchmark yet (broader `$30k-$40k` and `$60k-$100k` stress cases stay visible in [assumptions.md](assumptions.md)).
 

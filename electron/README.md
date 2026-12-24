@@ -1,6 +1,6 @@
 # Electron At Scale
 
-If Rocket Lab scales Electron from 24 launches a year today to 100, 200, or 400 launches a year (with demand assumed), does its price per kilogram drop to SpaceX's rideshare price, and does dedicated demand last? This folder holds the study's verdict, its script-verified tables, and the two Python scripts behind every figure.
+If Rocket Lab scales Electron from 24 launches a year today to 100, 200, or 400 launches a year (with demand assumed), does its price per kilogram drop to SpaceX's rideshare price, and does dedicated demand last? This folder holds the study's verdict, its script-verified tables, and the two Python scripts behind every table.
 
 - **Launch cost drops from $4.90M today to about $1.75M at 400 launches a year** (after ten years at that rate, in 2026 dollars, on the investor's settings), bringing full-rocket cost to LEO near SpaceX's 2026 $7,000 rideshare price, while price at today's 43.7% margin stays **1.6 to 1.7 times** rideshare to LEO and **2.2 times** to SSO.
 - **Holding today's $8.7M price lifts full-cost margin from 5.1% to about 78%** (77.6%, with R&D and overhead charged), turning scale into margin rather than price cuts.
@@ -16,7 +16,7 @@ If Rocket Lab scales Electron from 24 launches a year today to 100, 200, or 400 
 
 ## How The Study Builds Its Tables
 
-This study has no promoted JSON: two deterministic scripts read Rocket Lab's launch CSV, print the verified tables, and a person reviews them into the conclusion by hand:
+This study has no promoted JSON. Two deterministic scripts make its tables: M13 reads Rocket Lab's launch CSV, and M14 reads M13's output and prints the verified tables. A person reviews them into the conclusion by hand:
 
 ![Electron Study Flow: Launch Record to Verified Tables](charts/electron_pipeline.svg)
 

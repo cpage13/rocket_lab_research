@@ -130,6 +130,7 @@ investor's words quoted, is in its constant's docstring in
 | The fill floor | 0.75 of the terminals' busy-hour beams | `scenario` | `COMM-725`: a reading of the investor's "We do not want half our network used". |
 | The robust floor | 0.75 of the draws | `scenario` | `COMM-725`: a reading of the investor's "Take the clearly usable ones and then pick where you are". |
 | The margin floor | 50 percent, on the whole business | `scenario`, investor-set | `COMM-725`: the investor, 2026-10-06 and 2026-10-07 ("I think about a 50% floor for margin"). |
+| Rising revenue | in every reported year | `scenario` | `COMM-725`: revenue rises from each reported year to the next (the usable test's `revenue_rising`), a reading of the investor's "With more scale, more time, and more satellites, your service should improve and your cost should come down." and "It should also do so in a way where revenue increases." (2026-10-06). |
 
 The posture the product case states with its numbers: the headline is the
 central market, each response at the middle of its range, the typical market
@@ -246,6 +247,7 @@ These values are read from the promoted JSON, not external facts. All are
 | Saturation numbers | 26,171; not reached by 55,407; 26,982 |
 | Where the next satellite stops paying, at full price | from about 6,006 (small terminal), 3,025 (mounted terminal) and 8,010 (phone class) satellites: rows of the curve, each crossing within a row's spacing. The mounted terminal's first interval below cost, 3,025 to 3,969 satellites, is inside the window (3,072 fly in FY2035); on the 53 degree shell of the 2026-10-13 artifact it was 5,402 to 6,006, past it |
 | The readings: each a fleet and what it costs a year | the coverage floor, 375 satellites: 135.94 million dollars. The retired 2,000 cap, kept for comparison: 725.0 million. The horizon-end reach, 4,288 satellites: 1,554.4 million. The steady state beyond the horizon, 7,200 satellites: 2,610.0 million, where the mounted terminal's own margin is -5.5 percent. |
+| For comparison, the mounted terminal's own margin on the 53 degree shell | 26.5 percent in FY2036 and 16.3 percent at the 7,200 steady state: from the superseded artifact of 2026-10-13, not the promoted file (`git show 3446877:communications/models/iridium/default.json`) |
 | IoT's room, FY2031 / FY2036 | payload 4.9 / 30.9 Gbps; access attempts 0.8 / 5.1 million a second; tones 10.1 / 63.5 million at once |
 | IoT capacity, each class alone, FY2031 / FY2036 | minimal-packet 1,468,547,684 / 9,248,069,754; data IoT 127,433,746 / 802,504,535 |
 

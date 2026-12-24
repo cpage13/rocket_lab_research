@@ -10,7 +10,7 @@ Two separate models stand side by side and never add: **the product case** model
 
 | Metric (FY2036, Promoted Default) | Figure | Context |
 |---|---:|---|
-| **Product case annual revenue** | **$10,102.8M / yr** | Typical market, investor prices flat (~11.6x Iridium's `$871.7M` book today, `COMM-615`) |
+| **Product case annual revenue** | **$10,102.8M / yr** | Typical market, investor prices flat (~11.6x Iridium's FY2025 book of `$871.7M`, `COMM-615`) |
 | **Product case annual profit & margin** | **$8,548.4M / yr (84.6%)** | After `$1,554.4M/yr` annualized build, launch, and 5-yr replacement cost |
 | **IoT share of revenue** | **78.3%** (~four fifths) | Uses 38.9% off-peak payload uplink (8.0% busy-hour, 18.0% access, 10.1% tone) |
 | **Active fleet & opening year** | **4,288 satellites** | Opens FY2031 at 528 sats (above 375-sat coverage floor); 16/launch on Neutron |
@@ -18,7 +18,7 @@ Two separate models stand side by side and never add: **the product case** model
 | **Engineering case: mounted terminal alone** | **2.7M people** (`$1,647.1M/yr`) | `$50/mo`, 5.6% own margin (whole fleet given to this class alone) |
 | **IoT capacity ceiling (access-limited)** | **9.2B minimal-packet devices** | At 48 messages/day alone (capacity ceiling, never a forecast) |
 
-*Acquisition & spectrum basis: FCC consent 2026-12-15, deal closed 2026-12-17 (`COMM-601`, `COMM-606`); L-band near 1.6 GHz (`7.775 MHz` exclusive plus `0.95 MHz` shared in the US, modeled worldwide as `8 MHz`, `COMM-611`; propagation `COMM-426`, `COMM-563`, `COMM-627`). Today's 66-satellite fleet averages `$259/mo` on Certus broadband peaking at `704 kbps` down (`COMM-618`, `COMM-620`). Left out as unpriced upside: satellite-to-satellite relay, assured PNT, government contracts, open-ocean and empty-land IoT, phones and voice (held for a separate later model), and Rocket Lab's >1,000 beams/satellite plan (`COMM-729`; see [the upside not priced](#the-upside-not-priced)).*
+*Acquisition & spectrum basis: FCC consent 2026-12-15, deal closed 2026-12-17 (`COMM-601`, `COMM-606`); L-band near 1.6 GHz (`7.775 MHz` exclusive plus `0.95 MHz` shared in the US, modeled worldwide as `8 MHz`, `COMM-611`; propagation `COMM-426`, `COMM-563`, `COMM-627`). On today's 66-satellite fleet, Iridium's broadband customers paid `$259/mo` on average in FY2025, with Certus broadband peaking at `704 kbps` down (`COMM-618`, `COMM-620`). Left out as unpriced upside: satellite-to-satellite relay, assured PNT, government contracts, open-ocean and empty-land IoT, phones and voice (held for a separate later model), and Rocket Lab's >1,000 beams/satellite plan (`COMM-729`; see [the upside not priced](#the-upside-not-priced)).*
 
 ![Product Case Revenue vs. Annual Fleet Cost (FY2031 to FY2036)](charts/comms_product_revenue_vs_cost.svg)
 
@@ -45,11 +45,11 @@ Here is the leap from today's Iridium to the modeled Neutron rebuild:
 |---|---|---|---|
 | Satellites flying | 66 satellites | 4,288 satellites | [Plan by date](#the-plan-by-date-building-the-fleet) |
 | Peak per-satellite payload | ~2.64 Mbps voice (COMM-639) | 1,478.4 Mbps small; 1,848 Mbps mounted | [Panel](how_it_works.md#the-satellite-and-its-154-square-meter-panel) |
-| Broadband / mounted link | 704 kbps peak; $259/mo avg | 5 Mbps active at $50/mo | [Devices](how_it_works.md#who-uses-it-the-devices) |
-| Annual revenue book | $871.7M (COMM-615) | $10,102.8M (product case, typical) | [What it earns](#what-it-would-earn-two-cases-side-by-side) |
+| Broadband / mounted link | 704 kbps peak; $259/mo avg (FY2025) | 5 Mbps active at $50/mo | [Devices](how_it_works.md#who-uses-it-the-devices) |
+| Annual revenue book | $871.7M in FY2025 (COMM-615) | $10,102.8M (product case, typical) | [What it earns](#what-it-would-earn-two-cases-side-by-side) |
 
 - **Payload note:** 1,478.4 Mbps is about 560 times today's about 2.64 Mbps voice payload (a tensioned estimate on a single-lineage input, COMM-639).
-- **Broadband and revenue notes:** Certus peaks at 704 kbps down (COMM-620), and today's broadband customers pay $259 a month on average (COMM-618). The FY2036 product-case revenue ($10,102.8M in the typical market, at the investor's prices held flat) replaces today's book rather than adding to it.
+- **Broadband and revenue notes:** Certus peaks at 704 kbps down (COMM-620), and Iridium's broadband customers paid $259 a month on average in FY2025 (COMM-618). The FY2036 product-case revenue ($10,102.8M in the typical market, at the investor's prices held flat) replaces today's book rather than adding to it.
 
 ## The Plan By Date: Building The Fleet
 
@@ -75,6 +75,8 @@ Annual launches, flying fleet, and annualized fleet cost:
 ![Modeled Satellites Flying: Today vs. Neutron Rebuild](charts/comms_fleet_growth.svg)
 
 *[Open full-size chart](charts/comms_fleet_growth.svg)*
+
+The product case, typical market:
 
 | Year | Revenue a year | Margin | IoT share of revenue |
 |---|---:|---:|---:|
@@ -146,7 +148,7 @@ That $10,102.8M typical-market headline sits a little below the $10,299.9M media
 
 *\*Engineering IoT capacities are each class alone: 48 messages a day for minimal-packet IoT, or 4 bursts a day for data IoT. \*\*Product-case IoT sells both together ($7,910.7M combined) at heavier usage: 384 messages a day for minimal-packet IoT and 13 bursts a day for data IoT.*
 
-**Why modeled prices drop far below today's Iridium rates.** Each modeled price sits far below today's Iridium price for its kind of customer, because today's rates ration scarce supply: $47 a month for voice and data, $259 for broadband, and $7.78 for IoT (COMM-618). Iridium's Certus broadband peaks at 704 kbps down (COMM-620), yet its broadband customers pay $259 a month on average (COMM-618), whereas the modeled mounted terminal gets 5 Mbps while active for $50.
+**Why modeled prices drop far below today's Iridium rates.** Each modeled price sits far below today's Iridium price for its kind of customer, because today's rates ration scarce supply: in FY2025, $47 a month for voice and data, $259 for broadband, and $7.78 for IoT (COMM-618). Iridium's Certus broadband peaks at 704 kbps down (COMM-620), yet its broadband customers paid $259 a month on average in FY2025 (COMM-618), whereas the modeled mounted terminal gets 5 Mbps while active for $50.
 
 The investor set every price and held them flat as service improves: $10 for the small terminal and $50 for the mounted terminal (2026-10-07: "Yes, let's use the $10 and $50. Let's do that"), and $2 for minimal-packet IoT and $4 for data IoT (2026-12-13: "move IoT pricing down to more realistic scale prices"). As the investor put it: "The prices will not go down, but they will not go up" (2026-10-06 19:38). Inflation makes a flat price cheaper in real terms over time, and inflation is not modeled.
 
@@ -154,13 +156,13 @@ The investor set every price and held them flat as service improves: $10 for the
 
 Each class alone stays at or above break-even in every reported year. In the product case, either IoT class alone covers the entire fleet's FY2036 cost ($4,736.8M and $3,173.9M against $1,554.4M). In the engineering case, each terminal's own margin stays positive (5.6 to 48.6 percent) and is published without being tested against 50 percent.
 
-**Against the acquisition price and government revenue.** The spectrum position comes with the about $8.0B acquisition (COMM-602). In FY2036, the fleet that modernizes it costs $1,554.4M a year against $10,102.8M in product-case revenue. As the old fleet retires, this modernized book replaces today's $871.7M-a-year Iridium book (COMM-615): never sum the two books, and never sum people and devices.
+**Against the acquisition price and government revenue.** The spectrum position comes with the about $8.0B acquisition (COMM-602). In FY2036, the fleet that modernizes it costs $1,554.4M a year against $10,102.8M in product-case revenue. As the old fleet retires, this modernized book replaces Iridium's existing one, $871.7M in FY2025 (COMM-615): never sum the two books, and never sum people and devices.
 
 Government revenue sits outside both models. For scale, Iridium's U.S. Space Force EMSS contract was $738.5M over seven years (signed September 2019, ended September 2026), averaging about $105.5M a year and stepping to $110.5M in its final year (COMM-619). It is named so readers can extrapolate, and IoT and government are never added.
 
 ## How It Works At A Glance
 
-How does 8 MHz of L-band turn into $10,102.8M in modeled FY2036 revenue? Follow the signal from the radio spectrum through Neutron's fairing to the two models below, or jump straight into any section of [how_it_works.md](how_it_works.md).
+How does 8 MHz of L-band turn into $10,102.8M in the product case's FY2036 revenue? Follow the signal from the radio spectrum through Neutron's fairing to the two models below, or jump straight into any section of [how_it_works.md](how_it_works.md).
 
 ![From 8 MHz Modeled L-Band to Both Models](charts/comms_signal_chain.svg)
 
@@ -173,11 +175,11 @@ How does 8 MHz of L-band turn into $10,102.8M in modeled FY2036 revenue? Follow 
 | Capacity chain | 1,478.4 / 1,848 Mbps peak, 67% downlink, population-grid useful beams | [Capacity](how_it_works.md#how-capacity-arises) |
 | Terminals and phones | Purpose-built terminals ship first; phones wait on chip support ($15 floor) | [Devices](how_it_works.md#who-uses-it-the-devices) |
 | IoT room and sales | 9.2B min-IoT room at 48 msg/day; product case uses 38.9% off-peak payload at 384 + data IoT | [IoT](how_it_works.md#iots-room-and-what-the-market-buys) |
-| Polar orbit and floor | ~450 km at 86.4 deg, 375 floor; serves ~20% fewer than 53-deg shell in FY36 | [Orbit](how_it_works.md#orbit-and-the-coverage-floor) |
-| Costs and engineering | $1.8125M/sat in orbit ($0.3625M/yr); zero modeled ops (Iridium ~$376M/yr) | [Costs](how_it_works.md#fleet-costs-and-engineering-economics) |
+| Polar orbit and floor | ~450 km at 86.4 deg, 375 floor; serves ~20% fewer than 53-deg shell in FY36** | [Orbit](how_it_works.md#orbit-and-the-coverage-floor) |
+| Costs and engineering | $1.8125M/sat in orbit ($0.3625M/yr); zero modeled ops (Iridium ~$376M in FY2025) | [Costs](how_it_works.md#fleet-costs-and-engineering-economics) |
 | Product-case method | 2,000 draws, 1,698 usable (84.9%); FY36 usable P10-P90 spread $6,024.9M to $18,606.4M | [Demand](how_it_works.md#how-the-product-case-models-demand) |
 
-*\*Notes: The US petition for full 10.5 MHz access was dismissed on 2026-04-23 (DA 26-398, COMM-657), with no review of that part found as of 2026-11-16. The ~560x payload multiple is a tensioned estimate. The 9.2 billion minimal-packet figure is that class alone (a capacity, not a forecast). The 375-satellite floor is a supported conservative scenario; the usable FY2036 spread spans the 10th percentile ($6,024.9M) to the 90th percentile ($18,606.4M).*
+*\*Notes: The US petition for full 10.5 MHz access was dismissed on 2026-04-23 (DA 26-398, COMM-657), with no review of that part found as of 2026-11-16. The ~560x payload multiple is a tensioned estimate. The 9.2 billion minimal-packet figure is that class alone (a capacity, not a forecast). The 375-satellite floor is a supported conservative scenario; the usable FY2036 spread spans the 10th percentile ($6,024.9M) to the 90th percentile ($18,606.4M). \*\*From the [assumptions ledger](assumptions.md#the-engineering-case-key-sourced-and-derived-dials), its Orbit row.*
 
 ## The Upside Not Priced
 
@@ -217,7 +219,7 @@ If reality diverges from this model, the break starts in one of ten places, star
 - **The orbit metric:** A population-weighted coverage target and an operational availability requirement could move the coverage floor from 375.
 - **IoT's access:** The random-access window rate (assumed at one a second, with no source) and a message's tone time (4 to 7 seconds, COMM-719) set how many devices the room holds.
 - **The market:** The product case's three response ranges are modeling choices that no market research grounds (COMM-723). For scale, IoT Analytics counts 7.5 million satellite IoT connections worldwide in 2024 and projects more than $4.7B of connectivity and equipment revenue by 2030, as Rocket Lab's letter to the FCC cites it (COMM-731), against the product case's FY2031 typical market of 29,229,100 minimal-packet and 14,614,550 data IoT devices for $1,403.0M a year.
-- **Operations cost:** Operations cost is held at zero by explicit assumption. A real operating line lowers every margin, with Iridium's own about $376M a year as the scale hint ([cost sensitivity](how_it_works.md#fleet-costs-and-engineering-economics)).
+- **Operations cost:** Operations cost is held at zero by explicit assumption. A real operating line lowers every margin, with Iridium's own about $376M in FY2025 as the scale hint ([cost sensitivity](how_it_works.md#fleet-costs-and-engineering-economics)).
 - **The manifest share:** Dedicating every Neutron launch to communications is a modeling scenario.
 
 ## Alternatives, One Line Each
@@ -232,7 +234,7 @@ Change the block upgrade, panel size, spectrum width, or IoT pricing, and the he
 | Full 10.5 MHz span | US full-access petition dismissed 2026-04-23 (DA 26-398, COMM-657).* If ever authorized: ~31% more people and class revenue (10.5/8 = 1.3125), cost unmoved. |
 | IoT at $3 and $6 (pre-12-13) | Pick shifts to 8x min-IoT usage (vs. 4x): FY2036 typical reaches $10,999.1M at 85.9% margin.** |
 
-*\*No review of that part found as of 2026-11-16. \*\*At the investor's pre-2026-12-13 IoT prices ($3 and $6), FY2036 sells 156,473,470 minimal-packet and 44,081,461 data IoT devices, with 1,784 of 2,000 drawn markets usable. Never divide a margin on a haircut; re-derive it against the same fleet cost.*
+*\*No review of that part found as of 2026-11-16. \*\*At the investor's pre-2026-12-13 IoT prices ($3 and $6), FY2036 sells 156,473,470 minimal-packet and 44,081,461 data IoT devices, with 1,784 of 2,000 drawn markets usable: a side run kept in the [assumptions ledger](assumptions.md#alternatives-one-line-each), in no promoted file. Never divide a margin on a haircut; re-derive it against the same fleet cost.*
 
 ## Structural Context
 
@@ -240,13 +242,13 @@ This model exists because Rocket Lab has acquired Iridium (closed 2026-12-17). W
 
 With the close, Rocket Lab steps into owned, globally coordinated spectrum, an operating fleet, ground infrastructure, and about 2.7 million customers (IoT devices among them) at Iridium's third-quarter 2026 count (COMM-617, see [`research/rocket_lab/iridium_acquisition.md`](../research/rocket_lab/iridium_acquisition.md)). This model sizes what a modern rebuild of that network could deliver. For the broader argument on why Rocket Lab, almost alone, owns the parts, the rocket, and the production lines, read the data center's [structural case](../data_center/structural_case.md). This document holds the Iridium numbers.
 
-This is a feasibility model, not a precision forecast, a DCF, Rocket Lab guidance, a demand forecast, a completed spacecraft design, or investment advice. Every number here comes from the promoted artifacts, a cited research claim, a setting the investor made, or simple arithmetic on them.
+This is a feasibility model, not a precision forecast, a DCF, Rocket Lab guidance, a demand forecast, a completed spacecraft design, or investment advice. Every number here comes from the promoted artifacts, the assumptions ledger, a cited research claim, a setting the investor made, or simple arithmetic on them.
 
 Read these figures as conditional model outputs, not measured performance from a finished spacecraft, with the reuse calibration first in line to move under real engineering. The strongest conclusion is physical: narrow, reliable L-band can support a useful IoT and MSS product at the modeled rates if reuse, the curve's simplifications, the panel, the downlink share, and IoT's access assumptions close in engineering. The deployment schedule and the economics are scenario layers built on top of that physical case, and their settings are stated where they bite.
 
 ## Source Snapshot
 
-Three promoted JSON files (stamped 2026-12-13), two scenarios, the companion technical guide, and the `COMM-*` source ledger back every number on this page.
+Three promoted JSON files (stamped 2026-12-13), two scenarios, the companion technical guide, and the `COMM-*` source ledger back the numbers on this page. The $3 and $6 side run and the comparison with the 53 degree shell are in no promoted file: the [assumptions ledger](assumptions.md) holds them.
 
 | Item | File | What it is |
 |---|---|---|

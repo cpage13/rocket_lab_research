@@ -41,7 +41,7 @@ Each spacecraft is a flat-panel phased array with digital beamforming, Ka feeder
 | Beams | 48 at 12:1 reuse (COMM-640, COMM-729) | 92.4 co-channel beams (whole 8 MHz each) |
 | Peak throughput | ~2.64 Mbps voice payload | 1,478.4 Mbps small; 1,848 Mbps mounted |
 
-At the small terminal's peak, that is about 560 times today's per-satellite payload. Today's incumbent figure is reproducible, but rests on a single-lineage input (COMM-639), so treat the comparison as a tensioned estimate, not a certified fleet total.
+At the small terminal's peak, that is about 560 times today's per-satellite payload. Today's incumbent figure is reproducible, but rests on a single-lineage input (COMM-639), so treat the comparison as a tensioned estimate, not a certified fleet total. The same peak is about 29 times the 50.4 Mbps that today's channels could carry in theory on one satellite (1,478.4 / 50.4, COMM-640).
 
 Rocket Lab's own letter to the FCC targets an even bigger leap: more than 1,000 beams a satellite sharing the band at a 3:1 reuse (COMM-729). That equals more than 333 beams each using the whole band, 3.6 times the modeled 92.4, for a roughly three-order-of-magnitude (thousandfold) increase in single-satellite capacity (COMM-729). That is Rocket Lab's stated plan, on a satellite whose size the letter does not give, not a modeled number.
 
@@ -176,7 +176,7 @@ So 375 is a supported conservative scenario, and the exact floor is an engineeri
 | FY2036 break-even price | 24% to 28% higher* | Fewer people at same fleet cost |
 | Product-case context prices | Reach $7 small; hold $50 mounted** | Kept at or above break-even |
 
-*\*FY2036 break-even monthly fleet cost per seat: $6.57 small terminal, $47.19 mounted terminal, $7.73 phone class. \*\*Context prices are the lower prices the product case tests beside the headline, never the case's own prices.*
+*\*FY2036 break-even monthly fleet cost per seat: $6.57 small terminal, $47.19 mounted terminal, $7.73 phone class. \*\*Context prices are the lower prices the product case tests beside the headline, never the case's own prices. The comparisons with the 53 degree shell are in no promoted file: the assumptions ledger holds them, the people in its [Orbit row](assumptions.md#the-engineering-case-key-sourced-and-derived-dials) and the break-even prices in its [output anchors](assumptions.md#model-output-anchors).*
 
 ## Fleet Costs And Engineering Economics
 
@@ -194,7 +194,7 @@ The cost model is deliberately flat (an investor simplification, 2026-07-09):
 | Spent through FY2036 | $8,729.0M | 301 launches |
 | Annual fleet cost | $191.4M to $1,554.4M | FY2031 to FY2036 living fleet x $0.3625M |
 
-Every margin here is a full-cost margin: revenue less annualized fleet build, launch, and replacement cost, over revenue. Operations cost is held at zero by explicit assumption, a line to research and add later, stated in every model output. For scale, Iridium spends about $376M a year of real operating cost today (revenue $871.7M minus operational EBITDA $495.3M, COMM-615, COMM-616). Charging $376M in FY2036 brings the product case's margin to 80.9 percent, and the terminals-only view (the table below) to 11.9 percent.
+Every margin here is a full-cost margin: revenue less annualized fleet build, launch, and replacement cost, over revenue. Operations cost is held at zero by explicit assumption, a line to research and add later, stated in every model output. For scale, Iridium spent about $376M of real operating cost in FY2025 (revenue $871.7M minus operational EBITDA $495.3M, COMM-615, COMM-616). Charging $376M in FY2036 brings the product case's margin to 80.9 percent, and the terminals-only view (the table below) to 11.9 percent.
 
 **What happens when terminals try to carry the fleet alone?** Sold to one class alone at flat prices, revenue rises every year while usage stays fixed, and monthly seat costs climb because each added satellite reaches fewer new people (the investor's yes, 2026-10-12):
 
@@ -205,11 +205,11 @@ Every margin here is a full-cost margin: revenue less annualized fleet build, la
 | Next sat stops paying (curve row) | About 6,006 satellites | About 3,025 satellites* |
 | Steady state (7,200 sats) | Past crossing (last sats lose) | -5.5% polar (vs. 16.3% on 53-deg)** |
 
-*\*Mounted terminal's first interval below cost is 3,025 to 3,969 satellites, crossed in FY2035 at 3,072 flying. \*\*On the 53 degree shell of the 2026-10-13 artifact, the mounted terminal's own margin was 26.5 percent in FY2036 and 16.3 percent at 7,200.*
+*\*Mounted terminal's first interval below cost is 3,025 to 3,969 satellites, crossed in FY2035 at 3,072 flying. \*\*On the 53 degree shell of the 2026-10-13 artifact, the mounted terminal's own margin was 26.5 percent in FY2036 and 16.3 percent at 7,200 ([assumptions ledger](assumptions.md#model-output-anchors)).*
 
 Because marginal crossings come from separately computed curve rows, each crossing sits within one row's spacing and people added need not fall at every step. The product case is what carries the investor's test: "With more scale, more time, and more satellites, your service should improve and your cost should come down. ... It should also do so in a way where revenue increases" (2026-10-06).
 
-**Combining both terminals in today's mix.** Splitting the beams 75.7 percent to the small terminal and 24.3 percent to the mounted terminal matches Iridium's 402,000 voice-and-data and 16,100 broadband customers today as busy-hour beams (COMM-617). The product case publishes that split and, in the typical market, sells these same terminal seats in every reported year (each class's share rounded down):
+**Combining both terminals in today's mix.** Splitting the beams 75.7 percent to the small terminal and 24.3 percent to the mounted terminal matches Iridium's 402,000 voice-and-data and 16,100 broadband customers at year-end 2025 as busy-hour beams (COMM-617). The product case publishes that split and, in the typical market, sells these same terminal seats in every reported year (each class's share rounded down):
 
 | Year | Small terminal seats | Mounted terminal seats | Revenue/yr | Margin |
 |---|---:|---:|---:|---:|
@@ -224,7 +224,7 @@ This terminals-only view stays under 50 percent in every reported year. Because 
 
 How do you model demand when no market research pins down how buyers react? Built separately on the engineering artifact (ADR 012) without feeding back into it, the product case draws 2,000 markets and picks the IoT usage with the most median revenue among options usable in at least three quarters of them.
 
-1. **Demand:** Starts from Iridium today: 402,000 voice-and-data customers at $47 a month, 16,100 broadband at $259, and 1,998,000 IoT devices at $7.78 (COMM-617, COMM-618). A demand curve scales customers with network size (5.8 times today's terminal network in FY2031, 37.3 times in FY2036), price, and service.
+1. **Demand:** Starts from Iridium at year-end 2025, at its FY2025 prices: 402,000 voice-and-data customers at $47 a month, 16,100 broadband at $259, and 1,998,000 IoT devices at $7.78 (COMM-617, COMM-618). A demand curve scales customers with network size (5.8 times today's terminal network in FY2031, 37.3 times in FY2036), price, and service.
 2. **Markets:** Draws 2,000 markets, pulling each customer response over a stated range (COMM-723).
 3. **The usable test:** An offer works in a market when four tests hold in every reported year: whole-business margin at least 50 percent, terminals filling at least three quarters of busy-hour beams, IoT fitting its room, and rising revenue (COMM-725).
 4. **The pick:** Prices stay at the investor's flat levels, so the pick selects only IoT usage. It scales minimal-packet IoT on a straight line from one times its usage path in FY2031 to four times by FY2036 (48, 158, 326, and 384 messages a day) while holding data IoT at its path. It is usable in 1,698 of 2,000 drawn markets (84.9 percent).
@@ -266,6 +266,6 @@ Annual totals pass the believability test (more satellites deliver better servic
 
 Across the 1,698 usable drawn markets, FY2036 revenue runs from $6,024.9M (10th percentile) through $10,299.9M (median) to $18,606.4M (90th), beside the $10,102.8M typical market. Over all 2,000 drawn markets, FY2036 revenue spans $5,086.7M (10th percentile) through $10,395.0M (median) to $21,839.1M (90th). In 163 of the 2,000 markets, the pick sells IoT past its room in some year. Both terminals sell every seat in the typical market every reported year, and in FY2036 across usable markets the small terminal sells every seat in 91.6 percent and the mounted terminal in 90.3 percent.
 
-**Where IoT starts.** Minimal-packet IoT takes Iridium's one reported commercial IoT segment whole: 1,998,000 devices at $7.78 a month (COMM-617, COMM-618). Data IoT starts beside it at the investor's proportion (half the count at double the price): 999,000 devices at $15.56 (COMM-726). Together, they start from twice Iridium's IoT revenue today ($373.1M a year against $186.5M). Iridium sells data services today too (Certus), and data IoT stands as its own device class beside them.
+**Where IoT starts.** Minimal-packet IoT takes Iridium's one reported commercial IoT segment whole: 1,998,000 devices at year-end 2025, at FY2025's $7.78 a month (COMM-617, COMM-618). Data IoT starts beside it at the investor's proportion (half the count at double the price): 999,000 devices at $15.56 (COMM-726). Together, they start from twice Iridium's IoT revenue on those 2025 figures ($373.1M a year against $186.5M). Iridium sells data services today too (Certus), and data IoT stands as its own device class beside them.
 
 **What lower prices would do (context only, never the case).** The model also tests lowering the small terminal's price by FY2036 down to $7, while holding the mounted terminal at $50 (since $45 sits under break-even). Lower prices make more markets usable but earn less: at $7 (with each IoT class at its usage path), 1,851 of 2,000 drawn markets are usable, yet median revenue summed over the four reported years drops from the pick's $24,358.1M to $20,566.2M. The pick sits on that frontier: no choice both works in more markets and earns more.

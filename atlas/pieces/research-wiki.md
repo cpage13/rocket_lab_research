@@ -83,9 +83,12 @@ study (see `CONTEXT.md`).
   `research/RESEARCH_TRACKER.md` still say "founder"; the em-dash guard
   excludes them until the investor decides on a sweep.
 - The Neutron documents lag the payload user's guide as read by the local
-  Flatellite experiment (the 13 t reference orbit, the SSO curves, a dead
-  guide link in the ledger); its research B lists them for a fix at
-  promotion, on the investor's go
+  Flatellite experiment (the SSO curves, a dead guide link in the ledger's
+  other `NTR` rows, and the 13 t reference orbit, still called unstated in
+  `research/rocket_lab/neutron/payload_and_block_upgrade.md`; `NTR-001` and
+  `research/rocket_lab/neutron/neutron_payload_vs_orbit.md` state it since
+  2026-12-24); its research B lists them for a fix at promotion, on the
+  investor's go
   (`.agent/other/flatellite_dimensions_09_29/RESEARCH_TRACKER.md` (local)).
   The root `rocket_lab_primer.md` quotes the same 13 t. The experiment's
   panel and per-launch counts are now repo rows (COMM-711 to COMM-713,
