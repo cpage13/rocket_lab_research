@@ -43,6 +43,7 @@ _DEFAULT_GUARD_IDS = {
 _EXPECTED_FAILURES: dict[str, set[str]] = {
     "ambitious": set(),
     "conservative": set(),
+    "feasibility": set(),
     "upside_7yr": set(),
     "with_premium": set(),
     "volume_stress": {"volume_fits_horizon"},
@@ -78,16 +79,16 @@ def _not_passing(output: SpaceModelOutput) -> set[str]:
 def test_default_scenario_passes_every_check_including_the_default_guards(
     run_scenario: RunScenario,
 ) -> None:
-    """Objective: the canonical default passes all 22 published checks.
+    """Objective: the canonical default passes all 23 published checks.
 
-    Expected: 16 mirrored V-rules, the three model invariants (year-10
+    Expected: 17 mirrored V-rules, the three model invariants (year-10
     cadence, living fleet distinct from the deployed cohort, no placeholder
     or stale input), and the three default guards, every one ``pass``.
     """
     output = run_scenario("default")
     assert output.inputs.scenario.path == DEFAULT_SCENARIO_PATH
     ids = [r.validation_id for r in output.meta.validation_results]
-    assert len(ids) == 22
+    assert len(ids) == 23
     assert set(ids) >= _DEFAULT_GUARD_IDS
     assert {
         "anchor_year_launches_match_year_10_dial",
@@ -138,9 +139,10 @@ def test_distinctness_invariant_is_skipped_when_no_earlier_cohort_lives(
     itself, no earlier cohort is alive at the anchor year, so the living
     fleet is the deployed-year cohort. Expected: no
     ``living_fleet_distinct_from_deployed_year_cohort`` result, and nothing
-    fails (both configs are valid).
+    fails (both configs are valid; they sell on their own cost, so a one-year
+    life's margin is not in question).
     """
-    output = run_valuation(config_from_dict(overrides))
+    output = run_valuation(config_from_dict({"price": {"basis": "own_cost"}, **overrides}))
     ids = {r.validation_id for r in output.meta.validation_results}
     assert "living_fleet_distinct_from_deployed_year_cohort" not in ids
     assert not _not_passing(output)

@@ -52,8 +52,7 @@ launch cadence builds.
 - **Relates to:** the three lanes, device class, full sell-through, minimal-packet IoT, data IoT, saturation curve
 
 ### High-Bandwidth Cellular Pure Play model
-The second communications family (cellular spectrum to phones), on hold; the equality tripwire runs it beside
-the Iridium model.
+The second communications family (cellular spectrum to phones), on hold; the equality tripwire still runs it.
 - **Avoid:** Model A
 
 ### the three lanes
@@ -61,23 +60,24 @@ Cellular (phones, cellular spectrum), broadband (a dish, Ku or Ka), MSS (devices
 
 ### space model
 The data-center model of orbital capacity, cost, revenue and margin by year (the space artifact).
-- **Avoid:** the calculator
+- **Avoid:** the calculator (docstrings and the changelog still say it)
 
 ### ground reference model
-The cost of a ground cohort equal to the anchor year's deployed-year cohort over its service life;
-the anchor year is the base year plus ten, or the window's last year.
+What the ground pays for the anchor year's deployed-year cohort (the same GPUs and power) over its service life;
+the anchor year is the base year plus ten, or the window's last year. The price (R) multiplies the same sums.
 - **Avoid:** ground truth, parity
 
 ### node
 The data-center unit: GPU packages (NVIDIA's as-sold unit) and their hardware on a bus, one per launch.
-- **Avoid:** rack
+- **Avoid:** rack (older research's unit; it would size a node in racks, not GPU packages)
 
 ### deployed-year cohort versus living fleet
 A cohort is one year's deployment; the living fleet is the cohorts still in service, each retiring
 at once when its life ends (the cohort cliff).
 
 ### revenue multiple (R)
-The data-center rule: a cohort's revenue is its annualized full cost times R, so R sets the margin.
+The data-center price rule: yearly revenue is R times a yearly cost (`price.basis`), the ground's for the same GPUs
+and power (base case: a cheaper node earns a wider margin) or the node's own (feasibility case: R sets the margin).
 
 ### margin
 The percentage of revenue left after the full build and launch cost spread over the service life (in
@@ -98,8 +98,7 @@ the Iridium artifact publishes (ADR 011), and a market in the product case (ADR 
 - **Relates to:** data IoT, device class, engineering case, product case, device capacity
 
 ### data IoT
-The IoT device class that sends bursts of data beside its messages; with minimal-packet IoT, a capacity in the
-engineering case, which the Iridium artifact publishes (ADR 011), and a market in the product case (ADR 012).
+The IoT device class that sends bursts of data beside its messages, published and sold as minimal-packet IoT is.
 - **Relates to:** minimal-packet IoT, device class, engineering case, product case, device capacity
 
 ### IoT's room
@@ -215,14 +214,19 @@ The shared Neutron launch ramp and its cadence-indexed launch cost (`code/src/co
 The test (`test_iridium_and_cellular_runs_share_the_fleet_and_cost_records`) that an Iridium run and a cellular
 run whose fleet never reaches its target produce one shared fleet-and-cost record, its values frozen, so the
 shared loop stays family-neutral and a change that moves both families alike fails.
-- **Avoid:** parity test (the data-center golden trajectory's name)
+- **Avoid:** parity test (the name of the data center's recorded runs)
 
 ### investor-set
 A value the investor chose as a model input, labeled apart from sourced fact (status `scenario`).
 - **Avoid:** investor-selected, creator-selected
 
 ### default scenario
-The scenario a model publishes as `default`, sourced values and investor-set dials together.
+The scenario a model publishes as `default`, sourced and investor-set values; the data center's is the base case.
+
+### feasibility case
+The data center's bear case (`feasibility.yaml`), published beside the base case, labeled and never leading:
+dearer solar, radiator and launch, priced on the node's own cost. A scenario, not a feasibility study.
+- **Avoid:** the old default, the conservative case (another scenario)
 
 ### assumptions ledger
 An application's stated assumptions (the investor's "assumptions document"): a row per dial in
@@ -249,24 +253,20 @@ The public evidence class of a claim or input; public documents never cite `plac
 - **gross.** The `gross_profit_*` fields, their query questions, the `--brief` headline and the cellular
   record's margin fields (`arpu_gross_margin_pct`, `cost_plus_gross_margin_pct`) say gross for a full-cost
   figure; read as gross, margins compare wrongly.
-- **workstream, venture, application.** The research write-ups say workstream, docstrings and two test file
-  names say venture, the charter and the public documents application: three words split search and prose.
+- **workstream, venture, application.** The research write-ups say workstream, docstrings venture, the charter
+  and the public documents application: three words split search and prose.
 - **saturation.** Older research write-ups and the changelog's history speak of a saturation cap or ceiling,
   the retired 2,000 cap; in code 2,000 is only a reading and each people class's saturation number is derived,
   so agents would quote a cap as physics.
-- **Sheet A, ARPU buckets.** Retired with the four-bucket revenue case (mix shares of one pool, a government
-  bucket among them); the words now live in the changelog's history, superseded ADR 007 and the history notes
-  of the code's docstrings; the built model sells every seat of each people class at its own price.
+- **Sheet A, ARPU buckets.** Words of the retired four-bucket revenue case, left in the changelog, superseded
+  ADR 007 and some docstrings; the built model sells every seat of each people class at its own price.
 - **floor.** The coverage floor (which gates every Iridium sale; the cadence sizes the fleet), the conservative
   floor (the most conservative published reading, shown but never leading), the phone class's price floor (no
-  price haircut goes below it), the margin floors (rule V3 in the data center; the investor's floor on the
-  whole communications business) and the product case's floors (ADR 012) are different things; name which.
+  price haircut goes below it), the margin floors (rule V3 in the data center, a warning; the investor's
+  floor on the whole communications business) and the product case's floors (ADR 012) are different things; name which.
 - **terminal names.** Code's `mounted_terminal_class` is the mounted terminal and `small_terminal_class` the
   small terminal, which older prose calls "the puck": side-by-side tables need one name per class.
-- **calculator.** Code docstrings call the data-center package a calculator; agents would call the
-  promoted JSON calculator output.
 - **founder.** Older research says founder; agents copy it, and the person is the investor.
-- **rack.** Older research calls the unit a rack; agents would size it in racks, not GPU packages.
 - **fleet, in communications.** The cellular family's fleet target, the readings' reported fleets and a year's
   living fleet (whose annualized cost is every Iridium margin's basis) differ, and the Iridium model has no
   target: name which fleet, or a margin is misstated.

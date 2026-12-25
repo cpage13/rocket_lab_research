@@ -39,6 +39,7 @@ from typing import Final
 
 from common.meta import ValidationSeverity
 from common.provenance import FormulaName, as_float, as_int
+from data_center.config import PriceBasis
 from data_center.input_manifest import revenue_anchors
 from data_center.output import BusinessYear, PhysicalYear, SpaceModelOutput
 from data_center.validation import collect_provenance_cells
@@ -50,12 +51,13 @@ _WIDTH: Final[int] = 78
 
 # Key formula_name keys cited in the provenance-summary banner: the
 # load-bearing formulas a reader most wants to see traced. Each must exist
-# in `common.provenance.FORMULAS`; the banner falls back gracefully if
-# one is absent (e.g. a future schema rename).
+# in `common.provenance.FORMULAS`; the banner prints those the run used (the
+# price's basis decides which revenue formula that is).
 _KEY_FORMULA_NAMES: Final[tuple[FormulaName, ...]] = (
     "n_packages_from_mass_envelope",
     "kw_per_node_from_n_and_kw_per_pkg",
     "cost_annual_per_node_from_breakdown",
+    "revenue_annual_per_node_from_ground_cost_and_r",
     "revenue_annual_per_node_from_cost_and_r",
     "revenue_annual_fleet_from_cohorts",
     "living_fleet_from_cohort_cliff",
@@ -155,11 +157,11 @@ def _render_provenance_summary(output: SpaceModelOutput) -> list[str]:
 def _render_rband(output: SpaceModelOutput) -> list[str]:
     """The low / central / high R-band revenue trajectory.
 
-    R is the revenue-to-cost multiplier (``revenue = R x cost``);
-    cycle-2 models it as a band of three trajectories. This section
+    R multiplies the annual cost the scenario's price basis names (the
+    ground's, or the node's own), in three trajectories. This section
     shows, first, the input R anchors per trajectory (the
     source-of-truth dials a sweep would edit), then a per-year table of
-    the implied R (fleet revenue / fleet cost) and the fleet annual
+    fleet revenue over the fleet's own cost and the fleet annual
     revenue across all three bands, closing with the cumulative
     base-year-to-horizon revenue band.
 
@@ -172,8 +174,10 @@ def _render_rband(output: SpaceModelOutput) -> list[str]:
     lines: list[str] = []
     lines += _section_header("R-BAND REVENUE TRAJECTORY")
     lines.append("")
-    lines.append("  R is the revenue-to-cost multiplier (revenue = R x cost). Cycle-2")
-    lines.append("  models R as a band; revenue tracks the three trajectories below.")
+    on_ground = output.inputs.config.price.basis.value == PriceBasis.GROUND_COST
+    payer = "the ground's" if on_ground else "the node's own"
+    lines.append(f"  Revenue is R times {payer} annual cost, on three trajectories.")
+    lines.append("  The x columns are fleet revenue over the fleet's own cost.")
     lines.append("")
 
     # Input R anchors: the source-of-truth dials.
@@ -190,7 +194,7 @@ def _render_rband(output: SpaceModelOutput) -> list[str]:
     # Per-year implied R + fleet revenue band.
     lines.append(
         f"  {'FY':>4} {'cost':>10} "
-        f"{'R_low':>7} {'R_ctr':>7} {'R_high':>7} "
+        f"{'x_low':>7} {'x_ctr':>7} {'x_high':>7} "
         f"{'rev_low':>11} {'rev_ctr':>11} {'rev_high':>11}"
     )
     lines.append(
@@ -201,7 +205,7 @@ def _render_rband(output: SpaceModelOutput) -> list[str]:
         rev_low = as_float(by.revenue_annual_fleet_musd_low)
         rev_ctr = as_float(by.revenue_annual_fleet_musd_central)
         rev_high = as_float(by.revenue_annual_fleet_musd_high)
-        # Implied R = fleet revenue / fleet cost (0.0 in a no-fleet year).
+        # Fleet revenue over the fleet's own cost (0.0 in a no-fleet year).
         r_low = rev_low / cost if cost else 0.0
         r_ctr = rev_ctr / cost if cost else 0.0
         r_high = rev_high / cost if cost else 0.0

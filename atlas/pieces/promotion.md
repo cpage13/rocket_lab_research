@@ -1,14 +1,14 @@
 # Promotion
 
-**Maturity.** Stable. Checked against `main` at 5449106, 2026-10-14.
+**Maturity.** Stable. Checked against `main` at 5449106, 2026-10-14; its
+data-center lines against the working tree at 6f36490, 2026-12-24.
 
 **Role.** The publishing boundary: four commands run a scenario and write
 the promoted JSON (the final objects, listed on the map) through one
-rollback writer. The data-center command gates its pair of artifacts; the
+rollback writer. The data-center command gates its artifacts; the
 saturation command computes the saturation curve; the Iridium command runs
-the Iridium model on that curve; the product case's command runs the
-product case on the Iridium artifact. This page also holds the query
-recipes.
+the Iridium model on that curve; the product case's command runs the product
+case on the Iridium artifact. This page also holds the query recipes.
 
 **Serves.** Objective 2 (the promoted JSON carries the provenance) and the
 agent-first contract of ADR 002.
@@ -18,7 +18,7 @@ agent-first contract of ADR 002.
   Iridium command, also the promoted curve its scenario names; for the
   product case's command, the promoted Iridium artifact its scenario names,
   its bytes read once and hashed.
-- Out: the five promoted files (the map, Final objects), read by the people
+- Out: the six promoted files (the map, Final objects), read by the people
   who review the conclusions and by agents; the Iridium command also reads
   the curve back, and the product case's command reads the Iridium artifact.
   Scratch runs go to `code/outputs/data_center/runs/`, which git ignores.
@@ -28,8 +28,9 @@ data-center commands and, in its section "Run The Communications Models",
 the Iridium command, the product case's and the saturation command):
 - `uv run rklb-value --promote 2>&1 | tee /tmp/rklb_promote.txt` writes the
   default space and ground artifacts.
-- `uv run rklb-value scenarios/conservative.yaml --promote --output-name conservative`
-  writes a named space artifact (local only, no ground artifact).
+- `uv run rklb-value scenarios/feasibility.yaml --promote --output-name feasibility`
+  writes the feasibility case's space artifact. No named promotion writes a
+  ground artifact, and git ignores every other named one.
 - `uv run python -m communications.saturation scenarios/iridium.yaml communications/models/iridium/saturation_curve.json --version-stamp <stamp>`
   writes the saturation curve. It is a heavy run (the charter's Project
   rules), and it reads no curve, so a stale curve never blocks it. It runs
@@ -60,7 +61,8 @@ nothing, on any `fail` in either artifact's `meta.validation_results`: the
 V-rules, the model invariants and, for the default scenario only, the
 default guards (the data-center page, `validation.py`). It also refuses a
 destination that is a symbolic link or not a regular file and, in the
-default promotion, an empty anchor-year cohort. The name `default` belongs
+default promotion, an empty anchor-year cohort or a price that reads other
+ground costs than `ground_default.yaml`, which the ground reference reads. The name `default` belongs
 to `scenarios/default.yaml`; any other scenario needs a lowercase
 `--output-name`; the artifact role (`promoted_default` or
 `promoted_named`) follows the scenario, never the name.
@@ -103,8 +105,7 @@ is unusable for the pick, is written and warned in `meta.validation_results`.
 **The writer.** The two data-center artifacts are written as a pair with
 backup and rollback (`common.file_io.write_files_with_rollback`); each
 communications command, and the product case's, writes its one file through
-the same writer. In `data_center/models/`, git tracks only the two default
-files.
+the same writer.
 
 **Querying** (from the root). List the worked examples:
 `jq -r '.meta.query_examples[] | .name + " :: " + .jq_expression' data_center/models/space/default.json`;
@@ -124,12 +125,14 @@ The product case's artifact carries its worked queries too, each tagged
 **The headline reads.**
 - Data center: the space artifact's worked queries
   `headline_2036_revenue_central`, `headline_2036_profit_central` and
-  `margin_band_2036`; their questions and the profit field still say gross
-  until the rename goal lands, so say profit and margin.
+  `margin_band_2036`, in either case's file; their questions and the profit
+  field still say gross until the rename goal lands, so say profit and margin.
 - The ground verdict, `comparison.conclusion_label`, and the orbit-to-ground
   cost ratio, `comparison.orbit_to_ground_ratio`, in
   `data_center/models/ground/default.json`; its worked query
-  `ground_space_ratio` reads the inverse, ground over orbit.
+  `ground_space_ratio` reads the inverse, ground over orbit. For any year of
+  either case, the ratio is a node's own yearly cost over the ground's:
+  `jq '.physical.years."2036" | .cost_annual_per_node_musd.value / .ground_cost_annual_per_node_musd.value' data_center/models/space/feasibility.json`.
 - Communications: `communications/models/iridium/default.json` is long, so
   read it by block: each people class's markers and binding limit
   (`classes`); each IoT class's engineering usage (`iot_classes`); each
@@ -178,15 +181,13 @@ its regeneration test and committed worked queries in
 `code/tests/product_case/test_committed_artifact.py`
 (`test_the_committed_product_case_equals_a_fresh_promotion`,
 `test_the_committed_artifacts_worked_queries_answer_in_their_stated_shape`),
-`code/tests/data_center/test_committed_meta.py` (the committed data-center
-data dictionaries and the space artifact's formula definitions against a
-fresh build's), and `code/tests/common/test_file_io.py` (the loader and the
-writer). Missed: no test compares the committed data-center artifacts whole
-with a fresh promotion (`test_committed_meta.py` compares their data
-dictionaries and the space artifact's formula definitions); the Iridium
-suite and the product case's each compare their own, and the drift tests
-rebuild the committed curve's check rows rather than run the saturation
-command in full.
+`code/tests/data_center/test_committed_meta.py` (against a fresh build's:
+every input, year and value of both committed space artifacts, and the
+default pair's data dictionaries and formula definitions), and
+`code/tests/common/test_file_io.py` (the loader and the writer). Missed: no
+test compares the committed ground reference's values with a fresh build's;
+the drift tests rebuild the committed curve's check rows rather than run the
+saturation command in full.
 
 **If this changes, update here.** A command, flag, gate rule, writer
 behavior, query recipe or headline query.

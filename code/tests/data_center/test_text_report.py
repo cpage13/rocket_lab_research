@@ -148,7 +148,7 @@ def test_provenance_summary_cites_key_formulas(default_report: str) -> None:
     """The provenance banner cites the load-bearing formula names."""
     banner = default_report.split("PROVENANCE SUMMARY", 1)[1].split("PER-GENERATION", 1)[0]
     assert "n_packages_from_mass_envelope" in banner
-    assert "revenue_annual_per_node_from_cost_and_r" in banner
+    assert "revenue_annual_per_node_from_ground_cost_and_r" in banner
 
 
 # ---------------------------------------------------------------------------
@@ -231,7 +231,7 @@ def test_validation_block_renders_every_validation_result(
 ) -> None:
     """Objective: the report shows the one public verdict list.
 
-    Expected: every ``meta.validation_results`` entry (the 16 V-rules plus
+    Expected: every ``meta.validation_results`` entry (the 17 V-rules plus
     the model invariants) appears by id, so the report cannot drop a check
     the JSON publishes.
     """

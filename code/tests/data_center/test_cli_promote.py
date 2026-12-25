@@ -21,7 +21,8 @@ These tests are the promotion contract:
    missing file;
 3. a failing validation check refuses the promotion and writes nothing, and
    a default whose anchor-year cohort is empty (no ground reference can be
-   built) is one clean error, not a traceback;
+   built), or whose price reads other ground costs than the ground reference,
+   is one clean error, not a traceback;
 4. a write failure (a read-only ground directory, a failed second rename, a
    locked ground file) leaves both promoted artifacts exactly as they were,
    with no staged or backup file left behind, and the error line says so;
@@ -112,7 +113,7 @@ def test_promote_writes_default_space_and_ground_artifacts(tmp_path: Path) -> No
     ground_text = (models_dir / "ground" / "default.json").read_text(encoding="utf-8")
     space = SpaceModelOutput.model_validate(json.loads(space_text))
     ground = GroundReferenceOutput.model_validate(json.loads(ground_text))
-    assert space.metadata.schema_version == "v9"
+    assert space.metadata.schema_version == "v10"
     assert ground.metadata.schema_version == "ground-v2"
     assert space.metadata.artifact_role == "promoted_default"
     assert space.inputs.scenario.is_default
@@ -286,6 +287,35 @@ def test_an_empty_anchor_cohort_fails_promotion_with_one_clean_error(
     assert errors[0].startswith("could not promote code/scenarios/default.yaml: ")
     assert "anchor-year cohort (FY2036) is empty" in errors[0]
     assert not [r for r in caplog.records if r.levelno == logging.WARNING]
+    assert not models_dir.exists()
+
+
+def test_a_default_priced_on_other_ground_costs_is_refused(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Objective: the published pair never prices the same ground two ways.
+
+    The original trigger: a default whose ``price.ground`` named another file
+    published electricity at $98 a megawatt-hour in space and $85 on the ground.
+    Expected: exit 1 with one error naming the ground file, and nothing written.
+    """
+    load_default = cli.load_config
+
+    def load_with_dearer_power(path: str | Path) -> ValuationConfig:
+        config = load_default(path)
+        ground = config.price.ground.model_copy(update={"energy_price_usd_per_mwh": 98.0})
+        return config.model_copy(
+            update={"price": config.price.model_copy(update={"ground": ground})}
+        )
+
+    monkeypatch.setattr(cli, "load_config", load_with_dearer_power)
+    models_dir = tmp_path / "models"
+
+    assert _promote(models_dir) == EXIT_ERROR
+
+    errors = _errors(caplog)
+    assert len(errors) == 1
+    assert "other ground costs than code/scenarios/ground_default.yaml" in errors[0]
     assert not models_dir.exists()
 
 

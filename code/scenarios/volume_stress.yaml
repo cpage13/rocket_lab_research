@@ -33,7 +33,7 @@ scenario_name: "Volume stress (V15-trigger test fixture)"
 metadata:
   workload_type: inference                       # D14 (investor-locked)
   operator_model: b2b_dedicated_optical_rf       # D15 (investor-locked)
-  radiator_architecture: single_face_co_mounted  # the labeled conservative exception (the D16 lock, superseded 2026-07-14)
+  radiator_architecture: single_face_co_mounted  # an older, heavier setting (the D16 lock, superseded 2026-07-14)
   deployment_philosophy: ground_validated_before_launch
   base_year: 2026
   horizon_years: 10
@@ -80,6 +80,9 @@ r_band:
     - { fy: 2032, r: 1.70 }
     - { fy: 2034, r: 1.65 }
     - { fy: 2036, r: 1.65 }
+
+price:
+  basis: own_cost                  # R times the node's own cost, as this scenario was built
 
 launch_cost:
   # Cadence-indexed launch cost (log-linear curve): v7-archaeology dials.

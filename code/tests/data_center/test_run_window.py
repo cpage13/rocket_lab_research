@@ -27,8 +27,8 @@ from data_center.engine import run_valuation
 from data_center.ground import (
     DEFAULT_GROUND_SCENARIO_PATH,
     build_ground_reference_output,
-    load_ground_config,
 )
+from data_center.ground_config import load_ground_config
 
 
 @pytest.mark.parametrize(

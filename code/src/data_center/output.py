@@ -9,8 +9,8 @@ exactly five keys (D21):
 * ``metadata``: the run's identity (schema version, base year, horizon,
   the three investor-locked enums, generated-at timestamp).
 * ``inputs``: the gospel anchors, the post-Feynman slopes, and the
-  dial blocks (cadence / fleet / volume / R-band / launch-cost) plus the
-  per-generation list.
+  dial blocks (cadence / fleet / volume / R-band / price / launch-cost)
+  plus the per-generation list.
 * ``physical``: the per-year per-node trajectory, each leaf wrapped in a
   :class:`common.provenance.ProvenanceCell`.
 * ``business``: the per-year living-fleet rollup, each leaf a
@@ -29,7 +29,7 @@ Per-year data is keyed by a JSON-string year (``YearString``, e.g.
 what a cold agent's ``jq`` queries address (``.physical.years."2036"``).
 
 ``ValidationCheck`` / ``Severity`` are the cycle-1 types, reused verbatim
-for the 16 wired rules (V1-V10 and V12-V17; V11 retired): cycle 2 does
+for the 17 wired rules (V1-V10 and V12-V18; V11 retired): cycle 2 does
 **not** define a new validation type.
 
 References:
@@ -65,9 +65,12 @@ from data_center.input_manifest import InputManifest
 
 logger = logging.getLogger(__name__)
 
-SCHEMA_VERSION: Final[str] = "v9"
+SCHEMA_VERSION: Final[str] = "v10"
 """The space artifact's schema version, the single place it is defined (mirrors
-``GROUND_SCHEMA_VERSION`` in ``ground.py``). ``v9`` (2026-09-23) removes the
+``GROUND_SCHEMA_VERSION`` in ``ground.py``). ``v10`` (2026-12-24) prices a node
+on the ground's cost of the same GPUs and power (``inputs.config.price``) and
+publishes that cost, ``physical.years[].ground_cost_annual_per_node_musd``.
+``v9`` (2026-09-23) removes the
 duplicate ``business.years[].kw_on_orbit`` and ``pf_on_orbit`` (same values
 and formulas as ``kw_living_fleet`` and ``pf_living_fleet``, which stay) and
 publishes the data dictionary's ``source_class`` in lowercase
@@ -127,7 +130,7 @@ class RunMetadata(BaseModel):
     schema_version: str = Field(
         ...,
         description=(
-            "The artifact's JSON schema version ('v9' for the space model, "
+            "The artifact's JSON schema version ('v10' for the space model, "
             "'ground-v2' for the ground reference)."
         ),
     )
@@ -309,6 +312,10 @@ class PhysicalYear(BaseModel):
     cost_annual_per_node_musd: ProvenanceCell = Field(
         ...,
         description="Annualized cost per node over the service life, $M/yr.",
+    )
+    ground_cost_annual_per_node_musd: ProvenanceCell = Field(
+        ...,
+        description="What the ground pays a year for the same GPUs and power, $M/yr.",
     )
     revenue_annual_per_node_musd_central: ProvenanceCell = Field(
         ...,
@@ -535,7 +542,7 @@ class MetaBlock(BaseModel):
     validation: ValidationReport = Field(
         ...,
         description=(
-            "The engine-computed V-rule report: 16 rules, V1-V10 and V12-V17 (V11 retired)."
+            "The engine-computed V-rule report: 17 rules, V1-V10 and V12-V18 (V11 retired)."
         ),
     )
     data_dictionary: list[DataDictEntry] = Field(

@@ -31,7 +31,8 @@ from common.cadence import (
     compute_launches_per_year,
 )
 from communications.config import CommsConfig, load_comms_config
-from data_center.config import ValuationConfig, load_config
+from data_center.config import ValuationConfig, config_from_dict, load_config
+from data_center.constants import HIGH_CADENCE_LAUNCH_COST_MUSD
 
 
 def test_both_configs_hold_the_shared_dial_blocks() -> None:
@@ -39,13 +40,19 @@ def test_both_configs_hold_the_shared_dial_blocks() -> None:
 
     Expected: the data-center and communications configs declare their
     ``cadence`` and ``launch_cost`` fields as the :mod:`common.cadence`
-    classes, and their defaults are equal.
+    classes, and their defaults are equal but for the data center's own launch
+    cost at high cadence, which a scenario that leaves it out takes too.
     """
     for config in (ValuationConfig, CommsConfig):
         assert config.model_fields["cadence"].annotation is CadenceDials
-        assert config.model_fields["launch_cost"].annotation is LaunchCostDials
+        launch_cost = config.model_fields["launch_cost"].annotation
+        assert launch_cost is not None and issubclass(launch_cost, LaunchCostDials)
     assert ValuationConfig().cadence == CommsConfig().cadence
-    assert ValuationConfig().launch_cost == CommsConfig().launch_cost
+    data_center, communications = ValuationConfig().launch_cost, CommsConfig().launch_cost
+    own = {"high_cadence_cost_musd": HIGH_CADENCE_LAUNCH_COST_MUSD}
+    assert data_center.model_dump() == communications.model_dump() | own
+    low_end_only = {"launch_cost": {"low_cadence_cost_musd": data_center.low_cadence_cost_musd}}
+    assert config_from_dict(low_end_only).launch_cost == data_center
 
 
 def test_the_dial_blocks_default_to_the_known_anchors() -> None:

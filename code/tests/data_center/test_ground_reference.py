@@ -11,16 +11,19 @@ import yaml
 from pydantic import ValidationError
 
 from common.file_io import render_artifact_json
+from common.provenance import as_float
 from data_center import cli
-from data_center.config import config_from_dict, load_config
+from data_center.config import ValuationConfig, config_from_dict, load_config
 from data_center.constants import ANCHOR_MODEL_YEAR
 from data_center.engine import run_valuation
 from data_center.ground import (
     DEFAULT_GROUND_SCENARIO_PATH,
-    HOURS_PER_YEAR,
-    GroundReferenceConfig,
     GroundReferenceOutput,
     build_ground_reference_output,
+)
+from data_center.ground_config import (
+    HOURS_PER_YEAR,
+    GroundReferenceConfig,
     ground_config_from_dict,
     load_ground_config,
 )
@@ -31,10 +34,12 @@ ANCHOR_YEAR = 2036
 ANCHOR_YEAR_KEY = str(ANCHOR_YEAR)
 SPACE_MODEL_PATH = "data_center/models/space/default.json"
 
-# The recorded default ground invariant (plan invariant table, 2026-09-23).
-DEFAULT_GROUND_TOTAL_MUSD = 6558.813903312
-DEFAULT_ORBITAL_TOTAL_MUSD = 8396.644819805533
-DEFAULT_ORBIT_TO_GROUND_RATIO = 1.2802078155572436
+# The 2036 cohort's recorded five-year totals, $M, and orbit over the ground.
+RECORDED_GROUND_TOTAL_MUSD = 6558.813903312
+RECORDED_ORBIT: dict[str, tuple[float, float]] = {
+    "default": (5732.072215578055, 0.8739495128354738),
+    "feasibility": (8396.644819805533, 1.2802078155572436),
+}
 REQUIRED_GROUND_INPUTS = {
     "inputs.config.gpu_package_cost_multiplier",
     "inputs.config.facility_shell_fitout_musd_per_mw",
@@ -162,6 +167,18 @@ def test_ground_pue_below_one_fails_at_load(pue: float) -> None:
         ground_config_from_dict({"pue": pue})
 
 
+@pytest.mark.parametrize("written", [True, "85", float("inf")])
+def test_a_ground_cost_is_a_plain_finite_number(written: object) -> None:
+    """Objective: a boolean, a quoted number or an infinity never prices the ground.
+
+    The original trigger: ``energy_price_usd_per_mwh: true`` loaded as $1.
+    Expected: each is refused at load, naming the field; the integer 85 loads.
+    """
+    with pytest.raises(ValidationError, match="energy_price_usd_per_mwh"):
+        ground_config_from_dict({"energy_price_usd_per_mwh": written})
+    assert ground_config_from_dict({"energy_price_usd_per_mwh": 85}) == GroundReferenceConfig()
+
+
 def test_ground_utilization_above_one_fails_at_load() -> None:
     """Objective: average IT utilization above 1 is rejected by its own bound.
 
@@ -185,27 +202,62 @@ def _ground_for(
     )
 
 
-def test_default_ground_reproduces_the_recorded_invariant(
-    default_ground_output: GroundReferenceOutput,
+@pytest.mark.parametrize("scenario", sorted(RECORDED_ORBIT))
+def test_the_ground_comparison_reproduces_the_record(
+    scenario: str, scenarios_dir: Path, default_ground_config: GroundReferenceConfig
 ) -> None:
-    """Objective: the default ground comparison stays on its recorded numbers.
-
-    Expected: ground total 6558.813903312, orbital total 8396.644819805533,
-    orbit-to-ground ratio 1.2802078155572436, over the default anchor's
-    five-year service life, labeled same_order_of_magnitude.
-    """
-    comparison = default_ground_output.comparison
+    """The default reads 0.87 times the ground and the feasibility case 1.28, over five years."""
+    orbital_total, orbit_to_ground = RECORDED_ORBIT[scenario]
+    space = run_valuation(load_config(scenarios_dir / f"{scenario}.yaml"))
+    reference = _ground_for(space, default_ground_config)
+    comparison = reference.comparison
     assert comparison.ground_total_service_life_cost.value == pytest.approx(
-        DEFAULT_GROUND_TOTAL_MUSD, rel=1e-12
+        RECORDED_GROUND_TOTAL_MUSD, rel=1e-12
     )
     assert comparison.orbital_total_service_life_cost.value == pytest.approx(
-        DEFAULT_ORBITAL_TOTAL_MUSD, rel=1e-12
+        orbital_total, rel=1e-12
     )
-    assert comparison.orbit_to_ground_ratio.value == pytest.approx(
-        DEFAULT_ORBIT_TO_GROUND_RATIO, rel=1e-12
-    )
-    assert default_ground_output.anchor.service_life_years == 5
+    assert comparison.orbit_to_ground_ratio.value == pytest.approx(orbit_to_ground, rel=1e-12)
+    assert reference.anchor.service_life_years == 5
     assert comparison.conclusion_label == "same_order_of_magnitude"
+
+
+@pytest.mark.parametrize(("scenario", "central_r"), [("default", 1.50), ("upside_7yr", 1.47)])
+def test_a_scenario_sells_at_its_multiple_of_the_ground_reference(
+    scenario: str,
+    central_r: float,
+    scenarios_dir: Path,
+    default_ground_config: GroundReferenceConfig,
+) -> None:
+    """One ground on both sides, over the run's own life (five years, and seven).
+
+    Every year's price is the flat central R times the ground's cost, and the anchor
+    year's cost is the ground reference's own total for that life.
+    """
+    space = run_valuation(load_config(scenarios_dir / f"{scenario}.yaml"))
+    for year in space.physical.years.values():
+        assert as_float(year.revenue_annual_per_node_musd_central) == pytest.approx(
+            central_r * as_float(year.ground_cost_annual_per_node_musd)
+        )
+    reference = _ground_for(space, default_ground_config)
+    anchor = reference.anchor
+    node = space.physical.years[ANCHOR_YEAR_KEY]
+    assert (
+        as_float(node.ground_cost_annual_per_node_musd) * anchor.nodes * anchor.service_life_years
+    ) == pytest.approx(as_float(reference.ground.total_service_life_cost))
+
+
+def test_a_scenario_reads_the_grounds_costs_from_the_file_it_names(tmp_path: Path) -> None:
+    """``price.ground`` is a path beside the scenario: dearer ground power raises the price."""
+    (tmp_path / "dear_power.yaml").write_text("energy_price_usd_per_mwh: 170.0\n")
+    scenario = tmp_path / "scenario.yaml"
+    scenario.write_text("price: {basis: ground_cost, ground: dear_power.yaml}\n")
+    dear = run_valuation(load_config(scenario)).physical.years[ANCHOR_YEAR_KEY]
+    base = run_valuation(ValuationConfig()).physical.years[ANCHOR_YEAR_KEY]
+    assert as_float(dear.revenue_annual_per_node_musd_central) > as_float(
+        base.revenue_annual_per_node_musd_central
+    )
+    assert dear.cost_annual_per_node_musd.value == base.cost_annual_per_node_musd.value
 
 
 @pytest.mark.parametrize("service_life_years", [3, 7])

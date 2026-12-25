@@ -10,9 +10,9 @@ Push Neutron to high cadence and those fixed costs drop fast. At 300 launches a 
 |---|---|---|
 | **Stage 2 cost alone** | **$11.48M -> $5.70M** (100/yr) -> **$4.63M** (300/yr) | ~60% drop at scale; stays above `$1.50M` volume parts bill |
 | **Full internal launch cost** | **$17.00M-$18.80M** (25/yr) -> **$9.93M-$10.38M** (100/yr) -> **$8.06M-$8.21M** (300/yr) | Tooling line out to in; Stage 1 reuse (`$2.00M`) held flat |
-| **FY2036 ramp cross-check** | **$11.10M to $11.60M** (90/yr, 301 built) | Below settled `$13.0M` (Comms) & `$13.904M` (DC); settled JSONs untouched |
+| **FY2036 ramp cross-check** | **$11.10M to $11.60M** (90/yr, 301 built) | Below Communications' settled `$13.0M`; the Data Center's `$11.396M` was set from this study |
 | **Vs. Starship (like-for-like, 100/yr)** | **4.22x to 4.41x** as designed; **3.04x to 3.47x** both ideally reusable | At `$3M` ops; 6.7% booster refurb on both as designed, none in the ideal pair (at `$10M` ops, `3.04x-3.18x` and `1.85x-2.11x`). **77%-84%** of the gap is size, orbit and cost basis together (no common orbit established) |
-| **Impact on orbital services** | **Small** on DC & Comms Product Case; **large** on single-class terminals | Best-to-worst corner swings DC `10.3 pts` and Product Case `7.7 pts` |
+| **Impact on orbital services** | **Small** on the Comms Product Case, **moderate** on DC, **large** on single-class terminals | Best-to-worst corner swings DC `13.2 pts` and Product Case `7.7 pts` |
 
 *Supporting launch-economics study (version 2, 2026-12-21), strictly separate from the two orbital markets ([Communications](../communications/conclusion.md) and [Orbital AI Data Center](../data_center/conclusion.md)). The study's figures and its [tables](tables.md) come from a script and research not yet in this repository; the [Source Snapshot](#source-snapshot) names their inputs. The applications' figures trace to their promoted models, and `NTR-*` / `ELE-*` to [research/SOURCE_INDEX.md](../research/SOURCE_INDEX.md). Confidence: medium on the cost-curve shape, low on the exact starting level (anchored to one March 2023 CFO disclosure before first flight).*
 
@@ -95,9 +95,9 @@ Source: [tables.md](tables.md), Table 4a (lead case).
 | Propellant and FAA fee | `$0.33M` |
 | **This study's FY2036 launch cost** | **`$11.10M` to `$11.60M`** |
 | Communications model settled internal cost (flat) | `$13.00M` |
-| Data Center model settled internal cost (FY2036 rate) | `$13.904M` |
+| Data Center model (FY2036 rate) | `$11.396M` |
 
-Source: [tables.md](tables.md), Tables 1b, 4a, 7, and 8. This study lands `$1.40M` to `$1.90M` below Communications' settled `$13.0M` and `$2.30M` to `$2.80M` below Data Center's `$13.904M`.
+Source: [tables.md](tables.md), Tables 1b, 4a, 7, and 8. This study lands `$1.40M` to `$1.90M` below Communications' settled `$13.0M`. The Data Center's `$11.396M` was set from this study on 2026-12-24, so its fit here checks nothing.
 
 ---
 
@@ -120,7 +120,7 @@ In dollars per kilogram at 100 launches/year: Neutron as designed runs **`$761` 
 - **Size, with the orbit and the cost basis, is most of the gap (77% to 84%).** In logarithmic decomposition, rocket size (spreading fixed flight operations over roughly 8x to 10x the payload) together with what the pair does not equalize, the orbit and the cost basis, explains **77% to 84%** of the realistic cost-per-kg gap (76% to 78% with size taken first). The share leans on the borrowed `$3M` of Starship ground operations. Upper-stage reuse and the booster split the rest about evenly: 13% and 9% with the tooling line out, 8% and 9% with it in (Table 5b). Separately, charging both boosters `6.7%` of build a flight (`$4.69M` on Starship's `$70.4M` booster, `$1.00M` on Neutron's `$15M` one) rather than `2%` narrows Starship's edge, from **4.79x to 5.03x** down to **4.22x to 4.41x** (Table 5a).
 - **Equal booster lives and payload sensitivities (at `$3M` ops):** Setting both boosters to 15 flights gives **3.96x to 4.14x** (both at 20 flights: **4.11x to 4.30x**). At 90 t Starship payload the gap is **3.80x to 3.97x**; at 50 t (roughly what has flown) it is **2.11x to 2.21x**.
 - **Why the popular "10x" headline is misleading:** Comparing a realistic Neutron to an idealized, zero-refurbishment Starship produces **9.31x to 9.74x** ([tables.md](tables.md), Table 5a, last row). That mixes a real-world cost basis on one rocket with a frictionless theoretical paper design on the other.
-- **Why `$/kg` is not the whole business:** For high-value orbital payloads such as AI compute nodes (where GPUs, solar, and radiators dominate node cost) or dedicated orbital deployments, launch cost per kg is a modest slice of system economics rather than the deciding factor.
+- **Why `$/kg` is not the whole business:** For high-value orbital payloads such as AI compute nodes (where the GPUs dominate node cost) or dedicated orbital deployments, launch cost per kg is a modest slice of system economics rather than the deciding factor.
 
 ---
 
@@ -130,7 +130,7 @@ In dollars per kilogram at 100 launches/year: Neutron as designed runs **`$761` 
 
 | FY2036 Margin By Business Line | On Settled Launch Cost | On This Study (`$11.10M` to `$11.60M`) | Best Corner To Worst (`$5.64M` to `$20.10M`) |
 |---|---:|---:|---:|
-| Orbital AI Data Center (price held flat) | 33.3% | 35.3% to 35.0% | 39.2% to 28.9% |
+| Orbital AI Data Center (a 2036 launch, at the ground's price) | 41.7% | 42.0% to 41.5% | 47.0% to 33.8% |
 | Communications: Product Case (typical market) | 84.6% | 85.6% to 85.4% | 88.5% to 80.8% |
 | Communications: Small terminal alone | 34.3% | 38.6% to 37.5% | 51.0% to 18.3% |
 | Communications: Mounted terminal alone | 5.6% | 11.8% to 10.2% | 29.6% to -17.5% |
@@ -138,7 +138,7 @@ In dollars per kilogram at 100 launches/year: Neutron as designed runs **`$761` 
 
 Source: [tables.md](tables.md), Tables 7 and 8. Each communications engineering row sells the whole fleet to one class alone and never adds.
 
-- **Data Center:** Launch is only **12.3% to 12.7%** of a node's 5-year build-and-launch cost on this study's launch cost (`14.9%` at settled `$13.904M`). Holding the 33.3% margin flat, orbit-to-ground cost moves from **1.28x** (settled) to **1.24x to 1.25x** (`1.17x` to `1.37x` across corners). Even at `$0` launch cost, the promoted baseline would still sit at **1.09x** ground, proving that cheaper launch alone does not close the data-center gap.
+- **Data Center:** Launch is **17.5% to 18.2%** of a node's 5-year build-and-launch cost on this study's launch cost (`17.9%` at the promoted `$11.396M`), and orbit costs **0.87x to 0.88x** the ground (`0.79x` to `0.99x` across the corners). At `$0` launch cost it would read **0.72x**, with a 52% margin against 42%: the GPUs are two thirds of the node and cost the same on any rocket, so a cheaper launch helps without deciding it.
 - **Communications:** Launch is **41.0% to 42.0%** of the fleet's annual cost (`44.8%` settled), yet only **6.9%** of Product Case revenue at `$13.0M`/launch. Product Case margin barely budges (`84.6%` to `85.4%-85.6%`).
 - **Sold as standalone launches (demand assumed):** At Rocket Lab's `$70M` base Neutron price (`ELE-064`), the margin on the launch cost alone runs **73.1% to 75.7%** at 25/yr (`$1.75B` rev), **85.2% to 85.8%** at 100/yr (`$7.00B` rev), and **88.3% to 88.5%** at 300/yr (`$21.00B` rev). Nothing is charged separately for corporate overhead, R&D or liability cover. No source establishes external demand at 100 to 300 launches a year; Rocket Lab's own orbital fleets are what realistically drive high cadence.
 
@@ -169,8 +169,8 @@ Reviewed on 2026-12-24 against these files. The script that prints the tables, a
 
 | Item | File | What It Is |
 |---|---|---|
-| The tables | [`neutron/tables.md`](tables.md) | The study's tables (version 2, 2026-12-21), with the lead case's and the corners' inputs |
-| Data center | [`space/default.json`](../data_center/models/space/default.json), [`ground/default.json`](../data_center/models/ground/default.json) | Promoted files behind the settled `$13.904M` launch, 14.9% launch share, 33.3% margin and `1.28x` |
+| The tables | [`neutron/tables.md`](tables.md) | The study's tables (version 2, 2026-12-21; Table 7 redone on the data center's files of 2026-12-24), with the lead case's and the corners' inputs |
+| Data center | [`space/default.json`](../data_center/models/space/default.json), [`ground/default.json`](../data_center/models/ground/default.json) | Promoted files behind the `$11.396M` launch, the 17.9% launch share, the 41.7% margin of a 2036 launch and `0.87x` |
 | Communications | [`iridium/default.json`](../communications/models/iridium/default.json), [`product_case/default.json`](../communications/models/product_case/default.json) | Promoted files behind the FY2036 margins on the settled `$13.0M` launch, a dial in the [assumptions ledger](../communications/assumptions.md) |
 | Claim rows | [`research/SOURCE_INDEX.md`](../research/SOURCE_INDEX.md) | `NTR-001` (13 t and its orbit), `NTR-004`, `NTR-005`, `RLDC-PAYLOAD-SSO-UPGRADE`, `ELE-064` (the `$70M` price), `ELE-107` |
 | The script and its research | Not in this repository | What prints the tables, and the sources of its inputs |

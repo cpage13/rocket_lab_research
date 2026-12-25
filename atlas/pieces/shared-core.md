@@ -1,6 +1,7 @@
 # Shared core
 
-**Maturity.** Stable. Checked against `main` at 7e44514, 2026-12-21.
+**Maturity.** Stable. Checked against `main` at 7e44514, 2026-12-21; its
+launch-cost lines against the working tree at 6f36490, 2026-12-24.
 
 **Health.** Open: no module of `common` has been assessed. The assessed
 modules' findings that reach it are under Open.
@@ -51,19 +52,19 @@ cohort cliff), provenance cell, source status (see `CONTEXT.md`).
 
 **State.** The launch ramp is fitted through the year-5 and year-10 anchors
 under a ceiling. The anchors are scenario values (`NTR-010`), not Rocket Lab
-guidance; launch cost is the cadence-indexed internal estimate (`NTR-009`).
-The ceiling is a parameter of the ten-year window, not a cap on the system
-(the charter's rule on caps): a longer horizon must re-set it.
+guidance. The ceiling is a parameter of the ten-year window, not a cap on the
+system (the charter's rule on caps): a longer horizon must re-set it. Launch
+cost is the cadence-indexed internal estimate (`NTR-009`), with the data
+center's own cost at 100 a year (its launch block, `DataCenterLaunchCostDials`,
+changes that one default: `RLDC-LAUNCH-COST-2036`) and a flat one in the
+Iridium scenario.
 
-**Size.** Every module under the line check's first line, at c2d42f2
-(`code/` unchanged at 7e44514).
+**Size.** Every module under the line check's first line.
 
 **Open.**
-- A low-priority follow-up from the 09-24 review: the `FORMULAS`
-  catalog still names the living-fleet formulas
-  `kw_on_orbit_from_living_fleet` and `pf_on_orbit_from_living_fleet`, though
-  schema v8 dropped the `kw_on_orbit` and `pf_on_orbit` fields for
-  `kw_living_fleet` and `pf_living_fleet`
+- A low-priority follow-up from the 09-24 review: the `FORMULAS` catalog names
+  the formulas of `kw_living_fleet` and `pf_living_fleet` by an older word,
+  `kw_on_orbit_from_living_fleet` and `pf_on_orbit_from_living_fleet`
   (`.agent/lifecycle/review_fixes_session_state_09_24.md` (local)).
 - **Not assessed.** Its own Health, contracts and states wait for its first
   assessment, the first step of the assessment's order of work, because the
@@ -73,11 +74,10 @@ The ceiling is a parameter of the ten-year window, not a cap on the system
   `.agent/lifecycle/preanalysis_large_modules_12_21.md` (local):
   - A new model package builds on R4 and R7's items here (the product-case
     page, Open, says what it copies without them).
-  - A launch price with new values (a Stage 2 study's, say): no box: the four
-    `LaunchCostDials` defaults and the data-center scenarios that repeat them
-    (the assumptions page, Data center, step 2). The Iridium scenario
-    overrides the two costs, its flat price held until the investor moves it
-    (Q10).
+  - A launch price with new values (a Stage 2 study's, say): no box: the data
+    center's dials and the scenarios that repeat them (the assumptions page,
+    Data center, step 2). The Iridium scenario overrides the two costs, its
+    flat price held until the investor moves it (Q10).
   - A launch price of another shape (learning with the stages built, a
     stage's reuse, the launch in lines): R5's box, after R4; then each
     engine reads it: communications through its loop's launch allowance (R1,
@@ -118,25 +118,26 @@ The ceiling is a parameter of the ten-year window, not a cap on the system
     convention catching the expected types alone.
 
 **Tests.** `code/tests/common/`: `test_cadence_move.py` (both configs hold
-these very classes, and the shared blocks refuse a YAML boolean or a quoted
-number in both models), `test_cohort.py`, `test_file_io.py` (the loader,
-the writer and its rollback, the anchoring), `test_input_manifest_move.py`,
-`test_meta_move.py` and `test_provenance_move.py`; that `common` imports no other package under `code/src/` is
-`code/tests/test_package_boundaries.py`'s to hold. The data-dictionary walker
-is tested end to end through the data center's `test_output.py` (each cell
-entry's unit is its cells' own), `test_ground_reference.py` (the ground
-dictionary) and `test_committed_meta.py` (both committed dictionaries equal a
-fresh build's), and through the product case's `test_end_to_end.py` (every
-validation result's related paths are data-dictionary paths). End to end,
-the data center's and the Iridium model's frozen baselines exercise the
-spine, and the product case's end-to-end tests exercise the cells, the
-walker and the file boundary. Missed: nothing specific to this piece; the
-suite-wide gaps are on the map.
+these classes, the data center's launch block a subclass with its own cost at
+100 a year, every other default equal, and the shared blocks refuse a YAML
+boolean or a quoted number in both models), `test_cohort.py`, `test_file_io.py` (the loader, the writer and its
+rollback, the anchoring), `test_input_manifest_move.py`, `test_meta_move.py`
+and `test_provenance_move.py`; that `common` imports no other package under
+`code/src/` is `code/tests/test_package_boundaries.py`'s to hold. The
+data-dictionary walker is tested end to end through the data center's
+`test_output.py` (each cell entry's unit is its cells' own),
+`test_ground_reference.py` (the ground dictionary) and `test_committed_meta.py`
+(both committed dictionaries equal a fresh build's), and through the product
+case's `test_end_to_end.py` (every validation result's related paths are
+data-dictionary paths). End to end, the data center's and the Iridium model's
+frozen baselines exercise the spine, and the product case's end-to-end tests
+the cells, the walker and the file boundary. Missed: nothing specific to this
+piece; the suite-wide gaps are on the map.
 
-**If this changes, update here.** A shared default (a cadence default
-moves both applications; a launch-cost default moves every run that does
-not override it, and the Iridium scenario overrides it: follow the
-assumptions page's checklists); a module added; the command convention.
+**If this changes, update here.** A shared default (a cadence default moves
+both applications; a launch-cost default moves every run that does not
+override it: follow the assumptions page's checklists); a module added; the
+command convention.
 
 **Drill down.** The `code/src/common/__init__.py` docstring and each
 module's docstring; `code/README.md` (output streams and exit codes).

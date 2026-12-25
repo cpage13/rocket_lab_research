@@ -16,6 +16,8 @@ The stated changes come from each file's own header:
   (``r_band.central``); its low and high bands fall to the model defaults.
 * ``upside_7yr.yaml``: the 7-year service life (``fleet.service_life_years``)
   and its flat 1.47 central R (``r_band.central``).
+* ``ai1_equivalent.yaml``: AI-1's mass dials, its pinned silicon and the
+  ground's rack rate.
 
 Each file may also carry its own label, ``scenario_name``. The ``metadata``
 block is NOT exempt: it holds the radiator-architecture dial, one of the dials
@@ -39,6 +41,16 @@ _SCENARIO_LABEL: DialPath = "scenario_name"
 _STATED_CHANGES: dict[str, tuple[DialPath, ...]] = {
     "with_premium": ("r_band.central",),
     "upside_7yr": ("fleet.service_life_years", "r_band.central"),
+    "ai1_equivalent": (
+        "generations",
+        "gospel.node_mass_fixed_t",
+        "gospel.radiator_t_per_kw_pre",
+        "gospel.radiator_t_per_kw_post",
+        "gospel.solar_mass_t_per_kw",
+        "price.ground.racked_power_network_musd_per_gpu_package",
+        "price.ground.scenario_name",
+        "slopes",
+    ),
 }
 """Each rebased scenario's stated changes from the default, keyed by file stem, per its header."""
 

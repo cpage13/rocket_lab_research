@@ -1,4 +1,4 @@
-"""Tests for the engine-computed validation rules (V1..V10, V12..V17).
+"""Tests for the engine-computed validation rules (V1..V10, V12..V18).
 
 Two test families per rule:
 
@@ -54,8 +54,6 @@ from data_center.validation import (
     MASS_UTIL_FIT_SLACK_PCT,
     MASS_UTIL_MAX_PCT,
     MASS_UTIL_MIN_PCT,
-    NODE_TOTAL_MAX_MUSD,
-    NODE_TOTAL_MIN_MUSD,
     PF_PER_KW_MAX,
     PF_PER_KW_MIN,
     RADIATOR_T_PER_KW_CO_MOUNTED_MIN,
@@ -63,6 +61,7 @@ from data_center.validation import (
     build_validation_results,
     check_cadence_monotonicity,
     check_data_dictionary_populated,
+    check_every_number_is_finite,
     check_fleet_cliff_consistency,
     check_gpu_count_positive,
     check_launch_cost_non_increasing,
@@ -184,11 +183,11 @@ def _mutate_physical_cell_attr(
 # ---------------------------------------------------------------------------
 
 
-def test_compute_validation_returns_exactly_sixteen_checks(
+def test_compute_validation_returns_exactly_seventeen_checks(
     default_output: SpaceModelOutput,
 ) -> None:
-    """The aggregator emits 16 checks (V1..V10 and V12..V17; V11 retired)."""
-    assert len(compute_validation(default_output)) == 16
+    """The aggregator emits 17 checks (V1..V10 and V12..V18; V11 retired)."""
+    assert len(compute_validation(default_output)) == 17
 
 
 def test_compute_validation_default_scenario_all_pass(
@@ -202,7 +201,7 @@ def test_compute_validation_default_scenario_all_pass(
 def test_compute_validation_preserves_declaration_order(
     default_output: SpaceModelOutput,
 ) -> None:
-    """Aggregator output order is the V1..V10, V12..V17 declaration order."""
+    """Aggregator output order is the V1..V10, V12..V18 declaration order."""
     checks = compute_validation(default_output)
     expected = [
         "mass_utilization_in_band",
@@ -221,6 +220,7 @@ def test_compute_validation_preserves_declaration_order(
         "volume_fits_horizon",
         "fleet_cliff_consistency",
         "radiator_dial_matches_architecture",
+        "every_number_is_finite",
     ]
     assert [c.name for c in checks] == expected
 
@@ -230,7 +230,7 @@ def test_severity_classifications(default_output: SpaceModelOutput) -> None:
     by_name = {c.name: c for c in compute_validation(default_output)}
     assert by_name["mass_utilization_in_band"].severity == Severity.CRITICAL
     assert by_name["no_trillion_dollar_pkg"].severity == Severity.CRITICAL
-    assert by_name["positive_margin_floor"].severity == Severity.CRITICAL
+    assert by_name["positive_margin_floor"].severity == Severity.MINOR
     assert by_name["gpu_count_positive"].severity == Severity.CRITICAL
     assert by_name["monotonic_pf_per_kw"].severity == Severity.MAJOR
     assert by_name["pf_per_kw_in_band"].severity == Severity.MAJOR
@@ -245,6 +245,7 @@ def test_severity_classifications(default_output: SpaceModelOutput) -> None:
     assert by_name["volume_fits_horizon"].severity == Severity.MAJOR
     assert by_name["fleet_cliff_consistency"].severity == Severity.MAJOR
     assert by_name["radiator_dial_matches_architecture"].severity == Severity.MAJOR
+    assert by_name["every_number_is_finite"].severity == Severity.CRITICAL
 
 
 # ---------------------------------------------------------------------------
@@ -376,7 +377,7 @@ def test_v3_default_scenario_passes(default_output: SpaceModelOutput) -> None:
     """Default active-fleet central margin stays above the 25% floor."""
     check = check_positive_margin_floor(default_output)
     assert check.pass_check
-    assert check.severity == Severity.CRITICAL
+    assert check.severity == Severity.MINOR
 
 
 def test_v3_trips_when_margin_negative(default_output: SpaceModelOutput) -> None:
@@ -516,7 +517,7 @@ def test_v8_trips_when_revenue_below_cost(default_output: SpaceModelOutput) -> N
 
 
 def test_v9_default_scenario_passes(default_output: SpaceModelOutput) -> None:
-    """Default-scenario per-node total build + launch cost sits in [50, 200] every year."""
+    """Default-scenario per-node total build + launch cost sits in [40, 200] every year."""
     check = check_node_total_in_band(default_output)
     assert check.pass_check
     assert check.severity == Severity.MAJOR
@@ -532,12 +533,6 @@ def test_v9_trips_when_node_total_too_low(default_output: SpaceModelOutput) -> N
     """A per-node total of $10M trips V9 (below floor)."""
     mutated = _mutate_node_total(default_output, "2028", 10.0)
     assert not check_node_total_in_band(mutated).pass_check
-
-
-def test_v9_band_constants() -> None:
-    """V9 band is the cycle-1 [50, 200] $M per-node total band."""
-    assert NODE_TOTAL_MIN_MUSD == 50.0
-    assert NODE_TOTAL_MAX_MUSD == 200.0
 
 
 @pytest.mark.parametrize("service_life_years", [1, 3, 7, 20])
@@ -642,11 +637,9 @@ def test_v13_trips_on_unknown_formula_name(default_output: SpaceModelOutput) -> 
 def test_v13_counts_every_cell(default_output: SpaceModelOutput) -> None:
     """V13's computed string reports the number of cells walked."""
     check = check_provenance_formula_keys(default_output)
-    # 11 years x (25 physical + 21 business) cells = 506. Physical has 25:
-    # the 19 standalone per-node cells (17 original + solar_area_per_pkg_m2
-    # + volume_per_pkg_m3) plus the 6-cell cost_breakdown sub-object; business
-    # has 21 since v9 dropped the kw_on_orbit / pf_on_orbit duplicates.
-    assert "506 cells" in check.computed
+    # 11 years x (26 physical + 21 business) cells = 517; physical has 20
+    # standalone per-node cells and the 6-cell cost_breakdown.
+    assert "517 cells" in check.computed
 
 
 # ---------------------------------------------------------------------------
@@ -701,7 +694,7 @@ def test_a_fractional_launch_count_is_a_v14_failure_not_a_crash(
 
     The trigger: a hand-edited artifact with fractional launch and node counts
     made the strict integer reads in V16 and the model invariants raise
-    ``TypeError``, aborting the whole validation. Expected: all 16 rules and
+    ``TypeError``, aborting the whole validation. Expected: all 17 rules and
     the invariants still run; V14 fails naming the fractional years, V16
     reports the resulting cliff-sum mismatch, and the anchor-year invariant
     fails on the fractional FY2036 launch count.
@@ -711,7 +704,7 @@ def test_a_fractional_launch_count_is_a_v14_failure_not_a_crash(
     mutated = _mutate_business(mutated, "2033", "nodes_deployed_this_year", 30.5)
 
     checks = {check.name: check for check in compute_validation(mutated)}
-    assert len(checks) == 16
+    assert len(checks) == 17
     cadence = checks["cadence_monotonicity"]
     assert not cadence.pass_check
     assert "fractional launches at FY2027=2.50, FY2036=89.50" in cadence.computed
@@ -885,6 +878,23 @@ def test_v17_trips_when_only_the_pre_lift_dial_is_below_floor() -> None:
     check = check_radiator_dial_arch_consistency(run_valuation(cfg))
     assert not check.pass_check
     assert "radiator_t_per_kw_pre=0.00165" in check.computed
+
+
+# ---------------------------------------------------------------------------
+# V18: every_number_is_finite
+# ---------------------------------------------------------------------------
+
+
+def test_v18_trips_when_the_price_overflows() -> None:
+    """A ground cost too large for the arithmetic is refused, not published as null.
+
+    The original trigger: the fleet was priced at infinity, its margin was not a
+    number, and every check passed.
+    """
+    output = run_valuation(
+        config_from_dict({"price": {"ground": {"energy_price_usd_per_mwh": 1e308}}})
+    )
+    assert not check_every_number_is_finite(output).pass_check
 
 
 # ---------------------------------------------------------------------------

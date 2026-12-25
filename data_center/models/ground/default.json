@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-09-24T04:08:20.062756+00:00",
+    "generated_at": "2026-12-25T02:03:53.373978+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_ground_default",
@@ -44,7 +44,7 @@
         "label": "GPU package cost multiplier",
         "value": 1.0,
         "unit": "ratio",
-        "description": "Multiplier applied to the space model's anchor-year package cost.",
+        "description": "Multiplier applied to what orbit pays for the same GPU packages.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -75,7 +75,7 @@
         "label": "Facility shell and fit-out",
         "value": 18.0,
         "unit": "MUSD/MW",
-        "description": "Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
+        "description": "Facility shell and fit-out allocation per MW.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -137,7 +137,7 @@
         "label": "Energy price",
         "value": 85.0,
         "unit": "USD/MWh",
-        "description": "Delivered electricity price for the ground cohort.",
+        "description": "Delivered electricity price on the ground.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -199,7 +199,7 @@
         "label": "Utilization",
         "value": 0.85,
         "unit": "fraction",
-        "description": "Average IT-load utilization during the comparison period (the anchor cohort's service life).",
+        "description": "Average IT-load utilization over the cohort's service life.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -294,7 +294,7 @@
         "label": "GPU package cost multiplier",
         "value": 1.0,
         "unit": "ratio",
-        "description": "Multiplier applied to the space model's anchor-year package cost.",
+        "description": "Multiplier applied to what orbit pays for the same GPU packages.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -325,7 +325,7 @@
         "label": "Facility shell and fit-out",
         "value": 18.0,
         "unit": "MUSD/MW",
-        "description": "Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
+        "description": "Facility shell and fit-out allocation per MW.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -387,7 +387,7 @@
         "label": "Energy price",
         "value": 85.0,
         "unit": "USD/MWh",
-        "description": "Delivered electricity price for the ground cohort.",
+        "description": "Delivered electricity price on the ground.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -449,7 +449,7 @@
         "label": "Utilization",
         "value": 0.85,
         "unit": "fraction",
-        "description": "Average IT-load utilization during the comparison period (the anchor cohort's service life).",
+        "description": "Average IT-load utilization over the cohort's service life.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -874,7 +874,7 @@
         "name": "solar",
         "label": "Solar/power",
         "cost": {
-          "value": 1354.8902399999997,
+          "value": 203.23353599999996,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -901,7 +901,7 @@
         "name": "radiator",
         "label": "Radiator/thermal",
         "cost": {
-          "value": 1354.8902399999997,
+          "value": 67.74451199999999,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -928,7 +928,7 @@
         "name": "launch",
         "label": "Launch allocation",
         "cost": {
-          "value": 1251.4011613015343,
+          "value": 1025.6309890740552,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -953,7 +953,7 @@
       }
     ],
     "total_build_and_launch_cost": {
-      "value": 8396.644819805533,
+      "value": 5732.072215578055,
       "unit": "MUSD",
       "formula": "sum(orbital cohort component costs)",
       "formula_name": "orbital_total_cost_from_space_node_total",
@@ -972,7 +972,7 @@
       "notes": null
     },
     "cost_per_gpu_package_service_life": {
-      "value": 1.4135765689908304,
+      "value": 0.964995322487888,
       "unit": "MUSD/package",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
@@ -990,7 +990,7 @@
       "notes": null
     },
     "cost_per_mw_service_life": {
-      "value": 123.94575696117694,
+      "value": 84.61308593643801,
       "unit": "MUSD/MW",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
@@ -1082,7 +1082,7 @@
       "notes": null
     },
     "orbital_total_service_life_cost": {
-      "value": 8396.644819805533,
+      "value": 5732.072215578055,
       "unit": "MUSD",
       "formula": "sum(orbital cohort component costs)",
       "formula_name": "orbital_total_cost_from_space_node_total",
@@ -1101,7 +1101,7 @@
       "notes": null
     },
     "absolute_delta": {
-      "value": -1837.8309164935336,
+      "value": 826.7416877339447,
       "unit": "MUSD",
       "formula": "ground_cost - orbital_cost",
       "formula_name": "absolute_delta_from_totals",
@@ -1117,7 +1117,7 @@
       "notes": null
     },
     "ground_to_orbit_ratio": {
-      "value": 0.7811231800398939,
+      "value": 1.1442308569468314,
       "unit": "ratio",
       "formula": "numerator / denominator",
       "formula_name": "ratio_from_totals",
@@ -1133,7 +1133,7 @@
       "notes": null
     },
     "orbit_to_ground_ratio": {
-      "value": 1.2802078155572436,
+      "value": 0.8739495128354738,
       "unit": "ratio",
       "formula": "numerator / denominator",
       "formula_name": "ratio_from_totals",
@@ -1149,7 +1149,7 @@
       "notes": null
     },
     "cost_per_gpu_package_delta": {
-      "value": -0.30939914419083037,
+      "value": 0.13918210231211203,
       "unit": "MUSD",
       "formula": "ground_cost - orbital_cost",
       "formula_name": "absolute_delta_from_totals",
@@ -1165,7 +1165,7 @@
       "notes": null
     },
     "cost_per_mw_delta": {
-      "value": -27.12885313121059,
+      "value": 12.203817893528338,
       "unit": "MUSD",
       "formula": "ground_cost - orbital_cost",
       "formula_name": "absolute_delta_from_totals",
@@ -1343,7 +1343,7 @@
           "notes": null
         },
         "orbital_reference_cost": {
-          "value": 2709.7804799999994,
+          "value": 270.97804799999994,
           "unit": "MUSD",
           "formula": "sum(component_costs)",
           "formula_name": "total_cost_from_components",
@@ -1359,7 +1359,7 @@
           "notes": null
         },
         "absolute_delta": {
-          "value": -1662.7424726879997,
+          "value": 776.0599593119998,
           "unit": "MUSD",
           "formula": "ground_cost - orbital_cost",
           "formula_name": "absolute_delta_from_totals",
@@ -1375,7 +1375,7 @@
           "notes": null
         },
         "ground_to_orbit_ratio": {
-          "value": 0.3863921875,
+          "value": 3.863921875,
           "unit": "ratio",
           "formula": "numerator / denominator",
           "formula_name": "ratio_from_totals",
@@ -1408,7 +1408,7 @@
           "notes": null
         },
         "orbital_reference_cost": {
-          "value": 1251.4011613015343,
+          "value": 1025.6309890740552,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -1426,7 +1426,7 @@
           "notes": null
         },
         "absolute_delta": {
-          "value": -1251.4011613015343,
+          "value": -1025.6309890740552,
           "unit": "MUSD",
           "formula": "ground_cost - orbital_cost",
           "formula_name": "absolute_delta_from_totals",
@@ -2190,7 +2190,7 @@
       },
       {
         "path": "metadata.schema_version",
-        "description": "The artifact's JSON schema version ('v9' for the space model, 'ground-v2' for the ground reference).",
+        "description": "The artifact's JSON schema version ('v10' for the space model, 'ground-v2' for the ground reference).",
         "unit": "",
         "type": "string",
         "source_class": "constant"

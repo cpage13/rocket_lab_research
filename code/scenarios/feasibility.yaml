@@ -1,0 +1,141 @@
+# =============================================================================
+# rklb-value: FEASIBILITY scenario (the bear case, 1.28 times the ground's cost)
+# =============================================================================
+#
+# The default until 2026-12-24, kept whole on the investor's word as the
+# labeled feasibility (bear) case: solar and the radiator at $20,000 a kilowatt
+# each, a $13.9M launch in 2036, and a price of 1.5 times the node's own cost,
+# so its margin is 33.3% in every year. Its recorded numbers are held by
+# code/tests/data_center/test_parity.py. Do not move a value here.
+#
+# Model: each fiscal year picks a frontier GPU generation (latest with
+# year_available <= FY); derives N packages that fit under the selected
+# Neutron SSO mass-envelope scenario; computes per-node economics; the fleet
+# rollup vintages each cohort and applies a 5-year cliff. Revenue is coupled
+# to cost via the R band (low / central / high trajectories).
+#
+# v8 schema (clean break from v7, no back-compat shim). Top-level blocks:
+# metadata, cadence, fleet, volume, r_band, price, launch_cost, gospel, slopes.
+#
+# To run:     uv run rklb-value scenarios/feasibility.yaml
+# To publish: uv run rklb-value scenarios/feasibility.yaml --promote --output-name feasibility
+# To sweep:   copy this file into this folder (price.ground names the file beside
+#             it), override any block, re-run.
+#
+# Conventions: money in $M; year 0 = FY2026 (the base year);
+# all per-package values are ALL-IN (incl. networking, cooling, NVLink fabric).
+# =============================================================================
+
+scenario_name: "Feasibility (bear) case: 1.28 times the ground's cost"
+
+metadata:
+  workload_type: inference                       # D14 (investor-locked)
+  operator_model: b2b_dedicated_optical_rf       # D15 (investor-locked)
+  radiator_architecture: deployed_double_sided   # investor decision 2026-07-14: semi-copy the AI-1 architecture (supersedes the D16 co-mounted lock)
+  deployment_philosophy: ground_validated_before_launch
+  base_year: 2026
+  horizon_years: 10
+
+cadence:
+  # Logistic launch ramp: scenario dials from SOURCE_INDEX NTR-010.
+  # The ceiling is the curve's carrying capacity, scoped to THIS ten-year
+  # window: it stands for the pads and rocket production plausibly built
+  # within the window, not a cap on the system (pads and rockets can both be
+  # built, so longer-horizon projections must re-set it; investor
+  # clarification 2026-07-15, ledger row RLDC-CADENCE-CEILING-150). Within
+  # the window it is nearly inert: the curve is pinned by the two anchors.
+  cadence_ceiling: 150
+  launches_at_year_5: 14
+  launches_at_year_10: 90     # FY2036 anchor when base_year=2026
+  first_launch_year: 1        # clamps FY2026 to zero; does not shift anchors
+
+fleet:
+  service_life_years: 5            # node operating life, hard cliff (D1)
+
+volume:
+  # Stowed solar+radiator volume-envelope dials: R1-sourced.
+  si_bol_efficiency: 0.20
+  stowed_pitch_mm: 6.0
+  mounting_overhead_pct: 0.30
+  neutron_fairing_usable_volume_m3: 80.0
+
+r_band:
+  # The three R trajectories (scenario assumptions tied to SOURCE_INDEX REV-008).
+  # R is revenue / annualized cost. Flat by design: each cohort launches fresh,
+  # so within the 5-year window the multiple does not taper. R=1.50 implies a
+  # 33.3% gross margin. Kept as a dial so any band can be re-shaped per year.
+  central:
+    - { fy: 2026, r: 1.50 }
+    - { fy: 2028, r: 1.50 }
+    - { fy: 2030, r: 1.50 }
+    - { fy: 2032, r: 1.50 }
+    - { fy: 2034, r: 1.50 }
+    - { fy: 2036, r: 1.50 }
+  low:
+    - { fy: 2026, r: 1.20 }
+    - { fy: 2028, r: 1.20 }
+    - { fy: 2030, r: 1.20 }
+    - { fy: 2032, r: 1.20 }
+    - { fy: 2034, r: 1.20 }
+    - { fy: 2036, r: 1.20 }
+  high:
+    - { fy: 2026, r: 1.80 }
+    - { fy: 2028, r: 1.80 }
+    - { fy: 2030, r: 1.80 }
+    - { fy: 2032, r: 1.80 }
+    - { fy: 2034, r: 1.80 }
+    - { fy: 2036, r: 1.80 }
+
+price:
+  basis: own_cost                  # R times the node's own cost: the margin never moves
+  ground: ground_default.yaml      # read for the published ground cost, never for the price
+
+launch_cost:
+  # Cadence-indexed launch cost (log-linear curve): SOURCE_INDEX NTR-009.
+  low_cadence_cost_musd: 25.0
+  high_cadence_cost_musd: 13.5
+  low_cadence_launches: 5.0
+  high_cadence_launches: 100.0
+
+gospel:
+  # v8 gospel, rebased 2026-07-14 (investor decision): the radiator moves to
+  # the AI-1-class deployed double-sided run-hot architecture at 0.00165 t/kW
+  # (within 10 percent of AI-1's implied 0.0015; supersedes the D16/D17
+  # co-mounted posture, which stays available as an older, heavier
+  # setting), and the two cost dials move to 0.02 $M/kW each (THR-013 /
+  # THR-016 territory; investor-set, considered conservative at assembly-line
+  # manufacturing scale with in-house production and a five-year life). The
+  # two moves are booked through two distinct channels, never double-counted:
+  # the MASS dial carries the temperature/architecture win, the COST dials
+  # carry the manufacturing-scale win (vertical integration, internalized
+  # supplier margin, productized repetition). A refreshed cost analysis is
+  # tracked in research/node_design/. Other notes: r_revenue_cost,
+  # launch_y0/y10_musd, service_life_years, base_year, horizon_years live in
+  # their own blocks in v8; node_mass_fixed_t stays 2.5 (cycle-1 value).
+  # Block-upgraded reusable SSO scenario (SOURCE_INDEX NTR-007), not an
+  # official Rocket Lab SSO payload figure.
+  mass_envelope_t: 12.5            # block-upgrade SSO baseline (ALWAYS the baseline; 12.5 t to SSO, RLDC-PAYLOAD-SSO-UPGRADE / NTR-007)
+  node_mass_fixed_t: 2.5
+  node_volume_fixed_m3: 5.0
+  tjmax_lift_year: 5               # inert: pre == post below (the hot radiator is asserted now, AI-1 style)
+  radiator_t_per_kw_pre: 0.00165   # AI-1-class light radiator, investor-set 2026-07-14 (was 0.013)
+  radiator_t_per_kw_post: 0.00165  # held flat; the old 0.012 co-mounted dial is an older, heavier setting
+  solar_mass_t_per_kw: 0.011
+  bus_base_musd: 8.0
+  bus_flatten_after_yr: 5
+  bus_growth_pre: -0.03
+  solar_cost_musd_per_kw: 0.02     # investor-set 2026-07-14 (was 0.04); THR-013, RKLB silicon-array direction
+  radiator_cost_musd_per_kw: 0.02  # investor-set 2026-07-14 (was 0.04); THR-016, productized-repetition rationale
+  release_cadence_yr: 1.5         # GENERATION cadence (18 months, D6)
+
+slopes:
+  # Post-Feynman per-generation growth slopes (every ~18 months).
+  usd_growth_per_gen: 0.30
+  # 0.20: per-package power growth/gen; corrected from 0.30
+  # (assembly-rate misapplied) per validation V-A, sourcing_audit_05_21.md.
+  kw_growth_per_gen: 0.20
+  kg_growth_per_gen: -0.10        # mass falls per gen (denser packaging)
+  pf_growth_per_gen: 0.625        # implied PF/kW slope ~25%/gen (D12)
+
+# `generations:` omitted = use the bundled KNOWN_GENS (5 sourced gens:
+# B200/GB200, B300/GB300, Rubin VR200, Rubin Ultra, Feynman).

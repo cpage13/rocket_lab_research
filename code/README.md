@@ -43,14 +43,14 @@ Output streams: stdout carries only the command's product (the report, the
 headline, the JSON artifact, the schema). Status and errors are log lines on
 stderr (`INFO: ...`, `ERROR: ...`), so pipe stdout alone when saving JSON, as
 above. A successful run writes nothing to stderr. A scenario that cannot be
-loaded (missing, malformed, or invalid, including a broken generations file it
-names) is one `ERROR: could not load <scenario>: <reason>` line and exit
-status 1, never a traceback; one the model cannot run is `ERROR: could not run
-<scenario>: <reason>`. Usage errors exit with status 2: conflicting flags (a
-config path with `--default`, `--brief` with `--json`, `--output-name`
-without `--promote`, `--brief` or `--json` with `--promote`, `--input-schema`
-with anything else), a malformed `--output-name`, and an output name that
-misstates the scenario (see the promotion rules below).
+loaded (missing, malformed, or invalid, including a broken file it names) is
+one `ERROR: could not load <scenario>: <reason>` line and exit status 1, never
+a traceback; one the model cannot run is `ERROR: could not run <scenario>:
+<reason>`. Usage errors exit with status 2: conflicting flags (a config path
+with `--default`, `--brief` with `--json`, `--output-name` without `--promote`,
+`--brief` or `--json` with `--promote`, `--input-schema` with anything else), a
+malformed `--output-name`, and an output name that misstates the scenario (see
+the promotion rules below).
 
 The commands run from this source checkout only: the scenarios and the
 promoted artifacts are repository files the installed wheel does not ship, so
@@ -108,21 +108,19 @@ Promotion rules:
   artifacts hold the previous content.
 - Status lines (`INFO: promoted <path>`) go to stderr; stdout stays empty.
 
-Promotion does not rewrite `../data_center/conclusion.md`. That file is static
-reviewed prose tied to the promoted defaults. If the default scenario changes,
-promote the JSON, inspect the diffs, and update the static conclusion
-deliberately.
+Promotion does not rewrite `../data_center/conclusion.md`, static reviewed
+prose tied to the promoted JSON. If a published case changes, promote it,
+inspect the diffs, and update the static conclusion deliberately.
 
-Named space artifacts are supported for local comparison:
+The feasibility (bear) case is published beside the default, by name:
 
 ```sh
-uv run rklb-value scenarios/conservative.yaml --promote --output-name conservative 2>&1 | tee /tmp/rklb_promote_conservative.txt
+uv run rklb-value scenarios/feasibility.yaml --promote --output-name feasibility 2>&1 | tee /tmp/rklb_promote_feasibility.txt
 ```
 
-That writes `../data_center/models/space/conservative.json` with role
-`promoted_named`. The ground reference is written only by the default
-promotion. Named artifacts stay local: `.gitignore` tracks only the two
-`default.json` files under `../data_center/models/`.
+That writes `../data_center/models/space/feasibility.json` with role
+`promoted_named`; only the default promotion writes a ground reference. Git
+tracks these three files alone, so any other named artifact stays local.
 
 ## Run The Communications Models
 
@@ -184,16 +182,16 @@ cp scenarios/default.yaml scenarios/local_experiment.yaml
 uv run rklb-value scenarios/local_experiment.yaml --json | tee outputs/data_center/runs/local_experiment.json
 ```
 
-A scenario may name its own hardware roadmap with `generations: <path>`. A
-relative path resolves beside the scenario file (its own directory), never
-against the working directory, so a scenario runs the same from any
-directory; an absolute path is used as-is. Omit `generations:` to use the
-bundled generations.
+`price.basis` says what the revenue multiple R multiplies: `ground_cost` (the
+default), what the ground pays a year for the same GPUs and power, or
+`own_cost`, the node's own yearly cost. A scenario may name a file for the
+ground's costs (`price.ground: <path>`) and one for its hardware roadmap
+(`generations: <path>`), or omit either for the bundled values. A relative
+path resolves beside the scenario file, never against the working directory, so
+a copy of the default stays in `scenarios/`.
 
-Do not treat code-level defaults as a second public contract. If a default
-assumption changes, review `../data_center/assumptions.md`,
-`../research/SOURCE_INDEX.md`, the promoted JSON, and
-`../data_center/conclusion.md` together.
+Do not treat code-level defaults as a second public contract: a changed
+default goes through the loop below.
 
 ## Keep Code, JSON, Research, And Prose In Sync
 
@@ -203,7 +201,8 @@ logic, do the full synchronization loop:
 
 ```sh
 uv run rklb-value --promote 2>&1 | tee /tmp/rklb_promote.txt
-git diff -- ../data_center/models/space/default.json ../data_center/models/ground/default.json
+uv run rklb-value scenarios/feasibility.yaml --promote --output-name feasibility
+git diff -- ../data_center/models/
 ```
 
 Then inspect the affected `RLDC-*` claims in `../research/SOURCE_INDEX.md`,
@@ -241,7 +240,7 @@ five top-level keys:
 |---|---|
 | `metadata` | Scenario identity, schema version, horizon, artifact role, and generated timestamp. |
 | `inputs` | Walkable config inputs plus `inputs.assumption_index` for source-traceable dials. |
-| `physical` | Per-year node sizing, power, mass, volume, and per-node economics. |
+| `physical` | Per-year node sizing, power, mass, volume, and per-node economics: the node's own yearly cost (`cost_annual_per_node_musd`) and the ground's (`ground_cost_annual_per_node_musd`). |
 | `business` | Per-year launches, deployed-year cohort, living fleet, revenue, full-cost profit (published under the `gross_profit_*` field names), margin, and cumulative revenue. |
 | `meta` | Data dictionary, formula definitions, validation results (`meta.validation_results`, the complete verdict list), source-status summary, and query examples. |
 
@@ -270,8 +269,8 @@ service life (five years for the default). Key fields:
 
 The current ground comparison links each ground input to a per-input
 `RLDC-GROUND-*` source claim and reports
-`comparison.conclusion_label = "same_order_of_magnitude"`. Treat it as an
-order-of-magnitude screen, not a parity proof.
+`comparison.conclusion_label = "same_order_of_magnitude"`. Treat it as a cost
+comparison, not proof or market validation.
 
 ## Query Promoted JSON
 
@@ -304,18 +303,17 @@ jq '.meta.validation_results[]? | select(.severity=="fail")' ../data_center/mode
 
 ## Validation Warnings
 
-The complete space verdict list is `meta.validation_results`: the 16 V-rules,
+The complete space verdict list is `meta.validation_results`: the 17 V-rules,
 the model invariants that hold for any scenario, and, for the canonical default
-scenario only, the default guards (22 checks in the default artifact), each
+scenario only, the default guards (23 checks in the default artifact), each
 with a `severity` of `pass`, `warn`, or `fail`. Read it first; the text report
 and the embedded `validation_warnings` query read the same list.
 `meta.validation.rules[]` mirrors the V-rules alone (`pass_check`). `--promote`
 refuses any scenario with a `fail` in `meta.validation_results`.
 
-Ground validation should preserve the deployed-year anchor and the parity
-boundary. Warnings are acceptable when they describe scope limits, such as the
-orbital reference mirroring build-and-launch cost only. A ground `fail` blocks
-promotion until fixed.
+Ground validation keeps the deployed-year anchor. Warnings are acceptable when
+they describe scope limits, such as the orbital reference mirroring
+build-and-launch cost only. A ground `fail` blocks promotion until fixed.
 
 ## Package Layout
 
@@ -324,8 +322,9 @@ code/
 ├── pyproject.toml
 ├── uv.lock
 ├── scenarios/
-│   ├── default.yaml
-│   ├── ground_default.yaml
+│   ├── default.yaml           the data center's base case
+│   ├── feasibility.yaml       its feasibility (bear) case
+│   ├── ground_default.yaml    the ground's costs
 │   ├── iridium.yaml
 │   ├── product_case.yaml
 │   └── scenario variants
@@ -355,10 +354,12 @@ code/
 │       ├── engine.py
 │       ├── fleet.py
 │       ├── generations.py
-│       ├── ground.py
+│       ├── ground.py          the ground reference
+│       ├── ground_config.py   the ground's settings and its sums
 │       ├── input_manifest.py
 │       ├── json_output.py
 │       ├── output.py
+│       ├── price.py           what a node sells for, and what it earns
 │       ├── query_examples.py
 │       ├── text_report.py
 │       ├── validation.py
@@ -371,5 +372,4 @@ code/
 └── outputs/data_center/runs/
 ```
 
-Public artifacts live outside `code/` so scratch runs and reviewed defaults do
-not blur together.
+Public artifacts live outside `code/`, apart from scratch runs.

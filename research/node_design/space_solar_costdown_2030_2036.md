@@ -10,7 +10,7 @@
 
 ## Central Question
 
-Can the model plausibly add a 2030-2036 solar cost-down sensitivity where space solar falls from the current default of `$40k/kW` (`$40/W`) to about `$20k/kW` (`$20/W`) for Rocket Lab / SolAero-style silicon arrays, five-year orbital data-center infrastructure, and high-volume internal production?
+Can the model plausibly add a 2030-2036 solar cost-down sensitivity where space solar falls from the current default of `$40k/kW` (`$40/W`) to about `$20k/kW` (`$20/W`) for Rocket Lab / SolAero-style silicon arrays, five-year orbital data-center infrastructure, and high-volume internal production? [2026-12-24: `$40k/kW` was the default at this writing. It moved to `$20k/kW` on 2026-07-14, now the feasibility case's, and to `$3,000/kW` on 2026-12-24 (`RLDC-SOLAR-RADIATOR-COST`); the "current" model values below are the 2026-05-27 read.]
 
 This matters because the current promoted 2036 space model deploys `90` nodes, each at `421.9776 kW`, for a same-year cohort of `37.978 MW` (`90 * 421.9776 kW`) and a solar cost line of about `$1.519B` (`90 * 421.9776 kW * $0.04M/kW`) in [data_center/models/space/default.json](../../data_center/models/space/default.json). The ground comparison uses a five-year ground reference cost of about `$3.677B`, while the orbital build-plus-launch reference is about `$7.048B`, or `1.9168x` ground, in [data_center/models/ground/default.json](../../data_center/models/ground/default.json).
 

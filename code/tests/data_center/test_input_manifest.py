@@ -32,9 +32,10 @@ from data_center.engine import run_valuation
 from data_center.input_manifest import collect_input_cells
 from data_center.output import SpaceModelOutput
 
-# Default cell count: 101 scalar and generation cells plus the 18 R-band
-# anchor cells (three bands of six anchors).
-_DEFAULT_INDEX_SIZE = 119
+# Default cell count: 101 scalar and generation cells, the 18 R-band anchor
+# cells (three bands of six anchors), and the price's basis with its eight
+# ground costs.
+_DEFAULT_INDEX_SIZE = 128
 
 
 type RunScenario = Callable[[str], SpaceModelOutput]
@@ -78,7 +79,7 @@ def test_assumption_index_holds_every_cell_of_the_typed_tree(
 
     Expected: the index keys equal the paths of every cell in the typed
     tree, the central 2026 anchor is indexed, the source-status summary
-    counts every indexed cell, and the default index has 119 entries.
+    counts every indexed cell, and the default index has 128 entries.
     """
     output = run_scenario(name)
     tree_paths = [cell.path for cell in collect_input_cells(output.inputs.config)]

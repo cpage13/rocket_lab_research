@@ -47,6 +47,9 @@ r_band:
     - { fy: 2026, r: 2.00 }
     - { fy: 2036, r: 1.80 }
 
+price:
+  basis: own_cost                  # R times the node's own cost, as this scenario was built
+
 launch_cost:
   # Favourable launch: $23M low-cadence, $12M high-cadence.
   low_cadence_cost_musd: 23.0

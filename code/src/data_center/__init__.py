@@ -18,15 +18,19 @@ The GPU-first per-node formulas (the heart of the model):
    compute_cost  = N × $/pkg
     node_total   = compute + bus + solar + radiator + launch_cost(cadence)
    cost_annual   = node_total / service_life
-    revenue_R    = cost_annual × R(launch_year, band)
+    price base   = the ground's annual cost of the same GPUs and power (or cost_annual)
+    revenue_R    = price base × R(launch_year, band)
 
 The public surface:
 
 * :mod:`data_center.config`: the Pydantic config (the locked anchors, the generation
-  slopes, the run metadata, and the cadence, fleet, volume, revenue-band and launch-cost dial
-  blocks).
+  slopes, the run metadata, and the cadence, fleet, volume, revenue-band, price and launch-cost
+  dial blocks).
 * :mod:`data_center.generations`: `KNOWN_GENS`, `extend_generations`, `frontier_at`.
 * :mod:`data_center.engine`: the GPU-first engine + `run_valuation`.
+* :mod:`data_center.price`: the year's price of a node, and its revenue and profit at each R.
+* :mod:`data_center.ground_config`: the ground's settings and the sums over them.
+* :mod:`data_center.ground`: the ground reference.
 * :mod:`data_center.output`: the typed Pydantic models of the space artifact.
 * :mod:`data_center.json_output`: output assembly (serialized by
   :func:`common.file_io.render_artifact_json`), its data dictionary built by the shared

@@ -1,21 +1,20 @@
 # Assumptions
 
-**Maturity.** Stable. Checked against `main` at 5449106, 2026-10-14.
+**Maturity.** Stable. Checked against `main` at 5449106, 2026-10-14; its
+data-center lines against the working tree at 6f36490, 2026-12-24.
 
 **Role.** Where every assumption lives, in three forms. The machine form:
 the scenario files in `code/scenarios/` and the defaults behind them in
 code (each model's `constants.py` and `config.py`,
 `code/src/common/cadence.py`, and the data-center `generations.py` and
-`ground.py`). The human form:
-the assumptions ledgers, `data_center/assumptions.md` and
-`communications/assumptions.md` (their shapes under The ledgers), with the
-stated rows that set no dial. And, for communications, the
-stated-assumption lines its artifact publishes, written by `_assumptions`
-in `code/src/communications/iridium.py`, and the product case's, written by
-`_assumptions` in `code/src/product_case/json_output.py`: part values read
-from the run, part text tied to the named constants (dates, claims, the
-investor's words).
-This is where the investor's "state assumptions instead of knobs" lives.
+`ground_config.py`). The human form: the assumptions ledgers,
+`data_center/assumptions.md` and `communications/assumptions.md` (their
+shapes under The ledgers), with the stated rows that set no dial. And the
+stated-assumption lines the communications artifacts publish, written by
+`_assumptions` in `code/src/communications/iridium.py` and, for the product
+case, in `code/src/product_case/json_output.py`: part values read from the
+run, part text tied to the named constants (dates, claims, the investor's
+words). This is where the investor's "state assumptions instead of knobs" lives.
 
 **Serves.** Objective 3 (simple models with stated assumptions) and
 objective 2 (each input traces to a claim ID or says investor-set).
@@ -27,7 +26,7 @@ objective 2 (each input traces to a claim ID or says investor-set).
   ledger rows the conclusions cite. In the data center, the input spec
   tables (`CADENCE_SPECS`, `PHYSICAL_SPECS` and the rest in
   `code/src/data_center/input_manifest.py`; for the ground,
-  `GROUND_INPUT_SPECS` in `code/src/data_center/ground.py`) carry every
+  `GROUND_INPUT_SPECS` in `code/src/data_center/ground_config.py`) carry every
   input's claim, status and rationale into the promoted JSON; in the product
   case, `SCENARIO_SPECS` and `CONSTANT_INPUTS` in
   `code/src/product_case/config.py` do the same.
@@ -36,12 +35,13 @@ objective 2 (each input traces to a claim ID or says investor-set).
 
 | File | Role |
 |---|---|
-| `default.yaml` | the data-center default, promoted as `default` |
-| `ground_default.yaml` | the ground reference's inputs, promoted with the default; its defaults also live in `ground.py` |
+| `default.yaml` | the data-center default, the base case, promoted as `default` |
+| `feasibility.yaml` | the feasibility (bear) case, whole, promoted as `feasibility`: it prices on its own cost, and no value in it moves |
+| `ground_default.yaml` | the ground's costs, read by the ground reference and, where a scenario's `price.ground` names it, by the price; its defaults also live in `ground_config.py` |
 | `generations.yaml` | the committed copy of the code's bundled GPU roadmap (`KNOWN_GENS`); a scenario that omits `generations:` uses the bundled list |
 | `with_premium.yaml`, `upside_7yr.yaml` | rebased sensitivities: the default plus their stated changes |
-| `ambitious.yaml`, `conservative.yaml` | older sensitivities, not rebased: they still fly the co-mounted radiator and the pre-rebase cost dials |
-| `ai1_equivalent.yaml` | AI-1's specs on the model's dials; it fails the `pf_per_kw_in_band` rule by design, so it cannot be promoted |
+| `ambitious.yaml`, `conservative.yaml` | older sensitivities, not rebased: they still fly the co-mounted radiator and the pre-rebase cost dials, and price on their own cost |
+| `ai1_equivalent.yaml` | AI-1's specs on the model's dials, with its own copy of the ground's costs (racks charged by the megawatt); it fails the `pf_per_kw_in_band` rule by design, so it cannot be promoted |
 | `volume_stress.yaml` | a fixture on the co-mounted radiator that trips validation rule V15; quote nothing from it |
 | `iridium.yaml` | the Iridium default, promoted as `communications/models/iridium/default.json`; the saturation command reads its held spectrum |
 | `product_case.yaml` | the product case's shipped scenario (the investor's prices held flat and FY2036 usage), equal to its code defaults; promoted as `communications/models/product_case/default.json`, the one path reserved for it |
@@ -76,17 +76,16 @@ in the product case `SOURCED_FACT`, `INVESTOR_SET`, `SCENARIO` or
 `DERIVED`, a definition none.
 The cadence defaults (the `*_DEFAULT` constants in
 `code/src/common/cadence.py`) carry `ESTIMATE`; the ground defaults in
-`ground.py` carry none. A claim's home is
-not the docstring: in the data center every input's claim is set in
-`input_manifest.py` (its `*_SPECS` tables, and for the GPU roadmap and the R
-band its builders and claim constants; for the ground, `GROUND_INPUT_SPECS`
-and the `GROUND_*_CLAIM_ID` constants in `ground.py`),
-in communications in the dial's ledger row, and in the product case in each
-input's cell spec (`SCENARIO_SPECS`, `CONSTANT_INPUTS`) with its source-ledger
-row. A docstring may cite the
-claim too; a decision-sourced default cites its decision (such as D7) or a
-design rule; unit conversions cite nothing. These classes are not the
-public source-status taxonomy (`CONTEXT.md`, Ambiguities).
+`ground_config.py` carry none. A claim's home is not the docstring: in the
+data center every input's claim is set in `input_manifest.py` (its `*_SPECS`
+tables, and for the GPU roadmap and the R band its builders and claim
+constants; for the ground, `GROUND_INPUT_SPECS` and the `GROUND_*_CLAIM_ID`
+constants in `ground_config.py`), in communications in the dial's ledger row,
+and in the product case in each input's cell spec (`SCENARIO_SPECS`,
+`CONSTANT_INPUTS`) with its source-ledger row. A docstring may cite the claim
+too; a decision-sourced default cites its decision (such as D7) or a design
+rule; unit conversions cite nothing. These classes are not the public
+source-status taxonomy (`CONTEXT.md`, Ambiguities).
 
 **Changing a dial**, in the ledgers' own order (their maintenance rule).
 
@@ -95,27 +94,30 @@ public source-status taxonomy (`CONTEXT.md`, Ambiguities).
    dial that becomes a public claim gets one), and `research/SOURCE_INDEX.md`
    if the claim trail changes.
 2. Change the default in every home it has, together:
-   - a model dial: its constant in `code/src/data_center/constants.py` (for
-     cadence and launch cost, `code/src/common/cadence.py`; for the base
-     year, horizon and radiator architecture, `MetadataConfig` and
-     `_default_metadata` in `code/src/data_center/config.py`) and
-     `code/scenarios/default.yaml`,
+   - a model dial: its constant in `code/src/data_center/constants.py` (the
+     cost at 100 launches a year among them; for cadence and the launch
+     curve's other three dials, `code/src/common/cadence.py`; for the base
+     year, horizon, radiator architecture and price basis, `MetadataConfig`,
+     `_default_metadata` and `PriceDials` in
+     `code/src/data_center/config.py`) and `code/scenarios/default.yaml`,
      mirrored into `code/scenarios/with_premium.yaml` and
      `code/scenarios/upside_7yr.yaml`, and, for each value it marks
      unchanged from the default (launch cost and the cost dials among
-     them), into `code/scenarios/ai1_equivalent.yaml`;
+     them), into `code/scenarios/ai1_equivalent.yaml`; never into
+     `code/scenarios/feasibility.yaml`, the bear case's record;
    - the GPU roadmap: `KNOWN_GENS` in `code/src/data_center/generations.py`
      and `code/scenarios/generations.yaml`
      (`test_bundled_generations_yaml_matches_known_gens` ties them);
    - a ground input: its `DEFAULT_*` constant in
-     `code/src/data_center/ground.py` and `code/scenarios/ground_default.yaml`.
-     Its claim and rationale sit in `GROUND_INPUT_SPECS` in the same file, and
-     most ground claim IDs spell their value (such as `RLDC-GROUND-PUE-1_25`),
-     so a moved value changes its source-ledger row too (step 1). No test ties
-     the two homes as a set (the data-center page, Open), so after promotion
-     check from the root that no ground input is a scenario override:
-     `jq '[.inputs.assumption_index[] | select(.assumption_role == "scenario_override")] | length' data_center/models/ground/default.json`
-     must print 0.
+     `code/src/data_center/ground_config.py` and
+     `code/scenarios/ground_default.yaml`
+     (`test_code_defaults_equal_the_default_scenario_file` ties them), and
+     the copy in `code/scenarios/ai1_equivalent.yaml`. Its claim and
+     rationale sit in `GROUND_INPUT_SPECS` beside the constant, and most
+     ground claim IDs spell their value (such as `RLDC-GROUND-PUE-1_25`), so
+     a moved value changes its source-ledger row too (step 1). It moves the
+     default's price, so its revenue and margin in every year, with the
+     ground reference and both cases' ratios.
 
    Update the claim and rationale in the input spec tables when the basis
    changes. A cadence default also moves the Iridium run, whose scenario
@@ -127,13 +129,14 @@ public source-status taxonomy (`CONTEXT.md`, Ambiguities).
 3. Check the default guards (the data-center page, `validation.py`):
    promotion refuses while one fails; move a guard only on purpose, and
    rename a check ID that names the old value.
-4. Re-record the golden trajectory (`code/tests/data_center/test_parity.py`)
-   and the ground invariant (`code/tests/data_center/test_ground_reference.py`)
+4. Re-record the years that moved (`code/tests/data_center/test_parity.py`)
+   and the ground totals (`code/tests/data_center/test_ground_reference.py`)
    deliberately, with the reason; update every test that pins the moved
    default (`test_default_config_matches_plan_section_zero_anchors`, the
    defaults in `test_config.py`, the rationale text `test_input_manifest.py`
    checks); run the test command (charter, Project rules).
-5. Re-promote: `uv run rklb-value --promote` from `code/` (the promotion page).
+5. Re-promote (the promotion page): `uv run rklb-value --promote` from `code/`,
+   and the feasibility case when a ground value, the roadmap or the code moved.
 6. Review every document that quotes a moved number (the list on the
    conclusions page); a `git grep` for the old values is the quick check.
 
@@ -236,21 +239,20 @@ public source-status taxonomy (`CONTEXT.md`, Ambiguities).
   come from the demand curve, and a key that sets a count is refused at
   load, naming it.
 
-**Terms.** assumptions ledger, investor-set, default scenario, source
-status, claim ID (see `CONTEXT.md`).
+**Terms.** assumptions ledger, investor-set, default scenario, feasibility
+case, source status, claim ID (see `CONTEXT.md`).
 
 **State.** A default scenario and its ledger are kept in agreement by
 review alone; nothing checks it automatically (Tests, below).
 
 **Open.**
-- Three factors the charter names are not yet stated in the data-center
-  ledger: GPU failures, facility accounting, future ground stations
-  (communications states its no-failure posture). Writing them in is a
-  ledger edit for the investor.
-- `ambitious.yaml` and `conservative.yaml` were never rebased. On the
-  rebased dials (the radiator and the solar and radiator cost)
-  `ambitious.yaml` is less favourable than the default, despite its name;
-  its nominally favourable cost dials are the investor's open decision D5
+- Two factors the charter names are not yet stated in the data-center
+  ledger: facility accounting and future ground stations. Writing them in is
+  a ledger edit for the investor.
+- `ambitious.yaml` and `conservative.yaml` were never rebased:
+  `ambitious.yaml` is less favourable than the default, and than the
+  feasibility case, despite its name; its nominally favourable cost dials are
+  the investor's open decision D5
   (`.agent/lifecycle/review_fixes_session_state_09_24.md` (local)).
 - The Iridium artifact's stated-assumption lines are built from the run and
   hold at every setting the config accepts; their text tied to named
@@ -277,12 +279,11 @@ expected failures), and for the product case
 `test_scenario_inputs_keep_the_shipped_values_defaults` (the override rule)
 and `test_the_stated_assumptions_are_the_runs_line_by_line` (every stated
 line against the run, on a robust and two fallback samples). Missed: no
-test compares a ledger's rows with its scenario file; none ties the ground
-constants to their scenario file as a set (the data-center page, Open); none
-ties the terminals' prices in the Iridium and product-case scenarios; no
-test reads every stated line at every setting; and a new data-center scenario
-is tested only once it joins the hand-kept lists `_EXPECTED_FAILURES`
-(`test_validation_results.py`) and `_SCENARIO_NAMES`
+test compares a ledger's rows with its scenario file; none ties the
+terminals' prices in the Iridium and product-case scenarios; no test reads
+every stated line at every setting; and a new data-center scenario's checks
+and citations are tested only once it joins the hand-kept lists
+`_EXPECTED_FAILURES` (`test_validation_results.py`) and `_SCENARIO_NAMES`
 (`test_provenance_uses.py`).
 
 **If this changes, update here.** A scenario added, retired or rebased (a
@@ -290,10 +291,9 @@ new data-center scenario also joins those two lists); a ledger section; a
 source class; a stated-assumption line; an input of the saturation curve.
 
 **Drill down.** The two ledgers; `code/scenarios/`;
-`code/src/data_center/constants.py`, `code/src/data_center/ground.py`,
+`code/src/data_center/constants.py`, `code/src/data_center/ground_config.py`,
 `code/src/communications/constants.py`, `code/src/common/cadence.py`; the
-`*_SPECS` tables in `code/src/data_center/input_manifest.py` and
-`GROUND_INPUT_SPECS` in `code/src/data_center/ground.py`; `_assumptions`
+`*_SPECS` tables in `code/src/data_center/input_manifest.py`; `_assumptions`
 in `code/src/communications/iridium.py` and `SaturationInputs` in
 `code/src/communications/saturation_curve.py`; for the product case,
 `code/src/product_case/constants.py`, `SCENARIO_SPECS` and

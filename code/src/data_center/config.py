@@ -19,8 +19,11 @@ fleet / volume / cadence / R-band blocks:
     * ``fleet: FleetDials``: fleet-rollup service-life cliff dial.
     * ``volume: VolumeDials``: stowed-volume-envelope dials.
     * ``r_band: RBand``: the three R trajectories (low/central/high).
-    * ``launch_cost: LaunchCostDials``: cadence-indexed launch-cost dials
-      (the shared :class:`common.cadence.LaunchCostDials`).
+    * ``price: PriceDials``: whose annual cost R multiplies, and the ground's
+      costs it is read from.
+    * ``launch_cost: DataCenterLaunchCostDials``: cadence-indexed launch-cost
+      dials (the shared :class:`common.cadence.LaunchCostDials` with the data
+      center's own cost at high cadence).
 
 Cycle-2 categorical enums (:class:`WorkloadType`, :class:`OperatorModel`,
 :class:`RadiatorArchitecture`, :class:`BindingConstraint`) are defined
@@ -67,6 +70,7 @@ from data_center.constants import (
     BUS_GROWTH_PRE,
     BUS_GROWTH_PRE_FLOOR,
     GENERATION_EXTENSION_LOOKAHEAD_YEARS,
+    HIGH_CADENCE_LAUNCH_COST_MUSD,
     MASS_ENVELOPE_T,
     MAX_FY,
     MAX_HORIZON_YEARS,
@@ -100,11 +104,18 @@ from data_center.generations import (
     load_generations_yaml,
     validate_generation_order,
 )
+from data_center.ground_config import GroundReferenceConfig
 
 logger = logging.getLogger(__name__)
 
 GENERATIONS_FIELD: Final[str] = "generations"
 """The scenario key holding the generation roadmap: a list, or a path to a generations YAML."""
+
+PRICE_FIELD: Final[str] = "price"
+"""The scenario block holding the price's basis."""
+
+PRICE_GROUND_FIELD: Final[str] = "ground"
+"""The key in that block naming the ground's cost file."""
 
 # ===========================================================================
 # 0. Cycle-2 v8 categorical enums
@@ -339,8 +350,8 @@ class GospelInputs(BaseModel):
             "(2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed "
             "double-sided radiator run hot, about 0.00165 t/kW, equal to the "
             "post-lift dial so the Tjmax step is inert. The single-face "
-            "co-mounted 0.012 to 0.013 t/kW posture is the labeled "
-            "conservative exception."
+            "co-mounted 0.012 to 0.013 t/kW posture is an older, "
+            "heavier setting."
         ),
         gt=0.0,
     )
@@ -353,7 +364,7 @@ class GospelInputs(BaseModel):
             "double-sided radiator run hot, about 0.00165 t/kW; the "
             "temperature and architecture win is booked here in mass, never "
             "in the cost dials. The single-face co-mounted 0.012 to 0.013 "
-            "t/kW posture is the labeled conservative exception."
+            "t/kW posture is an older, heavier setting."
         ),
         gt=0.0,
     )
@@ -378,8 +389,8 @@ class GospelInputs(BaseModel):
 class YearRValue(BaseModel):
     """A single (fiscal year, R) anchor on an R-band trajectory.
 
-    R is the revenue-to-cost multiplier; ``revenue = R x cost``. The
-    engine linearly interpolates R between adjacent anchors.
+    R is the revenue multiple: revenue is R times the annual cost that
+    ``price.basis`` names. The engine interpolates R between adjacent anchors.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -391,7 +402,7 @@ class YearRValue(BaseModel):
     )
     r: float = Field(
         gt=0,
-        description="Revenue-to-cost multiplier R at this fiscal year.",
+        description="Revenue multiple R at this fiscal year.",
     )
 
 
@@ -472,7 +483,7 @@ class MetadataConfig(BaseModel):
     Workload and operator are investor-locked (D14, D15) to their single
     members. The radiator architecture (D16) has two members: deployed
     double-sided is the default since 2026-07-14, and single-face
-    co-mounted remains selectable as the labeled conservative exception.
+    co-mounted remains selectable as an older, heavier setting.
     ``base_year`` and ``horizon_years`` move here from the cycle-1 gospel
     block in the v8 schema. The window end plus the generation lookahead
     (:data:`~data_center.constants.GENERATION_EXTENSION_LOOKAHEAD_YEARS`)
@@ -537,6 +548,49 @@ def anchor_year(base_year: int, horizon_years: int) -> int:
 # ===========================================================================
 # 2. The top-level GPU-first ValuationConfig
 # ===========================================================================
+
+
+class PriceBasis(StrEnum):
+    """Whose annual cost the multiple R multiplies."""
+
+    GROUND_COST = "ground_cost"
+    """What the ground pays for the same GPUs and power (the default)."""
+
+    OWN_COST = "own_cost"
+    """What the node itself costs (the feasibility case)."""
+
+
+class PriceDials(BaseModel):
+    """What a node's price is built on.
+
+    ``ground`` holds the ground's costs. A scenario file names their one home,
+    ``ground: ground_default.yaml``, and :func:`load_config` reads it.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    basis: PriceBasis = Field(
+        default=PriceBasis.GROUND_COST,
+        description="Whose annual cost R multiplies: the ground's or the node's own.",
+    )
+    ground: GroundReferenceConfig = Field(
+        default_factory=GroundReferenceConfig,
+        description="The ground's costs of the same GPUs and power.",
+    )
+
+
+class DataCenterLaunchCostDials(LaunchCostDials):
+    """The shared launch curve with the data center's own cost at 100 launches a year.
+
+    A scenario that leaves the cost out takes this one, never the shared default.
+    """
+
+    high_cadence_cost_musd: float = Field(
+        default=HIGH_CADENCE_LAUNCH_COST_MUSD,
+        gt=0,
+        strict=True,
+        description="Launch cost at the high-cadence anchor, $M.",
+    )
 
 
 class ValuationConfig(BaseModel):
@@ -622,8 +676,13 @@ class ValuationConfig(BaseModel):
         description="The three R trajectories (low/central/high) with anchors.",
     )
 
-    launch_cost: LaunchCostDials = Field(
-        default_factory=LaunchCostDials,
+    price: PriceDials = Field(
+        default_factory=PriceDials,
+        description="What R multiplies, and the ground's costs it is read from.",
+    )
+
+    launch_cost: DataCenterLaunchCostDials = Field(
+        default_factory=DataCenterLaunchCostDials,
         description="Cadence-indexed launch-cost dials (log-linear curve).",
     )
 
@@ -704,7 +763,7 @@ def config_from_dict(data: dict[str, Any]) -> ValuationConfig:
 
     Top-level keys are the v8 block names: ``gospel``, ``slopes``,
     ``generations``, ``scenario_name``, ``metadata``, ``cadence``,
-    ``fleet``, ``volume``, ``r_band``, ``launch_cost``, all optional.
+    ``fleet``, ``volume``, ``r_band``, ``price``, ``launch_cost``, all optional.
     ``generations`` is a list of per-generation specs (each validated
     against `GenerationSpec`); a path to a generations file is a scenario
     file feature that :func:`load_config` resolves before calling this.
@@ -729,7 +788,8 @@ def load_config(path: str | Path) -> ValuationConfig:
     empty file takes every default. A string ``generations`` value is a path
     to a generations YAML (a top-level ``generations: [...]`` mapping, as in
     the bundled ``scenarios/generations.yaml``), resolved relative to the
-    scenario file's own directory, never the working directory.
+    scenario file's own directory, never the working directory. A string
+    ``price.ground`` is a path to a ground-cost YAML, resolved the same way.
 
     Args:
         path: The scenario YAML file.
@@ -752,15 +812,26 @@ def load_config(path: str | Path) -> ValuationConfig:
             generations_path = scenario.parent / generations_path
         logger.debug("scenario %s reads its generations from %s", scenario, generations_path)
         data = {**data, GENERATIONS_FIELD: load_generations_yaml(generations_path)}
+    price = data.get(PRICE_FIELD)
+    if isinstance(price, dict) and isinstance(price.get(PRICE_GROUND_FIELD), str):
+        ground_path = Path(price[PRICE_GROUND_FIELD])
+        if not ground_path.is_absolute():
+            ground_path = scenario.parent / ground_path
+        logger.debug("scenario %s reads the ground's costs from %s", scenario, ground_path)
+        ground = load_yaml_mapping(ground_path)
+        data = {**data, PRICE_FIELD: {**price, PRICE_GROUND_FIELD: ground}}
     return config_from_dict(data)
 
 
 __all__ = [
+    "DataCenterLaunchCostDials",
     "BindingConstraint",
     "FleetDials",
     "GospelInputs",
     "MetadataConfig",
     "OperatorModel",
+    "PriceBasis",
+    "PriceDials",
     "RBand",
     "RadiatorArchitecture",
     "ValuationConfig",

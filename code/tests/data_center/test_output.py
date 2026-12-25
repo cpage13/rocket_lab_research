@@ -116,6 +116,7 @@ def _make_physical_year() -> PhysicalYear:
         pf_per_kw=_num_cell(6.0, "PFLOPS/kW"),
         cost_breakdown=_make_cost_breakdown(),
         cost_annual_per_node_musd=_num_cell(13.0, "MUSD"),
+        ground_cost_annual_per_node_musd=_num_cell(13.0, "MUSD"),
         revenue_annual_per_node_musd_central=_num_cell(19.5, "MUSD"),
         revenue_annual_per_node_musd_low=_num_cell(15.6, "MUSD"),
         revenue_annual_per_node_musd_high=_num_cell(23.4, "MUSD"),
@@ -248,15 +249,9 @@ def test_cycle1_summary_and_decisions_blocks_are_gone() -> None:
         assert cycle1_only not in fields
 
 
-def test_physical_year_has_twenty_leaf_fields() -> None:
-    """PhysicalYear carries 19 per-node ProvenanceCells + the cost_breakdown block.
-
-    The cycle-2 provenance-wiring fix added three leaves to the original
-    17: ``solar_area_per_pkg_m2`` and ``volume_per_pkg_m3`` (the volume
-    intermediates a cell's ``uses`` cite), plus ``cost_breakdown``, a
-    :class:`CostBreakdownBlock` of the six cost-decomposition cells.
-    """
-    assert len(PHYSICAL_YEAR_FIELDS) == 21
+def test_physical_year_has_twenty_one_leaf_fields() -> None:
+    """PhysicalYear carries ``year``, 20 per-node ProvenanceCells and the cost_breakdown block."""
+    assert len(PHYSICAL_YEAR_FIELDS) == 22
     for name, info in PhysicalYear.model_fields.items():
         if name == "year":
             assert info.annotation is int
@@ -334,7 +329,7 @@ def test_run_metadata_carries_schema_version_and_generated_at() -> None:
 def test_minimal_valuation_output_constructs() -> None:
     """A minimum-valid SpaceModelOutput can be built."""
     out = _make_minimal_output()
-    assert out.metadata.schema_version == "v9"
+    assert out.metadata.schema_version == "v10"
     assert "2026" in out.physical.years
     assert "2026" in out.business.years
     assert len(out.meta.validation.rules) == 1
@@ -409,10 +404,10 @@ def test_engine_stamps_the_current_schema_version(default_output: SpaceModelOutp
     """Objective: the artifact records the schema it follows.
 
     Expected: ``metadata.schema_version`` is :data:`SCHEMA_VERSION`, pinned
-    here to ``v9`` so a schema bump is always a deliberate test change.
+    here to ``v10`` so a schema bump is always a deliberate test change.
     """
     out = default_output
-    assert out.metadata.schema_version == SCHEMA_VERSION == "v9"
+    assert out.metadata.schema_version == SCHEMA_VERSION == "v10"
     assert out.metadata.base_year == 2026
     assert out.metadata.horizon_years == 10
 
@@ -581,11 +576,11 @@ def test_engine_generations_dictionary_summarises_each_generation(
     assert first.source_doc_path.startswith("research/")
 
 
-def test_engine_validation_report_has_sixteen_rules(default_output: SpaceModelOutput) -> None:
-    """meta.validation.rules carries the 16 wired checks (V1..V10, V12..V17)."""
+def test_engine_validation_report_has_seventeen_rules(default_output: SpaceModelOutput) -> None:
+    """meta.validation.rules carries the 17 wired checks (V1..V10, V12..V18)."""
     out = default_output
     rules = out.meta.validation.rules
-    assert len(rules) == 16
+    assert len(rules) == 17
     assert all(isinstance(r, ValidationCheck) for r in rules)
 
 
@@ -593,7 +588,7 @@ def test_engine_output_roundtrips_via_model_validate(default_output: SpaceModelO
     """The engine's space artifact round-trips through JSON."""
     out = default_output
     rebuilt = SpaceModelOutput.model_validate(json.loads(out.model_dump_json()))
-    assert rebuilt.metadata.schema_version == "v9"
+    assert rebuilt.metadata.schema_version == "v10"
     assert len(rebuilt.physical.years) == 11
     assert rebuilt.physical.years["2026"].gpus_per_node.value == 223
 

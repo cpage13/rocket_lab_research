@@ -207,9 +207,10 @@ def build_output(
         schema_version_notes=(
             f"{SCHEMA_VERSION} space output: the typed input manifest, source-status "
             "summary, formula definitions, validation_results, and query examples. "
-            "Since v8 the duplicate business.years[].kw_on_orbit and pf_on_orbit are "
-            "gone (read kw_living_fleet and pf_living_fleet) and the data dictionary's "
-            "source_class is lowercase."
+            "New in v10: revenue is R times the annual cost inputs.config.price.basis "
+            "names (v9 had only the node's own), by default the ground's cost of the "
+            "same GPUs and power, which physical.years[].ground_cost_annual_per_node_musd "
+            "publishes."
         ),
     )
     pre_output = SpaceModelOutput(

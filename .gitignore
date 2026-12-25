@@ -40,6 +40,7 @@ data_center/models/*
 !data_center/models/space/
 data_center/models/space/*
 !data_center/models/space/default.json
+!data_center/models/space/feasibility.json
 !data_center/models/ground/
 data_center/models/ground/*
 !data_center/models/ground/default.json

@@ -45,8 +45,7 @@ class Cohort(BaseModel):
     kw_per_node: float
     pf_per_node: float
     cost_annual_per_node_musd: float
-    # Per-node revenue derived from cost x R_at_launch_year per band; stored
-    # as triple at construction to avoid recomputing.
+    # Per-node revenue at the launch year's price, one per band.
     rev_per_node_musd_central: float
     rev_per_node_musd_low: float
     rev_per_node_musd_high: float

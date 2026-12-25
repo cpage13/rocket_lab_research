@@ -73,13 +73,12 @@ read the resume point it names: it holds what is decided but not built.
   `data_center/assumptions.md`, `data_center/conclusion.md`.
 - **Work on communications, saturation or the product case:** the
   communications page (State and Open first), the product-case page and ADRs
-  005 to 012; for active work, the resume point
-  named in `.agent/INDEX.md` (local), through forge-recover. Then the
-  folder's documents (`communications/CURRENT_STATE.md`,
-  `communications/README.md`, `communications/assumptions.md`,
-  `communications/conclusion.md`, its companion
-  `communications/how_it_works.md`, `communications/design.md`), which tell
-  both built models, the engineering case and the product case.
+  005 to 012; for active work, the resume point named in
+  `.agent/INDEX.md` (local), through forge-recover. Then the folder's
+  documents (`communications/CURRENT_STATE.md`, `communications/README.md`,
+  `communications/assumptions.md`, `communications/conclusion.md`, its
+  companion `communications/how_it_works.md`, `communications/design.md`),
+  which tell both built models, the engineering case and the product case.
 - **Work on the Electron study:** the electron-study page, then
   `electron/README.md`, `electron/conclusion.md` and `electron/tables.md`;
   its research starts at `research/rocket_lab/electron/scale/README.md`, and
@@ -109,14 +108,15 @@ read the resume point it names: it holds what is decided but not built.
 - **Local research wikis**, each a folder directly in `.agent/other/` (local)
   that holds a catalog file named LIBRARY.md, at its top or in a wiki folder:
   - `.agent/other/flatellite_dimensions_09_29/` (local): how large a Flatellite (Rocket Lab's flat, stackable satellite, the body the Iridium model's panel stands for) can be, and how many stack per Neutron launch. Answer (validated; the counts derive from estimates, low confidence): a panel of at most 15.4 m^2 (about 4.1 by 4.0 m), which the investor approved as the panel; 15 per launch today, read at 53 degrees (11 to 20; about 12 on the polar shell's lift, `NTR-004`); on a block-upgraded Neutron (11 to 26), 16 with the stack kept in the fairing's cylinder (the investor's approved default; on the polar lift the top of the upgrade's range), 17 to 19 only if it rises into the nose. The published Iridium model flies the approved panel and 16 per launch (the communications page). Start at its LIBRARY.md.
-  - `.agent/other/ground_infrastructure_2036/` (local): what a 2036 ground AI data center costs, line by line. Open and dormant; its front page's Status line is stale (it says wave 1 is ingesting, though the wave-1 synthesis exists). Start at its LIBRARY.md.
+  - `.agent/other/ground_infrastructure_2036/` (local): what a 2036 ground AI data center costs, line by line. Answer so far (its second wave, 2026-12-23): the model charges a whole building to five years; charged for five years of fifteen, the 2036 ground cohort costs $5.57B, not $6.56B (`RLDC-GROUND-COST-BASIS`). Its front page's Status line is stale. Start at its LIBRARY.md.
+  - `.agent/other/feasibility_dc_scale/` (local): whether the orbital data center comes near the ground's cost once solar, the radiator, Neutron and its second stage come off a production line. Answer so far (its conclusion, version 3a): on building and launching, 1.28 to 0.87 times the ground in 2036; about level, 1.03, with flying the fleet and lost hours counted. Its values are the data center's default since 2026-12-24. Its catalog is in its wiki folder; start at its README.md.
   - `.agent/other/starlink_ai1/` (local): do SpaceX's AI-1 specs match the model's mass and thermal ratios? Answer, on SpaceX's revealed specs: AI-1 matched on silicon and solar and beat the model on the radiator, whose deployed double-sided design the default now flies; published as `data_center/ai1_comparison.md`. Start at its LIBRARY.md.
   - `.agent/other/wiki_rklb_runway/` (local): how many years Rocket Lab could fund itself at its current burn if Neutron slips, with and without Iridium, beside Astra's burn. Answer (closed 2026-10-14, on filings to 2026-06-30): not like Astra; Rocket Lab burns about half its revenue where Astra burned 24 to 29 times its revenue, and its cash covers about 6.4 years of today's burn with Neutron earning nothing (7.0 to 8.5 after the Iridium close). Start at its LIBRARY.md.
   - `.agent/other/wiki_terminal_uplink/` (local): what upload speed the small and mounted terminals get on the modeled network, and whether the upload side carries every seat the download sizes. Answer: see its front page's Status (open). Start at its LIBRARY.md.
   - `.agent/other/wiki_spectrum_market/` (local): who holds the spectrum a satellite communications business can use beyond Iridium's L-band (the MSS, cellular and broadband lanes, in the US and abroad), how each holder uses it and what it is worth, what is planned, and what could become available to Rocket Lab. Answer: see its front page's Status (open). Start at its LIBRARY.md.
   - `.agent/other/wiki_iridium_services/` (local): what services Iridium sells and how each works (what it carries, to which devices, on what frequency, with what bandwidth and data rate), above all Iridium NTN Direct, which Iridium activated on 2026-11-17. Answer: see its front page's Status (open). Start at its LIBRARY.md.
   - `.agent/other/feasibility_electron_scale/` (local): the working records (its ledger, charges, lint and validation reports) of the Electron study, which asks whether Electron at 100 to 400 launches a year brings its price a kilogram down to SpaceX's rideshare price; the study itself is in the repository, its research in `research/rocket_lab/electron/scale/` and its tables and conclusion in `electron/`. Answer: see `electron/conclusion.md`. Start at the electron-study page.
-  - `.agent/other/feasibility_neutron_scale/` (local): what Neutron's expendable second stage costs taken to scale, at 25 to 300 launches a year, and where Starship's cost-a-kilogram edge comes from, Starship an outside benchmark only. Answer so far (its conclusion, version 2; every setting a stand-in until the investor sets it): a leaning yes, with no floor deciding it. Stage 2 is cheap in the parts that can be priced and costly to build; learning on the work of making it and spreading the factory's fixed cost, each counted once, take it in ten years from about $11.5M to about $8.5M at 25 launches a year and $4.6M at 300, still above its parts. A launch falls to about $17.0M to $18.8M at 25 a year, $9.9M to $10.4M at 100 and $8.1M to $8.2M at 300, the salaried ground crew inside a launch organization that the rate spreads (about $11.1M to $11.6M on the applications' ramp at FY2036, where it would lift their margins by about 1 to 6 points; no settled value moves). Beside Starship at 100 a year, no common orbit established and every Starship a design, a kilogram costs 4.2 to 4.4 times as much on Neutron with one refurbishment share on both boosters and $3M of Starship ground operations, 3.0 to 3.2 times at $10M, most of it size. Start at its README.md.
+  - `.agent/other/feasibility_neutron_scale/` (local): what Neutron's expendable second stage costs taken to scale, at 25 to 300 launches a year, and where Starship's cost-a-kilogram edge comes from, Starship an outside benchmark only. Answer so far (its conclusion, version 2; every setting a stand-in until the investor sets it): a leaning yes, with no floor deciding it. Stage 2 is cheap in the parts that can be priced and costly to build; learning on the work of making it and spreading the factory's fixed cost, each counted once, take it in ten years from about $11.5M to about $8.5M at 25 launches a year and $4.6M at 300, still above its parts. A launch falls to about $17.0M to $18.8M at 25 a year, $9.9M to $10.4M at 100 and $8.1M to $8.2M at 300, the salaried ground crew inside a launch organization that the rate spreads (about $11.1M to $11.6M on the applications' ramp at FY2036: the data center's default, $11.4M, was set from it (`RLDC-LAUNCH-COST-2036`), and communications keeps its settled $13.0M, where it would lift margins by about 1 to 6 points). Beside Starship at 100 a year, no common orbit established and every Starship a design, a kilogram costs 4.2 to 4.4 times as much on Neutron with one refurbishment share on both boosters and $3M of Starship ground operations, 3.0 to 3.2 times at $10M, most of it size. Start at its README.md.
   - `.agent/other/research_fcc_beams_orbits/` (local): what Rocket Lab's and Iridium's FCC filings (GN Docket 26-257) say about the next-generation fleet (beams, reuse, orbits, fleet size, bands, PNT), beside the settled communications inputs. Answer so far (its thesis at Revision 1c, after its validation and review): the filings settle the deal (the FCC's consent of 2026-12-15, closed 2026-12-17), not the fleet; the band is E-UTRA band 249, NB-IoT only, by the 3GPP standard (TS 36.102), where the letter says 251; the beam plan is the only next-generation figure on record, no orbit, fleet size, antenna or mass was found in the filings reviewed, and every settled input holds. Start at its README.md.
   - `.agent/other/feasibility_backup_phone/` (local): whether a light, packet-only phone on the 450 km shell, beside IoT and with no live streaming, adds meaningful recurring revenue in two cases: a backup sold through carriers at the investor's $3 to $4 a month net, and Rocket Lab Direct, a low-usage phone at about $5. Answer so far (its conclusion, version 4a): a best-case path for both with no hard wall found, on two stated assumptions, a phone radio for Iridium's band and a phone interface past NB-IoT (on today's band 249 it stays a messaging backup). A million backup people bring $36M to $48M a year and a million Direct lines $60M; the counts are the investor's to set, and no count of paying users was found. On an even spread the network carries far more than the placeholder counts (47.8M backup people in FY2031 and 361M in FY2036, filled by calls going up; 150M and 942M Direct lines, filled by background downloads), and a packed city fills first. No margin advantage is shown for Direct's $5, and no record shows a phone reaching the satellite indoors, the one door to a hard wall. Start at its README.md.
   - `.agent/other/feasibility_leo_pnt/` (local): what high-resolution positioning, navigation and timing (PNT) from low orbit could earn on Iridium's network, what fleet scale buys there, and whether a commercial device service at a dollar a month, government out, need not lose money. Answer so far (its conclusion, version 5d), two lines read side by side and never added. On today's signal, a leaning go as assured PNT, timing first with defense beside it, on the fleet Iridium already flies: scale buys availability, geometry and robustness, not revenue, and nothing read shows it buys precision beyond GPS. The device service, a leaning yes on paper, only on a new wideband signal, best in RNSS spectrum, which takes none of the communications band. A payload hosted on the communications satellites is the way to study first, and it has two tests, the smaller limit ruling: on 702 of them it beats a fleet of its own while it costs under about $0.66M (equal operations) to $1.28M (only that fleet carrying its own), and it pays for itself only under $0.85M at 10M paying devices or $1.28M at 15M, before what it adds to operations. No standalone quote for such a payload was found, and the two nearest contracts do not price one on its own: a small positioning system at $1.0M a satellite with everything in, and the aircraft-signal receivers contracted in 2012, $1.03M to $1.48M each if carried to 702 units, a sensitivity and not an estimate. They would need about 12M, and 12M to 17M, paying devices, so the cost waits on a quote. Bundled with the $2 IoT plan at $3 a month, that is 6% to 9% of the product case's FY2036 minimal-packet devices. A dedicated fleet of about 256 satellites from 800 km up, in 16 launches, needs, in the middle of its cost draws, about 8.1M paying devices if running it adds almost nothing to Iridium's own operations (the low end, not an expectation) and about 15.4M if it needs a whole network's ($81M to $94M a year, a study scenario); no source counts the payers. Start at its README.md.
@@ -164,12 +164,12 @@ the Electron study, apart from the applications:
 | Edge | What crosses |
 |---|---|
 | sources to research wiki | topic documents; a `research/SOURCE_INDEX.md` row (claim ID, source status, sources) for every hard number a public document or model input uses |
-| research wiki to assumptions | claim IDs, statuses and research paths, cited by the ledgers; in the data center the input spec tables (`code/src/data_center/input_manifest.py`; the ground's in `code/src/data_center/ground.py`) give every input its claim, status and rationale; a docstring may cite a claim too |
+| research wiki to assumptions | claim IDs, statuses and research paths, cited by the ledgers; in the data center the input spec tables (`code/src/data_center/input_manifest.py`; the ground's in `code/src/data_center/ground_config.py`) give every input its claim, status and rationale; a docstring may cite a claim too |
 | within assumptions | the scenario dials and the two ledgers (what each ledger covers is on the assumptions page), plus stated rows that set no dial; investor-set values enter here, labeled investor-set |
-| assumptions to models | YAML read by `common.file_io.load_yaml_mapping` into frozen Pydantic configs (`data_center.config.load_config`, `data_center.ground.load_ground_config`, `communications.config.load_comms_config`, `product_case.config.load_product_case_config`) |
+| assumptions to models | YAML read by `common.file_io.load_yaml_mapping` into frozen Pydantic configs (`data_center.config.load_config`, which also reads the ground file its `price.ground` names, `data_center.ground_config.load_ground_config`, `communications.config.load_comms_config`, `product_case.config.load_product_case_config`) |
 | shipped data to the saturation command | the population grid `communications/data/ghs_pop_e2030_0p25deg.npz` (ADR 009), read by `communications.saturation.load_population_grid` and refused unless its digest is `POPULATION_GRID_SHA256` |
 | shared core to models | the cadence spine, the cohort cliff, cell and source-status types, the meta-block types and the one data-dictionary walker (`common.meta.build_data_dictionary`, which builds the dictionary of every artifact that meets ADR 002), the file boundary, the command conventions; the product case takes `round_half_up`, the input cells, `ProvenanceCell`, the meta-block types and the walker, the file boundary and the command conventions (the shared-core page) |
-| models to promoted JSON | promotion, from `code/`, four commands through the rollback writer: `uv run rklb-value --promote` (space and ground), the saturation command `uv run python -m communications.saturation` (the curve; a heavy run), the Iridium command `uv run python -m communications.json_output` (the Iridium artifact) and the product case's command `uv run python -m product_case.json_output` (the product case's artifact, after the Iridium artifact); their arguments, stamps and order on the promotion page |
+| models to promoted JSON | promotion, from `code/`, four commands through the rollback writer: `uv run rklb-value --promote` (space and ground; the feasibility case by its scenario and name, its space file alone), the saturation command `uv run python -m communications.saturation` (the curve; a heavy run), the Iridium command `uv run python -m communications.json_output` (the Iridium artifact) and the product case's command `uv run python -m product_case.json_output` (the product case's artifact, after the Iridium artifact); their arguments, stamps and order on the promotion page |
 | promoted curve to the Iridium model | the Iridium command reads the curve its scenario names through `communications.saturation_curve.load_saturation_curve`, and the identity check, `communications.saturation_curve.check_curve_matches`, refuses a curve computed for other inputs: one of the two promoted files a model reads back |
 | promoted Iridium artifact to the product case | the product case's command reads the Iridium artifact its scenario names once, records the SHA-256 of its bytes and parses only the fields it sells on through `product_case.engineering.engineering_view_from_bytes`, which refuses any schema but `iridium-v7`; nothing goes back to the engineering model (ADR 012): the other promoted file a model reads |
 | promoted JSON to conclusions | a person reviews the JSON and edits the prose; nothing is generated (ADR 001) |
@@ -205,10 +205,9 @@ the dial's ledger row where it has one (and the source ledger if the claim
 trail changes); every home of the default, changed together with its
 mirrors; the default guards; the frozen records and the tests that pin the
 old value; re-promotion (for communications, the saturation curve first
-when the change moves one of its inputs, then the Iridium artifact, then
-the product case); then a review of every document
-that quotes a moved number. Each application's checklist is on the
-assumptions page.
+when the change moves one of its inputs, then the Iridium artifact, then the
+product case); then a review of every document that quotes a moved number.
+Each application's checklist is on the assumptions page.
 
 **A new application or model family.** Thesis first: a new study runs
 locally under the research page's rule 8, and on the investor's go its
@@ -224,7 +223,8 @@ a communications family's steps.
 
 ## Final objects
 
-- `data_center/models/space/default.json`: the space artifact (`metadata`,
+- `data_center/models/space/default.json` and, of the feasibility (bear) case,
+  `data_center/models/space/feasibility.json`: the space artifacts (`metadata`,
   `inputs`, `physical`, `business`, `meta`); every numeric leaf under
   `physical.years` and `business.years` is a provenance cell, except each
   year's `year` index.
@@ -243,12 +243,11 @@ a communications family's steps.
   carries IoT's room and each IoT class's capacity alone (`years[].iot`,
   `saturation.readings[].iot`), never a count sold or revenue.
 - `communications/models/product_case/default.json`: the product case's
-  artifact (`metadata`,
-  `inputs`, `network`, `choices`, `fronts`, `pick`, `headline`, `spreads`,
-  `meta`, `assumptions`; schema `product-case-v1`); every numeric leaf under
-  `headline.years` is a provenance cell, except each year's `year` index;
-  its four classes side by side, their people and devices never added (their
-  revenue sums to the headline).
+  artifact (`metadata`, `inputs`, `network`, `choices`, `fronts`, `pick`,
+  `headline`, `spreads`, `meta`, `assumptions`; schema `product-case-v1`);
+  every numeric leaf under `headline.years` is a provenance cell, except each
+  year's `year` index; its four classes side by side, their people and
+  devices never added (their revenue sums to the headline).
 - `electron/tables.md` and `electron/conclusion.md`: the Electron study's
   tables, each row as its tables script prints it (`electron/measurements/`),
   and its verdict, reviewed against them; the study has no promoted JSON.
@@ -314,21 +313,21 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   examples (`docs/adr/002-agent-first-json-contract.md`). Guards, for the
   data center: `test_output.py` (the schema), `test_query_examples.py`
   (every worked query runs), `test_validation_results.py`,
-  `test_committed_meta.py` (the committed data dictionaries and the space
-  artifact's formula definitions equal a fresh build's); for the product
+  `test_committed_meta.py` (the committed dictionaries, formula definitions
+  and both space files' numbers equal a fresh build's); for the product
   case: `test_every_block_holds_the_foundations_keys_in_order`,
   `test_every_number_is_linked_to_its_formula` and
   `test_the_query_examples_run`. The Iridium artifact and the saturation
   curve do not carry it all (Open, below).
 - The ground reference anchors to the anchor year's deployed-year cohort
-  over its service life, never to the living fleet or a market share, and
-  is an order-of-magnitude screen, never parity
+  over its service life, never to the living fleet or a market share, and is
+  an order-of-magnitude cost comparison, never proof or market validation
   (`docs/adr/003-ground-reference-anchored-to-deployed-year-cohort.md` and
   its amendment). Guards: `test_ground_reference.py`, `test_run_window.py`.
 - Git is the archive; the old flat model alias is not restored
   (`docs/adr/004-remove-archive-and-old-model-alias.md`). No test guards
-  it; git tracks only the two default files under `data_center/models/`
-  (the `.gitignore` rules).
+  it; git tracks only the two default files and the feasibility case under
+  `data_center/models/` (the `.gitignore` rules).
 - Inputs and outputs are typed (frozen Pydantic models, `extra="forbid"`
   configs), never loose dictionaries for known shapes. Guard: `mypy --strict`
   over `code/src/`.
@@ -339,24 +338,28 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   ledger; the default publishes no override; an override drops the
   default's claim), `test_provenance_uses.py` (every `uses` path resolves)
   and, for the product case,
-  `test_scenario_inputs_keep_the_shipped_values_defaults`. The ground
-  defaults lack the space default's two guards (the data-center page, Open).
-- The data-center code defaults equal `code/scenarios/default.yaml`
+  `test_scenario_inputs_keep_the_shipped_values_defaults`.
+- The data-center code defaults, the ground's among them, equal
+  `code/scenarios/default.yaml` and the ground file it names
   (`test_code_defaults_equal_the_default_scenario_file`); the two rebased
-  sensitivity scenarios carry every default dial but their stated changes
-  (`test_scenario_drift.py`). The product case's code defaults equal
+  sensitivity scenarios and the AI-1 comparison carry every default dial but
+  their stated changes (`test_scenario_drift.py`). The product case's code defaults equal
   `code/scenarios/product_case.yaml`
   (`test_the_code_defaults_equal_the_shipped_scenario_file`).
 - Launch and node counts are whole numbers, and deployed-year capacity and
   the living fleet stay separate: rules V14 and V16 and the model invariants
   in `code/src/data_center/validation.py`, tested in `test_validation.py`
   and `test_validation_results.py`.
-- Data-center revenue is coupled to cost through the revenue multiple: no
-  independent revenue dial exists
-  (`test_compute_year_revenue_band_is_cost_times_r` in `test_engine.py`;
-  `test_naming.py` keeps the revenue and profit fields apart).
+- The data center sells at R times what the ground pays a year for the same
+  GPUs and power, because a customer pays what the ground would charge (the
+  investor's rule, `RLDC-PRICE-GROUND-BASIS`): a cheaper node earns a wider
+  margin, and no independent revenue dial exists. The feasibility case sells
+  at R times its own cost. Guards: `test_naming.py` (revenue and profit stay
+  apart), `test_compute_year_revenue_is_r_times_the_basis_cost` and
+  `test_a_scenario_sells_at_its_multiple_of_the_ground_reference`.
 - Data-center promotion writes nothing when any check fails
-  (`test_cli_promote.py`). The two communications commands and the product
+  (`test_cli_promote.py`); a warning, such as the 25 percent margin floor's,
+  refuses nothing. The two communications commands and the product
   case's have no gate of results, and their refusals are listed once, on
   the promotion page: the saturation command writes only a curve that
   passes its completeness check (`check_curve_complete`), the Iridium
@@ -455,12 +458,12 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   subpackage or a new package is held to these rules the day it lands.
   The shared fleet loop, `communications.engine`, imports neither the Iridium
   family nor the curve's contract (`test_engine_imports_no_family_module`).
-- The data-center and communications models run on one cadence spine
-  (`test_cadence_move.py`), and the product case reads its fleet and cost
-  from the Iridium artifact; how the applications' all-in cases relate is
-  the charter's Objective 1.
-- Frozen baselines lock the published numbers: the data-center golden
-  trajectory (`test_parity.py`), the ground invariant, the Iridium suite and
+- The data-center and communications models run on one cadence spine, each at
+  its own launch cost (`test_cadence_move.py`), and the product case reads its
+  fleet and cost from the Iridium artifact; how the applications' all-in cases
+  relate is the charter's Objective 1.
+- Frozen baselines lock the published numbers: the data center's two recorded
+  runs (`test_parity.py`) and their ground ratios, the Iridium suite and
   the committed saturation curve (the drift tests
   `test_committed_curve_has_not_drifted`,
   `test_committed_curve_has_not_drifted_in_its_band_rows` and
@@ -520,7 +523,7 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   generation and physical math, integer cadence, deployed-year versus
   living capacity, the source-status and input-manifest contract, the JSON
   schemas and query examples, promotion and conclusion stability, the
-  ground anchor and parity warnings, the saturation curve and its drift,
+  ground anchor and its warnings, the saturation curve and its drift,
   the Iridium run on it, the product case's run on the Iridium artifact,
   the Electron study's scripts and tables page, and the test command's four
   gates (charter, Project rules). The guards
@@ -546,6 +549,5 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   results, so they fall short of it (the curve has its own Pydantic contract
   and completeness check instead).
 - **Unrecorded decisions.** Modeling the maximum in the engineering models
-  (haircuts as a division) and the revenue-cost coupling have no ADR,
-  though ADR 006 records the communications haircut rule; the market view's
-  separation is ADR 012. Recording the rest waits for the investor.
+  (haircuts as a division; ADR 006 records the communications rule) and the
+  data center's price rule have no ADR; recording them waits for the investor.

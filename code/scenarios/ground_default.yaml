@@ -2,7 +2,10 @@
 # rklb-value: DEFAULT ground reference assumptions (artifact schema ground-v2)
 # =============================================================================
 #
-# This is a deliberately small terrestrial comparison input. The promoted ground
+# This is a deliberately small terrestrial input with two readers. It sets the
+# price: default.yaml, upside_7yr.yaml and with_premium.yaml name it in
+# price.ground, so R multiplies these costs in every year, and a change here
+# moves their revenue. And it sets the comparison: the promoted ground
 # artifact uses the anchor-year (2036) deployed-year cohort from the promoted
 # space model, then applies research-backed ground-side assumptions over that
 # cohort's service life (five years for the default). The comparison period is

@@ -11,9 +11,8 @@
 #      flat per-cohort multiple with no in-life decay, because a fixed
 #      long-term contract fixes the price.
 # The low / high R brackets and every other dial are identical to the default.
-# Rebased 2026-09-23 onto the current default dials, including the 2026-07-14
-# AI-1-class rebase (the deployed double-sided radiator at 0.00165 t/kW and
-# the 0.02 $M/kW solar and radiator cost dials).
+# Rebased 2026-12-24 onto the current default dials (production-line costs,
+# sold at the ground's price).
 #
 # Why this scenario: a 7-year cohort life keeps each node revenue-bearing two
 # years longer before the cliff, so the living fleet is larger; the flat 1.47
@@ -76,9 +75,13 @@ r_band:
     - { fy: 2034, r: 1.80 }
     - { fy: 2036, r: 1.80 }
 
+price:
+  basis: ground_cost               # the default: R times the ground's cost of the same GPUs and power
+  ground: ground_default.yaml
+
 launch_cost:
   low_cadence_cost_musd: 25.0
-  high_cadence_cost_musd: 13.5
+  high_cadence_cost_musd: 10.9     # the default (investor-set 2026-12-24)
   low_cadence_launches: 5.0
   high_cadence_launches: 100.0
 
@@ -94,8 +97,8 @@ gospel:
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03
-  solar_cost_musd_per_kw: 0.02     # the default (investor-set 2026-07-14)
-  radiator_cost_musd_per_kw: 0.02  # the default (investor-set 2026-07-14)
+  solar_cost_musd_per_kw: 0.003    # the default (investor-set 2026-12-24)
+  radiator_cost_musd_per_kw: 0.001 # the default (investor-set 2026-12-24)
   release_cadence_yr: 1.5
 
 slopes:

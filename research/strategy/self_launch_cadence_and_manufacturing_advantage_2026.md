@@ -2,7 +2,7 @@
 
 **Status:** draft research
 **Research date:** 2026-06-01
-**Scope:** The structural-case thread for the Rocket Lab Neutron orbital AI-inference data-center study. This document grounds two linked pillars the base financial model does not price: (1) self-launch cadence as a supply / demand guarantee that lets launch fixed costs amortize on a planned rhythm, and (2) the "data center as a manufactured product on a production line" thesis versus the bespoke ground-data-center construction megaproject. It also covers the in-space laser-mesh network effect.
+**Scope:** The structural-case thread for the Rocket Lab Neutron orbital AI-inference data-center study. This document grounds two linked pillars the base financial model does not price: (1) self-launch cadence as a supply / demand guarantee that lets launch fixed costs amortize on a planned rhythm, and (2) the "data center as a manufactured product on a production line" thesis versus the bespoke ground-data-center construction megaproject. [2026-12-24: the default now prices solar, the radiator and the launch at a production line's cost; learning on the bus stays unpriced (`RLDC-WRIGHTS-LAW-BAND`).] It also covers the in-space laser-mesh network effect.
 
 **Tagging convention (consistent with [SOURCE_INDEX.md](../SOURCE_INDEX.md) and [launch_cost_economics.md](../rocket_lab/neutron/launch_cost_economics.md)):**
 - **[FACT]** : company-disclosed or independently reported figure.

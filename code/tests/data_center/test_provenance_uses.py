@@ -65,13 +65,13 @@ from data_center.ground import (
     DEFAULT_GROUND_SCENARIO_PATH,
     SPACE_PATH_PREFIX,
     build_ground_reference_output,
-    ground_config_from_dict,
-    load_ground_config,
 )
+from data_center.ground_config import ground_config_from_dict, load_ground_config
 from data_center.output import SpaceModelOutput
 
 _SCENARIO_NAMES = (
     "default",
+    "feasibility",
     "conservative",
     "ambitious",
     "upside_7yr",
@@ -533,12 +533,13 @@ _EXPECTED_INERT_DIALS: dict[str, str] = {
 def _default_mappings(scenarios_dir: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     """Return the default space and ground scenario mappings.
 
-    The space mapping lists the bundled generations explicitly so the
-    sweep can move a generation's field; the roadmap is unchanged.
+    The space mapping lists the bundled generations and the price's ground costs
+    explicitly so the sweep can move each field; the values are unchanged.
     """
     space = yaml.safe_load((scenarios_dir / "default.yaml").read_text(encoding="utf-8"))
     space["generations"] = [g.model_dump(mode="json") for g in KNOWN_GENS]
     ground = yaml.safe_load((scenarios_dir / "ground_default.yaml").read_text(encoding="utf-8"))
+    space["price"]["ground"] = copy.deepcopy(ground)
     return space, ground
 
 
@@ -662,6 +663,8 @@ def _set_space_dial(space: dict[str, Any], dial: str, value: int | float) -> dic
     block = parts[2]
     if block in _CONFIG_BLOCKS:
         out.setdefault(_CONFIG_BLOCKS[block], {})[parts[3]] = value
+    elif block == "price":
+        out["price"]["ground"][parts[4]] = value
     elif block == "revenue":
         band, fy = parts[3], int(parts[4])
         for anchor in out["r_band"][band]:

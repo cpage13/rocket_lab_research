@@ -12,7 +12,8 @@ Coverage (paths relative to the repository root):
   Every tracked file there is covered; the walk skips only ``__pycache__``
   bytecode caches, which git ignores;
 * ``code/README.md``, ``code/CHANGELOG.md``, and ``code/pyproject.toml``;
-* the five promoted JSON artifacts: ``data_center/models/space/default.json``,
+* the six promoted JSON artifacts: ``data_center/models/space/default.json``,
+  ``data_center/models/space/feasibility.json``,
   ``data_center/models/ground/default.json``,
   ``communications/models/iridium/default.json``,
   ``communications/models/iridium/saturation_curve.json``, and
@@ -58,12 +59,13 @@ _CODE_FILES = ("README.md", "CHANGELOG.md", "pyproject.toml")
 
 _PROMOTED_ARTIFACTS = (
     "data_center/models/space/default.json",
+    "data_center/models/space/feasibility.json",
     "data_center/models/ground/default.json",
     "communications/models/iridium/default.json",
     "communications/models/iridium/saturation_curve.json",
     "communications/models/product_case/default.json",
 )
-"""The five promoted JSON artifacts, repository-relative."""
+"""The six promoted JSON artifacts, repository-relative."""
 
 _ROOT_FILES = (
     "README.md",
