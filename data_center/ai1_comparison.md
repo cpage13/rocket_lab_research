@@ -13,6 +13,8 @@
 
 AI-1 averages 120 kW of compute. The model counts installed power and assumes the same 85 percent average load the ground's side does, so each installed kilowatt needs 85 percent of that area. What a square meter costs, part by part, is in the [assumptions ledger](assumptions.md#what-a-square-meter-costs).
 
+The design is already moving, and the proportions are holding. [SpaceX's page](https://www.spacex.com/spacexsi/starmind) (read 2026-12-24) now shows a bigger AI-1: 175 kW average and 250 kW peak, a 210 kW array at 250 W/m2 (840 m2), 160 m2 of radiator and 75 kW a ton. That is 4.8 square meters of solar and 0.91 of radiator an average kilowatt, against June's 5.0 and 0.92. The rest of this page uses June's.
+
 The GPUs will change every couple of years and the satellite with them, so nobody will fly this exact design in 2036. The proportions are what carry over.
 
 ## The Numbers

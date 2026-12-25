@@ -109,8 +109,11 @@ in `research/SOURCE_INDEX.md`.
 
 Say what the 0.87 counts: building and launching. With flying the fleet and
 lost hours counted, on project estimates, orbit is about level with the ground
-(`RLDC-ORBIT-UNCOUNTED-2036`). It is a cost comparison, not proof and not market
-validation; future work should refine facility shell and fit-out, racked power
+(`RLDC-ORBIT-UNCOUNTED-2036`). The ground's building and cooling plant, $22M a
+megawatt, are charged whole to these five years, though a building lasts longer:
+charged for five years of fifteen, the ground reads about $5.57B and orbit about
+1.03 times it, or about 1.21 with flying and lost hours counted too. It is a cost
+comparison, not proof and not market validation; future work should refine facility shell and fit-out, racked power
 and networking, electricity price, PUE, utilization, cooling, operations,
 maintenance, and comparison-period scope.
 

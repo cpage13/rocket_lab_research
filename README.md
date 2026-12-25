@@ -67,7 +67,7 @@ The second application turns construction into an assembly line: integrate GPUs 
 |---|---:|---|
 | Living fleet revenue a year | **$5.70B** | 268 nodes (~200 MW), at 1.5 times what the ground pays; `$4.56B` to `$6.84B` as that runs from 1.2 to 1.8 |
 | Living fleet profit a year | **$2.31B** | A **40.5% margin** (25.7% to 50.4% across the same range) |
-| Orbital vs. ground 5-year cost | **0.87x** | `$5.73B` built and launched vs. `$6.56B`, same GPUs and power; about level once flying the fleet and lost hours are counted |
+| Orbital vs. ground 5-year cost | **0.87x** | `$5.73B` built and launched vs. `$6.56B`, same GPUs and power; about 1.03x once flying the fleet and lost hours are counted (an estimate) |
 | Feasibility (bear) case | **1.28x** | Solar and radiator at `$20,000` a kilowatt each; `$7.42B` a year at a 33.3% margin, priced on its own cost |
 
 The base case prices solar and the radiator as production-line hardware (`$3,000` and `$1,000` a kilowatt, investor-set, built up from parts in the proportions of SpaceX's AI-1) and a Neutron launch at `$11.4M`. For the unpriced upside (weight, no grid queues or permitting delays, runway past 2036), read [the structural case](data_center/structural_case.md).

@@ -227,11 +227,12 @@ If the production line never gets there, this is the case that stands. It is the
 
 *The feasibility case brings in more revenue only because it charges more, to cover its own higher cost: 28% more than the base case for a 2036 launch, 30% more across the fleet (`RLDC-FEASIBILITY-CASE-1_28X`). Older settings read worse, still under 2x: about 1.69x with both at `$40,000` a kilowatt, and about 1.92x with the heavy radiator the model carried before July 2026 (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
 
-Three things to hold against the 0.87x:
+Four things to hold against the 0.87x:
 
 1. **It counts building and launching.** Flying the fleet costs money, and a node loses hours to shadow and fading panels. Count both, on our own estimates, and orbit is about level with the ground, near **1.03x**, with a margin of about 31% on a 2036 launch (`RLDC-ORBIT-UNCOUNTED-2036`).
-2. **The hardware prices are built up from parts, not quoted.** At the dear end of both ranges (`$7,500` and `$3,000` a kilowatt) it reads 0.94x.
-3. **Nothing here has flown.** Not Neutron, not a node, not a radiator this size running this hot.
+2. **The ground pays for its whole building in these five years.** A building lasts longer. Charge it for five years out of fifteen, and the ground costs `$5.57B` instead of `$6.56B`: orbit reads 1.03x built and launched, and about 1.21x with flying and lost hours counted too. At 1.5 times that lower cost, the 2036 fleet would bring in about `$4.8B` at a 30% margin (`RLDC-GROUND-COST-BASIS`).
+3. **The hardware prices are built up from parts, not quoted.** At the dear end of both ranges (`$7,500` and `$3,000` a kilowatt) it reads 0.94x.
+4. **Nothing here has flown.** Not Neutron, not a node, not a radiator this size running this hot.
 
 ---
 
