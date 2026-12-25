@@ -131,10 +131,9 @@ MASS_UTIL_FIT_SLACK_PCT: Final[float] = (
 # anything above $5M is fictional / a data-entry mistake).
 USD_PER_PKG_MAX: Final[int] = 5_000_000
 
-# V3: active-fleet gross-margin floor. The default five-year operating plan
-# should not decay from the 1.50 cost multiple into a low-margin tail; active
-# years must stay at or above this floor. The artifact carries margin as a
-# PERCENT (0-100). No-fleet years are ignored because revenue is zero.
+# V3: active-fleet margin floor. No active year of a promoted scenario may earn
+# less than this. The artifact carries margin as a PERCENT (0-100). No-fleet
+# years are ignored because revenue is zero.
 MARGIN_PCT_MIN: Final[float] = 25.0
 
 # V4: at least one package on the node (a zero-N year means the mass
@@ -156,8 +155,10 @@ PF_PER_KW_MAX: Final[float] = 80.0
 # V9: per-node TOTAL build + launch cost sanity band, $M. The cycle-1 V9
 # band, read on the life-independent node total
 # (physical.years[].cost_breakdown.node_total) so a service-life dial cannot
-# move the verdict (the annualized cost is the total divided by the life).
-NODE_TOTAL_MIN_MUSD: Final[float] = 50.0
+# move the verdict (the annualized cost is the total divided by the life). The
+# floor is $40M: at the 2026-12-24 prices the cheapest year's node, 2027's, is
+# $47M, and a total under $40M means a cost line went missing.
+NODE_TOTAL_MIN_MUSD: Final[float] = 40.0
 NODE_TOTAL_MAX_MUSD: Final[float] = 200.0
 
 # V10: re-targeted to the data-dictionary block (the cycle-2 schema dropped
@@ -280,12 +281,13 @@ def check_no_trillion_dollar_pkg(output: SpaceModelOutput) -> ValidationCheck:
 
 
 def check_positive_margin_floor(output: SpaceModelOutput) -> ValidationCheck:
-    """Every active year's central gross margin must be above the floor.
+    """Every active year's central margin must be at or above the floor.
 
-    Margin = (R - 1) / R x 100. A 25% floor corresponds to R = 4/3, so the
-    default central R trajectory should never decay below that level in any
-    year with deployed revenue. No-fleet years are excluded because their
-    revenue and margin are mechanically zero.
+    Margin = 1 - cost / price, and the price is R times the scenario's basis.
+    At R = 1.50 on the ground's cost, a 25% floor means the fleet costs at most
+    1.125 times the ground; on the node's own cost it means R is at least 4/3.
+    No-fleet years are excluded because their revenue and margin are
+    mechanically zero.
     """
     years = output.business.years
     active_years = {
@@ -308,7 +310,7 @@ def check_positive_margin_floor(output: SpaceModelOutput) -> ValidationCheck:
         name="positive_margin_floor",
         what_it_tests=(
             f"every active year's business.margin_central_pct >= {MARGIN_PCT_MIN} "
-            "(25% floor means R >= 1.333...)"
+            "(the fleet's price is at least 4/3 of its cost)"
         ),
         expected=f"all active revenue years >= {MARGIN_PCT_MIN}",
         computed=computed,
@@ -488,7 +490,7 @@ def check_revenue_above_cost_per_node(output: SpaceModelOutput) -> ValidationChe
     revenue / cost per package; the space artifact carries annualized
     per-node economics, so V8 checks the same R > 1 floor on those fields:
     ``revenue_annual_per_node_musd_central > cost_annual_per_node_musd``
-    in every year. A violation means R <= 1 for that vintage.
+    in every year. A violation means that vintage sells below its cost.
     """
     years = output.physical.years
     failing = [
@@ -516,7 +518,7 @@ def check_revenue_above_cost_per_node(output: SpaceModelOutput) -> ValidationChe
         name="revenue_above_cost_per_node",
         what_it_tests=(
             "every year's revenue_annual_per_node_musd_central > "
-            "cost_annual_per_node_musd (D9 R > 1 floor on a per-node basis)"
+            "cost_annual_per_node_musd (no vintage sells below its cost)"
         ),
         expected="all years rev/node > cost/node",
         computed=computed,

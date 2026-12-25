@@ -204,6 +204,19 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
         formula="(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
         description="Annualized cost per node over service life (D1).",
     ),
+    "ground_cost_annual_per_node": FormulaSpec(
+        formula=(
+            "(compute x gpu_package_cost_multiplier "
+            "+ gpus_per_node x racked_power_network_musd_per_gpu_package "
+            "+ MW x (facility_shell_fitout + cooling)) / service_life_years "
+            "+ MW x (operations_maintenance + energy a year at pue, utilization and price)"
+        ),
+        description="What the ground pays a year for the same GPUs and power.",
+    ),
+    "revenue_annual_per_node_from_ground_cost_and_r": FormulaSpec(
+        formula="ground_cost_annual_per_node x R(year, band)",
+        description="Annual revenue per node at the ground's price.",
+    ),
     "revenue_annual_per_node_from_cost_and_r": FormulaSpec(
         formula="cost_annual_per_node x R(year, band)",
         description="Annual gross revenue per node (owner-operator R-band scenario).",

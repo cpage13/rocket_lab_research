@@ -337,8 +337,8 @@ def _promote(
     from data_center.ground import (
         DEFAULT_GROUND_SCENARIO_PATH,
         build_ground_reference_output,
-        load_ground_config,
     )
+    from data_center.ground_config import load_ground_config
 
     is_default = is_default_scenario(scenario_ref)
     role = ArtifactRole.PROMOTED_DEFAULT if is_default else ArtifactRole.PROMOTED_NAMED

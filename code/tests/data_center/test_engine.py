@@ -16,6 +16,7 @@ from pydantic import ValidationError
 
 from common.provenance import ProvenanceCell, as_float, as_int
 from data_center.config import (
+    PriceBasis,
     ValuationConfig,
     config_from_dict,
     load_config,
@@ -79,11 +80,11 @@ def test_default_config_matches_plan_section_zero_anchors() -> None:
     assert g.bus_base_musd == pytest.approx(8.0)
     assert g.bus_flatten_after_yr == 5
     assert g.bus_growth_pre == pytest.approx(-0.03)
-    # 2026-07-14 investor rebase: 0.02/0.02 cost dials, AI-1-class radiator
-    # mass held flat (the old 0.04/0.04 and 0.013/0.012 co-mounted posture is
-    # the labeled conservative exception).
-    assert g.solar_cost_musd_per_kw == pytest.approx(0.02)
-    assert g.radiator_cost_musd_per_kw == pytest.approx(0.02)
+    # The investor's production-line costs (2026-12-24), at the ground's price.
+    assert g.solar_cost_musd_per_kw == pytest.approx(0.003)
+    assert g.radiator_cost_musd_per_kw == pytest.approx(0.001)
+    assert cfg.launch_cost.high_cadence_cost_musd == pytest.approx(10.9)
+    assert cfg.price.basis is PriceBasis.GROUND_COST
     assert g.solar_mass_t_per_kw == pytest.approx(0.011)
     assert g.radiator_t_per_kw_pre == pytest.approx(0.00165)
     assert g.radiator_t_per_kw_post == pytest.approx(0.00165)
@@ -221,17 +222,19 @@ def test_exact_fit_scenario_packs_140_and_passes_every_rule() -> None:
     With solar and radiator both at 0.010 t/kW, FY2027's Rubin VR200 fills
     the 10.5 t budget with exactly 140 packages. Expected: N = 140, the year
     is mass-bound, and no validation rule fails (V1 tolerates the exact
-    fit's float rounding of the node mass).
+    fit's float rounding of the node mass). It sells on its own cost, so this
+    heavy a node's margin is not in question.
     """
     cfg = config_from_dict(
         {
+            "price": {"basis": "own_cost"},
             "gospel": {
                 "mass_envelope_t": 12.5,
                 "node_mass_fixed_t": 2.0,
                 "solar_mass_t_per_kw": 0.010,
                 "radiator_t_per_kw_pre": 0.010,
                 "radiator_t_per_kw_post": 0.010,
-            }
+            },
         }
     )
     out = run_valuation(cfg)
@@ -399,16 +402,18 @@ def test_compute_year_cost_annual_is_total_over_service_life() -> None:
     )
 
 
-def test_compute_year_revenue_band_is_cost_times_r() -> None:
-    """Per-node revenue at each band = cost_annual x R(band), central > low."""
-    yc = compute_year(0, ValuationConfig(), _default_gens())
+@pytest.mark.parametrize("basis", list(PriceBasis))
+def test_compute_year_revenue_is_r_times_the_basis_cost(basis: PriceBasis) -> None:
+    """Per-node revenue is 1.20, 1.50 and 1.80 times the cost the basis names."""
+    cfg = config_from_dict({"price": {"basis": basis.value}})
+    yc = compute_year(0, cfg, _default_gens())
     py = yc.physical
-    rev_c = as_float(py.revenue_annual_per_node_musd_central)
-    rev_l = as_float(py.revenue_annual_per_node_musd_low)
-    rev_h = as_float(py.revenue_annual_per_node_musd_high)
-    assert rev_l < rev_c < rev_h
-    # FY2026 central R is 1.50.
-    assert rev_c == pytest.approx(yc.cost_annual_musd * 1.50, rel=1e-9)
+    ground = as_float(py.ground_cost_annual_per_node_musd)
+    base = ground if basis is PriceBasis.GROUND_COST else yc.cost_annual_musd
+    assert ground != pytest.approx(yc.cost_annual_musd)
+    assert as_float(py.revenue_annual_per_node_musd_low) == pytest.approx(base * 1.20)
+    assert as_float(py.revenue_annual_per_node_musd_central) == pytest.approx(base * 1.50)
+    assert as_float(py.revenue_annual_per_node_musd_high) == pytest.approx(base * 1.80)
 
 
 def test_compute_year_gross_profit_is_revenue_minus_cost() -> None:
@@ -588,12 +593,8 @@ def test_compute_fleet_trajectory_cumulative_revenue_monotonic() -> None:
 
 
 def test_compute_fleet_trajectory_margin_flat_under_flat_r_band() -> None:
-    """Fleet central margin is positive and flat across the trajectory.
-
-    The default R band is flat at 1.50, so every cohort earns the same 33.3%
-    gross margin and the fleet margin does not drift year to year.
-    """
-    cfg = ValuationConfig()
+    """On its own cost, a flat R of 1.50 earns every cohort the same margin."""
+    cfg = config_from_dict({"price": {"basis": "own_cost"}})
     gens = _default_gens()
     years = [compute_year(i, cfg, gens) for i in range(11)]
     fleet = compute_fleet_trajectory(cfg, years)
@@ -692,7 +693,7 @@ def test_default_yaml_loads_and_runs(default_output: SpaceModelOutput) -> None:
     """The repository's default scenario loads and runs end-to-end."""
     out = default_output
     assert len(out.physical.years) == 11
-    assert out.metadata.schema_version == "v9"
+    assert out.metadata.schema_version == "v10"
 
 
 def test_all_five_scenarios_load_and_run(scenarios_dir: Path) -> None:
@@ -738,21 +739,13 @@ def test_upside_7yr_grows_living_fleet_beyond_default(
     assert upside_2036 == window_launches
 
 
-def test_upside_7yr_central_margin_flat_at_1_47(scenarios_dir: Path) -> None:
-    """The 7-year scenario holds a flat 1.47 central R, so the central gross
-    margin is constant at (1.47 - 1) / 1.47, about 31.97%, across the
-    trajectory (no taper, no in-life decay: a locked contract fixes the price).
-    """
+def test_upside_7yr_sells_at_a_flat_1_47_times_the_ground(scenarios_dir: Path) -> None:
+    """The 7-year scenario's price never tapers: 1.47 times the ground's cost every year."""
     out = run_valuation(load_config(scenarios_dir / "upside_7yr.yaml"))
-    margins = [
-        as_float(by.margin_central_pct)
-        for by in out.business.years.values()
-        if as_float(by.launches) > 0
-    ]
-    expected_margin_pct = (1.47 - 1.0) / 1.47 * 100.0
-    assert margins  # at least one active year
-    for margin in margins:
-        assert margin == pytest.approx(expected_margin_pct, abs=0.05)
+    for py in out.physical.years.values():
+        assert as_float(py.revenue_annual_per_node_musd_central) == pytest.approx(
+            1.47 * as_float(py.ground_cost_annual_per_node_musd)
+        )
 
 
 def test_run_valuation_uses_known_gens_by_default(default_output: SpaceModelOutput) -> None:

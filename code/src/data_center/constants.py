@@ -160,33 +160,26 @@ year."""
 BUS_FLATTEN_AFTER_YR: Final[int] = 5
 """ESTIMATE (cycle-1). Year after which bus cost flattens."""
 
-SOLAR_COST_MUSD_PER_KW: Final[float] = 0.02
-"""INVESTOR_SET (2026-07-14; was the uncited cycle-1 0.04). Solar cost per
-kW of flown power. Engine `solar_musd` = solar_cost_musd_per_kw x node_kw.
-Rationale is manufacturing scale, deliberately NOT the thermal/area win
-(that is booked in the mass dials): Rocket Lab's own silicon-array program
-("low cost per watt at industrial scale", the SolAero vertical integration
-internalizing supplier margin), a five-year LEO life against legacy
-10-to-20-year space-grade references, and market signals near $11-15/W
-(THR-013, research/node_design/space_solar_costdown_2030_2036.md: the
-$20k/kW aggressive-but-plausible 2036 case, adopted as the investor-set
-default; the old 0.04 stays the labeled conservative exception). A
-refreshed 2026-07 cost analysis is tracked in research/node_design/."""
+SOLAR_COST_MUSD_PER_KW: Final[float] = 0.003
+"""INVESTOR_SET (2026-12-24; was 0.02, now the feasibility case). Solar cost
+per kW of node power: $3,000. A square meter of ordinary silicon cells, thin
+glass and folding hardware off a 2036 production line is about $650, and
+SpaceX's AI-1 gives the proportion, about 4.3 square meters an installed
+kilowatt (RLDC-SOLAR-RADIATOR-COST). Range $1,500 to $7,500."""
 
-RADIATOR_COST_MUSD_PER_KW: Final[float] = 0.02
-"""INVESTOR_SET (2026-07-14; was the uncited cycle-1 0.04, itself set equal
-to solar by convenience and the ledger's least-sourced dial). Radiator cost
-per kW of rejected power. Engine `radiator_musd` = radiator_cost_musd_per_kw
-x node_kw. The weaker leg of the 20/20 pair and labeled so: no public $/kW
-radiator data exists (THR-016; the stated evidence gate is a vendor quote or
-bottom-up BOM, open research). Rationale is productized repetition at
-assembly-line scale with in-house integration, NOT the temperature/area win
-(booked in the mass dials). Sanity check, not justification: at the
-1.65 kg/kW light radiator this dial pays about $12k per kg of hardware,
-roughly 3.6x the per-kg rate the old 0.04 dial implied on the 12 kg/kW
-co-mounted radiator, so it does not underprice the smaller hardware
-(research/node_design/radiator_costdown_2030_2036.md carries the bands:
-$20k upside / $30-40k central / $60-100k stress)."""
+RADIATOR_COST_MUSD_PER_KW: Final[float] = 0.001
+"""INVESTOR_SET (2026-12-24; was 0.02, now the feasibility case). Radiator
+cost per kW of node power: $1,000. A square meter of aluminum, tubes, coolant
+and pumps off the same line is about $1,300, and AI-1 gives the proportion,
+about 0.8 square meters an installed kilowatt (RLDC-SOLAR-RADIATOR-COST).
+Range $500 to $3,000."""
+
+HIGH_CADENCE_LAUNCH_COST_MUSD: Final[float] = 10.9
+"""INVESTOR_SET (2026-12-24; was 13.5, now the feasibility case). The launch
+curve's cost at 100 launches a year, $M. It puts a 2036 launch, at 90 a year,
+at $11.4M: $4.7M of Neutron and $6.7M of its second stage
+(RLDC-LAUNCH-COST-2036). The data center's own: the shared curve's default,
+which communications inherits, does not move."""
 
 # ============================================================
 # Solar + radiator MASS dials (R1 sourced + corrected)

@@ -81,6 +81,9 @@ r_band:
     - { fy: 2034, r: 1.65 }
     - { fy: 2036, r: 1.65 }
 
+price:
+  basis: own_cost                  # R times the node's own cost, as this scenario was built
+
 launch_cost:
   # Cadence-indexed launch cost (log-linear curve): v7-archaeology dials.
   low_cadence_cost_musd: 25.0

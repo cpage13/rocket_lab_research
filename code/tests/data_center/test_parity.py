@@ -1,254 +1,139 @@
-"""Reference-value test: the engine vs the locked golden trajectory.
+"""End to end: the engine reproduces two recorded ten-year runs, year by year.
 
-Locks the production GPU-first engine
-(:func:`data_center.engine.run_valuation`) against the per-year reference
-values of the default-scenario trajectory.
-
-**Cycle-2 re-freeze (Phase 4A, D17).** Cycle-1's frozen trajectory used
-the pre-correction radiator dial ``radiator_t_per_kw_post = 0.007``;
-cycle-2's radiator correction (D17) lifts the post-Tjmax dial to 0.012.
-The trajectory below is therefore re-recorded from the cycle-2 engine at the
-corrected dial: years 0-4 are unchanged (the dial does not bite until
-the Tjmax-lift year 5), years 5-10 carry a smaller package count (the
-heavier radiator leaves less mass budget). "Parity" means the engine
-reproduces these recorded numbers; a future change that drifts from them
-means the engine's behaviour has changed: intentionally (re-record below
-+ commit the rationale) or by regression (debug the engine, not the test).
-
-**Cycle-2 re-freeze (validation V-A, kw_growth_per_gen 0.30 -> 0.20).**
-The per-package power-growth slope was corrected from 0.30 to 0.20 (the
-0.30 figure was an assembly-level rate misapplied per package, see
-``sourcing_audit_05_21.md``). The slower kW slope only bites on the
-extrapolated generations, so years 0-4 (FY2026-FY2030) are unchanged;
-years 5-10 (FY2031-FY2036) carry lighter packages, so each node now
-packs more of them. The trajectory below is re-recorded at 0.20.
-
-**Source-consistency re-freeze (2026-05-25).** ``first_launch_year`` clamps
-pre-launch years to zero without shifting the year-5/year-10 anchors, so
-FY2026 has zero deployed nodes and FY2036 stays pinned to the 90-launch
-anchor. The cadence output is an integer mission count. The 12.5 t default
-is explicitly a block-upgrade scenario, not a published SSO payload.
-
-**Flat-R re-freeze (2026-05-29).** The default central R band is flat at 1.50
-with no taper, so each cohort earns a constant 33.3% gross margin across its
-five-year life. The central-revenue reference values below are recorded from
-the flat default.
-
-**One default (2026-09-23).** The trajectory is checked on the canonical
-default run (``default_output`` in ``conftest.py``: ``scenarios/default.yaml``),
-and :func:`test_code_defaults_equal_the_default_scenario_file` pins the code
-defaults (``ValuationConfig()``, the base of every ``config_from_dict``
-variant in the suite) to that file, so the two definitions of "default" cannot
-drift apart.
-
-The space artifact is keyed by JSON-string fiscal year in
-``physical.years`` / ``business.years``; every leaf is a
-:class:`common.provenance.ProvenanceCell`, so the test reads each
-cell's ``.value``.
-
-Tolerances:
-* **integer parity** on ``gpus_per_node``: same N every year;
-* **±0.5%** on every numeric reference value.
+``scenarios/default.yaml`` and ``scenarios/feasibility.yaml``, the bear case,
+were recorded from the engine. A value that moves means the model changed:
+re-record it with its reason, or fix the engine.
 """
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
+
+import pytest
 
 from common.provenance import as_float, as_int
 from data_center.config import ValuationConfig, load_config
+from data_center.engine import run_valuation
 from data_center.output import SpaceModelOutput
 
-# Tolerance for numeric reference (±0.5%).
-TOLERANCE: float = 0.005
+TOLERANCE: float = 1e-5
+"""Relative tolerance: the records are rounded to four or five decimals."""
 
-# The default-scenario fiscal years (FY2026..FY2036, horizon 10).
-REFERENCE_YEARS: tuple[str, ...] = tuple(str(fy) for fy in range(2026, 2037))
+RECORDED_YEARS: tuple[str, ...] = tuple(str(fy) for fy in range(2026, 2037))
 
 
-# ---------------------------------------------------------------------------
-# Reference trajectory: the default-scenario golden numbers, recorded
-# from the engine at the 2026-07-14 investor rebase: AI-1-class deployed
-# double-sided radiator at 0.00165 t/kW flat (Tjmax step inert) and the
-# 0.02 $M/kW solar and radiator cost dials.
-# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class RecordedNode:
+    """One year's recorded node."""
 
-REFERENCE_N_BY_YEAR: tuple[int, ...] = (
-    223,  # FY2026 (B300/GB300)
-    178,  # FY2027 (Rubin VR200)
-    133,  # FY2028 (Rubin Ultra)
-    125,  # FY2029 (Feynman)
-    125,  # FY2030 (Feynman)
-    108,  # FY2031 (Gen+1 extrap)
-    92,  # FY2032 (Gen+2 extrap)
-    92,  # FY2033 (Gen+2 extrap)
-    78,  # FY2034 (Gen+3 extrap)
-    66,  # FY2035 (Gen+4 extrap)
-    66,  # FY2036 (Gen+4 extrap)
+    gpu_packages: int
+    frontier: str
+    kw: float
+    mass_t: float
+    pf: float
+
+
+@dataclass(frozen=True)
+class RecordedMoney:
+    """One year's recorded cost and central price a node, and the fleet's revenue, $M a year."""
+
+    cost_per_node: float
+    revenue_per_node: float
+    living_fleet: int
+    fleet_revenue: float
+
+
+# The hardware is the same in both runs.
+RECORDED_NODES: tuple[RecordedNode, ...] = (
+    RecordedNode(223, "B300/GB300", 457.150, 12.4976, 3345.0),
+    RecordedNode(178, "Rubin VR200", 462.800, 12.4484, 6052.0),
+    RecordedNode(133, "Rubin Ultra", 554.610, 12.4418, 6916.0),
+    RecordedNode(125, "Feynman", 687.500, 12.4469, 12500.0),
+    RecordedNode(125, "Feynman", 687.500, 12.4469, 12500.0),
+    RecordedNode(108, "Gen+1(extrap)", 712.800, 12.4889, 17550.0),
+    RecordedNode(92, "Gen+2(extrap)", 728.640, 12.4625, 24293.75),
+    RecordedNode(92, "Gen+2(extrap)", 728.640, 12.4625, 24293.75),
+    RecordedNode(78, "Gen+3(extrap)", 741.312, 12.4462, 33469.9219),
+    RecordedNode(66, "Gen+4(extrap)", 752.7168, 12.4549, 46021.1426),
+    RecordedNode(66, "Gen+4(extrap)", 752.7168, 12.4549, 46021.1426),
 )
 
-REFERENCE_FRONTIER_NAMES: tuple[str, ...] = (
-    "B300/GB300",
-    "Rubin VR200",
-    "Rubin Ultra",
-    "Feynman",
-    "Feynman",
-    "Gen+1(extrap)",
-    "Gen+2(extrap)",
-    "Gen+2(extrap)",
-    "Gen+3(extrap)",
-    "Gen+4(extrap)",
-    "Gen+4(extrap)",
-)
-
-# Per-year per-node physical reference (year_idx → field → value).
-REFERENCE_PHYSICAL: tuple[dict[str, float], ...] = (
-    {"kw_per_node": 457.150, "mass_per_node_t": 12.4976, "pf_per_node": 3345.0},
-    {"kw_per_node": 462.800, "mass_per_node_t": 12.4484, "pf_per_node": 6052.0},
-    {"kw_per_node": 554.610, "mass_per_node_t": 12.4418, "pf_per_node": 6916.0},
-    {"kw_per_node": 687.500, "mass_per_node_t": 12.4469, "pf_per_node": 12500.0},
-    {"kw_per_node": 687.500, "mass_per_node_t": 12.4469, "pf_per_node": 12500.0},
-    {"kw_per_node": 712.800, "mass_per_node_t": 12.4889, "pf_per_node": 17550.0},
-    {"kw_per_node": 728.640, "mass_per_node_t": 12.4625, "pf_per_node": 24293.75},
-    {"kw_per_node": 728.640, "mass_per_node_t": 12.4625, "pf_per_node": 24293.75},
-    {"kw_per_node": 741.312, "mass_per_node_t": 12.4462, "pf_per_node": 33469.9219},
-    {"kw_per_node": 752.7168, "mass_per_node_t": 12.4549, "pf_per_node": 46021.1426},
-    {"kw_per_node": 752.7168, "mass_per_node_t": 12.4549, "pf_per_node": 46021.1426},
-)
-
-# Per-year per-node annualized economics, central R band (flat 1.50x cost).
-REFERENCE_NODE_ECONOMICS: tuple[dict[str, float], ...] = (
-    {"cost_annual_per_node_musd": 13.37920, "revenue_annual_per_node_musd_central": 20.06880},
-    {"cost_annual_per_node_musd": 12.74640, "revenue_annual_per_node_musd_central": 19.11960},
-    {"cost_annual_per_node_musd": 15.73032, "revenue_annual_per_node_musd_central": 23.59548},
-    {"cost_annual_per_node_musd": 17.58528, "revenue_annual_per_node_musd_central": 26.37792},
-    {"cost_annual_per_node_musd": 17.09019, "revenue_annual_per_node_musd_central": 25.63529},
-    {"cost_annual_per_node_musd": 17.60388, "revenue_annual_per_node_musd_central": 26.40581},
-    {"cost_annual_per_node_musd": 18.06218, "revenue_annual_per_node_musd_central": 27.09327},
-    {"cost_annual_per_node_musd": 17.70570, "revenue_annual_per_node_musd_central": 26.55856},
-    {"cost_annual_per_node_musd": 18.23291, "revenue_annual_per_node_musd_central": 27.34936},
-    {"cost_annual_per_node_musd": 18.85216, "revenue_annual_per_node_musd_central": 28.27824},
-    {"cost_annual_per_node_musd": 18.65921, "revenue_annual_per_node_musd_central": 27.98882},
-)
-
-# Per-year fleet rollup reference, living fleet + central-R fleet revenue (flat).
-REFERENCE_FLEET: tuple[dict[str, float], ...] = (
-    {"living_fleet": 0, "revenue_annual_fleet_musd_central": 0.0000},
-    {"living_fleet": 2, "revenue_annual_fleet_musd_central": 38.2392},
-    {"living_fleet": 5, "revenue_annual_fleet_musd_central": 109.0256},
-    {"living_fleet": 10, "revenue_annual_fleet_musd_central": 240.9152},
-    {"living_fleet": 19, "revenue_annual_fleet_musd_central": 471.6328},
-    {"living_fleet": 33, "revenue_annual_fleet_musd_central": 841.3142},
-    {"living_fleet": 53, "revenue_annual_fleet_musd_central": 1399.1269},
-    {"living_fleet": 85, "revenue_annual_fleet_musd_central": 2257.8899},
-    {"living_fleet": 131, "revenue_annual_fleet_musd_central": 3520.8177},
-    {"living_fleet": 192, "revenue_annual_fleet_musd_central": 5269.5769},
-    {"living_fleet": 268, "revenue_annual_fleet_musd_central": 7418.8890},
-)
+RECORDED_MONEY: dict[str, tuple[RecordedMoney, ...]] = {
+    # Production-line costs, sold at 1.50 times the ground's cost (2026-12-24).
+    "default": (
+        RecordedMoney(10.08772, 14.62328, 0, 0.0),
+        RecordedMoney(9.41424, 12.65499, 2, 25.3100),
+        RecordedMoney(11.73713, 15.94046, 5, 73.1313),
+        RecordedMoney(12.63528, 18.33774, 10, 164.8200),
+        RecordedMoney(12.03816, 18.33774, 19, 329.8596),
+        RecordedMoney(12.29299, 19.22316, 33, 598.9839),
+        RecordedMoney(12.55879, 20.01605, 53, 1014.0270),
+        RecordedMoney(12.12173, 20.01605, 85, 1666.7672),
+        RecordedMoney(12.49234, 20.87954, 131, 2639.9348),
+        RecordedMoney(12.97451, 21.86271, 192, 4005.2851),
+        RecordedMoney(12.73794, 21.86271, 268, 5703.8050),
+    ),
+    # Solar and radiator at $20,000 a kilowatt, sold at 1.50 times its own cost.
+    "feasibility": (
+        RecordedMoney(13.37920, 20.06880, 0, 0.0),
+        RecordedMoney(12.74640, 19.11960, 2, 38.2392),
+        RecordedMoney(15.73032, 23.59548, 5, 109.0256),
+        RecordedMoney(17.58528, 26.37792, 10, 240.9152),
+        RecordedMoney(17.09019, 25.63529, 19, 471.6328),
+        RecordedMoney(17.60388, 26.40581, 33, 841.3142),
+        RecordedMoney(18.06218, 27.09327, 53, 1399.1269),
+        RecordedMoney(17.70570, 26.55856, 85, 2257.8899),
+        RecordedMoney(18.23291, 27.34936, 131, 3520.8177),
+        RecordedMoney(18.85216, 28.27824, 192, 5269.5769),
+        RecordedMoney(18.65921, 27.98882, 268, 7418.8890),
+    ),
+}
 
 
-def _within_tolerance(a: float, b: float, tol: float = TOLERANCE) -> bool:
-    """Return True if a and b agree within `tol` (relative)."""
-    return abs(a - b) / max(abs(a), abs(b), 1.0) <= tol
+@pytest.fixture(scope="module", params=sorted(RECORDED_MONEY))
+def scenario(request: pytest.FixtureRequest) -> str:
+    """Each recorded scenario's file stem."""
+    stem: str = request.param
+    return stem
 
 
-# ---------------------------------------------------------------------------
-# One default: the code defaults are the default scenario file
-# ---------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def output(scenario: str, scenarios_dir: Path) -> SpaceModelOutput:
+    """The recorded scenario, run today."""
+    return run_valuation(load_config(scenarios_dir / f"{scenario}.yaml"))
 
 
 def test_code_defaults_equal_the_default_scenario_file(scenarios_dir: Path) -> None:
-    """Objective: the code defaults and ``scenarios/default.yaml`` are one default.
-
-    The reference trajectory is frozen on the default scenario file, while
-    much of the suite builds variants from the code defaults
-    (``ValuationConfig()`` and ``config_from_dict``). Expected: the two
-    configs are equal field for field except ``scenario_name``, the file's
-    own label.
-    """
+    """``ValuationConfig()``, the base of the suite's variants, is ``scenarios/default.yaml``."""
     from_file = load_config(scenarios_dir / "default.yaml").model_dump()
     from_code = ValuationConfig().model_dump()
     assert from_file.pop("scenario_name") != from_code.pop("scenario_name")
     assert from_file == from_code
 
 
-# ---------------------------------------------------------------------------
-# Reference-value tests
-# ---------------------------------------------------------------------------
+def test_every_years_node_matches_the_record(output: SpaceModelOutput) -> None:
+    """The GPU packages, their generation, power, mass and compute, 2026 to 2036."""
+    for fy, recorded in zip(RECORDED_YEARS, RECORDED_NODES, strict=True):
+        node = output.physical.years[fy]
+        assert as_int(node.gpus_per_node) == recorded.gpu_packages, fy
+        assert node.frontier_generation.value == recorded.frontier, fy
+        assert as_float(node.kw_per_node) == pytest.approx(recorded.kw, rel=TOLERANCE), fy
+        assert as_float(node.mass_per_node_t) == pytest.approx(recorded.mass_t, rel=TOLERANCE), fy
+        assert as_float(node.pf_per_node) == pytest.approx(recorded.pf, rel=TOLERANCE), fy
 
 
-def test_n_integer_matches_reference_every_year(default_output: SpaceModelOutput) -> None:
-    """Integer reference: N (gpus_per_node) matches the locked trajectory."""
-    actual = tuple(
-        as_int(default_output.physical.years[fy].gpus_per_node) for fy in REFERENCE_YEARS
-    )
-    assert actual == REFERENCE_N_BY_YEAR, f"engine N {actual} != reference {REFERENCE_N_BY_YEAR}"
-
-
-def test_frontier_generations_match_reference(default_output: SpaceModelOutput) -> None:
-    """Every year picks the same frontier-generation name as the reference."""
-    actual = tuple(
-        default_output.physical.years[fy].frontier_generation.value for fy in REFERENCE_YEARS
-    )
-    assert actual == REFERENCE_FRONTIER_NAMES, (
-        f"engine frontier {actual} != reference {REFERENCE_FRONTIER_NAMES}"
-    )
-
-
-def test_physical_block_matches_reference(default_output: SpaceModelOutput) -> None:
-    """Physical block: kw_per_node, mass_per_node_t, pf_per_node within 0.5%."""
-    for fy, ref in zip(REFERENCE_YEARS, REFERENCE_PHYSICAL, strict=True):
-        py = default_output.physical.years[fy]
-        for field, ref_val in ref.items():
-            actual = as_float(getattr(py, field))
-            assert _within_tolerance(actual, ref_val), (
-                f"FY{fy} physical.{field}: engine {actual} vs reference {ref_val}"
-            )
-
-
-def test_node_economics_match_reference(default_output: SpaceModelOutput) -> None:
-    """Per-node economics: annualized cost + central revenue within 0.5%."""
-    for fy, ref in zip(REFERENCE_YEARS, REFERENCE_NODE_ECONOMICS, strict=True):
-        py = default_output.physical.years[fy]
-        for field, ref_val in ref.items():
-            actual = as_float(getattr(py, field))
-            assert _within_tolerance(actual, ref_val), (
-                f"FY{fy} physical.{field}: engine {actual} vs reference {ref_val}"
-            )
-
-
-def test_fleet_rollup_matches_reference(default_output: SpaceModelOutput) -> None:
-    """Fleet rollup: living-fleet count + central-R fleet revenue within 0.5%."""
-    for fy, ref in zip(REFERENCE_YEARS, REFERENCE_FLEET, strict=True):
-        by = default_output.business.years[fy]
-        # living_fleet is an integer count: exact match.
-        assert as_int(by.living_fleet) == int(ref["living_fleet"]), (
-            f"FY{fy} living_fleet: engine {by.living_fleet.value} vs reference "
-            f"{ref['living_fleet']}"
-        )
-        actual_rev = as_float(by.revenue_annual_fleet_musd_central)
-        ref_rev = ref["revenue_annual_fleet_musd_central"]
-        assert _within_tolerance(actual_rev, ref_rev), (
-            f"FY{fy} revenue_annual_fleet_musd_central: engine {actual_rev} vs reference {ref_rev}"
-        )
-
-
-# ---------------------------------------------------------------------------
-# Spot checks on the headline trajectory (the values the project reads)
-# ---------------------------------------------------------------------------
-
-
-def test_year_zero_n_is_223(default_output: SpaceModelOutput) -> None:
-    """Year 0 (FY2026) -> N = 223 (AI-1-class radiator dial, flat from day one)."""
-    assert as_int(default_output.physical.years["2026"].gpus_per_node) == 223
-
-
-def test_year_ten_n_is_66(default_output: SpaceModelOutput) -> None:
-    """Year 10 (FY2036) -> N = 66 (2026-07-14 radiator rebase; was 37 at 0.012)."""
-    assert as_int(default_output.physical.years["2036"].gpus_per_node) == 66
-
-
-def test_year_ten_node_kw_in_rebased_band(default_output: SpaceModelOutput) -> None:
-    """Year 10 node_kw ~753 kW under the 2026-07-14 light-radiator rebase."""
-    kw = as_float(default_output.physical.years["2036"].kw_per_node)
-    assert 748.0 <= kw <= 757.0, f"FY2036 node_kw {kw} outside the rebased band"
+def test_every_years_money_matches_the_record(scenario: str, output: SpaceModelOutput) -> None:
+    """A node's yearly cost and central price, the living fleet and its revenue, 2026 to 2036."""
+    for fy, recorded in zip(RECORDED_YEARS, RECORDED_MONEY[scenario], strict=True):
+        node, fleet = output.physical.years[fy], output.business.years[fy]
+        assert as_float(node.cost_annual_per_node_musd) == pytest.approx(
+            recorded.cost_per_node, rel=TOLERANCE
+        ), fy
+        assert as_float(node.revenue_annual_per_node_musd_central) == pytest.approx(
+            recorded.revenue_per_node, rel=TOLERANCE
+        ), fy
+        assert as_int(fleet.living_fleet) == recorded.living_fleet, fy
+        assert as_float(fleet.revenue_annual_fleet_musd_central) == pytest.approx(
+            recorded.fleet_revenue, rel=TOLERANCE
+        ), fy

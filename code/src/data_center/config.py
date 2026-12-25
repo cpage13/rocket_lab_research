@@ -19,6 +19,8 @@ fleet / volume / cadence / R-band blocks:
     * ``fleet: FleetDials``: fleet-rollup service-life cliff dial.
     * ``volume: VolumeDials``: stowed-volume-envelope dials.
     * ``r_band: RBand``: the three R trajectories (low/central/high).
+    * ``price: PriceDials``: whose annual cost R multiplies, and the ground's
+      costs it is read from.
     * ``launch_cost: LaunchCostDials``: cadence-indexed launch-cost dials
       (the shared :class:`common.cadence.LaunchCostDials`).
 
@@ -67,6 +69,7 @@ from data_center.constants import (
     BUS_GROWTH_PRE,
     BUS_GROWTH_PRE_FLOOR,
     GENERATION_EXTENSION_LOOKAHEAD_YEARS,
+    HIGH_CADENCE_LAUNCH_COST_MUSD,
     MASS_ENVELOPE_T,
     MAX_FY,
     MAX_HORIZON_YEARS,
@@ -100,11 +103,18 @@ from data_center.generations import (
     load_generations_yaml,
     validate_generation_order,
 )
+from data_center.ground_config import GroundReferenceConfig, default_ground_config
 
 logger = logging.getLogger(__name__)
 
 GENERATIONS_FIELD: Final[str] = "generations"
 """The scenario key holding the generation roadmap: a list, or a path to a generations YAML."""
+
+PRICE_FIELD: Final[str] = "price"
+"""The scenario block holding the price's basis."""
+
+PRICE_GROUND_FIELD: Final[str] = "ground"
+"""The key in that block naming the ground's cost file."""
 
 # ===========================================================================
 # 0. Cycle-2 v8 categorical enums
@@ -539,6 +549,35 @@ def anchor_year(base_year: int, horizon_years: int) -> int:
 # ===========================================================================
 
 
+class PriceBasis(StrEnum):
+    """Whose annual cost the multiple R multiplies."""
+
+    GROUND_COST = "ground_cost"
+    """What the ground pays for the same GPUs and power (the default)."""
+
+    OWN_COST = "own_cost"
+    """What the node itself costs (the feasibility case)."""
+
+
+class PriceDials(BaseModel):
+    """What a node's price is built on.
+
+    ``ground`` holds the ground's costs. A scenario file names their one home,
+    ``ground: ground_default.yaml``, and :func:`load_config` reads it.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    basis: PriceBasis = Field(
+        default=PriceBasis.GROUND_COST,
+        description="Whose annual cost R multiplies: the ground's or the node's own.",
+    )
+    ground: GroundReferenceConfig = Field(
+        default_factory=default_ground_config,
+        description="The ground's costs of the same GPUs and power.",
+    )
+
+
 class ValuationConfig(BaseModel):
     """The complete configuration for one GPU-first valuation run.
 
@@ -622,8 +661,13 @@ class ValuationConfig(BaseModel):
         description="The three R trajectories (low/central/high) with anchors.",
     )
 
+    price: PriceDials = Field(
+        default_factory=PriceDials,
+        description="What R multiplies, and the ground's costs it is read from.",
+    )
+
     launch_cost: LaunchCostDials = Field(
-        default_factory=LaunchCostDials,
+        default_factory=lambda: _default_launch_cost(),
         description="Cadence-indexed launch-cost dials (log-linear curve).",
     )
 
@@ -681,6 +725,11 @@ class ValuationConfig(BaseModel):
 # ===========================================================================
 
 
+def _default_launch_cost() -> LaunchCostDials:
+    """The data center's launch curve: the shared one with its own 100-a-year end."""
+    return LaunchCostDials(high_cadence_cost_musd=HIGH_CADENCE_LAUNCH_COST_MUSD)
+
+
 def _default_metadata() -> MetadataConfig:
     """Build a default :class:`MetadataConfig` for the central case.
 
@@ -704,7 +753,7 @@ def config_from_dict(data: dict[str, Any]) -> ValuationConfig:
 
     Top-level keys are the v8 block names: ``gospel``, ``slopes``,
     ``generations``, ``scenario_name``, ``metadata``, ``cadence``,
-    ``fleet``, ``volume``, ``r_band``, ``launch_cost``, all optional.
+    ``fleet``, ``volume``, ``r_band``, ``price``, ``launch_cost``, all optional.
     ``generations`` is a list of per-generation specs (each validated
     against `GenerationSpec`); a path to a generations file is a scenario
     file feature that :func:`load_config` resolves before calling this.
@@ -729,7 +778,8 @@ def load_config(path: str | Path) -> ValuationConfig:
     empty file takes every default. A string ``generations`` value is a path
     to a generations YAML (a top-level ``generations: [...]`` mapping, as in
     the bundled ``scenarios/generations.yaml``), resolved relative to the
-    scenario file's own directory, never the working directory.
+    scenario file's own directory, never the working directory. A string
+    ``price.ground`` is a path to a ground-cost YAML, resolved the same way.
 
     Args:
         path: The scenario YAML file.
@@ -752,6 +802,14 @@ def load_config(path: str | Path) -> ValuationConfig:
             generations_path = scenario.parent / generations_path
         logger.debug("scenario %s reads its generations from %s", scenario, generations_path)
         data = {**data, GENERATIONS_FIELD: load_generations_yaml(generations_path)}
+    price = data.get(PRICE_FIELD)
+    if isinstance(price, dict) and isinstance(price.get(PRICE_GROUND_FIELD), str):
+        ground_path = Path(price[PRICE_GROUND_FIELD])
+        if not ground_path.is_absolute():
+            ground_path = scenario.parent / ground_path
+        logger.debug("scenario %s reads the ground's costs from %s", scenario, ground_path)
+        ground = load_yaml_mapping(ground_path)
+        data = {**data, PRICE_FIELD: {**price, PRICE_GROUND_FIELD: ground}}
     return config_from_dict(data)
 
 
@@ -761,6 +819,8 @@ __all__ = [
     "GospelInputs",
     "MetadataConfig",
     "OperatorModel",
+    "PriceBasis",
+    "PriceDials",
     "RBand",
     "RadiatorArchitecture",
     "ValuationConfig",

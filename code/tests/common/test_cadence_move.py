@@ -32,6 +32,7 @@ from common.cadence import (
 )
 from communications.config import CommsConfig, load_comms_config
 from data_center.config import ValuationConfig, load_config
+from data_center.constants import HIGH_CADENCE_LAUNCH_COST_MUSD
 
 
 def test_both_configs_hold_the_shared_dial_blocks() -> None:
@@ -39,13 +40,17 @@ def test_both_configs_hold_the_shared_dial_blocks() -> None:
 
     Expected: the data-center and communications configs declare their
     ``cadence`` and ``launch_cost`` fields as the :mod:`common.cadence`
-    classes, and their defaults are equal.
+    classes, and their defaults are equal but for the data center's own launch
+    cost at high cadence.
     """
     for config in (ValuationConfig, CommsConfig):
         assert config.model_fields["cadence"].annotation is CadenceDials
         assert config.model_fields["launch_cost"].annotation is LaunchCostDials
     assert ValuationConfig().cadence == CommsConfig().cadence
-    assert ValuationConfig().launch_cost == CommsConfig().launch_cost
+    data_center, communications = ValuationConfig().launch_cost, CommsConfig().launch_cost
+    assert data_center.high_cadence_cost_musd == HIGH_CADENCE_LAUNCH_COST_MUSD
+    own = {"high_cadence_cost_musd": communications.high_cadence_cost_musd}
+    assert data_center.model_copy(update=own) == communications
 
 
 def test_the_dial_blocks_default_to_the_known_anchors() -> None:

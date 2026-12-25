@@ -164,11 +164,12 @@ def test_no_field_name_uses_megawatts(default_output_json: dict[str, Any]) -> No
     """No field name uses an ``mw`` / megawatt token: power is in kW.
 
     The model is power-budgeted in kW per package and per node; an ``mw``
-    token in a field name would be a unit-scale error.
+    token in a field name would be a unit-scale error. The price's ground costs
+    are exempt: a building is priced per megawatt, as the ground reference has it.
     """
     for path in _walk_field_paths(default_output_json):
         leaf = path.rsplit(".", 1)[-1].lower()
-        if "generation_slopes" in path:
+        if "generation_slopes" in path or "config.price.ground" in path:
             continue
         tokens = leaf.split("_")
         assert "mw" not in tokens, f"field {path!r} uses a megawatt token"

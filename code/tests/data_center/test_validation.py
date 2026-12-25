@@ -54,8 +54,6 @@ from data_center.validation import (
     MASS_UTIL_FIT_SLACK_PCT,
     MASS_UTIL_MAX_PCT,
     MASS_UTIL_MIN_PCT,
-    NODE_TOTAL_MAX_MUSD,
-    NODE_TOTAL_MIN_MUSD,
     PF_PER_KW_MAX,
     PF_PER_KW_MIN,
     RADIATOR_T_PER_KW_CO_MOUNTED_MIN,
@@ -516,7 +514,7 @@ def test_v8_trips_when_revenue_below_cost(default_output: SpaceModelOutput) -> N
 
 
 def test_v9_default_scenario_passes(default_output: SpaceModelOutput) -> None:
-    """Default-scenario per-node total build + launch cost sits in [50, 200] every year."""
+    """Default-scenario per-node total build + launch cost sits in [40, 200] every year."""
     check = check_node_total_in_band(default_output)
     assert check.pass_check
     assert check.severity == Severity.MAJOR
@@ -532,12 +530,6 @@ def test_v9_trips_when_node_total_too_low(default_output: SpaceModelOutput) -> N
     """A per-node total of $10M trips V9 (below floor)."""
     mutated = _mutate_node_total(default_output, "2028", 10.0)
     assert not check_node_total_in_band(mutated).pass_check
-
-
-def test_v9_band_constants() -> None:
-    """V9 band is the cycle-1 [50, 200] $M per-node total band."""
-    assert NODE_TOTAL_MIN_MUSD == 50.0
-    assert NODE_TOTAL_MAX_MUSD == 200.0
 
 
 @pytest.mark.parametrize("service_life_years", [1, 3, 7, 20])
@@ -642,11 +634,9 @@ def test_v13_trips_on_unknown_formula_name(default_output: SpaceModelOutput) -> 
 def test_v13_counts_every_cell(default_output: SpaceModelOutput) -> None:
     """V13's computed string reports the number of cells walked."""
     check = check_provenance_formula_keys(default_output)
-    # 11 years x (25 physical + 21 business) cells = 506. Physical has 25:
-    # the 19 standalone per-node cells (17 original + solar_area_per_pkg_m2
-    # + volume_per_pkg_m3) plus the 6-cell cost_breakdown sub-object; business
-    # has 21 since v9 dropped the kw_on_orbit / pf_on_orbit duplicates.
-    assert "506 cells" in check.computed
+    # 11 years x (26 physical + 21 business) cells = 517; physical has 20
+    # standalone per-node cells and the 6-cell cost_breakdown.
+    assert "517 cells" in check.computed
 
 
 # ---------------------------------------------------------------------------

@@ -42,6 +42,7 @@ from common.input_manifest import (
 from common.provenance import FieldPath, as_float
 from data_center.config import ValuationConfig, YearRValue
 from data_center.generations import GenerationSpec, SourcingClass
+from data_center.ground_config import GROUND_INPUT_SPECS, GroundAssumptionInputTree
 
 logger = logging.getLogger(__name__)
 
@@ -220,6 +221,15 @@ class RevenueInputTree(BaseModel):
     high: list[InputCell] = Field(..., description="High sensitivity R-band anchor cells.")
 
 
+class PriceInputTree(BaseModel):
+    """Typed price-basis input cells."""
+
+    model_config = ConfigDict(frozen=True)
+
+    basis: InputCell = Field(..., description="Whose annual cost R multiplies.")
+    ground: GroundAssumptionInputTree = Field(..., description="The ground's cost inputs.")
+
+
 class GenerationSlopesInputTree(BaseModel):
     """Typed post-Feynman generation-slope input cells."""
 
@@ -267,6 +277,7 @@ class TypedInputTree(BaseModel):
     launch: LaunchInputTree = Field(..., description="Launch-cost inputs.")
     physical: PhysicalInputTree = Field(..., description="Physical-envelope and cost inputs.")
     revenue: RevenueInputTree = Field(..., description="Revenue-multiple inputs.")
+    price: PriceInputTree = Field(..., description="Price-basis inputs.")
     generation_slopes: GenerationSlopesInputTree = Field(
         ...,
         description="Post-Feynman generation-slope inputs.",
@@ -693,7 +704,7 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         source_status=SourceStatus.SCENARIO,
         claim_id="RLDC-SOLAR-RADIATOR-COST",
         source_note="Public claim for solar/radiator cost dials.",
-        rationale="The default keeps the solar cost dial explicit pending better sourcing.",
+        rationale="Ordinary silicon on a folding sheet off a production line, AI-1's proportion.",
     ),
     "radiator_cost_musd_per_kw": CellSpec(
         label="Radiator cost per kW",
@@ -702,7 +713,7 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         source_status=SourceStatus.SCENARIO,
         claim_id="RLDC-SOLAR-RADIATOR-COST",
         source_note="Public claim for solar/radiator cost dials.",
-        rationale="The default keeps the radiator cost dial explicit pending better sourcing.",
+        rationale="Aluminum, tubes, coolant and pumps off a production line, AI-1's proportion.",
     ),
     "release_cadence_yr": CellSpec(
         label="GPU generation cadence",
@@ -761,6 +772,18 @@ VOLUME_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
             "Section 7: the about 80 to 95 m3 practical usable envelope this dial "
             "takes the low end of."
         ),
+    ),
+}
+
+PRICE_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
+    "basis": CellSpec(
+        label="Price basis",
+        unit="-",
+        role=AssumptionRole.DEFAULT,
+        source_status=SourceStatus.SCENARIO,
+        claim_id="RLDC-PRICE-GROUND-BASIS",
+        source_note="Public claim for pricing at the ground's cost times R.",
+        rationale="A customer pays what the ground would charge, so a cheaper node earns more.",
     ),
 }
 
@@ -879,7 +902,7 @@ def _revenue_cells(
             rationale=(
                 "The central R band is the public default; low/high bands are sensitivities."
             ),
-            notes="R is revenue divided by annualized cost.",
+            notes="R multiplies the annual cost that inputs.config.price.basis names.",
         )
         cells.append(
             _spec_cell(
@@ -1098,6 +1121,17 @@ def build_input_manifest(
             **block("inputs.config.physical", config.gospel, default.gospel, PHYSICAL_SPECS)
         ),
         revenue=_revenue_tree(config, default, source_scenario_path),
+        price=PriceInputTree(
+            **block("inputs.config.price", config.price, default.price, PRICE_SPECS),
+            ground=GroundAssumptionInputTree(
+                **block(
+                    "inputs.config.price.ground",
+                    config.price.ground,
+                    default.price.ground,
+                    GROUND_INPUT_SPECS,
+                )
+            ),
+        ),
         generation_slopes=GenerationSlopesInputTree(
             **block("inputs.config.generation_slopes", config.slopes, default.slopes, SLOPE_SPECS)
         ),

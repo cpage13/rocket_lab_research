@@ -39,8 +39,8 @@ from data_center.engine import run_valuation
 from data_center.ground import (
     DEFAULT_GROUND_SCENARIO_PATH,
     build_ground_reference_output,
-    load_ground_config,
 )
+from data_center.ground_config import load_ground_config
 from data_center.input_manifest import DEFAULT_SCENARIO_PATH
 from data_center.output import ArtifactRole, SpaceModelOutput
 
@@ -153,3 +153,15 @@ def test_the_committed_ground_data_dictionary_equals_a_fresh_build(
     fresh = fresh_ground["meta"]["data_dictionary"]
     assert committed, "the committed ground reference publishes no data dictionary"
     assert fresh == committed, _first_difference(committed, fresh, "path")
+
+
+@pytest.mark.parametrize("stem", ["default", "feasibility"])
+def test_a_published_space_file_holds_todays_numbers(stem: str, repo_dir: Path) -> None:
+    """Each published space file is today's run of its scenario: every input, year and value."""
+    scenario = f"code/scenarios/{stem}.yaml"
+    path = repo_dir / "data_center" / "models" / "space" / f"{stem}.json"
+    published: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    output = run_valuation(load_config(repo_dir / scenario), source_scenario_path=scenario)
+    fresh: dict[str, Any] = json.loads(render_artifact_json(output))
+    for block in ("inputs", "physical", "business"):
+        assert fresh[block] == published[block], f"{path.name} {block}: promote {scenario} again"

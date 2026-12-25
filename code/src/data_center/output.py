@@ -65,9 +65,12 @@ from data_center.input_manifest import InputManifest
 
 logger = logging.getLogger(__name__)
 
-SCHEMA_VERSION: Final[str] = "v9"
+SCHEMA_VERSION: Final[str] = "v10"
 """The space artifact's schema version, the single place it is defined (mirrors
-``GROUND_SCHEMA_VERSION`` in ``ground.py``). ``v9`` (2026-09-23) removes the
+``GROUND_SCHEMA_VERSION`` in ``ground.py``). ``v10`` (2026-12-24) prices a node
+on the ground's cost of the same GPUs and power (``inputs.config.price``) and
+publishes that cost, ``physical.years[].ground_cost_annual_per_node_musd``.
+``v9`` (2026-09-23) removes the
 duplicate ``business.years[].kw_on_orbit`` and ``pf_on_orbit`` (same values
 and formulas as ``kw_living_fleet`` and ``pf_living_fleet``, which stay) and
 publishes the data dictionary's ``source_class`` in lowercase
@@ -127,7 +130,7 @@ class RunMetadata(BaseModel):
     schema_version: str = Field(
         ...,
         description=(
-            "The artifact's JSON schema version ('v9' for the space model, "
+            "The artifact's JSON schema version ('v10' for the space model, "
             "'ground-v2' for the ground reference)."
         ),
     )
@@ -309,6 +312,10 @@ class PhysicalYear(BaseModel):
     cost_annual_per_node_musd: ProvenanceCell = Field(
         ...,
         description="Annualized cost per node over the service life, $M/yr.",
+    )
+    ground_cost_annual_per_node_musd: ProvenanceCell = Field(
+        ...,
+        description="What the ground pays a year for the same GPUs and power, $M/yr.",
     )
     revenue_annual_per_node_musd_central: ProvenanceCell = Field(
         ...,

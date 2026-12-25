@@ -1,19 +1,21 @@
 # =============================================================================
-# rklb-value: DEFAULT scenario (v8 cycle-2 central case)
+# rklb-value: DEFAULT scenario (the reasonable case)
 # =============================================================================
 #
-# The cycle-2 v8 central scenario. Reproduces the cycle-2 strategy's locked
-# anchors. Everything is overridable; this file makes every value explicit
-# as a self-documenting record.
+# What is reasonable by 2036: solar, the radiator, Neutron and its second stage
+# off production lines, at the full launch cadence, sold at the ground's price
+# (investor-set 2026-12-24). The case before it, 1.28 times the ground's cost,
+# is scenarios/feasibility.yaml. Everything is overridable; this file makes
+# every value explicit as a self-documenting record.
 #
 # Model: each fiscal year picks a frontier GPU generation (latest with
 # year_available <= FY); derives N packages that fit under the selected
 # Neutron SSO mass-envelope scenario; computes per-node economics; the fleet
-# rollup vintages each cohort and applies a 5-year cliff. Revenue is coupled
-# to cost via the R band (low / central / high trajectories).
+# rollup vintages each cohort and applies a 5-year cliff. Revenue is R (low /
+# central / high) times what the ground pays for the same GPUs and power.
 #
 # v8 schema (clean break from v7, no back-compat shim). Top-level blocks:
-# metadata, cadence, fleet, volume, r_band, launch_cost, gospel, slopes.
+# metadata, cadence, fleet, volume, r_band, price, launch_cost, gospel, slopes.
 #
 # To run:   uv run rklb-value scenarios/default.yaml
 # To sweep: copy this file, override any block, re-run.
@@ -22,7 +24,7 @@
 # all per-package values are ALL-IN (incl. networking, cooling, NVLink fabric).
 # =============================================================================
 
-scenario_name: "Default block-upgrade scenario (v8 central case)"
+scenario_name: "Default: production-line costs at the ground's price"
 
 metadata:
   workload_type: inference                       # D14 (investor-locked)
@@ -57,9 +59,10 @@ volume:
 
 r_band:
   # The three R trajectories (scenario assumptions tied to SOURCE_INDEX REV-008).
-  # R is revenue / annualized cost. Flat by design: each cohort launches fresh,
-  # so within the 5-year window the multiple does not taper. R=1.50 implies a
-  # 33.3% gross margin. Kept as a dial so any band can be re-shaped per year.
+  # R multiplies the annual cost the price block names, the ground's. Flat by
+  # design: each cohort launches fresh, so within the 5-year window the multiple
+  # does not taper. R=1.50 is what an owner-operator on the ground would charge.
+  # Kept as a dial so any band can be re-shaped per year.
   central:
     - { fy: 2026, r: 1.50 }
     - { fy: 2028, r: 1.50 }
@@ -82,10 +85,17 @@ r_band:
     - { fy: 2034, r: 1.80 }
     - { fy: 2036, r: 1.80 }
 
+price:
+  # Investor-set 2026-12-24: the price is the ground's, so a cheaper node earns
+  # more. The ground's costs are read from their one home.
+  basis: ground_cost               # ground_cost | own_cost
+  ground: ground_default.yaml
+
 launch_cost:
   # Cadence-indexed launch cost (log-linear curve): SOURCE_INDEX NTR-009.
   low_cadence_cost_musd: 25.0
-  high_cadence_cost_musd: 13.5
+  high_cadence_cost_musd: 10.9     # investor-set 2026-12-24 (was 13.5): $11.4M a launch at 90 a year,
+                                   # $4.7M of Neutron and $6.7M of its second stage (RLDC-LAUNCH-COST-2036)
   low_cadence_launches: 5.0
   high_cadence_launches: 100.0
 
@@ -94,14 +104,11 @@ gospel:
   # the AI-1-class deployed double-sided run-hot architecture at 0.00165 t/kW
   # (within 10 percent of AI-1's implied 0.0015; supersedes the D16/D17
   # co-mounted posture, which stays available as the labeled conservative
-  # exception), and the two cost dials move to 0.02 $M/kW each (THR-013 /
-  # THR-016 territory; investor-set, considered conservative at assembly-line
-  # manufacturing scale with in-house production and a five-year life). The
-  # two moves are booked through two distinct channels, never double-counted:
-  # the MASS dial carries the temperature/architecture win, the COST dials
-  # carry the manufacturing-scale win (vertical integration, internalized
-  # supplier margin, productized repetition). A refreshed cost analysis is
-  # tracked in research/node_design/. Other notes: r_revenue_cost,
+  # exception). The two cost dials moved to 0.02 $M/kW each that day and to
+  # production-line costs on 2026-12-24: $3,000 a kilowatt for solar and $1,000
+  # for the radiator, built up from materials and hours in AI-1's proportion
+  # (RLDC-SOLAR-RADIATOR-COST). The MASS dials carry the architecture, the COST
+  # dials the production line, never double-counted. Other notes: r_revenue_cost,
   # launch_y0/y10_musd, service_life_years, base_year, horizon_years live in
   # their own blocks in v8; node_mass_fixed_t stays 2.5 (cycle-1 value).
   # Block-upgraded reusable SSO scenario (SOURCE_INDEX NTR-007), not an
@@ -116,8 +123,8 @@ gospel:
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03
-  solar_cost_musd_per_kw: 0.02     # investor-set 2026-07-14 (was 0.04); THR-013, RKLB silicon-array direction
-  radiator_cost_musd_per_kw: 0.02  # investor-set 2026-07-14 (was 0.04); THR-016, productized-repetition rationale
+  solar_cost_musd_per_kw: 0.003    # investor-set 2026-12-24 (was 0.02); RLDC-SOLAR-RADIATOR-COST
+  radiator_cost_musd_per_kw: 0.001 # investor-set 2026-12-24 (was 0.02); RLDC-SOLAR-RADIATOR-COST
   release_cadence_yr: 1.5         # GENERATION cadence (18 months, D6)
 
 slopes:

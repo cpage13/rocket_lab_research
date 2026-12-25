@@ -14,7 +14,8 @@ The GPU-first per-node formulas (the heart of the model):
    compute_cost  = N × $/pkg
     node_total   = compute + bus + solar + radiator + launch_cost(cadence)
   cost_annual    = node_total / service_life
-   revenue_R     = cost_annual × R(launch_year, band)
+   price base    = the ground's annual cost of the same GPUs and power (data_center.price)
+   revenue_R     = price base × R(launch_year, band)
 
 The radiator t/kW switches from the pre-lift to the post-lift dial at the
 Tjmax-lift year (D11). The investor-set default (2026-07-14) holds the two dials
@@ -62,7 +63,7 @@ from typing import Final
 from common.cadence import compute_launch_cost_musd, compute_launches_per_year
 from common.provenance import FieldPath, ProvenanceCell, YearString, as_float, as_int, cell
 
-from .config import GospelInputs, RBand, ValuationConfig
+from .config import GospelInputs, ValuationConfig
 from .constants import (
     GENERATION_EXTENSION_LOOKAHEAD_YEARS,
     KG_PER_T,
@@ -74,7 +75,6 @@ from .fleet import (
     business_year_path,
     compute_fleet_year,
     physical_year_path,
-    r_at_year,
 )
 from .generations import (
     GenerationSpec,
@@ -89,6 +89,7 @@ from .output import (
     PhysicalYear,
     SpaceModelOutput,
 )
+from .price import compute_price_year
 from .volume import (
     VolumeBreakdown,
     compute_binding_constraint,
@@ -646,68 +647,6 @@ def compute_cost_annual_per_node(
     )
 
 
-def compute_revenue_annual_per_node(
-    cost_annual_musd: float,
-    r_value: float,
-    band: str,
-    *,
-    cost_annual_path: FieldPath,
-    r_band_path: FieldPath,
-) -> ProvenanceCell:
-    """Annual per-node revenue at one R-band trajectory.
-
-    Args:
-        cost_annual_musd: Annualized per-node cost, $M/yr.
-        r_value: The revenue-to-cost multiplier R for this band + year.
-        band: The R-band trajectory name (``central`` / ``low`` / ``high``).
-        cost_annual_path: JSON path of the upstream annual-cost cell.
-        r_band_path: JSON path of the R-band trajectory anchors.
-
-    Returns:
-        A :class:`ProvenanceCell` carrying the annual per-node revenue at
-        the given band, $M/yr.
-    """
-    return cell(
-        value=cost_annual_musd * r_value,
-        unit="MUSD",
-        formula_name="revenue_annual_per_node_from_cost_and_r",
-        uses=[cost_annual_path, r_band_path],
-        sources=["research/SOURCE_INDEX.md#REV-008", "D4 owner-operator R-band scenario"],
-        description=f"Annual per-node revenue at {band} R (cost x R).",
-    )
-
-
-def compute_gross_profit_annual_per_node(
-    revenue_annual_musd: float,
-    cost_annual_musd: float,
-    band: str,
-    *,
-    revenue_path: FieldPath,
-    cost_annual_path: FieldPath,
-) -> ProvenanceCell:
-    """Annual per-node gross profit at one R-band trajectory.
-
-    Args:
-        revenue_annual_musd: Annual per-node revenue at this band, $M/yr.
-        cost_annual_musd: Annualized per-node cost, $M/yr.
-        band: The R-band trajectory name (``central`` / ``low`` / ``high``).
-        revenue_path: JSON path of the upstream revenue cell.
-        cost_annual_path: JSON path of the upstream annual-cost cell.
-
-    Returns:
-        A :class:`ProvenanceCell` carrying the annual per-node gross profit
-        at the given band, $M/yr.
-    """
-    return cell(
-        value=revenue_annual_musd - cost_annual_musd,
-        unit="MUSD",
-        formula_name="gross_profit_annual_per_node_from_rev_and_cost",
-        uses=[revenue_path, cost_annual_path],
-        sources=["research/SOURCE_INDEX.md#REV-008", "cycle-2 R-band formula"],
-        description=f"Annual per-node gross profit at {band} R (revenue - cost).",
-    )
-
-
 # ---------------------------------------------------------------------------
 # Cycle-2 cadence wiring
 # ---------------------------------------------------------------------------
@@ -1029,51 +968,14 @@ def compute_year(
     )
     cost_annual_musd = as_float(cost_annual_cell)
 
-    # The revenue economics: an R band (low / central / high) of per-node
-    # annual revenue and gross profit.
-    r_central, r_low, r_high = r_at_year(config.r_band, fy_calendar)
-    cost_annual_path = f"{fy_path}.cost_annual_per_node_musd"
-    rev_central = compute_revenue_annual_per_node(
-        cost_annual_musd,
-        r_central,
-        "central",
-        cost_annual_path=cost_annual_path,
-        r_band_path="inputs.config.revenue.central[]",
-    )
-    rev_low = compute_revenue_annual_per_node(
-        cost_annual_musd,
-        r_low,
-        "low",
-        cost_annual_path=cost_annual_path,
-        r_band_path="inputs.config.revenue.low[]",
-    )
-    rev_high = compute_revenue_annual_per_node(
-        cost_annual_musd,
-        r_high,
-        "high",
-        cost_annual_path=cost_annual_path,
-        r_band_path="inputs.config.revenue.high[]",
-    )
-    gp_central = compute_gross_profit_annual_per_node(
-        as_float(rev_central),
-        cost_annual_musd,
-        "central",
-        revenue_path=f"{fy_path}.revenue_annual_per_node_musd_central",
-        cost_annual_path=cost_annual_path,
-    )
-    gp_low = compute_gross_profit_annual_per_node(
-        as_float(rev_low),
-        cost_annual_musd,
-        "low",
-        revenue_path=f"{fy_path}.revenue_annual_per_node_musd_low",
-        cost_annual_path=cost_annual_path,
-    )
-    gp_high = compute_gross_profit_annual_per_node(
-        as_float(rev_high),
-        cost_annual_musd,
-        "high",
-        revenue_path=f"{fy_path}.revenue_annual_per_node_musd_high",
-        cost_annual_path=cost_annual_path,
+    price = compute_price_year(
+        config,
+        fy=fy_calendar,
+        year_path=fy_path,
+        gpu_packages=n,
+        kw=node_kw,
+        compute_cost_musd=as_float(breakdown.compute),
+        cost_annual_musd=cost_annual_musd,
     )
 
     # The frontier rule reads every generation's availability year; the
@@ -1116,12 +1018,13 @@ def compute_year(
         pf_per_kw=pf_per_kw_cell,
         cost_breakdown=cost_breakdown,
         cost_annual_per_node_musd=cost_annual_cell,
-        revenue_annual_per_node_musd_central=rev_central,
-        revenue_annual_per_node_musd_low=rev_low,
-        revenue_annual_per_node_musd_high=rev_high,
-        gross_profit_annual_per_node_musd_central=gp_central,
-        gross_profit_annual_per_node_musd_low=gp_low,
-        gross_profit_annual_per_node_musd_high=gp_high,
+        ground_cost_annual_per_node_musd=price.ground_cost_annual,
+        revenue_annual_per_node_musd_central=price.revenue.central,
+        revenue_annual_per_node_musd_low=price.revenue.low,
+        revenue_annual_per_node_musd_high=price.revenue.high,
+        gross_profit_annual_per_node_musd_central=price.profit.central,
+        gross_profit_annual_per_node_musd_low=price.profit.low,
+        gross_profit_annual_per_node_musd_high=price.profit.high,
     )
 
     return YearComputation(
@@ -1142,38 +1045,30 @@ def compute_year(
 # ---------------------------------------------------------------------------
 
 
-def _year_to_cohort(
-    year: YearComputation,
-    nodes_deployed: int,
-    r_band: RBand,
-) -> Cohort:
+def _year_to_cohort(year: YearComputation, nodes_deployed: int) -> Cohort:
     """Build a deployment-year :class:`Cohort` from one per-node year.
 
-    Per-node annual cost is the year's annualized cost (already computed in
-    :func:`compute_year`); per-node annual revenue is that annual cost
-    times the R-band value at the cohort's launch year, captured as a
-    low/central/high triple.
+    The cohort keeps its launch year's cost and price for life: both are read
+    from the year's published cells.
 
     Args:
         year: The deployment year's :class:`YearComputation`.
         nodes_deployed: Node count for this cohort (1 node per launch, D8).
-        r_band: The three-trajectory R band.
 
     Returns:
         A frozen :class:`Cohort` for the year.
     """
-    cost_annual_per_node = year.cost_annual_musd
-    r_central, r_low, r_high = r_at_year(r_band, year.fy)
+    physical = year.physical
     return Cohort(
         launch_year=year.fy,
         nodes_deployed=nodes_deployed,
         frontier_generation=year.frontier.name,
         kw_per_node=year.node_kw,
-        pf_per_node=as_float(year.physical.pf_per_node),
-        cost_annual_per_node_musd=cost_annual_per_node,
-        rev_per_node_musd_central=cost_annual_per_node * r_central,
-        rev_per_node_musd_low=cost_annual_per_node * r_low,
-        rev_per_node_musd_high=cost_annual_per_node * r_high,
+        pf_per_node=as_float(physical.pf_per_node),
+        cost_annual_per_node_musd=year.cost_annual_musd,
+        rev_per_node_musd_central=as_float(physical.revenue_annual_per_node_musd_central),
+        rev_per_node_musd_low=as_float(physical.revenue_annual_per_node_musd_low),
+        rev_per_node_musd_high=as_float(physical.revenue_annual_per_node_musd_high),
     )
 
 
@@ -1200,7 +1095,6 @@ def compute_fleet_trajectory(
     Returns:
         One :class:`data_center.output.BusinessYear` per element of ``years``.
     """
-    r_band = config.r_band
     cohorts: list[Cohort] = []
     fleet_years: list[BusinessYear] = []
     cumul_central = 0.0
@@ -1211,7 +1105,7 @@ def compute_fleet_trajectory(
         launches = as_int(year.cadence.launches)
         launch_cost = as_float(year.cadence.launch_cost_musd)
         nodes_deployed = launches
-        cohorts.append(_year_to_cohort(year, nodes_deployed, r_band))
+        cohorts.append(_year_to_cohort(year, nodes_deployed))
         fleet_year = compute_fleet_year(
             year.fy,
             cohorts,
@@ -1314,7 +1208,6 @@ __all__ = [
     "compute_cost_annual_per_node",
     "compute_cost_per_node_breakdown",
     "compute_fleet_trajectory",
-    "compute_gross_profit_annual_per_node",
     "compute_kw_per_node",
     "compute_mass_per_node",
     "compute_mass_per_pkg",
@@ -1323,7 +1216,6 @@ __all__ = [
     "compute_node_total_cost",
     "compute_pf_per_kw",
     "compute_pf_per_node",
-    "compute_revenue_annual_per_node",
     "compute_volume_year",
     "compute_year",
     "radiator_dial_path_for_year",

@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "schema_version": "v9",
-    "scenario_name": "Default block-upgrade scenario (v8 central case)",
+    "schema_version": "v10",
+    "scenario_name": "Default: production-line costs at the ground's price",
     "base_year": 2026,
     "horizon_years": 10,
     "workload_type": "inference",
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-09-24T04:08:20.062756+00:00",
+    "generated_at": "2026-12-25T01:20:16.464724+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_default",
@@ -16,7 +16,7 @@
   },
   "inputs": {
     "scenario": {
-      "name": "Default block-upgrade scenario (v8 central case)",
+      "name": "Default: production-line costs at the ground's price",
       "description": "Canonical default orbital AI-inference data-center scenario.",
       "path": "code/scenarios/default.yaml",
       "is_default": true,
@@ -289,7 +289,7 @@
         "high_cadence_cost_musd": {
           "path": "inputs.config.launch.high_cadence_cost_musd",
           "label": "High-cadence launch cost",
-          "value": 13.5,
+          "value": 10.9,
           "unit": "MUSD/launch",
           "description": "Launch cost at the high-cadence anchor, $M.",
           "assumption_role": "default",
@@ -622,7 +622,7 @@
         "solar_cost_musd_per_kw": {
           "path": "inputs.config.physical.solar_cost_musd_per_kw",
           "label": "Solar cost per kW",
-          "value": 0.02,
+          "value": 0.003,
           "unit": "MUSD/kW",
           "description": "Solar-array cost per kilowatt of flown power, $M/kW.",
           "assumption_role": "default",
@@ -641,13 +641,13 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "The default keeps the solar cost dial explicit pending better sourcing.",
+          "rationale": "Ordinary silicon on a folding sheet off a production line, AI-1's proportion.",
           "notes": null
         },
         "radiator_cost_musd_per_kw": {
           "path": "inputs.config.physical.radiator_cost_musd_per_kw",
           "label": "Radiator cost per kW",
-          "value": 0.02,
+          "value": 0.001,
           "unit": "MUSD/kW",
           "description": "Radiator cost per kilowatt of flown power, $M/kW.",
           "assumption_role": "default",
@@ -666,7 +666,7 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "The default keeps the radiator cost dial explicit pending better sourcing.",
+          "rationale": "Aluminum, tubes, coolant and pumps off a production line, AI-1's proportion.",
           "notes": null
         },
         "release_cadence_yr": {
@@ -720,7 +720,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.central.2028",
@@ -745,7 +745,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.central.2030",
@@ -770,7 +770,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.central.2032",
@@ -795,7 +795,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.central.2034",
@@ -820,7 +820,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.central.2036",
@@ -845,7 +845,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           }
         ],
         "low": [
@@ -872,7 +872,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.low.2028",
@@ -897,7 +897,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.low.2030",
@@ -922,7 +922,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.low.2032",
@@ -947,7 +947,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.low.2034",
@@ -972,7 +972,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.low.2036",
@@ -997,7 +997,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           }
         ],
         "high": [
@@ -1024,7 +1024,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.high.2028",
@@ -1049,7 +1049,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.high.2030",
@@ -1074,7 +1074,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.high.2032",
@@ -1099,7 +1099,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.high.2034",
@@ -1124,7 +1124,7 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           },
           {
             "path": "inputs.config.revenue.high.2036",
@@ -1149,9 +1149,286 @@
               }
             ],
             "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-            "notes": "R is revenue divided by annualized cost."
+            "notes": "R multiplies the annual cost that inputs.config.price.basis names."
           }
         ]
+      },
+      "price": {
+        "basis": {
+          "path": "inputs.config.price.basis",
+          "label": "Price basis",
+          "value": "ground_cost",
+          "unit": "-",
+          "description": "Whose annual cost R multiplies: the ground's or the node's own.",
+          "assumption_role": "default",
+          "source_status": "scenario",
+          "source_refs": [
+            {
+              "ref_type": "source_index",
+              "ref": "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS",
+              "claim_id": "RLDC-PRICE-GROUND-BASIS",
+              "note": "Public claim for pricing at the ground's cost times R."
+            },
+            {
+              "ref_type": "research_doc",
+              "ref": "code/scenarios/default.yaml",
+              "claim_id": null,
+              "note": "Scenario YAML value used for this model run."
+            }
+          ],
+          "rationale": "A customer pays what the ground would charge, so a cheaper node earns more.",
+          "notes": null
+        },
+        "ground": {
+          "gpu_package_cost_multiplier": {
+            "path": "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "label": "GPU package cost multiplier",
+            "value": 1.0,
+            "unit": "ratio",
+            "description": "Multiplier applied to the space model's anchor-year package cost.",
+            "assumption_role": "default",
+            "source_status": "scenario",
+            "source_refs": [
+              {
+                "ref_type": "source_index",
+                "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-GPU-PACKAGE-COST-BOUNDARY",
+                "claim_id": "RLDC-GROUND-GPU-PACKAGE-COST-BOUNDARY",
+                "note": "Per-input source ledger entry for the ground reference."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+                "claim_id": "RLDC-GROUND-GPU-PACKAGE-COST-BOUNDARY",
+                "note": "Research basis for ground infrastructure and electricity costs."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "code/scenarios/default.yaml",
+                "claim_id": null,
+                "note": "Scenario YAML value used for this model run."
+              }
+            ],
+            "rationale": "Uses the same GPU package cost basis as the orbital cohort.",
+            "notes": "A value of 1.0 means ground and orbital compute hardware share the same price."
+          },
+          "facility_shell_fitout_musd_per_mw": {
+            "path": "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "label": "Facility shell and fit-out",
+            "value": 18.0,
+            "unit": "MUSD/MW",
+            "description": "Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
+            "assumption_role": "default",
+            "source_status": "sourced_estimate",
+            "source_refs": [
+              {
+                "ref_type": "source_index",
+                "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-FACILITY-FITOUT-18M-MW",
+                "claim_id": "RLDC-GROUND-FACILITY-FITOUT-18M-MW",
+                "note": "Per-input source ledger entry for the ground reference."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+                "claim_id": "RLDC-GROUND-FACILITY-FITOUT-18M-MW",
+                "note": "Research basis for ground infrastructure and electricity costs."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "code/scenarios/default.yaml",
+                "claim_id": null,
+                "note": "Scenario YAML value used for this model run."
+              }
+            ],
+            "rationale": "Captures terrestrial building and AI-hall fit-out costs.",
+            "notes": null
+          },
+          "racked_power_network_musd_per_gpu_package": {
+            "path": "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "label": "Racked power and networking",
+            "value": 0.08,
+            "unit": "MUSD/package",
+            "description": "Racked power and networking allocation per GPU package.",
+            "assumption_role": "default",
+            "source_status": "scenario",
+            "source_refs": [
+              {
+                "ref_type": "source_index",
+                "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+                "claim_id": "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+                "note": "Per-input source ledger entry for the ground reference."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+                "claim_id": "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+                "note": "Research basis for ground infrastructure and electricity costs."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "code/scenarios/default.yaml",
+                "claim_id": null,
+                "note": "Scenario YAML value used for this model run."
+              }
+            ],
+            "rationale": "Captures non-GPU rack-side electrical and network integration.",
+            "notes": null
+          },
+          "energy_price_usd_per_mwh": {
+            "path": "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "label": "Energy price",
+            "value": 85.0,
+            "unit": "USD/MWh",
+            "description": "Delivered electricity price for the ground cohort.",
+            "assumption_role": "default",
+            "source_status": "sourced_estimate",
+            "source_refs": [
+              {
+                "ref_type": "source_index",
+                "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-ENERGY-PRICE-85-MWH",
+                "claim_id": "RLDC-GROUND-ENERGY-PRICE-85-MWH",
+                "note": "Per-input source ledger entry for the ground reference."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+                "claim_id": "RLDC-GROUND-ENERGY-PRICE-85-MWH",
+                "note": "Research basis for ground infrastructure and electricity costs."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "code/scenarios/default.yaml",
+                "claim_id": null,
+                "note": "Scenario YAML value used for this model run."
+              }
+            ],
+            "rationale": "Turns IT load, PUE, and utilization into an energy cost over the comparison period.",
+            "notes": null
+          },
+          "pue": {
+            "path": "inputs.config.price.ground.pue",
+            "label": "PUE",
+            "value": 1.25,
+            "unit": "ratio",
+            "description": "Power usage effectiveness applied to IT load.",
+            "assumption_role": "default",
+            "source_status": "scenario",
+            "source_refs": [
+              {
+                "ref_type": "source_index",
+                "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-PUE-1_25",
+                "claim_id": "RLDC-GROUND-PUE-1_25",
+                "note": "Per-input source ledger entry for the ground reference."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+                "claim_id": "RLDC-GROUND-PUE-1_25",
+                "note": "Research basis for ground infrastructure and electricity costs."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "code/scenarios/default.yaml",
+                "claim_id": null,
+                "note": "Scenario YAML value used for this model run."
+              }
+            ],
+            "rationale": "Converts IT load into total facility electricity consumption.",
+            "notes": null
+          },
+          "utilization": {
+            "path": "inputs.config.price.ground.utilization",
+            "label": "Utilization",
+            "value": 0.85,
+            "unit": "fraction",
+            "description": "Average IT-load utilization during the comparison period (the anchor cohort's service life).",
+            "assumption_role": "default",
+            "source_status": "scenario",
+            "source_refs": [
+              {
+                "ref_type": "source_index",
+                "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-UTILIZATION-0_85",
+                "claim_id": "RLDC-GROUND-UTILIZATION-0_85",
+                "note": "Per-input source ledger entry for the ground reference."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+                "claim_id": "RLDC-GROUND-UTILIZATION-0_85",
+                "note": "Research basis for ground infrastructure and electricity costs."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "code/scenarios/default.yaml",
+                "claim_id": null,
+                "note": "Scenario YAML value used for this model run."
+              }
+            ],
+            "rationale": "Energy cost scales with the average utilized IT load.",
+            "notes": null
+          },
+          "operations_maintenance_musd_per_mw_year": {
+            "path": "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "label": "Operations, maintenance, and labor",
+            "value": 1.5,
+            "unit": "MUSD/MW-year",
+            "description": "Annual operations, maintenance, and labor allocation per MW.",
+            "assumption_role": "default",
+            "source_status": "scenario",
+            "source_refs": [
+              {
+                "ref_type": "source_index",
+                "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-O_AND_M-1_5M-MW-YR",
+                "claim_id": "RLDC-GROUND-O_AND_M-1_5M-MW-YR",
+                "note": "Per-input source ledger entry for the ground reference."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+                "claim_id": "RLDC-GROUND-O_AND_M-1_5M-MW-YR",
+                "note": "Research basis for ground infrastructure and electricity costs."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "code/scenarios/default.yaml",
+                "claim_id": null,
+                "note": "Scenario YAML value used for this model run."
+              }
+            ],
+            "rationale": "Keeps recurring terrestrial support cost explicit.",
+            "notes": "Labor is represented in this line rather than as a separate cost component."
+          },
+          "cooling_cost_musd_per_mw": {
+            "path": "inputs.config.price.ground.cooling_cost_musd_per_mw",
+            "label": "Cooling infrastructure",
+            "value": 4.0,
+            "unit": "MUSD/MW",
+            "description": "Cooling infrastructure allocation per MW.",
+            "assumption_role": "default",
+            "source_status": "scenario",
+            "source_refs": [
+              {
+                "ref_type": "source_index",
+                "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-COOLING-4M-MW",
+                "claim_id": "RLDC-GROUND-COOLING-4M-MW",
+                "note": "Per-input source ledger entry for the ground reference."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+                "claim_id": "RLDC-GROUND-COOLING-4M-MW",
+                "note": "Research basis for ground infrastructure and electricity costs."
+              },
+              {
+                "ref_type": "research_doc",
+                "ref": "code/scenarios/default.yaml",
+                "claim_id": null,
+                "note": "Scenario YAML value used for this model run."
+              }
+            ],
+            "rationale": "Represents liquid-cooling and heat-rejection infrastructure.",
+            "notes": null
+          }
+        }
       },
       "generation_slopes": {
         "usd_growth_per_gen": {
@@ -3639,7 +3916,7 @@
       "inputs.config.launch.high_cadence_cost_musd": {
         "path": "inputs.config.launch.high_cadence_cost_musd",
         "label": "High-cadence launch cost",
-        "value": 13.5,
+        "value": 10.9,
         "unit": "MUSD/launch",
         "description": "Launch cost at the high-cadence anchor, $M.",
         "assumption_role": "default",
@@ -3970,7 +4247,7 @@
       "inputs.config.physical.solar_cost_musd_per_kw": {
         "path": "inputs.config.physical.solar_cost_musd_per_kw",
         "label": "Solar cost per kW",
-        "value": 0.02,
+        "value": 0.003,
         "unit": "MUSD/kW",
         "description": "Solar-array cost per kilowatt of flown power, $M/kW.",
         "assumption_role": "default",
@@ -3989,13 +4266,13 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "The default keeps the solar cost dial explicit pending better sourcing.",
+        "rationale": "Ordinary silicon on a folding sheet off a production line, AI-1's proportion.",
         "notes": null
       },
       "inputs.config.physical.radiator_cost_musd_per_kw": {
         "path": "inputs.config.physical.radiator_cost_musd_per_kw",
         "label": "Radiator cost per kW",
-        "value": 0.02,
+        "value": 0.001,
         "unit": "MUSD/kW",
         "description": "Radiator cost per kilowatt of flown power, $M/kW.",
         "assumption_role": "default",
@@ -4014,7 +4291,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "The default keeps the radiator cost dial explicit pending better sourcing.",
+        "rationale": "Aluminum, tubes, coolant and pumps off a production line, AI-1's proportion.",
         "notes": null
       },
       "inputs.config.physical.release_cadence_yr": {
@@ -4065,7 +4342,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.central.2028": {
         "path": "inputs.config.revenue.central.2028",
@@ -4090,7 +4367,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.central.2030": {
         "path": "inputs.config.revenue.central.2030",
@@ -4115,7 +4392,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.central.2032": {
         "path": "inputs.config.revenue.central.2032",
@@ -4140,7 +4417,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.central.2034": {
         "path": "inputs.config.revenue.central.2034",
@@ -4165,7 +4442,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.central.2036": {
         "path": "inputs.config.revenue.central.2036",
@@ -4190,7 +4467,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.low.2026": {
         "path": "inputs.config.revenue.low.2026",
@@ -4215,7 +4492,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.low.2028": {
         "path": "inputs.config.revenue.low.2028",
@@ -4240,7 +4517,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.low.2030": {
         "path": "inputs.config.revenue.low.2030",
@@ -4265,7 +4542,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.low.2032": {
         "path": "inputs.config.revenue.low.2032",
@@ -4290,7 +4567,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.low.2034": {
         "path": "inputs.config.revenue.low.2034",
@@ -4315,7 +4592,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.low.2036": {
         "path": "inputs.config.revenue.low.2036",
@@ -4340,7 +4617,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.high.2026": {
         "path": "inputs.config.revenue.high.2026",
@@ -4365,7 +4642,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.high.2028": {
         "path": "inputs.config.revenue.high.2028",
@@ -4390,7 +4667,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.high.2030": {
         "path": "inputs.config.revenue.high.2030",
@@ -4415,7 +4692,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.high.2032": {
         "path": "inputs.config.revenue.high.2032",
@@ -4440,7 +4717,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.high.2034": {
         "path": "inputs.config.revenue.high.2034",
@@ -4465,7 +4742,7 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
       },
       "inputs.config.revenue.high.2036": {
         "path": "inputs.config.revenue.high.2036",
@@ -4490,7 +4767,280 @@
           }
         ],
         "rationale": "The central R band is the public default; low/high bands are sensitivities.",
-        "notes": "R is revenue divided by annualized cost."
+        "notes": "R multiplies the annual cost that inputs.config.price.basis names."
+      },
+      "inputs.config.price.basis": {
+        "path": "inputs.config.price.basis",
+        "label": "Price basis",
+        "value": "ground_cost",
+        "unit": "-",
+        "description": "Whose annual cost R multiplies: the ground's or the node's own.",
+        "assumption_role": "default",
+        "source_status": "scenario",
+        "source_refs": [
+          {
+            "ref_type": "source_index",
+            "ref": "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS",
+            "claim_id": "RLDC-PRICE-GROUND-BASIS",
+            "note": "Public claim for pricing at the ground's cost times R."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "code/scenarios/default.yaml",
+            "claim_id": null,
+            "note": "Scenario YAML value used for this model run."
+          }
+        ],
+        "rationale": "A customer pays what the ground would charge, so a cheaper node earns more.",
+        "notes": null
+      },
+      "inputs.config.price.ground.gpu_package_cost_multiplier": {
+        "path": "inputs.config.price.ground.gpu_package_cost_multiplier",
+        "label": "GPU package cost multiplier",
+        "value": 1.0,
+        "unit": "ratio",
+        "description": "Multiplier applied to the space model's anchor-year package cost.",
+        "assumption_role": "default",
+        "source_status": "scenario",
+        "source_refs": [
+          {
+            "ref_type": "source_index",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-GPU-PACKAGE-COST-BOUNDARY",
+            "claim_id": "RLDC-GROUND-GPU-PACKAGE-COST-BOUNDARY",
+            "note": "Per-input source ledger entry for the ground reference."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+            "claim_id": "RLDC-GROUND-GPU-PACKAGE-COST-BOUNDARY",
+            "note": "Research basis for ground infrastructure and electricity costs."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "code/scenarios/default.yaml",
+            "claim_id": null,
+            "note": "Scenario YAML value used for this model run."
+          }
+        ],
+        "rationale": "Uses the same GPU package cost basis as the orbital cohort.",
+        "notes": "A value of 1.0 means ground and orbital compute hardware share the same price."
+      },
+      "inputs.config.price.ground.facility_shell_fitout_musd_per_mw": {
+        "path": "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+        "label": "Facility shell and fit-out",
+        "value": 18.0,
+        "unit": "MUSD/MW",
+        "description": "Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
+        "assumption_role": "default",
+        "source_status": "sourced_estimate",
+        "source_refs": [
+          {
+            "ref_type": "source_index",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-FACILITY-FITOUT-18M-MW",
+            "claim_id": "RLDC-GROUND-FACILITY-FITOUT-18M-MW",
+            "note": "Per-input source ledger entry for the ground reference."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+            "claim_id": "RLDC-GROUND-FACILITY-FITOUT-18M-MW",
+            "note": "Research basis for ground infrastructure and electricity costs."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "code/scenarios/default.yaml",
+            "claim_id": null,
+            "note": "Scenario YAML value used for this model run."
+          }
+        ],
+        "rationale": "Captures terrestrial building and AI-hall fit-out costs.",
+        "notes": null
+      },
+      "inputs.config.price.ground.racked_power_network_musd_per_gpu_package": {
+        "path": "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+        "label": "Racked power and networking",
+        "value": 0.08,
+        "unit": "MUSD/package",
+        "description": "Racked power and networking allocation per GPU package.",
+        "assumption_role": "default",
+        "source_status": "scenario",
+        "source_refs": [
+          {
+            "ref_type": "source_index",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+            "claim_id": "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+            "note": "Per-input source ledger entry for the ground reference."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+            "claim_id": "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+            "note": "Research basis for ground infrastructure and electricity costs."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "code/scenarios/default.yaml",
+            "claim_id": null,
+            "note": "Scenario YAML value used for this model run."
+          }
+        ],
+        "rationale": "Captures non-GPU rack-side electrical and network integration.",
+        "notes": null
+      },
+      "inputs.config.price.ground.energy_price_usd_per_mwh": {
+        "path": "inputs.config.price.ground.energy_price_usd_per_mwh",
+        "label": "Energy price",
+        "value": 85.0,
+        "unit": "USD/MWh",
+        "description": "Delivered electricity price for the ground cohort.",
+        "assumption_role": "default",
+        "source_status": "sourced_estimate",
+        "source_refs": [
+          {
+            "ref_type": "source_index",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-ENERGY-PRICE-85-MWH",
+            "claim_id": "RLDC-GROUND-ENERGY-PRICE-85-MWH",
+            "note": "Per-input source ledger entry for the ground reference."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+            "claim_id": "RLDC-GROUND-ENERGY-PRICE-85-MWH",
+            "note": "Research basis for ground infrastructure and electricity costs."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "code/scenarios/default.yaml",
+            "claim_id": null,
+            "note": "Scenario YAML value used for this model run."
+          }
+        ],
+        "rationale": "Turns IT load, PUE, and utilization into an energy cost over the comparison period.",
+        "notes": null
+      },
+      "inputs.config.price.ground.pue": {
+        "path": "inputs.config.price.ground.pue",
+        "label": "PUE",
+        "value": 1.25,
+        "unit": "ratio",
+        "description": "Power usage effectiveness applied to IT load.",
+        "assumption_role": "default",
+        "source_status": "scenario",
+        "source_refs": [
+          {
+            "ref_type": "source_index",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-PUE-1_25",
+            "claim_id": "RLDC-GROUND-PUE-1_25",
+            "note": "Per-input source ledger entry for the ground reference."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+            "claim_id": "RLDC-GROUND-PUE-1_25",
+            "note": "Research basis for ground infrastructure and electricity costs."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "code/scenarios/default.yaml",
+            "claim_id": null,
+            "note": "Scenario YAML value used for this model run."
+          }
+        ],
+        "rationale": "Converts IT load into total facility electricity consumption.",
+        "notes": null
+      },
+      "inputs.config.price.ground.utilization": {
+        "path": "inputs.config.price.ground.utilization",
+        "label": "Utilization",
+        "value": 0.85,
+        "unit": "fraction",
+        "description": "Average IT-load utilization during the comparison period (the anchor cohort's service life).",
+        "assumption_role": "default",
+        "source_status": "scenario",
+        "source_refs": [
+          {
+            "ref_type": "source_index",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-UTILIZATION-0_85",
+            "claim_id": "RLDC-GROUND-UTILIZATION-0_85",
+            "note": "Per-input source ledger entry for the ground reference."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+            "claim_id": "RLDC-GROUND-UTILIZATION-0_85",
+            "note": "Research basis for ground infrastructure and electricity costs."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "code/scenarios/default.yaml",
+            "claim_id": null,
+            "note": "Scenario YAML value used for this model run."
+          }
+        ],
+        "rationale": "Energy cost scales with the average utilized IT load.",
+        "notes": null
+      },
+      "inputs.config.price.ground.operations_maintenance_musd_per_mw_year": {
+        "path": "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+        "label": "Operations, maintenance, and labor",
+        "value": 1.5,
+        "unit": "MUSD/MW-year",
+        "description": "Annual operations, maintenance, and labor allocation per MW.",
+        "assumption_role": "default",
+        "source_status": "scenario",
+        "source_refs": [
+          {
+            "ref_type": "source_index",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-O_AND_M-1_5M-MW-YR",
+            "claim_id": "RLDC-GROUND-O_AND_M-1_5M-MW-YR",
+            "note": "Per-input source ledger entry for the ground reference."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+            "claim_id": "RLDC-GROUND-O_AND_M-1_5M-MW-YR",
+            "note": "Research basis for ground infrastructure and electricity costs."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "code/scenarios/default.yaml",
+            "claim_id": null,
+            "note": "Scenario YAML value used for this model run."
+          }
+        ],
+        "rationale": "Keeps recurring terrestrial support cost explicit.",
+        "notes": "Labor is represented in this line rather than as a separate cost component."
+      },
+      "inputs.config.price.ground.cooling_cost_musd_per_mw": {
+        "path": "inputs.config.price.ground.cooling_cost_musd_per_mw",
+        "label": "Cooling infrastructure",
+        "value": 4.0,
+        "unit": "MUSD/MW",
+        "description": "Cooling infrastructure allocation per MW.",
+        "assumption_role": "default",
+        "source_status": "scenario",
+        "source_refs": [
+          {
+            "ref_type": "source_index",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-COOLING-4M-MW",
+            "claim_id": "RLDC-GROUND-COOLING-4M-MW",
+            "note": "Per-input source ledger entry for the ground reference."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
+            "claim_id": "RLDC-GROUND-COOLING-4M-MW",
+            "note": "Research basis for ground infrastructure and electricity costs."
+          },
+          {
+            "ref_type": "research_doc",
+            "ref": "code/scenarios/default.yaml",
+            "claim_id": null,
+            "note": "Scenario YAML value used for this model run."
+          }
+        ],
+        "rationale": "Represents liquid-cooling and heat-rejection infrastructure.",
+        "notes": null
       },
       "inputs.config.generation_slopes.usd_growth_per_gen": {
         "path": "inputs.config.generation_slopes.usd_growth_per_gen",
@@ -6953,7 +7503,7 @@
             "notes": null
           },
           "solar": {
-            "value": 9.142999999999999,
+            "value": 1.37145,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -6970,7 +7520,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 9.142999999999999,
+            "value": 0.45715,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -7003,7 +7553,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 66.896,
+            "value": 50.438599999999994,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -7023,7 +7573,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 13.3792,
+          "value": 10.08772,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -7039,59 +7589,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 20.068800000000003,
+        "ground_cost_annual_per_node_musd": {
+          "value": 9.748853508125,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2026\".cost_annual_per_node_musd",
+            "physical.years.\"2026\".cost_breakdown.compute",
+            "physical.years.\"2026\".gpus_per_node",
+            "physical.years.\"2026\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 14.6232802621875,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2026\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 16.05504,
+          "value": 11.69862420975,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2026\".cost_annual_per_node_musd",
+            "physical.years.\"2026\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 24.08256,
+          "value": 17.547936314625,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2026\".cost_annual_per_node_musd",
+            "physical.years.\"2026\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 6.689600000000002,
+          "value": 4.5355602621875,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -7108,7 +7684,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 2.675840000000001,
+          "value": 1.6109042097500001,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -7125,7 +7701,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 10.70336,
+          "value": 7.4602163146250025,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -7400,7 +7976,7 @@
             "notes": null
           },
           "solar": {
-            "value": 9.256,
+            "value": 1.3884,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -7417,7 +7993,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 9.256,
+            "value": 0.46280000000000004,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -7450,7 +8026,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 63.732,
+            "value": 47.071200000000005,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -7470,7 +8046,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 12.7464,
+          "value": 9.414240000000001,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -7486,59 +8062,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 19.1196,
+        "ground_cost_annual_per_node_musd": {
+          "value": 8.436658435,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2027\".cost_annual_per_node_musd",
+            "physical.years.\"2027\".cost_breakdown.compute",
+            "physical.years.\"2027\".gpus_per_node",
+            "physical.years.\"2027\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 12.654987652500001,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2027\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 15.295679999999999,
+          "value": 10.123990122,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2027\".cost_annual_per_node_musd",
+            "physical.years.\"2027\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 22.94352,
+          "value": 15.185985183,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2027\".cost_annual_per_node_musd",
+            "physical.years.\"2027\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 6.373199999999999,
+          "value": 3.2407476524999996,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -7555,7 +8157,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 2.5492799999999995,
+          "value": 0.7097501219999991,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -7572,7 +8174,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 10.19712,
+          "value": 5.771745182999998,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -7847,7 +8449,7 @@
             "notes": null
           },
           "solar": {
-            "value": 11.0922,
+            "value": 1.6638300000000001,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -7864,7 +8466,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 11.0922,
+            "value": 0.55461,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -7897,7 +8499,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 78.6516,
+            "value": 58.68564,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -7917,7 +8519,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 15.73032,
+          "value": 11.737128,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -7933,59 +8535,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 23.595480000000002,
+        "ground_cost_annual_per_node_musd": {
+          "value": 10.626971768875,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2028\".cost_annual_per_node_musd",
+            "physical.years.\"2028\".cost_breakdown.compute",
+            "physical.years.\"2028\".gpus_per_node",
+            "physical.years.\"2028\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 15.9404576533125,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2028\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 18.876384,
+          "value": 12.75236612265,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2028\".cost_annual_per_node_musd",
+            "physical.years.\"2028\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 28.314576000000002,
+          "value": 19.128549183975,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2028\".cost_annual_per_node_musd",
+            "physical.years.\"2028\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 7.865160000000001,
+          "value": 4.203329653312499,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8002,7 +8630,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.146064000000001,
+          "value": 1.0152381226500005,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8019,7 +8647,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 12.584256000000002,
+          "value": 7.391421183975,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8294,7 +8922,7 @@
             "notes": null
           },
           "solar": {
-            "value": 13.75,
+            "value": 2.0625,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -8311,7 +8939,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 13.75,
+            "value": 0.6875,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -8344,7 +8972,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 87.926384,
+            "value": 63.176384,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -8364,7 +8992,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 17.5852768,
+          "value": 12.6352768,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -8380,59 +9008,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 26.377915199999997,
+        "ground_cost_annual_per_node_musd": {
+          "value": 12.225157031250001,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2029\".cost_annual_per_node_musd",
+            "physical.years.\"2029\".cost_breakdown.compute",
+            "physical.years.\"2029\".gpus_per_node",
+            "physical.years.\"2029\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 18.337735546875003,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2029\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 21.10233216,
+          "value": 14.6701884375,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2029\".cost_annual_per_node_musd",
+            "physical.years.\"2029\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 31.653498239999998,
+          "value": 22.005282656250003,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2029\".cost_annual_per_node_musd",
+            "physical.years.\"2029\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 8.792638399999998,
+          "value": 5.702458746875003,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8449,7 +9103,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.5170553600000005,
+          "value": 2.0349116375000005,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8466,7 +9120,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 14.068221439999999,
+          "value": 9.370005856250003,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8741,7 +9395,7 @@
             "notes": null
           },
           "solar": {
-            "value": 13.75,
+            "value": 2.0625,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -8758,7 +9412,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 13.75,
+            "value": 0.6875,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -8775,7 +9429,7 @@
             "notes": null
           },
           "launch": {
-            "value": 22.74360789645759,
+            "value": 22.233467073048004,
             "unit": "MUSD",
             "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
             "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -8791,7 +9445,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 85.4509503764576,
+            "value": 60.190809553048005,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -8811,7 +9465,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 17.09019007529152,
+          "value": 12.0381619106096,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -8827,59 +9481,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 25.635285112937282,
+        "ground_cost_annual_per_node_musd": {
+          "value": 12.225157031250001,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2030\".cost_annual_per_node_musd",
+            "physical.years.\"2030\".cost_breakdown.compute",
+            "physical.years.\"2030\".gpus_per_node",
+            "physical.years.\"2030\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 18.337735546875003,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2030\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 20.508228090349824,
+          "value": 14.6701884375,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2030\".cost_annual_per_node_musd",
+            "physical.years.\"2030\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 30.762342135524737,
+          "value": 22.005282656250003,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2030\".cost_annual_per_node_musd",
+            "physical.years.\"2030\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 8.545095037645762,
+          "value": 6.299573636265402,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8896,7 +9576,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.418038015058304,
+          "value": 2.6320265268903995,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8913,7 +9593,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 13.672152060233216,
+          "value": 9.967120745640402,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9204,7 +9884,7 @@
             "notes": null
           },
           "solar": {
-            "value": 14.256,
+            "value": 2.1384,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -9221,7 +9901,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 14.256,
+            "value": 0.7128,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -9238,7 +9918,7 @@
             "notes": null
           },
           "launch": {
-            "value": 21.04750284192246,
+            "value": 20.153894788791884,
             "unit": "MUSD",
             "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
             "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -9254,7 +9934,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 88.01937504752246,
+            "value": 61.46496699439189,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -9274,7 +9954,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 17.603875009504492,
+          "value": 12.292993398878377,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -9290,59 +9970,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 26.405812514256738,
+        "ground_cost_annual_per_node_musd": {
+          "value": 12.815442809999999,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2031\".cost_annual_per_node_musd",
+            "physical.years.\"2031\".cost_breakdown.compute",
+            "physical.years.\"2031\".gpus_per_node",
+            "physical.years.\"2031\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 19.223164214999997,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2031\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 21.12465001140539,
+          "value": 15.378531371999998,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2031\".cost_annual_per_node_musd",
+            "physical.years.\"2031\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 31.686975017108086,
+          "value": 23.067797057999996,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2031\".cost_annual_per_node_musd",
+            "physical.years.\"2031\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 8.801937504752246,
+          "value": 6.9301708161216204,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9359,7 +10065,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.5207750019008976,
+          "value": 3.085537973121621,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9376,7 +10082,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 14.083100007603594,
+          "value": 10.77480365912162,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9667,7 +10373,7 @@
             "notes": null
           },
           "solar": {
-            "value": 14.572799999999997,
+            "value": 2.18592,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -9684,7 +10390,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 14.572799999999997,
+            "value": 0.7286399999999998,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -9701,7 +10407,7 @@
             "notes": null
           },
           "launch": {
-            "value": 19.312424921598588,
+            "value": 18.02653838213392,
             "unit": "MUSD",
             "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
             "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -9717,7 +10423,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 90.31089712719859,
+            "value": 62.79397058773392,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -9737,7 +10443,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 18.062179425439716,
+          "value": 12.558794117546784,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -9753,59 +10459,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 27.093269138159574,
+        "ground_cost_annual_per_node_musd": {
+          "value": 13.344030428,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2032\".cost_annual_per_node_musd",
+            "physical.years.\"2032\".cost_breakdown.compute",
+            "physical.years.\"2032\".gpus_per_node",
+            "physical.years.\"2032\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 20.016045642,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2032\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 21.67461531052766,
+          "value": 16.0128365136,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2032\".cost_annual_per_node_musd",
+            "physical.years.\"2032\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 32.51192296579149,
+          "value": 24.0192547704,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2032\".cost_annual_per_node_musd",
+            "physical.years.\"2032\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 9.031089712719858,
+          "value": 7.457251524453218,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9822,7 +10554,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.612435885087944,
+          "value": 3.4540423960532163,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9839,7 +10571,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 14.449743540351776,
+          "value": 11.460460652853216,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10130,7 +10862,7 @@
             "notes": null
           },
           "solar": {
-            "value": 14.572799999999997,
+            "value": 2.18592,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -10147,7 +10879,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 14.572799999999997,
+            "value": 0.7286399999999998,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -10164,7 +10896,7 @@
             "notes": null
           },
           "launch": {
-            "value": 17.530051195934153,
+            "value": 15.841193205449699,
             "unit": "MUSD",
             "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
             "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -10180,7 +10912,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 88.52852340153414,
+            "value": 60.608625411049694,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -10200,7 +10932,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 17.70570468030683,
+          "value": 12.121725082209938,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -10216,59 +10948,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 26.558557020460245,
+        "ground_cost_annual_per_node_musd": {
+          "value": 13.344030428,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2033\".cost_annual_per_node_musd",
+            "physical.years.\"2033\".cost_breakdown.compute",
+            "physical.years.\"2033\".gpus_per_node",
+            "physical.years.\"2033\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 20.016045642,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2033\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 21.246845616368194,
+          "value": 16.0128365136,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2033\".cost_annual_per_node_musd",
+            "physical.years.\"2033\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 31.870268424552297,
+          "value": 24.0192547704,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2033\".cost_annual_per_node_musd",
+            "physical.years.\"2033\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 8.852852340153415,
+          "value": 7.894320559790064,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10285,7 +11043,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.541140936061364,
+          "value": 3.891111431390062,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10302,7 +11060,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 14.164563744245466,
+          "value": 11.897529688190062,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10593,7 +11351,7 @@
             "notes": null
           },
           "solar": {
-            "value": 14.826239999999997,
+            "value": 2.2239359999999992,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -10610,7 +11368,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 14.826239999999997,
+            "value": 0.7413119999999997,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -10627,7 +11385,7 @@
             "notes": null
           },
           "launch": {
-            "value": 16.084831238389285,
+            "value": 14.069227866199034,
             "unit": "MUSD",
             "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
             "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -10643,7 +11401,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 91.16453344398927,
+            "value": 62.461698071799034,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -10663,7 +11421,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 18.232906688797854,
+          "value": 12.492339614359807,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -10679,59 +11437,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 27.34936003319678,
+        "ground_cost_annual_per_node_musd": {
+          "value": 13.919690522399998,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2034\".cost_annual_per_node_musd",
+            "physical.years.\"2034\".cost_breakdown.compute",
+            "physical.years.\"2034\".gpus_per_node",
+            "physical.years.\"2034\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 20.879535783599998,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2034\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 21.879488026557425,
+          "value": 16.703628626879997,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2034\".cost_annual_per_node_musd",
+            "physical.years.\"2034\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 32.81923203983614,
+          "value": 25.055442940319995,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2034\".cost_annual_per_node_musd",
+            "physical.years.\"2034\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 9.116453344398927,
+          "value": 8.387196169240191,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10748,7 +11532,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.646581337759571,
+          "value": 4.21128901252019,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10765,7 +11549,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 14.586325351038283,
+          "value": 12.563103325960189,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11056,7 +11840,7 @@
             "notes": null
           },
           "solar": {
-            "value": 15.054335999999996,
+            "value": 2.2581503999999994,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -11073,7 +11857,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 15.054335999999996,
+            "value": 0.7527167999999999,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -11090,7 +11874,7 @@
             "notes": null
           },
           "launch": {
-            "value": 14.86920174459692,
+            "value": 12.578760399897094,
             "unit": "MUSD",
             "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
             "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -11106,7 +11890,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 94.2607979501969,
+            "value": 64.8725518054971,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -11126,7 +11910,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 18.85215959003938,
+          "value": 12.97451036109942,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -11142,59 +11926,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 28.278239385059074,
+        "ground_cost_annual_per_node_musd": {
+          "value": 14.575142007359997,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2035\".cost_annual_per_node_musd",
+            "physical.years.\"2035\".cost_breakdown.compute",
+            "physical.years.\"2035\".gpus_per_node",
+            "physical.years.\"2035\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 21.862713011039993,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2035\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 22.622591508047257,
+          "value": 17.490170408831997,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2035\".cost_annual_per_node_musd",
+            "physical.years.\"2035\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 33.93388726207089,
+          "value": 26.235255613247993,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2035\".cost_annual_per_node_musd",
+            "physical.years.\"2035\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 9.426079795019692,
+          "value": 8.888202649940574,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11211,7 +12021,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.7704319180078762,
+          "value": 4.5156600477325775,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11228,7 +12038,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 15.081727672031509,
+          "value": 13.260745252148574,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11519,7 +12329,7 @@
             "notes": null
           },
           "solar": {
-            "value": 15.054335999999996,
+            "value": 2.2581503999999994,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -11536,7 +12346,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 15.054335999999996,
+            "value": 0.7527167999999999,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -11553,7 +12363,7 @@
             "notes": null
           },
           "launch": {
-            "value": 13.904457347794825,
+            "value": 11.395899878600613,
             "unit": "MUSD",
             "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
             "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -11569,7 +12379,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 93.29605355339481,
+            "value": 63.689691284200606,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -11589,7 +12399,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 18.659210710678963,
+          "value": 12.73793825684012,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -11605,59 +12415,85 @@
           "description": "Annualized cost per node over the service life.",
           "notes": null
         },
-        "revenue_annual_per_node_musd_central": {
-          "value": 27.988816066018444,
+        "ground_cost_annual_per_node_musd": {
+          "value": 14.575142007359997,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+          "formula_name": "ground_cost_annual_per_node",
           "uses": [
-            "physical.years.\"2036\".cost_annual_per_node_musd",
+            "physical.years.\"2036\".cost_breakdown.compute",
+            "physical.years.\"2036\".gpus_per_node",
+            "physical.years.\"2036\".kw_per_node",
+            "inputs.config.fleet.service_life_years",
+            "inputs.config.price.ground.gpu_package_cost_multiplier",
+            "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+            "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+            "inputs.config.price.ground.energy_price_usd_per_mwh",
+            "inputs.config.price.ground.pue",
+            "inputs.config.price.ground.utilization",
+            "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+            "inputs.config.price.ground.cooling_cost_musd_per_mw"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-GROUND-COST-BASIS"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What the ground pays a year for the same GPUs and power.",
+          "notes": null
+        },
+        "revenue_annual_per_node_musd_central": {
+          "value": 21.862713011039993,
+          "unit": "MUSD",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
+          "uses": [
+            "physical.years.\"2036\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.central[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at central R (cost x R).",
+          "description": "Annual per-node revenue at central R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 22.391052852814756,
+          "value": 17.490170408831997,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2036\".cost_annual_per_node_musd",
+            "physical.years.\"2036\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.low[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at low R (cost x R).",
+          "description": "Annual per-node revenue at low R (the ground cost x R).",
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 33.586579279222136,
+          "value": 26.235255613247993,
           "unit": "MUSD",
-          "formula": "cost_annual_per_node x R(year, band)",
-          "formula_name": "revenue_annual_per_node_from_cost_and_r",
+          "formula": "ground_cost_annual_per_node x R(year, band)",
+          "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
           "uses": [
-            "physical.years.\"2036\".cost_annual_per_node_musd",
+            "physical.years.\"2036\".ground_cost_annual_per_node_musd",
             "inputs.config.revenue.high[]"
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "D4 owner-operator R-band scenario"
+            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
           ],
           "source_status": "derived_estimate",
-          "description": "Annual per-node revenue at high R (cost x R).",
+          "description": "Annual per-node revenue at high R (the ground cost x R).",
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 9.329605355339481,
+          "value": 9.124774754199873,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11674,7 +12510,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.7318421421357932,
+          "value": 4.752232151991876,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11691,7 +12527,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 14.927368568543173,
+          "value": 13.497317356407873,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -12211,7 +13047,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 25.4928,
+          "value": 18.828480000000003,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -12230,7 +13066,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 38.2392,
+          "value": 25.309975305000002,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -12250,7 +13086,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 30.591359999999998,
+          "value": 20.247980244,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -12270,7 +13106,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 45.88704,
+          "value": 30.371970366,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -12290,7 +13126,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 38.2392,
+          "value": 25.309975305000002,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -12306,7 +13142,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 30.591359999999998,
+          "value": 20.247980244,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -12322,7 +13158,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 45.88704,
+          "value": 30.371970366,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -12338,7 +13174,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 12.746399999999998,
+          "value": 6.481495304999999,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -12354,7 +13190,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 5.098559999999999,
+          "value": 1.4195002439999982,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -12370,7 +13206,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 20.39424,
+          "value": 11.543490365999997,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -12386,7 +13222,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.33333333333333,
+          "value": 25.608461592293914,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -12402,7 +13238,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.666666666666664,
+          "value": 7.010576990367386,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -12418,7 +13254,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444445,
+          "value": 38.007051326911586,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -12585,7 +13421,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 72.68376,
+          "value": 54.03986400000001,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -12606,7 +13442,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 109.02564,
+          "value": 73.1313482649375,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -12628,7 +13464,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 87.220512,
+          "value": 58.50507861195,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -12650,7 +13486,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 130.830768,
+          "value": 87.757617917925,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -12672,7 +13508,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 147.26484,
+          "value": 98.44132356993751,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -12688,7 +13524,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 117.811872,
+          "value": 78.75305885595,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -12704,7 +13540,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 176.717808,
+          "value": 118.129588283925,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -12720,7 +13556,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 36.34187999999999,
+          "value": 19.091484264937492,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -12736,7 +13572,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 14.536751999999993,
+          "value": 4.465214611949989,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -12752,7 +13588,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 58.147008,
+          "value": 33.717753917924995,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -12768,7 +13604,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.33333333333333,
+          "value": 26.105746328884273,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -12784,7 +13620,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.666666666666657,
+          "value": 7.632182911105333,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -12800,7 +13636,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444444,
+          "value": 38.421455274070226,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -12972,7 +13808,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 160.610144,
+          "value": 117.21624800000001,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -12995,7 +13831,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 240.915216,
+          "value": 164.82002599931252,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13019,7 +13855,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 192.7321728,
+          "value": 131.85602079945,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13043,7 +13879,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 289.09825920000003,
+          "value": 197.78403119917502,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13067,7 +13903,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 388.180056,
+          "value": 263.26134956925,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13083,7 +13919,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 310.5440448,
+          "value": 210.6090796554,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13099,7 +13935,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 465.8160672,
+          "value": 315.91361948310004,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13115,7 +13951,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 80.305072,
+          "value": 47.60377799931251,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13131,7 +13967,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 32.12202880000001,
+          "value": 14.639772799449986,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13147,7 +13983,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 128.48811520000004,
+          "value": 80.56778319917501,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13163,7 +13999,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.33333333333333,
+          "value": 28.882277933575303,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13179,7 +14015,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.66666666666667,
+          "value": 11.10284741696911,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13195,7 +14031,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444445,
+          "value": 40.73523161131275,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13351,7 +14187,7 @@
           "notes": null
         },
         "launch_cost_this_year_musd": {
-          "value": 22.74360789645759,
+          "value": 22.233467073048004,
           "unit": "MUSD",
           "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
           "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -13372,7 +14208,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 314.4218546776237,
+          "value": 225.5597051954864,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -13397,7 +14233,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 471.6327820164355,
+          "value": 329.8596459211875,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13423,7 +14259,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 377.30622561314846,
+          "value": 263.88771673695,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13449,7 +14285,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 565.9593384197226,
+          "value": 395.83157510542503,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13475,7 +14311,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 859.8128380164355,
+          "value": 593.1209954904375,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13491,7 +14327,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 687.8502704131485,
+          "value": 474.49679639235,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13507,7 +14343,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 1031.7754056197227,
+          "value": 711.745194588525,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13523,7 +14359,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 157.2109273388118,
+          "value": 104.2999407257011,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13539,7 +14375,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 62.88437093552477,
+          "value": 38.32801154146358,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13555,7 +14391,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 251.5374837420989,
+          "value": 170.27186990993863,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13571,7 +14407,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.33333333333333,
+          "value": 31.619490900266477,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13587,7 +14423,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.666666666666675,
+          "value": 14.52436362533309,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13603,7 +14439,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444444,
+          "value": 43.01624241688874,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13759,7 +14595,7 @@
           "notes": null
         },
         "launch_cost_this_year_musd": {
-          "value": 21.04750284192246,
+          "value": 20.153894788791884,
           "unit": "MUSD",
           "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
           "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -13780,7 +14616,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 560.8761048106866,
+          "value": 397.6616127797837,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -13805,7 +14641,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 841.3141572160298,
+          "value": 598.9839449311875,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13831,7 +14667,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 673.0513257728239,
+          "value": 479.18715594494995,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13857,7 +14693,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 1009.5769886592358,
+          "value": 718.780733917425,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13883,7 +14719,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 1701.1269952324653,
+          "value": 1192.104940421625,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13899,7 +14735,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 1360.9015961859723,
+          "value": 953.6839523373,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13915,7 +14751,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 2041.3523942789584,
+          "value": 1430.52592850595,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13931,7 +14767,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 280.4380524053432,
+          "value": 201.32233215140377,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13947,7 +14783,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 112.17522096213736,
+          "value": 81.52554316516625,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13963,7 +14799,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 448.7008838485492,
+          "value": 321.1191211376413,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13979,7 +14815,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.33333333333333,
+          "value": 33.61063912565004,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13995,7 +14831,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.66666666666667,
+          "value": 17.013298907062545,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14011,7 +14847,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444444,
+          "value": 44.675532604708366,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14167,7 +15003,7 @@
           "notes": null
         },
         "launch_cost_this_year_musd": {
-          "value": 19.312424921598588,
+          "value": 18.02653838213392,
           "unit": "MUSD",
           "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
           "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -14188,7 +15024,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 932.7512521703603,
+          "value": 655.1266033658129,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -14213,7 +15049,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 1399.1268782555403,
+          "value": 1014.0269737501875,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14239,7 +15075,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 1119.3015026044325,
+          "value": 811.22157900015,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14265,7 +15101,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 1678.9522539066486,
+          "value": 1216.832368500225,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14291,7 +15127,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 3100.2538734880054,
+          "value": 2206.1319141718127,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14307,7 +15143,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 2480.2030987904045,
+          "value": 1764.90553133745,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14323,7 +15159,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 3720.304648185607,
+          "value": 2647.3582970061752,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14339,7 +15175,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 466.37562608518,
+          "value": 358.9003703843746,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14355,7 +15191,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 186.55025043407215,
+          "value": 156.09497563433706,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14371,7 +15207,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 746.2010017362883,
+          "value": 561.705765134412,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14387,7 +15223,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.33333333333333,
+          "value": 35.39357232846078,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14403,7 +15239,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.666666666666675,
+          "value": 19.24196541057597,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14419,7 +15255,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444445,
+          "value": 46.16131027371731,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14575,7 +15411,7 @@
           "notes": null
         },
         "launch_cost_this_year_musd": {
-          "value": 17.530051195934153,
+          "value": 15.841193205449699,
           "unit": "MUSD",
           "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
           "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -14596,7 +15432,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 1505.2599559810994,
+          "value": 1044.1755972431606,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -14621,7 +15457,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 2257.889933971649,
+          "value": 1666.76719826025,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14647,7 +15483,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 1806.3119471773193,
+          "value": 1333.4137586082,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14673,7 +15509,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 2709.4679207659788,
+          "value": 2000.1206379123,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14699,7 +15535,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 5358.143807459654,
+          "value": 3872.899112432063,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14715,7 +15551,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 4286.515045967724,
+          "value": 3098.31928994565,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14731,7 +15567,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 6429.772568951586,
+          "value": 4647.478934918476,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14747,7 +15583,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 752.6299779905496,
+          "value": 622.5916010170895,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14763,7 +15599,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 301.0519911962199,
+          "value": 289.23816136503933,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14779,7 +15615,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 1204.2079647848793,
+          "value": 955.9450406691394,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14795,7 +15631,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.33333333333333,
+          "value": 37.35324295240166,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14811,7 +15647,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.666666666666664,
+          "value": 21.69155369050207,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14827,7 +15663,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444444,
+          "value": 47.79436912700138,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14983,7 +15819,7 @@
           "notes": null
         },
         "launch_cost_this_year_musd": {
-          "value": 16.084831238389285,
+          "value": 14.069227866199034,
           "unit": "MUSD",
           "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
           "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -15004,7 +15840,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 2347.21181310979,
+          "value": 1618.1085335755108,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -15029,7 +15865,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 3520.817719664685,
+          "value": 2639.934845489475,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15055,7 +15891,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 2816.6541757317477,
+          "value": 2111.94787639158,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15081,7 +15917,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 4224.981263597622,
+          "value": 3167.9218145873697,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15107,7 +15943,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 8878.961527124338,
+          "value": 6512.833957921537,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15123,7 +15959,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 7103.1692216994725,
+          "value": 5210.267166337229,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15139,7 +15975,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 10654.75383254921,
+          "value": 7815.400749505845,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15155,7 +15991,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 1173.6059065548948,
+          "value": 1021.826311913964,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15171,7 +16007,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 469.4423626219577,
+          "value": 493.8393428160691,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15187,7 +16023,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 1877.7694504878323,
+          "value": 1549.8132810118589,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15203,7 +16039,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.33333333333333,
+          "value": 38.70649738419985,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15219,7 +16055,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.666666666666657,
+          "value": 23.38312173024982,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15235,7 +16071,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444445,
+          "value": 48.922081153499875,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15391,7 +16227,7 @@
           "notes": null
         },
         "launch_cost_this_year_musd": {
-          "value": 14.86920174459692,
+          "value": 12.578760399897094,
           "unit": "MUSD",
           "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
           "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -15412,7 +16248,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 3513.0512737349227,
+          "value": 2417.9808016569837,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -15437,7 +16273,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 5269.5769106023845,
+          "value": 4005.2851363403997,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15463,7 +16299,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 4215.661528481907,
+          "value": 3204.2281090723195,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15489,7 +16325,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 6323.492292722862,
+          "value": 4806.3421636084795,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15515,7 +16351,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 14148.538437726722,
+          "value": 10518.119094261936,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15531,7 +16367,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 11318.83075018138,
+          "value": 8414.495275409548,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15547,7 +16383,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 16978.24612527207,
+          "value": 12621.742913114325,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15563,7 +16399,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 1756.5256368674618,
+          "value": 1587.304334683416,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15579,7 +16415,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 702.6102547469845,
+          "value": 786.2473074153359,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15595,7 +16431,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 2810.441018987939,
+          "value": 2388.361361951496,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15611,7 +16447,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.333333333333336,
+          "value": 39.63024555434585,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15627,7 +16463,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.666666666666664,
+          "value": 24.537806942932296,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15643,7 +16479,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444445,
+          "value": 49.691871295288195,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15799,7 +16635,7 @@
           "notes": null
         },
         "launch_cost_this_year_musd": {
-          "value": 13.904457347794825,
+          "value": 11.395899878600613,
           "unit": "MUSD",
           "formula": "log-linear interp between (low_launches, low_cost) and (high_launches, high_cost), flat-clamped",
           "formula_name": "launch_cost_musd_from_cadence_log_linear",
@@ -15820,7 +16656,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 4945.925987562967,
+          "value": 3392.2933371882973,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -15845,7 +16681,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 7418.88898134445,
+          "value": 5703.805008323999,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15871,7 +16707,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 5935.11118507556,
+          "value": 4563.044006659199,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15897,7 +16733,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 8902.66677761334,
+          "value": 6844.566009988799,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15923,7 +16759,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 21567.427419071173,
+          "value": 16221.924102585934,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15939,7 +16775,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 17253.94193525694,
+          "value": 12977.539282068748,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15955,7 +16791,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 25880.91290288541,
+          "value": 19466.308923103126,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15971,7 +16807,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 2472.9629937814834,
+          "value": 2311.5116711357014,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15987,7 +16823,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 989.1851975125928,
+          "value": 1170.7506694709018,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -16003,7 +16839,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 3956.740790050373,
+          "value": 3452.272672800502,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -16019,7 +16855,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.33333333333333,
+          "value": 40.52578353857356,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16035,7 +16871,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 16.66666666666666,
+          "value": 25.657229423216954,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16051,7 +16887,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.44444444444444,
+          "value": 50.43815294881131,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16090,9 +16926,9 @@
         },
         {
           "name": "positive_margin_floor",
-          "what_it_tests": "every active year's business.margin_central_pct >= 25.0 (25% floor means R >= 1.333...)",
+          "what_it_tests": "every active year's business.margin_central_pct >= 25.0 (the fleet's price is at least 4/3 of its cost)",
           "expected": "all active revenue years >= 25.0",
-          "computed": "all 10 active years central margin in [33.33%, 33.33%]",
+          "computed": "all 10 active years central margin in [25.61%, 40.53%]",
           "pass_check": true,
           "severity": "critical"
         },
@@ -16124,23 +16960,23 @@
           "name": "launch_cost_non_increasing",
           "what_it_tests": "business.launch_cost_this_year_musd non-increasing year-over-year (D12: Neutron cadence ramp drives launch cost down)",
           "expected": "non-increasing",
-          "computed": "launch cost $25.00M -> $13.90M (non-increasing)",
+          "computed": "launch cost $25.00M -> $11.40M (non-increasing)",
           "pass_check": true,
           "severity": "minor"
         },
         {
           "name": "revenue_above_cost_per_node",
-          "what_it_tests": "every year's revenue_annual_per_node_musd_central > cost_annual_per_node_musd (D9 R > 1 floor on a per-node basis)",
+          "what_it_tests": "every year's revenue_annual_per_node_musd_central > cost_annual_per_node_musd (no vintage sells below its cost)",
           "expected": "all years rev/node > cost/node",
-          "computed": "all 11 years rev/cost ratio in [1.500, 1.500]",
+          "computed": "all 11 years rev/cost ratio in [1.344, 1.716]",
           "pass_check": true,
           "severity": "critical"
         },
         {
           "name": "node_total_in_band",
-          "what_it_tests": "every year's cost_breakdown.node_total in [$50M, $200M] (sanity range for one Neutron SSO scenario node's build + launch cost)",
-          "expected": "all years in [$50M, $200M]",
-          "computed": "all 11 years node_total in [$63.7M, $94.3M]",
+          "what_it_tests": "every year's cost_breakdown.node_total in [$40M, $200M] (sanity range for one Neutron SSO scenario node's build + launch cost)",
+          "expected": "all years in [$40M, $200M]",
+          "computed": "all 11 years node_total in [$47.1M, $64.9M]",
           "pass_check": true,
           "severity": "major"
         },
@@ -16148,7 +16984,7 @@
           "name": "data_dictionary_populated",
           "what_it_tests": "meta.data_dictionary has >= 30 entries (the artifact is self-describing)",
           "expected": ">= 30 entries",
-          "computed": "157 entries",
+          "computed": "167 entries",
           "pass_check": true,
           "severity": "major"
         },
@@ -16164,7 +17000,7 @@
           "name": "provenance_formula_keys",
           "what_it_tests": "every ProvenanceCell formula_name exists in the FORMULAS lookup table (no silent formula-name typos)",
           "expected": "all formula_name values present in FORMULAS",
-          "computed": "all 506 cells reference one of 33 formula names, every one present in FORMULAS",
+          "computed": "all 517 cells reference one of 34 formula names, every one present in FORMULAS",
           "pass_check": true,
           "severity": "major"
         },
@@ -16599,6 +17435,69 @@
         "path": "inputs.config.physical.tjmax_lift_year",
         "description": "Radiator hot-loop arrival input.",
         "unit": "model year",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.price.basis",
+        "description": "Whose annual cost R multiplies.",
+        "unit": "-",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.price.ground.cooling_cost_musd_per_mw",
+        "description": "Cooling cost input.",
+        "unit": "MUSD/MW",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.price.ground.energy_price_usd_per_mwh",
+        "description": "Energy-price input.",
+        "unit": "USD/MWh",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.price.ground.facility_shell_fitout_musd_per_mw",
+        "description": "Facility shell / fit-out allocation input.",
+        "unit": "MUSD/MW",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.price.ground.gpu_package_cost_multiplier",
+        "description": "GPU package cost-basis multiplier.",
+        "unit": "ratio",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.price.ground.operations_maintenance_musd_per_mw_year",
+        "description": "Operations, maintenance, and labor input.",
+        "unit": "MUSD/MW-year",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.price.ground.pue",
+        "description": "Power-usage-effectiveness input.",
+        "unit": "ratio",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.price.ground.racked_power_network_musd_per_gpu_package",
+        "description": "Racked power and networking allocation input.",
+        "unit": "MUSD/package",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.price.ground.utilization",
+        "description": "Average utilization input.",
+        "unit": "fraction",
         "type": "cell",
         "source_class": "input"
       },
@@ -17101,7 +18000,7 @@
       },
       {
         "path": "metadata.schema_version",
-        "description": "The artifact's JSON schema version ('v9' for the space model, 'ground-v2' for the ground reference).",
+        "description": "The artifact's JSON schema version ('v10' for the space model, 'ground-v2' for the ground reference).",
         "unit": "",
         "type": "string",
         "source_class": "constant"
@@ -17207,6 +18106,13 @@
       {
         "path": "physical.years[].gross_profit_annual_per_node_musd_low",
         "description": "Annual gross profit per node at low R, $M/yr.",
+        "unit": "MUSD",
+        "type": "cell",
+        "source_class": "derived"
+      },
+      {
+        "path": "physical.years[].ground_cost_annual_per_node_musd",
+        "description": "What the ground pays a year for the same GPUs and power, $M/yr.",
         "unit": "MUSD",
         "type": "cell",
         "source_class": "derived"
@@ -17425,6 +18331,15 @@
         "formula_id": "ground_cooling_cost_from_mw",
         "formula_text": "anchor_mw x cooling_cost_musd_per_mw",
         "description": "Ground cooling infrastructure allocation.",
+        "input_path_pattern": "See each ProvenanceCell.uses entry.",
+        "output_path_pattern": "Search cells where formula_name equals this formula_id.",
+        "unit_behavior": "Output units are carried by each ProvenanceCell.unit.",
+        "scenario_notes": null
+      },
+      {
+        "formula_id": "ground_cost_annual_per_node",
+        "formula_text": "(compute x gpu_package_cost_multiplier + gpus_per_node x racked_power_network_musd_per_gpu_package + MW x (facility_shell_fitout + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
+        "description": "What the ground pays a year for the same GPUs and power.",
         "input_path_pattern": "See each ProvenanceCell.uses entry.",
         "output_path_pattern": "Search cells where formula_name equals this formula_id.",
         "unit_behavior": "Output units are carried by each ProvenanceCell.unit.",
@@ -17674,6 +18589,15 @@
         "scenario_notes": null
       },
       {
+        "formula_id": "revenue_annual_per_node_from_ground_cost_and_r",
+        "formula_text": "ground_cost_annual_per_node x R(year, band)",
+        "description": "Annual revenue per node at the ground's price.",
+        "input_path_pattern": "See each ProvenanceCell.uses entry.",
+        "output_path_pattern": "Search cells where formula_name equals this formula_id.",
+        "unit_behavior": "Output units are carried by each ProvenanceCell.unit.",
+        "scenario_notes": null
+      },
+      {
         "formula_id": "revenue_cumulative_fleet_from_annuals",
         "formula_text": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
         "description": "Cumulative fleet revenue base_year through Y.",
@@ -17759,9 +18683,9 @@
       {
         "validation_id": "positive_margin_floor",
         "severity": "pass",
-        "what_tested": "every active year's business.margin_central_pct >= 25.0 (25% floor means R >= 1.333...)",
+        "what_tested": "every active year's business.margin_central_pct >= 25.0 (the fleet's price is at least 4/3 of its cost)",
         "expected_condition": "all active revenue years >= 25.0",
-        "observed_result": "all 10 active years central margin in [33.33%, 33.33%]",
+        "observed_result": "all 10 active years central margin in [25.61%, 40.53%]",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -17797,25 +18721,25 @@
         "severity": "pass",
         "what_tested": "business.launch_cost_this_year_musd non-increasing year-over-year (D12: Neutron cadence ramp drives launch cost down)",
         "expected_condition": "non-increasing",
-        "observed_result": "launch cost $25.00M -> $13.90M (non-increasing)",
+        "observed_result": "launch cost $25.00M -> $11.40M (non-increasing)",
         "related_json_paths": [],
         "remediation_hint": null
       },
       {
         "validation_id": "revenue_above_cost_per_node",
         "severity": "pass",
-        "what_tested": "every year's revenue_annual_per_node_musd_central > cost_annual_per_node_musd (D9 R > 1 floor on a per-node basis)",
+        "what_tested": "every year's revenue_annual_per_node_musd_central > cost_annual_per_node_musd (no vintage sells below its cost)",
         "expected_condition": "all years rev/node > cost/node",
-        "observed_result": "all 11 years rev/cost ratio in [1.500, 1.500]",
+        "observed_result": "all 11 years rev/cost ratio in [1.344, 1.716]",
         "related_json_paths": [],
         "remediation_hint": null
       },
       {
         "validation_id": "node_total_in_band",
         "severity": "pass",
-        "what_tested": "every year's cost_breakdown.node_total in [$50M, $200M] (sanity range for one Neutron SSO scenario node's build + launch cost)",
-        "expected_condition": "all years in [$50M, $200M]",
-        "observed_result": "all 11 years node_total in [$63.7M, $94.3M]",
+        "what_tested": "every year's cost_breakdown.node_total in [$40M, $200M] (sanity range for one Neutron SSO scenario node's build + launch cost)",
+        "expected_condition": "all years in [$40M, $200M]",
+        "observed_result": "all 11 years node_total in [$47.1M, $64.9M]",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -17824,7 +18748,7 @@
         "severity": "pass",
         "what_tested": "meta.data_dictionary has >= 30 entries (the artifact is self-describing)",
         "expected_condition": ">= 30 entries",
-        "observed_result": "157 entries",
+        "observed_result": "167 entries",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -17842,7 +18766,7 @@
         "severity": "pass",
         "what_tested": "every ProvenanceCell formula_name exists in the FORMULAS lookup table (no silent formula-name typos)",
         "expected_condition": "all formula_name values present in FORMULAS",
-        "observed_result": "all 506 cells reference one of 33 formula names, every one present in FORMULAS",
+        "observed_result": "all 517 cells reference one of 34 formula names, every one present in FORMULAS",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -18191,14 +19115,14 @@
     ],
     "source_status_summary": {
       "certified": 15,
-      "sourced_estimate": 16,
+      "sourced_estimate": 18,
       "derived_estimate": 2,
       "projection": 1,
       "extrapolation": 46,
-      "scenario": 39,
+      "scenario": 46,
       "placeholder": 0,
       "stale": 0
     },
-    "schema_version_notes": "v9 space output: the typed input manifest, source-status summary, formula definitions, validation_results, and query examples. Since v8 the duplicate business.years[].kw_on_orbit and pf_on_orbit are gone (read kw_living_fleet and pf_living_fleet) and the data dictionary's source_class is lowercase."
+    "schema_version_notes": "v10 space output: the typed input manifest, source-status summary, formula definitions, validation_results, and query examples. Since v9 revenue is R times the annual cost inputs.config.price.basis names, by default the ground's cost of the same GPUs and power, which physical.years[].ground_cost_annual_per_node_musd publishes."
   }
 }

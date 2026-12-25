@@ -138,9 +138,10 @@ def test_distinctness_invariant_is_skipped_when_no_earlier_cohort_lives(
     itself, no earlier cohort is alive at the anchor year, so the living
     fleet is the deployed-year cohort. Expected: no
     ``living_fleet_distinct_from_deployed_year_cohort`` result, and nothing
-    fails (both configs are valid).
+    fails (both configs are valid; they sell on their own cost, so a one-year
+    life's margin is not in question).
     """
-    output = run_valuation(config_from_dict(overrides))
+    output = run_valuation(config_from_dict({"price": {"basis": "own_cost"}, **overrides}))
     ids = {r.validation_id for r in output.meta.validation_results}
     assert "living_fleet_distinct_from_deployed_year_cohort" not in ids
     assert not _not_passing(output)
