@@ -13,7 +13,7 @@
 </style>
 <rect width="1040" height="560" fill="#ffffff"/>
 <text x="78" y="34" class="title">How Orbital AI Revenue Stacks Like Enterprise Subscriptions (2031 to 2040)</text>
-<text x="78" y="54" class="sub">Revenue a year, everything counted (lost hours taken out; the 2036 estimate carried on to 2040). Each launch year earns for five years.</text>
+<text x="78" y="54" class="sub">Revenue a year if every working hour sells, everything counted (lost hours taken out; the 2036 estimate carried on to 2040). Each launch year earns for five years.</text>
 <text x="78" y="72" class="sub">Bars: a price of 1.5x what the ground pays, the low end of the investor's range. Green diamonds: 1.7x, the high end.</text>
 <rect x="630.0" y="92" width="368.0" height="350" fill="#f8fafc"/>
 <line x1="630.0" y1="92" x2="630.0" y2="442" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
@@ -129,7 +129,7 @@
 <text x="952.0" y="460" text-anchor="middle" class="yr">2040</text>
 <text x="952.0" y="475" text-anchor="middle" class="subyr">300/yr</text>
 <rect x="88" y="126" width="445" height="72" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
-<text x="100" y="146" class="badge">Why 2036 ($4.5B) is only the inflection year:</text>
+<text x="100" y="146" class="badge">Why 2036 ($4.5B) is not yet a full pipe:</text>
 <text x="100" y="164" class="note">268 nodes are flying. Five full years at 90 a year is 450.</text>
 <text x="100" y="182" class="note">Hold at 90 a year: $7.7B a year. Climb to 300: $16.2B ($18.4B at 1.7x).</text>
 <rect x="78" y="490" width="920" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
