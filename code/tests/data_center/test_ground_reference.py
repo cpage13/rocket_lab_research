@@ -222,19 +222,29 @@ def test_the_ground_comparison_reproduces_the_record(
     assert comparison.conclusion_label == "same_order_of_magnitude"
 
 
-def test_the_default_sells_at_one_and_a_half_times_the_ground_reference(
-    default_space_output: SpaceModelOutput, default_ground_output: GroundReferenceOutput
+@pytest.mark.parametrize(("scenario", "central_r"), [("default", 1.50), ("upside_7yr", 1.47)])
+def test_a_scenario_sells_at_its_multiple_of_the_ground_reference(
+    scenario: str,
+    central_r: float,
+    scenarios_dir: Path,
+    default_ground_config: GroundReferenceConfig,
 ) -> None:
-    """One ground on both sides: each year's price, and the ground reference's own total."""
-    for year in default_space_output.physical.years.values():
+    """One ground on both sides, over the run's own life (five years, and seven).
+
+    Every year's price is the flat central R times the ground's cost, and the anchor
+    year's cost is the ground reference's own total for that life.
+    """
+    space = run_valuation(load_config(scenarios_dir / f"{scenario}.yaml"))
+    for year in space.physical.years.values():
         assert as_float(year.revenue_annual_per_node_musd_central) == pytest.approx(
-            1.50 * as_float(year.ground_cost_annual_per_node_musd)
+            central_r * as_float(year.ground_cost_annual_per_node_musd)
         )
-    anchor = default_ground_output.anchor
-    node = default_space_output.physical.years[ANCHOR_YEAR_KEY]
+    reference = _ground_for(space, default_ground_config)
+    anchor = reference.anchor
+    node = space.physical.years[ANCHOR_YEAR_KEY]
     assert (
         as_float(node.ground_cost_annual_per_node_musd) * anchor.nodes * anchor.service_life_years
-    ) == pytest.approx(as_float(default_ground_output.ground.total_service_life_cost))
+    ) == pytest.approx(as_float(reference.ground.total_service_life_cost))
 
 
 def test_a_scenario_reads_the_grounds_costs_from_the_file_it_names(tmp_path: Path) -> None:

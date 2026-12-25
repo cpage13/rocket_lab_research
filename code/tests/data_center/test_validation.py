@@ -1,4 +1,4 @@
-"""Tests for the engine-computed validation rules (V1..V10, V12..V17).
+"""Tests for the engine-computed validation rules (V1..V10, V12..V18).
 
 Two test families per rule:
 
@@ -61,6 +61,7 @@ from data_center.validation import (
     build_validation_results,
     check_cadence_monotonicity,
     check_data_dictionary_populated,
+    check_every_number_is_finite,
     check_fleet_cliff_consistency,
     check_gpu_count_positive,
     check_launch_cost_non_increasing,
@@ -182,11 +183,11 @@ def _mutate_physical_cell_attr(
 # ---------------------------------------------------------------------------
 
 
-def test_compute_validation_returns_exactly_sixteen_checks(
+def test_compute_validation_returns_exactly_seventeen_checks(
     default_output: SpaceModelOutput,
 ) -> None:
-    """The aggregator emits 16 checks (V1..V10 and V12..V17; V11 retired)."""
-    assert len(compute_validation(default_output)) == 16
+    """The aggregator emits 17 checks (V1..V10 and V12..V18; V11 retired)."""
+    assert len(compute_validation(default_output)) == 17
 
 
 def test_compute_validation_default_scenario_all_pass(
@@ -200,7 +201,7 @@ def test_compute_validation_default_scenario_all_pass(
 def test_compute_validation_preserves_declaration_order(
     default_output: SpaceModelOutput,
 ) -> None:
-    """Aggregator output order is the V1..V10, V12..V17 declaration order."""
+    """Aggregator output order is the V1..V10, V12..V18 declaration order."""
     checks = compute_validation(default_output)
     expected = [
         "mass_utilization_in_band",
@@ -219,6 +220,7 @@ def test_compute_validation_preserves_declaration_order(
         "volume_fits_horizon",
         "fleet_cliff_consistency",
         "radiator_dial_matches_architecture",
+        "every_number_is_finite",
     ]
     assert [c.name for c in checks] == expected
 
@@ -228,7 +230,7 @@ def test_severity_classifications(default_output: SpaceModelOutput) -> None:
     by_name = {c.name: c for c in compute_validation(default_output)}
     assert by_name["mass_utilization_in_band"].severity == Severity.CRITICAL
     assert by_name["no_trillion_dollar_pkg"].severity == Severity.CRITICAL
-    assert by_name["positive_margin_floor"].severity == Severity.CRITICAL
+    assert by_name["positive_margin_floor"].severity == Severity.MINOR
     assert by_name["gpu_count_positive"].severity == Severity.CRITICAL
     assert by_name["monotonic_pf_per_kw"].severity == Severity.MAJOR
     assert by_name["pf_per_kw_in_band"].severity == Severity.MAJOR
@@ -243,6 +245,7 @@ def test_severity_classifications(default_output: SpaceModelOutput) -> None:
     assert by_name["volume_fits_horizon"].severity == Severity.MAJOR
     assert by_name["fleet_cliff_consistency"].severity == Severity.MAJOR
     assert by_name["radiator_dial_matches_architecture"].severity == Severity.MAJOR
+    assert by_name["every_number_is_finite"].severity == Severity.CRITICAL
 
 
 # ---------------------------------------------------------------------------
@@ -374,25 +377,13 @@ def test_v3_default_scenario_passes(default_output: SpaceModelOutput) -> None:
     """Default active-fleet central margin stays above the 25% floor."""
     check = check_positive_margin_floor(default_output)
     assert check.pass_check
-    assert check.severity == Severity.CRITICAL
+    assert check.severity == Severity.MINOR
 
 
 def test_v3_trips_when_margin_negative(default_output: SpaceModelOutput) -> None:
     """An active year below the margin floor trips V3."""
     mutated = _mutate_business(default_output, "2030", "margin_central_pct", 24.0)
     assert not check_positive_margin_floor(mutated).pass_check
-
-
-def test_v3_trips_when_the_price_overflows() -> None:
-    """A margin that is not a number trips V3.
-
-    The original trigger: an overflowing ground cost priced the fleet at
-    infinity, the margin came out NaN, and every check passed.
-    """
-    output = run_valuation(
-        config_from_dict({"price": {"ground": {"energy_price_usd_per_mwh": 1e308}}})
-    )
-    assert not check_positive_margin_floor(output).pass_check
 
 
 # ---------------------------------------------------------------------------
@@ -703,7 +694,7 @@ def test_a_fractional_launch_count_is_a_v14_failure_not_a_crash(
 
     The trigger: a hand-edited artifact with fractional launch and node counts
     made the strict integer reads in V16 and the model invariants raise
-    ``TypeError``, aborting the whole validation. Expected: all 16 rules and
+    ``TypeError``, aborting the whole validation. Expected: all 17 rules and
     the invariants still run; V14 fails naming the fractional years, V16
     reports the resulting cliff-sum mismatch, and the anchor-year invariant
     fails on the fractional FY2036 launch count.
@@ -713,7 +704,7 @@ def test_a_fractional_launch_count_is_a_v14_failure_not_a_crash(
     mutated = _mutate_business(mutated, "2033", "nodes_deployed_this_year", 30.5)
 
     checks = {check.name: check for check in compute_validation(mutated)}
-    assert len(checks) == 16
+    assert len(checks) == 17
     cadence = checks["cadence_monotonicity"]
     assert not cadence.pass_check
     assert "fractional launches at FY2027=2.50, FY2036=89.50" in cadence.computed
@@ -887,6 +878,23 @@ def test_v17_trips_when_only_the_pre_lift_dial_is_below_floor() -> None:
     check = check_radiator_dial_arch_consistency(run_valuation(cfg))
     assert not check.pass_check
     assert "radiator_t_per_kw_pre=0.00165" in check.computed
+
+
+# ---------------------------------------------------------------------------
+# V18: every_number_is_finite
+# ---------------------------------------------------------------------------
+
+
+def test_v18_trips_when_the_price_overflows() -> None:
+    """A ground cost too large for the arithmetic is refused, not published as null.
+
+    The original trigger: the fleet was priced at infinity, its margin was not a
+    number, and every check passed.
+    """
+    output = run_valuation(
+        config_from_dict({"price": {"ground": {"energy_price_usd_per_mwh": 1e308}}})
+    )
+    assert not check_every_number_is_finite(output).pass_check
 
 
 # ---------------------------------------------------------------------------

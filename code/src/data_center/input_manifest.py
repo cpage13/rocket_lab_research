@@ -620,8 +620,8 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
             "1.5 kg/kW) and the Tjmax step is inert."
         ),
         notes=(
-            "The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled "
-            "conservative exception; V17 enforces its floor when that architecture "
+            "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, "
+            "heavier setting; V17 enforces its floor when that architecture "
             "is selected."
         ),
     ),
@@ -638,8 +638,8 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
             "booked in this mass dial, never in the cost dials."
         ),
         notes=(
-            "The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled "
-            "conservative exception; V17 enforces its floor when that architecture "
+            "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, "
+            "heavier setting; V17 enforces its floor when that architecture "
             "is selected."
         ),
     ),

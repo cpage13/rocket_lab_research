@@ -9,7 +9,7 @@ reviewed conclusion.
 
 - The static conclusion is `data_center/conclusion.md`.
 - The companion public documents are `data_center/structural_case.md` (the
-  pitch) and `data_center/ai1_comparison.md` (the AI-1 brackets).
+  pitch) and `data_center/ai1_comparison.md` (the AI-1 comparison).
 - The promoted space model, the base case, is
   `data_center/models/space/default.json`; the feasibility (bear) case, the
   default until 2026-12-24, is `data_center/models/space/feasibility.json`.

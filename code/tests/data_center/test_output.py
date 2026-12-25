@@ -576,11 +576,11 @@ def test_engine_generations_dictionary_summarises_each_generation(
     assert first.source_doc_path.startswith("research/")
 
 
-def test_engine_validation_report_has_sixteen_rules(default_output: SpaceModelOutput) -> None:
-    """meta.validation.rules carries the 16 wired checks (V1..V10, V12..V17)."""
+def test_engine_validation_report_has_seventeen_rules(default_output: SpaceModelOutput) -> None:
+    """meta.validation.rules carries the 17 wired checks (V1..V10, V12..V18)."""
     out = default_output
     rules = out.meta.validation.rules
-    assert len(rules) == 16
+    assert len(rules) == 17
     assert all(isinstance(r, ValidationCheck) for r in rules)
 
 

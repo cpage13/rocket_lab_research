@@ -10,8 +10,8 @@ run::
 
     jq '.meta.validation.rules[] | select(.pass_check == false)' artifact.json
 
-and see every flagged anomaly without re-deriving the model. The 16 wired
-rules are V1..V10 and V12..V17 (V11, the legacy scalar-R guard, is retired:
+and see every flagged anomaly without re-deriving the model. The 17 wired
+rules are V1..V10 and V12..V18 (V11, the legacy scalar-R guard, is retired:
 the config layer's ``extra="forbid"`` already rejects that field at load);
 they are listed in :data:`_RULES` in declaration order and that order is
 the order they appear in the artifact.
@@ -31,7 +31,8 @@ Phase 5 adds the cross-check rules and may further refine the re-targeted rules.
 :func:`check_cadence_monotonicity` (V14),
 :func:`check_volume_fits_horizon` (V15),
 :func:`check_fleet_cliff_consistency` (V16), and
-:func:`check_radiator_dial_arch_consistency` (V17).
+:func:`check_radiator_dial_arch_consistency` (V17). V18,
+:func:`check_every_number_is_finite`, guards the published numbers themselves.
 
 Rules that read one year (V6) read the run's anchor year
 (:func:`data_center.config.anchor_year`); rules that depend on the service
@@ -65,6 +66,7 @@ References:
 from __future__ import annotations
 
 import logging
+import math
 from collections.abc import Callable
 from typing import Final
 
@@ -131,9 +133,12 @@ MASS_UTIL_FIT_SLACK_PCT: Final[float] = (
 # anything above $5M is fictional / a data-entry mistake).
 USD_PER_PKG_MAX: Final[int] = 5_000_000
 
-# V3: active-fleet margin floor. No active year of a promoted scenario may earn
-# less than this. The artifact carries margin as a PERCENT (0-100). No-fleet
-# years are ignored because revenue is zero.
+# V3: active-fleet margin floor, a warning. On the ground's price the margin
+# falls with every dearer cost line and every lower multiple, so a run inside
+# the investor's own ranges (solar at $7,500 a kilowatt, a price of 1.45) dips
+# under it in the thin first years. V8 is the rule that stops a year from
+# selling below its cost. The artifact carries margin as a PERCENT (0-100).
+# No-fleet years are ignored because revenue is zero.
 MARGIN_PCT_MIN: Final[float] = 25.0
 
 # V4: at least one package on the node (a zero-N year means the mass
@@ -152,12 +157,13 @@ PF_PER_KW_MAX_DIP: Final[float] = 2.0
 PF_PER_KW_MIN: Final[float] = 20.0
 PF_PER_KW_MAX: Final[float] = 80.0
 
-# V9: per-node TOTAL build + launch cost sanity band, $M. The cycle-1 V9
-# band, read on the life-independent node total
-# (physical.years[].cost_breakdown.node_total) so a service-life dial cannot
-# move the verdict (the annualized cost is the total divided by the life). The
-# floor is $40M: at the 2026-12-24 prices the cheapest year's node, 2027's, is
-# $47M, and a total under $40M means a cost line went missing.
+# V9: per-node TOTAL build + launch cost sanity band, $M, read on the
+# life-independent node total (physical.years[].cost_breakdown.node_total) so a
+# service-life dial cannot move the verdict (the annualized cost is the total
+# divided by the life). The floor is $40M: at the 2026-12-24 prices the cheapest
+# year's node, 2027's, is $47M, so a total under $40M means the GPUs, the bus or
+# the launch went missing. Solar and the radiator, $1.9M that year, are too small
+# for the band to catch.
 NODE_TOTAL_MIN_MUSD: Final[float] = 40.0
 NODE_TOTAL_MAX_MUSD: Final[float] = 200.0
 
@@ -276,27 +282,25 @@ def check_no_trillion_dollar_pkg(output: SpaceModelOutput) -> ValidationCheck:
 
 
 # ---------------------------------------------------------------------------
-# V3: positive_margin_floor (critical)
+# V3: positive_margin_floor (minor: a warning)
 # ---------------------------------------------------------------------------
 
 
 def check_positive_margin_floor(output: SpaceModelOutput) -> ValidationCheck:
-    """Every active year's central margin must be at or above the floor.
+    """Every active year's central margin should be at or above the floor (a warning).
 
     Margin = 1 - cost / price, and the price is R times the scenario's basis.
     At R = 1.50 on the ground's cost, a 25% floor means the fleet costs at most
     1.125 times the ground; on the node's own cost it means R is at least 4/3.
     No-fleet years are excluded because their revenue and margin are
-    mechanically zero. A margin that is not a number fails.
+    mechanically zero.
     """
     years = output.business.years
     active_years = {
         fy: by for fy, by in years.items() if as_float(by.revenue_annual_fleet_musd_central) > 0
     }
     failing = [
-        fy
-        for fy, by in active_years.items()
-        if not as_float(by.margin_central_pct) >= MARGIN_PCT_MIN
+        fy for fy, by in active_years.items() if as_float(by.margin_central_pct) < MARGIN_PCT_MIN
     ]
     if failing:
         computed = f"failed years: {sorted(failing)}"
@@ -317,7 +321,7 @@ def check_positive_margin_floor(output: SpaceModelOutput) -> ValidationCheck:
         expected=f"all active revenue years >= {MARGIN_PCT_MIN}",
         computed=computed,
         pass_check=not failing,
-        severity=Severity.CRITICAL,
+        severity=Severity.MINOR,
     )
 
 
@@ -490,7 +494,7 @@ def check_revenue_above_cost_per_node(output: SpaceModelOutput) -> ValidationChe
 
     **Re-pathed (cycle-2 Phase 4A).** Cycle-1's V8 compared lifetime
     revenue / cost per package; the space artifact carries annualized
-    per-node economics, so V8 checks the same R > 1 floor on those fields:
+    per-node economics, so V8 checks that no vintage sells below its cost:
     ``revenue_annual_per_node_musd_central > cost_annual_per_node_musd``
     in every year. A violation means that vintage sells below its cost.
     """
@@ -498,8 +502,8 @@ def check_revenue_above_cost_per_node(output: SpaceModelOutput) -> ValidationChe
     failing = [
         fy
         for fy, py in years.items()
-        if not as_float(py.revenue_annual_per_node_musd_central)
-        > as_float(py.cost_annual_per_node_musd)
+        if as_float(py.revenue_annual_per_node_musd_central)
+        <= as_float(py.cost_annual_per_node_musd)
     ]
     if failing:
         computed = f"failed years: {sorted(failing)}"
@@ -1049,6 +1053,32 @@ def check_radiator_dial_arch_consistency(output: SpaceModelOutput) -> Validation
 
 
 # ---------------------------------------------------------------------------
+# V18: every_number_is_finite (critical)
+# ---------------------------------------------------------------------------
+
+
+def check_every_number_is_finite(output: SpaceModelOutput) -> ValidationCheck:
+    """No year may publish an infinite number, or one that is not a number.
+
+    Such a value compares as neither above nor below a limit, so the rules that
+    look for a number under its floor can pass it, and the writer publishes it
+    as null. A cost too large for the arithmetic is one way to reach it.
+    """
+    broken = sum(
+        isinstance(cell.value, float) and not math.isfinite(cell.value)
+        for cell in collect_provenance_cells(output)
+    )
+    return ValidationCheck(
+        name="every_number_is_finite",
+        what_it_tests="every number in physical.years and business.years is finite",
+        expected="0 numbers that are infinite or not a number",
+        computed=f"{broken} found",
+        pass_check=broken == 0,
+        severity=Severity.CRITICAL,
+    )
+
+
+# ---------------------------------------------------------------------------
 # Public verdict list: meta.validation_results
 # ---------------------------------------------------------------------------
 
@@ -1281,7 +1311,7 @@ def build_validation_results(output: SpaceModelOutput) -> list[ValidationResult]
 
 
 # ---------------------------------------------------------------------------
-# Top-level: run the 16 wired rules (V1-V10, V12-V17; V11 retired) in order
+# Top-level: run the 17 wired rules (V1-V10, V12-V18; V11 retired) in order
 # ---------------------------------------------------------------------------
 
 
@@ -1304,18 +1334,20 @@ _RULES: Final[tuple[Callable[[SpaceModelOutput], ValidationCheck], ...]] = (
     check_volume_fits_horizon,
     check_fleet_cliff_consistency,
     check_radiator_dial_arch_consistency,
+    # V18: the published numbers themselves.
+    check_every_number_is_finite,
 )
 
 
 def compute_validation(output: SpaceModelOutput) -> list[ValidationCheck]:
-    """Run all 16 wired rules and return the resulting checks in order.
+    """Run all 17 wired rules and return the resulting checks in order.
 
     Args:
         output: A fully-built space artifact (post-engine).
 
     Returns:
-        A 16-element list of :class:`ValidationCheck` instances in
-        declaration order (V1-V10 cycle-1 re-pathed, V12-V17 cycle-2; V11
+        A 17-element list of :class:`ValidationCheck` instances in
+        declaration order (V1-V10 cycle-1 re-pathed, V12-V17 cycle-2, V18; V11
         retired). The engine wires the result into
         :attr:`SpaceModelOutput.meta.validation`.
     """
@@ -1344,6 +1376,7 @@ __all__ = [
     "USD_PER_PKG_MAX",
     "check_cadence_monotonicity",
     "check_data_dictionary_populated",
+    "check_every_number_is_finite",
     "check_fleet_cliff_consistency",
     "check_gpu_count_positive",
     "check_launch_cost_non_increasing",

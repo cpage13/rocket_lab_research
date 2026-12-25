@@ -19,7 +19,8 @@
 #
 # To run:     uv run rklb-value scenarios/feasibility.yaml
 # To publish: uv run rklb-value scenarios/feasibility.yaml --promote --output-name feasibility
-# To sweep: copy this file, override any block, re-run.
+# To sweep:   copy this file into this folder (price.ground names the file beside
+#             it), override any block, re-run.
 #
 # Conventions: money in $M; year 0 = FY2026 (the base year);
 # all per-package values are ALL-IN (incl. networking, cooling, NVLink fabric).
@@ -87,6 +88,7 @@ r_band:
 
 price:
   basis: own_cost                  # R times the node's own cost: the margin never moves
+  ground: ground_default.yaml      # read for the published ground cost, never for the price
 
 launch_cost:
   # Cadence-indexed launch cost (log-linear curve): SOURCE_INDEX NTR-009.
@@ -99,8 +101,8 @@ gospel:
   # v8 gospel, rebased 2026-07-14 (investor decision): the radiator moves to
   # the AI-1-class deployed double-sided run-hot architecture at 0.00165 t/kW
   # (within 10 percent of AI-1's implied 0.0015; supersedes the D16/D17
-  # co-mounted posture, which stays available as the labeled conservative
-  # exception), and the two cost dials move to 0.02 $M/kW each (THR-013 /
+  # co-mounted posture, which stays available as an older, heavier
+  # setting), and the two cost dials move to 0.02 $M/kW each (THR-013 /
   # THR-016 territory; investor-set, considered conservative at assembly-line
   # manufacturing scale with in-house production and a five-year life). The
   # two moves are booked through two distinct channels, never double-counted:
@@ -117,7 +119,7 @@ gospel:
   node_volume_fixed_m3: 5.0
   tjmax_lift_year: 5               # inert: pre == post below (the hot radiator is asserted now, AI-1 style)
   radiator_t_per_kw_pre: 0.00165   # AI-1-class light radiator, investor-set 2026-07-14 (was 0.013)
-  radiator_t_per_kw_post: 0.00165  # held flat; the old 0.012 co-mounted dial is the labeled conservative exception
+  radiator_t_per_kw_post: 0.00165  # held flat; the old 0.012 co-mounted dial is an older, heavier setting
   solar_mass_t_per_kw: 0.011
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5

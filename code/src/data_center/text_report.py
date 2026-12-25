@@ -39,6 +39,7 @@ from typing import Final
 
 from common.meta import ValidationSeverity
 from common.provenance import FormulaName, as_float, as_int
+from data_center.config import PriceBasis
 from data_center.input_manifest import revenue_anchors
 from data_center.output import BusinessYear, PhysicalYear, SpaceModelOutput
 from data_center.validation import collect_provenance_cells
@@ -173,8 +174,9 @@ def _render_rband(output: SpaceModelOutput) -> list[str]:
     lines: list[str] = []
     lines += _section_header("R-BAND REVENUE TRAJECTORY")
     lines.append("")
-    basis = output.inputs.config.price.basis.value
-    lines.append(f"  Revenue is R times the {str(basis).replace('_', ' ')}, on three trajectories.")
+    on_ground = output.inputs.config.price.basis.value == PriceBasis.GROUND_COST
+    payer = "the ground's" if on_ground else "the node's own"
+    lines.append(f"  Revenue is R times {payer} annual cost, on three trajectories.")
     lines.append("  The x columns are fleet revenue over the fleet's own cost.")
     lines.append("")
 

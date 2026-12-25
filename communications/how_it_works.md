@@ -187,7 +187,7 @@ The cost model is deliberately flat (an investor simplification, 2026-07-09):
 | Cost line | Value | Basis |
 |---|---:|---|
 | Satellite build | $1.0M each | Below prior 1.05 dial and ~$1.2M Starlink V3 (COMM-080) |
-| Launch (flat at any rate) | $13.0M | Just below shared curve's $13.5M high-cadence floor |
+| Launch (flat at any rate) | $13.0M | Just below shared curve's $13.5M high-cadence floor (the data center set its own, $10.9M, on 2026-12-24) |
 | Satellite in orbit | $1.8125M | $1.0M plus $13.0M / 16 |
 | Satellite-year | $0.3625M | Over five-year life |
 | Spent through FY2031 | $957.0M | 33 launches, 528 satellites |

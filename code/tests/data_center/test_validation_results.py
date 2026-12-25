@@ -79,16 +79,16 @@ def _not_passing(output: SpaceModelOutput) -> set[str]:
 def test_default_scenario_passes_every_check_including_the_default_guards(
     run_scenario: RunScenario,
 ) -> None:
-    """Objective: the canonical default passes all 22 published checks.
+    """Objective: the canonical default passes all 23 published checks.
 
-    Expected: 16 mirrored V-rules, the three model invariants (year-10
+    Expected: 17 mirrored V-rules, the three model invariants (year-10
     cadence, living fleet distinct from the deployed cohort, no placeholder
     or stale input), and the three default guards, every one ``pass``.
     """
     output = run_scenario("default")
     assert output.inputs.scenario.path == DEFAULT_SCENARIO_PATH
     ids = [r.validation_id for r in output.meta.validation_results]
-    assert len(ids) == 22
+    assert len(ids) == 23
     assert set(ids) >= _DEFAULT_GUARD_IDS
     assert {
         "anchor_year_launches_match_year_10_dial",

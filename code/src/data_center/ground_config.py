@@ -134,13 +134,13 @@ class GroundReferenceConfig(BaseModel):
         default=DEFAULT_GPU_PACKAGE_COST_MULTIPLIER,
         strict=True,
         gt=ZERO_COST,
-        description="Multiplier applied to the space model's anchor-year package cost.",
+        description="Multiplier applied to what orbit pays for the same GPU packages.",
     )
     facility_shell_fitout_musd_per_mw: float = Field(
         default=DEFAULT_FACILITY_SHELL_FITOUT_MUSD_PER_MW,
         strict=True,
         ge=ZERO_COST,
-        description="Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
+        description="Facility shell and fit-out allocation per MW.",
     )
     racked_power_network_musd_per_gpu_package: float = Field(
         default=DEFAULT_RACKED_POWER_NETWORK_MUSD_PER_GPU_PACKAGE,
@@ -152,7 +152,7 @@ class GroundReferenceConfig(BaseModel):
         default=DEFAULT_ENERGY_PRICE_USD_PER_MWH,
         strict=True,
         ge=ZERO_COST,
-        description="Delivered electricity price for the ground cohort.",
+        description="Delivered electricity price on the ground.",
     )
     pue: float = Field(
         default=DEFAULT_PUE,
@@ -165,10 +165,7 @@ class GroundReferenceConfig(BaseModel):
         strict=True,
         ge=MIN_UTILIZATION,
         le=MAX_UTILIZATION,
-        description=(
-            "Average IT-load utilization during the comparison period (the "
-            "anchor cohort's service life)."
-        ),
+        description="Average IT-load utilization over the cohort's service life.",
     )
     operations_maintenance_musd_per_mw_year: float = Field(
         default=DEFAULT_OPERATIONS_MAINTENANCE_MUSD_PER_MW_YEAR,
@@ -400,20 +397,3 @@ def load_ground_config(path: str | Path) -> GroundReferenceConfig:
         pydantic.ValidationError: If the content is not a valid ground config.
     """
     return ground_config_from_dict(load_yaml_mapping(Path(path)))
-
-
-def default_ground_config() -> GroundReferenceConfig:
-    """Build the fully named default config for mypy-strict Pydantic calls."""
-    return GroundReferenceConfig(
-        scenario_name="Default ground reference scenario",
-        gpu_package_cost_multiplier=DEFAULT_GPU_PACKAGE_COST_MULTIPLIER,
-        facility_shell_fitout_musd_per_mw=DEFAULT_FACILITY_SHELL_FITOUT_MUSD_PER_MW,
-        racked_power_network_musd_per_gpu_package=(
-            DEFAULT_RACKED_POWER_NETWORK_MUSD_PER_GPU_PACKAGE
-        ),
-        energy_price_usd_per_mwh=DEFAULT_ENERGY_PRICE_USD_PER_MWH,
-        pue=DEFAULT_PUE,
-        utilization=DEFAULT_UTILIZATION,
-        operations_maintenance_musd_per_mw_year=(DEFAULT_OPERATIONS_MAINTENANCE_MUSD_PER_MW_YEAR),
-        cooling_cost_musd_per_mw=DEFAULT_COOLING_COST_MUSD_PER_MW,
-    )

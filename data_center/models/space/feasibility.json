@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-25T01:45:57.545521+00:00",
+    "generated_at": "2026-12-25T02:00:08.131096+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_named",
@@ -462,7 +462,7 @@
           "label": "Radiator mass before the Tjmax lift",
           "value": 0.00165,
           "unit": "t/kW",
-          "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled conservative exception.",
+          "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
           "assumption_role": "default",
           "source_status": "scenario",
           "source_refs": [
@@ -480,14 +480,14 @@
             }
           ],
           "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot is asserted from day one, so the pre-lift dial equals the post-lift dial (about 1.65 kg/kW, within 10 percent of AI-1's implied 1.5 kg/kW) and the Tjmax step is inert.",
-          "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled conservative exception; V17 enforces its floor when that architecture is selected."
+          "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
         },
         "radiator_t_per_kw_post": {
           "path": "inputs.config.physical.radiator_t_per_kw_post",
           "label": "Radiator mass after the Tjmax lift",
           "value": 0.00165,
           "unit": "t/kW",
-          "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled conservative exception.",
+          "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
           "assumption_role": "default",
           "source_status": "scenario",
           "source_refs": [
@@ -505,7 +505,7 @@
             }
           ],
           "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot, about 1.65 kg/kW. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
-          "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled conservative exception; V17 enforces its floor when that architecture is selected."
+          "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
         },
         "solar_mass_t_per_kw": {
           "path": "inputs.config.physical.solar_mass_t_per_kw",
@@ -1161,7 +1161,7 @@
             "label": "GPU package cost multiplier",
             "value": 1.0,
             "unit": "ratio",
-            "description": "Multiplier applied to the space model's anchor-year package cost.",
+            "description": "Multiplier applied to what orbit pays for the same GPU packages.",
             "assumption_role": "default",
             "source_status": "scenario",
             "source_refs": [
@@ -1192,7 +1192,7 @@
             "label": "Facility shell and fit-out",
             "value": 18.0,
             "unit": "MUSD/MW",
-            "description": "Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
+            "description": "Facility shell and fit-out allocation per MW.",
             "assumption_role": "default",
             "source_status": "sourced_estimate",
             "source_refs": [
@@ -1254,7 +1254,7 @@
             "label": "Energy price",
             "value": 85.0,
             "unit": "USD/MWh",
-            "description": "Delivered electricity price for the ground cohort.",
+            "description": "Delivered electricity price on the ground.",
             "assumption_role": "default",
             "source_status": "sourced_estimate",
             "source_refs": [
@@ -1316,7 +1316,7 @@
             "label": "Utilization",
             "value": 0.85,
             "unit": "fraction",
-            "description": "Average IT-load utilization during the comparison period (the anchor cohort's service life).",
+            "description": "Average IT-load utilization over the cohort's service life.",
             "assumption_role": "default",
             "source_status": "scenario",
             "source_refs": [
@@ -4063,7 +4063,7 @@
         "label": "Radiator mass before the Tjmax lift",
         "value": 0.00165,
         "unit": "t/kW",
-        "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled conservative exception.",
+        "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4081,14 +4081,14 @@
           }
         ],
         "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot is asserted from day one, so the pre-lift dial equals the post-lift dial (about 1.65 kg/kW, within 10 percent of AI-1's implied 1.5 kg/kW) and the Tjmax step is inert.",
-        "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled conservative exception; V17 enforces its floor when that architecture is selected."
+        "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
       },
       "inputs.config.physical.radiator_t_per_kw_post": {
         "path": "inputs.config.physical.radiator_t_per_kw_post",
         "label": "Radiator mass after the Tjmax lift",
         "value": 0.00165,
         "unit": "t/kW",
-        "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled conservative exception.",
+        "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4106,7 +4106,7 @@
           }
         ],
         "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot, about 1.65 kg/kW. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
-        "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is the labeled conservative exception; V17 enforces its floor when that architecture is selected."
+        "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
       },
       "inputs.config.physical.solar_mass_t_per_kw": {
         "path": "inputs.config.physical.solar_mass_t_per_kw",
@@ -4751,7 +4751,7 @@
         "label": "GPU package cost multiplier",
         "value": 1.0,
         "unit": "ratio",
-        "description": "Multiplier applied to the space model's anchor-year package cost.",
+        "description": "Multiplier applied to what orbit pays for the same GPU packages.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4782,7 +4782,7 @@
         "label": "Facility shell and fit-out",
         "value": 18.0,
         "unit": "MUSD/MW",
-        "description": "Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
+        "description": "Facility shell and fit-out allocation per MW.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -4844,7 +4844,7 @@
         "label": "Energy price",
         "value": 85.0,
         "unit": "USD/MWh",
-        "description": "Delivered electricity price for the ground cohort.",
+        "description": "Delivered electricity price on the ground.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -4906,7 +4906,7 @@
         "label": "Utilization",
         "value": 0.85,
         "unit": "fraction",
-        "description": "Average IT-load utilization during the comparison period (the anchor cohort's service life).",
+        "description": "Average IT-load utilization over the cohort's service life.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -7578,7 +7578,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -7595,7 +7595,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -7612,7 +7612,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -8051,7 +8051,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -8068,7 +8068,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -8085,7 +8085,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -8524,7 +8524,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -8541,7 +8541,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -8558,7 +8558,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -8997,7 +8997,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -9014,7 +9014,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -9031,7 +9031,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -9470,7 +9470,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -9487,7 +9487,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -9504,7 +9504,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -9959,7 +9959,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -9976,7 +9976,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -9993,7 +9993,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -10448,7 +10448,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -10465,7 +10465,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -10482,7 +10482,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -10937,7 +10937,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -10954,7 +10954,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -10971,7 +10971,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -11426,7 +11426,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -11443,7 +11443,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -11460,7 +11460,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -11915,7 +11915,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -11932,7 +11932,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -11949,7 +11949,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -12404,7 +12404,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at central R (own cost x R).",
@@ -12421,7 +12421,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at low R (own cost x R).",
@@ -12438,7 +12438,7 @@
           ],
           "sources": [
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+            "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
           ],
           "source_status": "derived_estimate",
           "description": "Annual per-node revenue at high R (own cost x R).",
@@ -16882,7 +16882,7 @@
           "expected": "all active revenue years >= 25.0",
           "computed": "all 10 active years central margin in [33.33%, 33.33%]",
           "pass_check": true,
-          "severity": "critical"
+          "severity": "minor"
         },
         {
           "name": "gpu_count_positive",
@@ -16987,6 +16987,14 @@
           "computed": "radiator_architecture=deployed_double_sided: co-mounted floor not applicable",
           "pass_check": true,
           "severity": "major"
+        },
+        {
+          "name": "every_number_is_finite",
+          "what_it_tests": "every number in physical.years and business.years is finite",
+          "expected": "0 numbers that are infinite or not a number",
+          "computed": "0 found",
+          "pass_check": true,
+          "severity": "critical"
         }
       ]
     },
@@ -18759,6 +18767,15 @@
         "remediation_hint": null
       },
       {
+        "validation_id": "every_number_is_finite",
+        "severity": "pass",
+        "what_tested": "every number in physical.years and business.years is finite",
+        "expected_condition": "0 numbers that are infinite or not a number",
+        "observed_result": "0 found",
+        "related_json_paths": [],
+        "remediation_hint": null
+      },
+      {
         "validation_id": "anchor_year_launches_match_year_10_dial",
         "severity": "pass",
         "what_tested": "The FY2036 launch count reproduces the year-10 cadence dial.",
@@ -19042,6 +19059,6 @@
       "placeholder": 0,
       "stale": 0
     },
-    "schema_version_notes": "v10 space output: the typed input manifest, source-status summary, formula definitions, validation_results, and query examples. In v10 revenue is R times the annual cost inputs.config.price.basis names, by default the ground's cost of the same GPUs and power, which physical.years[].ground_cost_annual_per_node_musd publishes."
+    "schema_version_notes": "v10 space output: the typed input manifest, source-status summary, formula definitions, validation_results, and query examples. New in v10: revenue is R times the annual cost inputs.config.price.basis names (v9 had only the node's own), by default the ground's cost of the same GPUs and power, which physical.years[].ground_cost_annual_per_node_musd publishes."
   }
 }

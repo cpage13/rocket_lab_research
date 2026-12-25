@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-25T01:45:56.910280+00:00",
+    "generated_at": "2026-12-25T02:00:07.461477+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_ground_default",
@@ -44,7 +44,7 @@
         "label": "GPU package cost multiplier",
         "value": 1.0,
         "unit": "ratio",
-        "description": "Multiplier applied to the space model's anchor-year package cost.",
+        "description": "Multiplier applied to what orbit pays for the same GPU packages.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -75,7 +75,7 @@
         "label": "Facility shell and fit-out",
         "value": 18.0,
         "unit": "MUSD/MW",
-        "description": "Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
+        "description": "Facility shell and fit-out allocation per MW.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -137,7 +137,7 @@
         "label": "Energy price",
         "value": 85.0,
         "unit": "USD/MWh",
-        "description": "Delivered electricity price for the ground cohort.",
+        "description": "Delivered electricity price on the ground.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -199,7 +199,7 @@
         "label": "Utilization",
         "value": 0.85,
         "unit": "fraction",
-        "description": "Average IT-load utilization during the comparison period (the anchor cohort's service life).",
+        "description": "Average IT-load utilization over the cohort's service life.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -294,7 +294,7 @@
         "label": "GPU package cost multiplier",
         "value": 1.0,
         "unit": "ratio",
-        "description": "Multiplier applied to the space model's anchor-year package cost.",
+        "description": "Multiplier applied to what orbit pays for the same GPU packages.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -325,7 +325,7 @@
         "label": "Facility shell and fit-out",
         "value": 18.0,
         "unit": "MUSD/MW",
-        "description": "Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
+        "description": "Facility shell and fit-out allocation per MW.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -387,7 +387,7 @@
         "label": "Energy price",
         "value": 85.0,
         "unit": "USD/MWh",
-        "description": "Delivered electricity price for the ground cohort.",
+        "description": "Delivered electricity price on the ground.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -449,7 +449,7 @@
         "label": "Utilization",
         "value": 0.85,
         "unit": "fraction",
-        "description": "Average IT-load utilization during the comparison period (the anchor cohort's service life).",
+        "description": "Average IT-load utilization over the cohort's service life.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [

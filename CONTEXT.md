@@ -262,8 +262,8 @@ The public evidence class of a claim or input; public documents never cite `plac
   ADR 007 and some docstrings; the built model sells every seat of each people class at its own price.
 - **floor.** The coverage floor (which gates every Iridium sale; the cadence sizes the fleet), the conservative
   floor (the most conservative published reading, shown but never leading), the phone class's price floor (no
-  price haircut goes below it), the margin floors (rule V3 in the data center; the investor's floor on the
-  whole communications business) and the product case's floors (ADR 012) are different things; name which.
+  price haircut goes below it), the margin floors (rule V3 in the data center, a warning; the investor's
+  floor on the whole communications business) and the product case's floors (ADR 012) are different things; name which.
 - **terminal names.** Code's `mounted_terminal_class` is the mounted terminal and `small_terminal_class` the
   small terminal, which older prose calls "the puck": side-by-side tables need one name per class.
 - **founder.** Older research says founder; agents copy it, and the person is the investor.

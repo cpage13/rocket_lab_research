@@ -104,7 +104,7 @@ from data_center.generations import (
     load_generations_yaml,
     validate_generation_order,
 )
-from data_center.ground_config import GroundReferenceConfig, default_ground_config
+from data_center.ground_config import GroundReferenceConfig
 
 logger = logging.getLogger(__name__)
 
@@ -350,8 +350,8 @@ class GospelInputs(BaseModel):
             "(2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed "
             "double-sided radiator run hot, about 0.00165 t/kW, equal to the "
             "post-lift dial so the Tjmax step is inert. The single-face "
-            "co-mounted 0.012 to 0.013 t/kW posture is the labeled "
-            "conservative exception."
+            "co-mounted 0.012 to 0.013 t/kW posture is an older, "
+            "heavier setting."
         ),
         gt=0.0,
     )
@@ -364,7 +364,7 @@ class GospelInputs(BaseModel):
             "double-sided radiator run hot, about 0.00165 t/kW; the "
             "temperature and architecture win is booked here in mass, never "
             "in the cost dials. The single-face co-mounted 0.012 to 0.013 "
-            "t/kW posture is the labeled conservative exception."
+            "t/kW posture is an older, heavier setting."
         ),
         gt=0.0,
     )
@@ -483,7 +483,7 @@ class MetadataConfig(BaseModel):
     Workload and operator are investor-locked (D14, D15) to their single
     members. The radiator architecture (D16) has two members: deployed
     double-sided is the default since 2026-07-14, and single-face
-    co-mounted remains selectable as the labeled conservative exception.
+    co-mounted remains selectable as an older, heavier setting.
     ``base_year`` and ``horizon_years`` move here from the cycle-1 gospel
     block in the v8 schema. The window end plus the generation lookahead
     (:data:`~data_center.constants.GENERATION_EXTENSION_LOOKAHEAD_YEARS`)
@@ -574,7 +574,7 @@ class PriceDials(BaseModel):
         description="Whose annual cost R multiplies: the ground's or the node's own.",
     )
     ground: GroundReferenceConfig = Field(
-        default_factory=default_ground_config,
+        default_factory=GroundReferenceConfig,
         description="The ground's costs of the same GPUs and power.",
     )
 

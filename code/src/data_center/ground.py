@@ -73,7 +73,6 @@ from data_center.ground_config import (
     ZERO_COST,
     GroundAssumptionInputTree,
     GroundReferenceConfig,
-    default_ground_config,
     ground_cost_lines,
 )
 from data_center.input_manifest import ScenarioIdentity, collect_input_cells
@@ -500,7 +499,7 @@ def _build_ground_input_manifest(
     default ground config is published as a scenario override without the
     default's claim, research note, or rationale.
     """
-    default = default_ground_config()
+    default = GroundReferenceConfig()
     cells = {
         key: _spec_cell(
             f"inputs.config.{key}",

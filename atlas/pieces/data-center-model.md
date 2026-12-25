@@ -94,8 +94,8 @@ versus living fleet, revenue multiple (R), feasibility case, margin (see
   hours are a stated estimate outside the model (`RLDC-ORBIT-UNCOUNTED-2036`).
 - The default flies the deployed double-sided radiator
   (`metadata.radiator_architecture: deployed_double_sided`). The co-mounted
-  posture (0.012 to 0.013 t/kW) survives as the labeled conservative
-  exception in the public documents and as live dials in the older
+  posture (0.012 to 0.013 t/kW) survives as an older, heavier setting the
+  public documents name, and as live dials in the older
   sensitivities and the volume fixture (the assumptions page).
 - The mass envelope is a block-upgrade scenario value
   (`gospel.mass_envelope_t`, claim `RLDC-PAYLOAD-SSO-UPGRADE`, supported by

@@ -4,9 +4,9 @@
 #
 # What is reasonable by 2036: solar, the radiator, Neutron and its second stage
 # off production lines, at the full launch cadence, sold at the ground's price
-# (investor-set 2026-12-24). The case before it, 1.28 times the ground's cost,
-# is scenarios/feasibility.yaml. Everything is overridable; this file makes
-# every value explicit as a self-documenting record.
+# (investor-set 2026-12-24). The case before it, whose node costs 1.28 times the
+# ground's, is scenarios/feasibility.yaml. Everything is overridable; this file
+# makes every value explicit as a self-documenting record.
 #
 # Model: each fiscal year picks a frontier GPU generation (latest with
 # year_available <= FY); derives N packages that fit under the selected
@@ -18,7 +18,8 @@
 # metadata, cadence, fleet, volume, r_band, price, launch_cost, gospel, slopes.
 #
 # To run:   uv run rklb-value scenarios/default.yaml
-# To sweep: copy this file, override any block, re-run.
+# To sweep: copy this file into this folder (price.ground names the file beside
+#           it), override any block, re-run.
 #
 # Conventions: money in $M; year 0 = FY2026 (the base year);
 # all per-package values are ALL-IN (incl. networking, cooling, NVLink fabric).
@@ -103,8 +104,8 @@ gospel:
   # v8 gospel, rebased 2026-07-14 (investor decision): the radiator moves to
   # the AI-1-class deployed double-sided run-hot architecture at 0.00165 t/kW
   # (within 10 percent of AI-1's implied 0.0015; supersedes the D16/D17
-  # co-mounted posture, which stays available as the labeled conservative
-  # exception). The two cost dials moved to 0.02 $M/kW each that day and to
+  # co-mounted posture, which stays available as an older, heavier
+  # setting). The two cost dials moved to 0.02 $M/kW each that day and to
   # production-line costs on 2026-12-24: $3,000 a kilowatt for solar and $1,000
   # for the radiator, built up from materials and hours in AI-1's proportion
   # (RLDC-SOLAR-RADIATOR-COST). The MASS dials carry the architecture, the COST
@@ -118,7 +119,7 @@ gospel:
   node_volume_fixed_m3: 5.0
   tjmax_lift_year: 5               # inert: pre == post below (the hot radiator is asserted now, AI-1 style)
   radiator_t_per_kw_pre: 0.00165   # AI-1-class light radiator, investor-set 2026-07-14 (was 0.013)
-  radiator_t_per_kw_post: 0.00165  # held flat; the old 0.012 co-mounted dial is the labeled conservative exception
+  radiator_t_per_kw_post: 0.00165  # held flat; the old 0.012 co-mounted dial is an older, heavier setting
   solar_mass_t_per_kw: 0.011
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5

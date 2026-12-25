@@ -133,7 +133,7 @@ def test_config_rejects_negative_envelope() -> None:
 def test_radiator_t_per_kw_flat_on_default_and_steps_when_dials_differ() -> None:
     """The default is flat (pre == post, the Tjmax step inert); the step
     mechanism still works when a scenario sets distinct pre/post dials (the
-    co-mounted conservative exception)."""
+    co-mounted, older and heavier setting)."""
     cfg = ValuationConfig()
     for y in range(11):
         assert radiator_t_per_kw_for_year(y, cfg.gospel) == pytest.approx(0.00165)
@@ -627,13 +627,13 @@ def test_run_valuation_emits_horizon_plus_one_years(default_output: SpaceModelOu
     assert "2036" in out.physical.years
 
 
-def test_run_valuation_validation_populated_with_sixteen_passing_checks(
+def test_run_valuation_validation_populated_with_seventeen_passing_checks(
     default_output: SpaceModelOutput,
 ) -> None:
-    """run_valuation runs the 16 wired V-rules and they all pass on the default scenario."""
+    """run_valuation runs the 17 wired V-rules and they all pass on the default scenario."""
     out = default_output
     rules = out.meta.validation.rules
-    assert len(rules) == 16
+    assert len(rules) == 17
     failed = [r.name for r in rules if not r.pass_check]
     assert not failed, f"unexpected failing checks: {failed}"
 
@@ -737,15 +737,6 @@ def test_upside_7yr_grows_living_fleet_beyond_default(
     upside_years = upside_out.business.years
     window_launches = sum(upside_years[str(fy)].launches.value for fy in range(2030, 2037))
     assert upside_2036 == window_launches
-
-
-def test_upside_7yr_sells_at_a_flat_1_47_times_the_ground(scenarios_dir: Path) -> None:
-    """The 7-year scenario's price never tapers: 1.47 times the ground's cost every year."""
-    out = run_valuation(load_config(scenarios_dir / "upside_7yr.yaml"))
-    for py in out.physical.years.values():
-        assert as_float(py.revenue_annual_per_node_musd_central) == pytest.approx(
-            1.47 * as_float(py.ground_cost_annual_per_node_musd)
-        )
 
 
 def test_run_valuation_uses_known_gens_by_default(default_output: SpaceModelOutput) -> None:

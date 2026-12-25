@@ -13,7 +13,7 @@ Two Neutron-launched orbital businesses are modeled here: **Communications** (Ir
 | Application | Vehicle | FY2036 Headline (Promoted Default) | Conclusion |
 |---|---|---|---|
 | **Communications (Iridium L-band)** | Neutron | $10.10B/yr revenue, $8.55B/yr profit (84.6% margin) | [communications/conclusion.md](communications/conclusion.md) |
-| **Orbital AI-inference data center** | Neutron | $5.70B/yr revenue, $2.31B/yr profit (40.5% margin); 0.87x the ground's cost to build and launch | [data_center/conclusion.md](data_center/conclusion.md) |
+| **Orbital AI-inference data center** | Neutron | $5.70B/yr revenue, $2.31B/yr profit (40.5% margin); 0.87x the ground's cost built and launched, about level with flying counted | [data_center/conclusion.md](data_center/conclusion.md) |
 
 ![Rocket Lab Research: Two Orbital Applications at FY2036](charts/rklb_applications_fy2036.svg)
 
@@ -68,7 +68,7 @@ The second application turns construction into an assembly line: integrate GPUs 
 | Living fleet revenue a year | **$5.70B** | 268 nodes (~200 MW), at 1.5 times what the ground pays; `$4.56B` to `$6.84B` as that runs from 1.2 to 1.8 |
 | Living fleet profit a year | **$2.31B** | A **40.5% margin** (25.7% to 50.4% across the same range) |
 | Orbital vs. ground 5-year cost | **0.87x** | `$5.73B` built and launched vs. `$6.56B`, same GPUs and power; about 1.03x once flying the fleet and lost hours are counted (an estimate) |
-| Feasibility (bear) case | **1.28x** | Solar and radiator at `$20,000` a kilowatt each; `$7.42B` a year at a 33.3% margin, priced on its own cost |
+| Feasibility (bear) case | **1.28x** | Solar and radiator at `$20,000` a kilowatt each; `$7.42B` a year at a 33.3% margin if customers pay 28% above the ground, 13.3% at the ground's price |
 
 The base case prices solar and the radiator as production-line hardware (`$3,000` and `$1,000` a kilowatt, investor-set, built up from parts in the proportions of SpaceX's AI-1) and a Neutron launch at `$11.4M`. For the unpriced upside (weight, no grid queues or permitting delays, runway past 2036), read [the structural case](data_center/structural_case.md).
 
@@ -76,7 +76,7 @@ The full data-center case, with every number traced to a source:
 
 - [data_center/conclusion.md](data_center/conclusion.md): the verdict and the headline numbers.
 - [data_center/structural_case.md](data_center/structural_case.md): the structural case, the pitch: the engine, what the numbers refuse to count, and the runway.
-- [data_center/ai1_comparison.md](data_center/ai1_comparison.md): SpaceX's June 2026 satellite design: the yardstick for size, and run through this same model.
+- [data_center/ai1_comparison.md](data_center/ai1_comparison.md): SpaceX's June 2026 satellite design: where our proportions come from, and the design run through this same model.
 - [data_center/README.md](data_center/README.md): how the application works and how to run the model.
 - [`models/space/default.json`](data_center/models/space/default.json) and [`models/space/feasibility.json`](data_center/models/space/feasibility.json): both cases, every number with its formula, units, and source.
 - [Rocket Lab Primer](rocket_lab_primer.md): a one-page catch-up on Rocket Lab, Electron, and Neutron for readers new to the company.
@@ -90,7 +90,7 @@ Separate from the two orbital markets above, this supporting study tests how Neu
 | 25 launches / year | $8.47M | $17.00M to $18.80M | $1,307 to $1,446 |
 | 100 launches / year | $5.70M | $9.93M to $10.38M | $764 to $798 |
 | 300 launches / year | $4.63M | $8.06M to $8.21M | $620 to $632 |
-| FY2036 ramp state (90/yr, 301 built) | $6.66M | $11.10M to $11.60M | cross-check: $13.0M in Communications, $11.396M in the data center |
+| FY2036 ramp state (90/yr, 301 built) | $6.66M | $11.10M to $11.60M | cross-check: $13.0M in Communications (the data center's $11.396M was set from this row) |
 
 - **Why Starship is cheaper per kg:** At 100 launches a year, with no common orbit established, Neutron runs **4.22x to 4.41x** Starship's cost per kg as designed, both boosters charged 6.7% of their build per flight (`$3M` Falcon 9 ground ops; **3.62x to 3.78x** at `$6M`, **3.04x to 3.18x** at `$10M`), or **3.04x to 3.47x** at `$3M` if both were ideally reusable, with no refurbishment (**2.39x to 2.72x** at `$6M`, **1.85x to 2.11x** at `$10M`). So at `$3M`, roughly **77% to 84%** of the gap (in logarithms) would stay with ideal reuse: vehicle size, orbit and cost basis together (**76% to 78%** with size taken first).
 - **Read the full study:** [neutron/conclusion.md](neutron/conclusion.md), [neutron/tables.md](neutron/tables.md), and [neutron/README.md](neutron/README.md).

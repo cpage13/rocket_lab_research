@@ -447,7 +447,8 @@ Highest-priority research gaps:
   double counting while preserving the current conservative comparison.
 - Solar/radiator cost uncertainty. Prior work suggested `$40,000/kW` may be
   high and `$20,000/kW` may be plausible, but this remains unresolved until
-  sourced.
+  sourced. [2026-12-24: the default now carries `$3,000` and `$1,000`, built up
+  from parts (`RLDC-SOLAR-RADIATOR-COST`); a vendor quote is still open.]
 - GPU definition drift. Future model and public docs must clarify whether
   "GPU" means die, package, accelerator module, rack-scale GPU, or another
   unit; the current default ledger uses GPU package.

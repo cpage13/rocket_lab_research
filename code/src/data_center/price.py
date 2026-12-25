@@ -72,7 +72,11 @@ def compute_revenue_annual_per_node(
         uses=[base_path, r_band_path],
         sources=[
             "research/SOURCE_INDEX.md#REV-008",
-            "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS",
+            (
+                "research/SOURCE_INDEX.md#RLDC-PRICE-GROUND-BASIS"
+                if on_ground
+                else "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X"
+            ),
         ],
         description=(
             f"Annual per-node revenue at {band} R "

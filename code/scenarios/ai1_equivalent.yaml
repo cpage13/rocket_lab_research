@@ -57,16 +57,7 @@ volume:             # UNCHANGED from default (note: model volume math never bind
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 80.0
 
-r_band:             # UNCHANGED from default (central 1.50x)
-  central:
-    - { fy: 2026, r: 1.50 }
-    - { fy: 2036, r: 1.50 }
-  low:
-    - { fy: 2026, r: 1.20 }
-    - { fy: 2036, r: 1.20 }
-  high:
-    - { fy: 2026, r: 1.80 }
-    - { fy: 2036, r: 1.80 }
+# r_band omitted: the default's (central 1.50x).
 
 price:
   basis: ground_cost               # UNCHANGED from default

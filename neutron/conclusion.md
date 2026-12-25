@@ -10,9 +10,9 @@ Push Neutron to high cadence and those fixed costs drop fast. At 300 launches a 
 |---|---|---|
 | **Stage 2 cost alone** | **$11.48M -> $5.70M** (100/yr) -> **$4.63M** (300/yr) | ~60% drop at scale; stays above `$1.50M` volume parts bill |
 | **Full internal launch cost** | **$17.00M-$18.80M** (25/yr) -> **$9.93M-$10.38M** (100/yr) -> **$8.06M-$8.21M** (300/yr) | Tooling line out to in; Stage 1 reuse (`$2.00M`) held flat |
-| **FY2036 ramp cross-check** | **$11.10M to $11.60M** (90/yr, 301 built) | Below Communications' settled `$13.0M`; the Data Center's `$11.396M` sits inside it |
+| **FY2036 ramp cross-check** | **$11.10M to $11.60M** (90/yr, 301 built) | Below Communications' settled `$13.0M`; the Data Center's `$11.396M` was set from this study |
 | **Vs. Starship (like-for-like, 100/yr)** | **4.22x to 4.41x** as designed; **3.04x to 3.47x** both ideally reusable | At `$3M` ops; 6.7% booster refurb on both as designed, none in the ideal pair (at `$10M` ops, `3.04x-3.18x` and `1.85x-2.11x`). **77%-84%** of the gap is size, orbit and cost basis together (no common orbit established) |
-| **Impact on orbital services** | **Small** on DC & Comms Product Case; **large** on single-class terminals | Best-to-worst corner swings DC `10.3 pts` and Product Case `7.7 pts` |
+| **Impact on orbital services** | **Small** on the Comms Product Case, **moderate** on DC, **large** on single-class terminals | Best-to-worst corner swings DC `13.2 pts` and Product Case `7.7 pts` |
 
 *Supporting launch-economics study (version 2, 2026-12-21), strictly separate from the two orbital markets ([Communications](../communications/conclusion.md) and [Orbital AI Data Center](../data_center/conclusion.md)). The study's figures and its [tables](tables.md) come from a script and research not yet in this repository; the [Source Snapshot](#source-snapshot) names their inputs. The applications' figures trace to their promoted models, and `NTR-*` / `ELE-*` to [research/SOURCE_INDEX.md](../research/SOURCE_INDEX.md). Confidence: medium on the cost-curve shape, low on the exact starting level (anchored to one March 2023 CFO disclosure before first flight).*
 
@@ -97,7 +97,7 @@ Source: [tables.md](tables.md), Table 4a (lead case).
 | Communications model settled internal cost (flat) | `$13.00M` |
 | Data Center model (FY2036 rate) | `$11.396M` |
 
-Source: [tables.md](tables.md), Tables 1b, 4a, 7, and 8. This study lands `$1.40M` to `$1.90M` below Communications' settled `$13.0M`. The Data Center's `$11.396M`, set on 2026-12-24, sits inside it.
+Source: [tables.md](tables.md), Tables 1b, 4a, 7, and 8. This study lands `$1.40M` to `$1.90M` below Communications' settled `$13.0M`. The Data Center's `$11.396M` was set from this study on 2026-12-24, so its fit here checks nothing.
 
 ---
 
@@ -169,7 +169,7 @@ Reviewed on 2026-12-24 against these files. The script that prints the tables, a
 
 | Item | File | What It Is |
 |---|---|---|
-| The tables | [`neutron/tables.md`](tables.md) | The study's tables (version 2, 2026-12-21), with the lead case's and the corners' inputs |
+| The tables | [`neutron/tables.md`](tables.md) | The study's tables (version 2, 2026-12-21; Table 7 redone on the data center's files of 2026-12-24), with the lead case's and the corners' inputs |
 | Data center | [`space/default.json`](../data_center/models/space/default.json), [`ground/default.json`](../data_center/models/ground/default.json) | Promoted files behind the `$11.396M` launch, the 17.9% launch share, the 41.7% margin of a 2036 launch and `0.87x` |
 | Communications | [`iridium/default.json`](../communications/models/iridium/default.json), [`product_case/default.json`](../communications/models/product_case/default.json) | Promoted files behind the FY2036 margins on the settled `$13.0M` launch, a dial in the [assumptions ledger](../communications/assumptions.md) |
 | Claim rows | [`research/SOURCE_INDEX.md`](../research/SOURCE_INDEX.md) | `NTR-001` (13 t and its orbit), `NTR-004`, `NTR-005`, `RLDC-PAYLOAD-SSO-UPGRADE`, `ELE-064` (the `$70M` price), `ELE-107` |

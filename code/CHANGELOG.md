@@ -54,9 +54,13 @@ default stands in `data_center/models/space/feasibility.json`.
   default's costs (RLDC-AI1-EQUIVALENT).
 - **What it refuses.** The default promotion refuses a price that reads other ground costs than
   the ground reference reads, and its guard on R (`default_revenue_multiple_is_1_5x`) also asks
-  for the ground's cost as the basis. A ground cost must be a plain finite number, and a revenue
-  or a margin that is not a number fails its check. A scenario that sets part of `launch_cost`
-  keeps the data center's $10.9M for the rest (`DataCenterLaunchCostDials`).
+  for the ground's cost as the basis. A ground cost must be a plain finite number, and no
+  published number may be infinite or not a number (the new rule `every_number_is_finite`). A
+  scenario that sets part of `launch_cost` keeps the data center's $10.9M for the rest
+  (`DataCenterLaunchCostDials`).
+- **The 25 percent margin floor warns** (`positive_margin_floor`) and no longer refuses. On the
+  ground's price it judged every cost line and refused runs inside the investor's own ranges; a
+  year sold below its cost is still refused (`revenue_above_cost_per_node`).
 - **The node-cost check** (`node_total_in_band`) starts at $40M, not $50M: the FY2027 node now
   costs $47M.
 - **The text report** names the cost the price is built on, and its three columns of the fleet's

@@ -198,8 +198,8 @@ asserted from day one, so the Tjmax step is inert. Within 10 percent of
 AI-1's implied 0.0015 t/kW (110 m2 double-sided at 120 kW, and the
 whole-satellite 70 kW/t budget independently forcing the ~1.5 kg/kW
 class). Pairs with RadiatorArchitecture.DEPLOYED_DOUBLE_SIDED; the old
-co-mounted 0.013/0.012 posture (R1 band 0.010-0.014, D16/D17) stays the
-labeled conservative exception, and V17 still enforces its floor whenever
+co-mounted 0.013/0.012 posture (R1 band 0.010-0.014, D16/D17) stays an
+older, heavier setting, and V17 still enforces its floor whenever
 the co-mounted architecture is selected."""
 
 RADIATOR_T_PER_KW_POST: Final[float] = 0.00165
