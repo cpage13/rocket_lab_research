@@ -37,7 +37,8 @@ where it read 0.8739. No launch or node moved.
 - **The other scenarios.** `feasibility.yaml`, `ambitious.yaml`, `conservative.yaml` and
   `volume_stress.yaml` name the older table, `feasibility_generations.yaml`; `with_premium.yaml` and
   `upside_7yr.yaml` follow the default; `ai1_equivalent.yaml` no longer needs its own rack rate.
-- **Tests.** Each recorded run holds its own hardware.
+- **Tests.** Each recorded run holds its own hardware, and the three older scenarios are held to the
+  feasibility case's table and slopes.
 
 ## Data center, space schema v10 (2026-12-24), priced at the ground's cost
 

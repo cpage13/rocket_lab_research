@@ -2,13 +2,14 @@
 
 Two test families per rule:
 
-1. **Passing case**: the default-scenario engine output trips no rule.
+1. **Passing case**: the default-scenario engine output trips no rule but V3,
+   which warns on its thin first years.
 2. **Tripping case**: a copy-mutated space artifact triggers the rule.
 
 Also locks the aggregator contract: :func:`compute_validation` returns
-exactly 16 checks in declaration order and all pass on the default
-scenario. (V11, the legacy scalar-R guard, is retired: the config layer's
-``extra="forbid"`` rejects that field at load, so the rule could never fire.)
+exactly 17 checks in declaration order. (V11, the legacy scalar-R guard, is
+retired: the config layer's ``extra="forbid"`` rejects that field at load, so
+the rule could never fire.)
 
 Rules must not flip on the service life or the horizon alone: V16 follows
 the configured service life, V9 bands the life-independent node total, and

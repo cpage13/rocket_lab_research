@@ -1,4 +1,4 @@
-"""Drift guard: a scenario that claims the default dials carries them.
+"""Drift guard: a scenario carries the dials its header claims.
 
 ``scenarios/with_premium.yaml`` and ``scenarios/upside_7yr.yaml`` each describe
 themselves as the default dial set plus stated changes. Before their 2026-09-23
@@ -21,6 +21,10 @@ The stated changes come from each file's own header:
 Each file may also carry its own label, ``scenario_name``. The ``metadata``
 block is NOT exempt: it holds the radiator-architecture dial, one of the dials
 the rebase restored.
+
+``ambitious.yaml``, ``conservative.yaml`` and ``volume_stress.yaml`` are not
+rebased: each keeps the feasibility case's GPU table and slopes. A file that lost
+its ``generations:`` line would quietly mix today's table with the older slopes.
 """
 
 from __future__ import annotations
@@ -110,3 +114,13 @@ def test_rebased_scenario_differs_from_default_only_in_its_stated_changes(
 
     missing = [p for p in stated if not any(_within(path, p) for path in differing)]
     assert not missing, f"{stem}.yaml no longer makes its stated change(s): {missing}"
+
+
+@pytest.mark.parametrize("stem", ["ambitious", "conservative", "volume_stress"])
+def test_older_scenario_keeps_the_feasibility_cases_gpus(stem: str, scenarios_dir: Path) -> None:
+    """The GPU table and its slopes move together: both are the feasibility case's."""
+    feasibility = load_config(scenarios_dir / "feasibility.yaml")
+    scenario = load_config(scenarios_dir / f"{stem}.yaml")
+    assert feasibility.generations is not None
+    assert scenario.generations == feasibility.generations
+    assert scenario.slopes == feasibility.slopes

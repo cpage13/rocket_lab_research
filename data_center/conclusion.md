@@ -125,7 +125,7 @@ The radiator is the design SpaceX showed with AI-1 in June 2026: a separate wing
 
 ## The Plan By Date: The Build-Out, Year By Year
 
-Launches climb from 2 in 2027 to 90 in 2036, and pass 100 the year after. Each launch carries one node. As launches get more frequent each one costs less, so the cost against the ground falls and the margin widens. After 2036 it goes flat: the launch is at its lowest, the GPUs keep getting dearer on both sides, and a 2040 launch reads 0.87x.
+Launches climb from 2 in 2027 to 90 in 2036, and pass 100 the year after. Each launch carries one node. As launches get more frequent each one costs less, so the cost against the ground falls and the margin widens. After 2036 it goes flat: the model's launch price stops falling at `$10.9M`, the GPUs keep getting dearer on both sides, and a 2040 launch reads 0.87x.
 
 ### Living Fleet Snapshot (Every Three Years)
 
@@ -231,7 +231,7 @@ This is the model as it was published until 2026-12-24, kept whole. The producti
 | Margin | 39.6% | 33.3% |
 | **Profit if both charge the ground's price** | **$1.99B** | **$0.70B** (a 12.5% margin) |
 
-*The feasibility case brings in more because it charges more, to cover its own higher cost: 28% more than the ground would for a 2036 launch, 31% more across the fleet (`RLDC-FEASIBILITY-CASE-1_28X`). If the hardware stays dear and the customer still pays the ground's price, the fleet keeps `$0.70B` a year, and about nothing once flying it and its lost hours are counted. Older settings read worse, still under 2x: about 1.69x with both at `$40,000` a kilowatt, and about 1.92x with the heavy radiator the model carried before July 2026 (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
+*The feasibility case brings in more for two reasons. It charges more, to cover its own higher cost: 28% more than the ground would for a 2036 launch, 31% more across the fleet. And its GPU packages are dearer, which lifts the ground's price too (`RLDC-FEASIBILITY-CASE-1_28X`). If the hardware stays dear and the customer still pays the ground's price, the fleet keeps `$0.70B` a year, and about nothing once flying it and its lost hours are counted. Older settings read worse, still under 2x: about 1.69x with both at `$40,000` a kilowatt, and about 1.92x with the heavy radiator the model carried before July 2026 (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
 
 Four things to hold against the 0.88x:
 

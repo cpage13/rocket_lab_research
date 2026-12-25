@@ -3,14 +3,14 @@
 # =============================================================================
 #
 # This is a deliberately small terrestrial input with two readers. It sets the
-# price: default.yaml, upside_7yr.yaml and with_premium.yaml name it in
-# price.ground, so R multiplies these costs in every year, and a change here
-# moves their revenue. And it sets the comparison: the promoted ground
-# artifact uses the anchor-year (2036) deployed-year cohort from the promoted
-# space model, then applies research-backed ground-side assumptions over that
-# cohort's service life (five years for the default). The comparison period is
-# derived from the space run, not set here. Source statuses are attached in code
-# from research/SOURCE_INDEX.md.
+# price: default.yaml, upside_7yr.yaml, with_premium.yaml and
+# ai1_equivalent.yaml name it in price.ground, so R multiplies these costs in
+# every year, and a change here moves their revenue. And it sets the comparison:
+# the promoted ground artifact uses the anchor-year (2036) deployed-year cohort
+# from the promoted space model, then applies research-backed ground-side
+# assumptions over that cohort's service life (five years for the default). The
+# comparison period is derived from the space run, not set here. Source statuses
+# are attached in code from research/SOURCE_INDEX.md.
 # =============================================================================
 
 scenario_name: "Default ground reference scenario"

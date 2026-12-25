@@ -44,7 +44,7 @@ Launch is 20 percent of a 2036 node's cost, so a rival with a free launch could 
 
 ## Worth Knowing
 
-None of this stack has been designed or iterated for space yet. The model translates ground hardware assumptions into orbit with two stated investor-set bets (the run-hot radiator and production-line prices for solar, the radiator and the launch). The case before that second bet, 1.28x the ground, stays published as the feasibility (bear) case, in the conclusion's hedge section.
+None of this stack has flown. The model translates ground hardware assumptions into orbit, weighs a GPU package as built to fly (`RLDC-GPU-PACKAGE-MASS`), and makes two stated investor-set bets (the run-hot radiator and production-line prices for solar, the radiator and the launch). The case before that second bet, 1.28x the ground, stays published as the feasibility (bear) case, in the conclusion's hedge section.
 
 The [conclusion](conclusion.md) holds the numbers, charts, and single hedge section. [The structural case](structural_case.md) holds the counted-versus-uncounted inventory (the margin Rocket Lab pays itself on buy-priced lines, learning on the bus, weight, the premium lanes) and the runway.
 

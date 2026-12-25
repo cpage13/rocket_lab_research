@@ -88,8 +88,9 @@ versus living fleet, revenue multiple (R), feasibility case, margin (see
   takes the ground's cost, so what orbit alone pays (bus, solar, radiator,
   launch) moves the margin, never the revenue, while a ground value or a GPU
   price moves the revenue. The feasibility case takes its own cost, so R sets
-  its margin, and it names its own GPU table (`generations:` in the scenario). The low, central and high R bands are trajectories with year
-  anchors, linear between them.
+  its margin, and it names its own GPU table (`generations:` in the scenario).
+  The low, central and high R bands are trajectories with year anchors, linear
+  between them.
 - The comparison counts building and launching. Flying the fleet and lost
   hours are a stated estimate outside the model (`RLDC-ORBIT-UNCOUNTED-2036`).
 - The default flies the deployed double-sided radiator
@@ -242,7 +243,7 @@ rest under the first.
       the rule texts, the schema version notes, free-text sources): plain
       reasons, the published decision IDs on Q6.
     - R22, tests that pin one number in several places, or assert at two
-      layers that every rule passes on the default.
+      layers which rules pass on the default.
     - R24, an unused logger in `validation.py`.
 
 **Tests.** `code/tests/data_center/`. The end-to-end specification is

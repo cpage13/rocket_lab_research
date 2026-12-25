@@ -194,7 +194,7 @@ CADENCE_CEILING_EPSILON: Final[float] = 1e-6
 RADIATOR_T_PER_KW_CO_MOUNTED_MIN: Final[float] = 0.010
 
 # Default guard: the promoted default's anchor-year deployed-year cohort sits
-# in this band, kW (the published claim is about 68 MW a year; the band
+# in this band, kW (the published claim is about 65 MW a year; the band
 # brackets it so a units slip or a stray default change fails loudly). Read
 # only for the canonical default scenario.
 DEFAULT_DEPLOYED_KW_LOWER_BOUND: Final[float] = 60_000.0
