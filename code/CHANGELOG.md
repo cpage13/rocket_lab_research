@@ -3,9 +3,41 @@
 All notable changes to the `code/` model package: the `rklb-value` orbital
 data-center valuation calculator and, from July 2026, the communications model
 families. Versions track each output JSON **schema version** (the data center:
-space v10 and ground reference ground-v2; the communications application: the
+space v11 and ground reference ground-v3; the communications application: the
 saturation curve saturation-v2, the Iridium model iridium-v7 and the product
 case product-case-v1).
+
+## Data center, space schema v11 and ground schema ground-v3 (2026-12-25), the GPU table
+
+The investor moved the default's GPU table, and the ground now pays for its racks by the megawatt.
+The feasibility (bear) case keeps the table it was recorded on: its revenue, cost and margin did
+not move in any year.
+
+What a reader of the old files must know: in FY2036 a launch carries 63 GPU packages, not 66, at
+$549,000 each, not $643,000. The living fleet's revenue goes from $5.70B to $5.03B, its profit from
+$2.31B to $1.99B and its margin from 40.5 to 39.6 percent, because both sides buy cheaper GPUs and
+the price follows the ground's cost. Building and launching reads 0.8753 times the ground's cost,
+where it read 0.8739. No launch or node moved.
+
+### Changed
+
+- **The GPU table** (investor-set). A Rubin package costs $108,000, its rack's $7.8M over 72 (it was
+  $70,000), and each generation after Feynman costs 25 percent more, not 30 (RLDC-GPU-PACKAGE-PRICE).
+  Rubin and Rubin Ultra weigh 7.0 and 8.5 kg, built to fly, not the 23 and 22 kg of a ground rack,
+  and each generation after Feynman weighs 7.5 percent more, not 10 percent less
+  (RLDC-GPU-PACKAGE-MASS).
+- **The ground's racks.** `racked_power_network_musd_per_mw` (7.015) replaces
+  `racked_power_network_musd_per_gpu_package` (0.08) in `ground_default.yaml` and in both
+  artifacts' inputs. It is the same money on the 11.4048 kW package the old figure was sized on, so
+  FY2036 does not move. Small early packages no longer pay a big one's share, so orbit passes the
+  ground in FY2032, not FY2030, and the feasibility case's published ground cost
+  (`ground_cost_annual_per_node_musd`) moves in FY2026 to FY2035.
+- **The default warns on its own first years.** Its margin is 22 to 24 percent in FY2027 to FY2029,
+  on the first ten nodes, under the 25 percent floor (`positive_margin_floor`, a warning).
+- **The other scenarios.** `feasibility.yaml`, `ambitious.yaml`, `conservative.yaml` and
+  `volume_stress.yaml` name the older table, `feasibility_generations.yaml`; `with_premium.yaml` and
+  `upside_7yr.yaml` follow the default; `ai1_equivalent.yaml` no longer needs its own rack rate.
+- **Tests.** Each recorded run holds its own hardware.
 
 ## Data center, space schema v10 (2026-12-24), priced at the ground's cost
 

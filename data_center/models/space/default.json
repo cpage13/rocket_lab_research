@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-25T16:22:06.255843+00:00",
+    "generated_at": "2026-12-25T16:37:11.734644+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_default",
@@ -1438,13 +1438,13 @@
           "unit": "fraction/generation",
           "description": "$/pkg growth per generation.",
           "assumption_role": "default",
-          "source_status": "extrapolation",
+          "source_status": "scenario",
           "source_refs": [
             {
               "ref_type": "source_index",
-              "ref": "research/SOURCE_INDEX.md#GPU-012",
-              "claim_id": "GPU-012",
-              "note": "Supports GPU cost trajectory estimates."
+              "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-PRICE",
+              "claim_id": "RLDC-GPU-PACKAGE-PRICE",
+              "note": "Investor-set growth, held against one package priced from its pieces."
             },
             {
               "ref_type": "research_doc",
@@ -1453,7 +1453,7 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "Post-Feynman package cost is extrapolated from the hardware roadmap.",
+          "rationale": "A package takes its 20 percent more power, and about 3 percent a year for the more that goes into it.",
           "notes": null
         },
         "kw_growth_per_gen": {
@@ -1488,13 +1488,13 @@
           "unit": "fraction/generation",
           "description": "kg/pkg growth per generation (negative = lighter each generation).",
           "assumption_role": "default",
-          "source_status": "extrapolation",
+          "source_status": "scenario",
           "source_refs": [
             {
               "ref_type": "source_index",
-              "ref": "research/SOURCE_INDEX.md#GPU-010",
-              "claim_id": "GPU-010",
-              "note": "Supports long-run hardware roadmap projection."
+              "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-MASS",
+              "claim_id": "RLDC-GPU-PACKAGE-MASS",
+              "note": "Investor-set growth, held against NVIDIA's rack for space."
             },
             {
               "ref_type": "research_doc",
@@ -1503,7 +1503,7 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "The model assumes packaging density improves after Feynman.",
+          "rationale": "A package that draws more power weighs more, but by less: racks have grown as their power to about the 0.4.",
           "notes": null
         },
         "pf_growth_per_gen": {
@@ -1911,7 +1911,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
           },
           "year_available": {
             "path": "inputs.config.generations[2].year_available",
@@ -1936,7 +1936,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
           },
           "usd_per_pkg": {
             "path": "inputs.config.generations[2].usd_per_pkg",
@@ -1961,7 +1961,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
           },
           "kw_per_pkg": {
             "path": "inputs.config.generations[2].kw_per_pkg",
@@ -1986,7 +1986,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
           },
           "kg_per_pkg": {
             "path": "inputs.config.generations[2].kg_per_pkg",
@@ -2011,7 +2011,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
           },
           "pf_per_pkg": {
             "path": "inputs.config.generations[2].pf_per_pkg",
@@ -2036,7 +2036,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
           },
           "die_count": {
             "path": "inputs.config.generations[2].die_count",
@@ -2061,7 +2061,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
           }
         },
         {
@@ -2088,7 +2088,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
           },
           "year_available": {
             "path": "inputs.config.generations[3].year_available",
@@ -2113,7 +2113,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
           },
           "usd_per_pkg": {
             "path": "inputs.config.generations[3].usd_per_pkg",
@@ -2138,7 +2138,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
           },
           "kw_per_pkg": {
             "path": "inputs.config.generations[3].kw_per_pkg",
@@ -2163,7 +2163,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
           },
           "kg_per_pkg": {
             "path": "inputs.config.generations[3].kg_per_pkg",
@@ -2188,7 +2188,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
           },
           "pf_per_pkg": {
             "path": "inputs.config.generations[3].pf_per_pkg",
@@ -2213,7 +2213,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
           },
           "die_count": {
             "path": "inputs.config.generations[3].die_count",
@@ -2238,7 +2238,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": null
+            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
           }
         },
         {
@@ -5049,13 +5049,13 @@
         "unit": "fraction/generation",
         "description": "$/pkg growth per generation.",
         "assumption_role": "default",
-        "source_status": "extrapolation",
+        "source_status": "scenario",
         "source_refs": [
           {
             "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#GPU-012",
-            "claim_id": "GPU-012",
-            "note": "Supports GPU cost trajectory estimates."
+            "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-PRICE",
+            "claim_id": "RLDC-GPU-PACKAGE-PRICE",
+            "note": "Investor-set growth, held against one package priced from its pieces."
           },
           {
             "ref_type": "research_doc",
@@ -5064,7 +5064,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Post-Feynman package cost is extrapolated from the hardware roadmap.",
+        "rationale": "A package takes its 20 percent more power, and about 3 percent a year for the more that goes into it.",
         "notes": null
       },
       "inputs.config.generation_slopes.kw_growth_per_gen": {
@@ -5099,13 +5099,13 @@
         "unit": "fraction/generation",
         "description": "kg/pkg growth per generation (negative = lighter each generation).",
         "assumption_role": "default",
-        "source_status": "extrapolation",
+        "source_status": "scenario",
         "source_refs": [
           {
             "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#GPU-010",
-            "claim_id": "GPU-010",
-            "note": "Supports long-run hardware roadmap projection."
+            "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-MASS",
+            "claim_id": "RLDC-GPU-PACKAGE-MASS",
+            "note": "Investor-set growth, held against NVIDIA's rack for space."
           },
           {
             "ref_type": "research_doc",
@@ -5114,7 +5114,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "The model assumes packaging density improves after Feynman.",
+        "rationale": "A package that draws more power weighs more, but by less: racks have grown as their power to about the 0.4.",
         "notes": null
       },
       "inputs.config.generation_slopes.pf_growth_per_gen": {
@@ -5515,7 +5515,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[2].year_available": {
         "path": "inputs.config.generations[2].year_available",
@@ -5540,7 +5540,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[2].usd_per_pkg": {
         "path": "inputs.config.generations[2].usd_per_pkg",
@@ -5565,7 +5565,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[2].kw_per_pkg": {
         "path": "inputs.config.generations[2].kw_per_pkg",
@@ -5590,7 +5590,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[2].kg_per_pkg": {
         "path": "inputs.config.generations[2].kg_per_pkg",
@@ -5615,7 +5615,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[2].pf_per_pkg": {
         "path": "inputs.config.generations[2].pf_per_pkg",
@@ -5640,7 +5640,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[2].die_count": {
         "path": "inputs.config.generations[2].die_count",
@@ -5665,7 +5665,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[3].name": {
         "path": "inputs.config.generations[3].name",
@@ -5690,7 +5690,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[3].year_available": {
         "path": "inputs.config.generations[3].year_available",
@@ -5715,7 +5715,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[3].usd_per_pkg": {
         "path": "inputs.config.generations[3].usd_per_pkg",
@@ -5740,7 +5740,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[3].kw_per_pkg": {
         "path": "inputs.config.generations[3].kw_per_pkg",
@@ -5765,7 +5765,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[3].kg_per_pkg": {
         "path": "inputs.config.generations[3].kg_per_pkg",
@@ -5790,7 +5790,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[3].pf_per_pkg": {
         "path": "inputs.config.generations[3].pf_per_pkg",
@@ -5815,7 +5815,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[3].die_count": {
         "path": "inputs.config.generations[3].die_count",
@@ -5840,7 +5840,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": null
+        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
       },
       "inputs.config.generations[4].name": {
         "path": "inputs.config.generations[4].name",
@@ -19125,8 +19125,8 @@
       "sourced_estimate": 18,
       "derived_estimate": 2,
       "projection": 1,
-      "extrapolation": 46,
-      "scenario": 46,
+      "extrapolation": 44,
+      "scenario": 48,
       "placeholder": 0,
       "stale": 0
     },

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Rocket Lab Research: Two Orbital Applications at FY2036 (Never Summed)">
   <title>Rocket Lab Research: Two Orbital Applications at FY2036 (Never Summed)</title>
-  <desc>Fiscal 2036, two separate cases that are never added. Communications: $10.10B a year of revenue, $8.55B of profit, an 84.6% margin. Orbital AI data center, base case: $5.70B a year of revenue, $2.31B of profit, a 40.5% margin, at 0.87x the ground's cost (1.28x in the bear case).</desc>
+  <desc>Fiscal 2036, two separate cases that are never added. Communications: $10.10B a year of revenue, $8.55B of profit, an 84.6% margin. Orbital AI data center, base case: $5.03B a year of revenue, $1.99B of profit, a 39.6% margin, at 0.88x the ground's cost (1.28x in the bear case).</desc>
   <rect x="1" y="1" width="818" height="338" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Rocket Lab Research: Two Orbital Applications (FY2036, Never Summed)</text>
   <text x="28" y="55" font-size="12" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Both share the same 301-launch Neutron ramp through FY2036; each runs as if it had the ramp to itself.</text>
@@ -22,13 +22,13 @@
   <rect x="422" y="86" width="370" height="38" rx="12" fill="#ea580c"/>
   <rect x="422" y="112" width="370" height="12" fill="#ea580c"/>
   <text x="607" y="110" font-size="14" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2. Orbital AI Data Center</text>
-  <text x="607" y="156" font-size="26" font-weight="800" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$5.70B / yr</text>
+  <text x="607" y="156" font-size="26" font-weight="800" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$5.03B / yr</text>
   <text x="607" y="177" font-size="12" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">FY2036 Base Case Revenue (268 orbital nodes)</text>
   <line x1="446" y1="193" x2="768" y2="193" stroke="#fed7aa"/>
-  <text x="607" y="218" font-size="15" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$2.31B / yr Profit (40.5% Margin)</text>
-  <text x="607" y="241" font-size="11.5" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Launched in 2036: 90 nodes, 68 MW, $1.97B/yr revenue</text>
-  <text x="607" y="262" font-size="11.5" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Build and launch: 0.87x the ground (bear case 1.28x)</text>
-  <text x="607" y="283" font-size="11.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">If the ramp carries on to 2040: $13.9B/yr revenue</text>
+  <text x="607" y="218" font-size="15" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.99B / yr Profit (39.6% Margin)</text>
+  <text x="607" y="241" font-size="11.5" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Launched in 2036: 90 nodes, 65 MW, $1.72B/yr revenue</text>
+  <text x="607" y="262" font-size="11.5" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Build and launch: 0.88x the ground (bear case 1.28x)</text>
+  <text x="607" y="283" font-size="11.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">At 300 launches a year in 2040: $18.1B/yr revenue</text>
 
   <text x="28" y="324" font-size="10.8" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Sources: product_case/default.json, space/default.json, ground/default.json, space/feasibility.json, assumptions.md (2040)</text>
 </svg>

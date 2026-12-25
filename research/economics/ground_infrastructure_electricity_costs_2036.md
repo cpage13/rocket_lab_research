@@ -11,9 +11,13 @@ promoted ground JSON points to those entries.
 **Contract note (2026-09-23):** the JSON paths below use the current ground-v2
 names, and the comparison window is now the anchor cohort's service life (the
 `comparison_period_years` dial was removed); the values remain this pass's
-2026-05-28 read of the pre-rebase default, not current output (since 2026-12-24
-the promoted reference reads about `$6.56B` ground, `$5.73B` orbital, `0.87x`;
-`$8.40B` and `1.28x`, the default until then, are now the feasibility case).
+2026-05-28 read of the pre-rebase default, not current output (since 2026-12-25
+the promoted reference reads about `$5.73B` ground, `$5.02B` orbital, `0.88x`;
+`1.28x`, the default until 2026-12-24, is now the feasibility case).
+**Unit note (2026-12-25):** the model now charges racked power and networking by
+the megawatt, `racked_power_network_musd_per_mw` at `$7.015M` (ground-v3). It is
+what the `$0.08M` a package below comes to on the `11.4048 kW` package it was
+sized on, and the unit of its source.
 
 ## Central Finding
 
@@ -415,7 +419,7 @@ What cannot be claimed publicly yet:
 - Do not say the ground total is a certified 2036 fact. It is a
   source-backed scenario/derived estimate.
 - Do not say orbital is cheaper than ground: at this read the default said the
-  opposite. Since 2026-12-24, say both numbers together: `0.87x` built and
+  opposite. Since 2026-12-24, say both numbers together: `0.88x` built and
   launched, about `1.03x` with flying the fleet and lost hours counted
   (`RLDC-ORBIT-UNCOUNTED-2036`).
 - Do not say the project has proven a `1.9x` production token price can clear

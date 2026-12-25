@@ -130,7 +130,7 @@ In dollars per kilogram at 100 launches/year: Neutron as designed runs **`$761` 
 
 | FY2036 Margin By Business Line | On Settled Launch Cost | On This Study (`$11.10M` to `$11.60M`) | Best Corner To Worst (`$5.64M` to `$20.10M`) |
 |---|---:|---:|---:|
-| Orbital AI Data Center (a 2036 launch, at the ground's price) | 41.7% | 42.0% to 41.5% | 47.0% to 33.8% |
+| Orbital AI Data Center (a 2036 launch, at the ground's price) | 41.6% | 42.0% to 41.4% | 47.7% to 32.5% |
 | Communications: Product Case (typical market) | 84.6% | 85.6% to 85.4% | 88.5% to 80.8% |
 | Communications: Small terminal alone | 34.3% | 38.6% to 37.5% | 51.0% to 18.3% |
 | Communications: Mounted terminal alone | 5.6% | 11.8% to 10.2% | 29.6% to -17.5% |
@@ -138,7 +138,7 @@ In dollars per kilogram at 100 launches/year: Neutron as designed runs **`$761` 
 
 Source: [tables.md](tables.md), Tables 7 and 8. Each communications engineering row sells the whole fleet to one class alone and never adds.
 
-- **Data Center:** Launch is **17.5% to 18.2%** of a node's 5-year build-and-launch cost on this study's launch cost (`17.9%` at the promoted `$11.396M`), and orbit costs **0.87x to 0.88x** the ground (`0.79x` to `0.99x` across the corners). At `$0` launch cost it would read **0.72x**, with a 52% margin against 42%: the GPUs are two thirds of the node and cost the same on any rocket, so a cheaper launch helps without deciding it.
+- **Data Center:** Launch is **20.0% to 20.7%** of a node's 5-year build-and-launch cost on this study's launch cost (`20.4%` at the promoted `$11.396M`), and orbit costs **0.87x to 0.88x** the ground (`0.79x` to `1.01x` across the corners). At `$0` launch cost it would read **0.70x**, with a 54% margin against 42%: the GPUs are more than three fifths of the node and cost the same on any rocket, so a cheaper launch helps without deciding it.
 - **Communications:** Launch is **41.0% to 42.0%** of the fleet's annual cost (`44.8%` settled), yet only **6.9%** of Product Case revenue at `$13.0M`/launch. Product Case margin barely budges (`84.6%` to `85.4%-85.6%`).
 - **Sold as standalone launches (demand assumed):** At Rocket Lab's `$70M` base Neutron price (`ELE-064`), the margin on the launch cost alone runs **73.1% to 75.7%** at 25/yr (`$1.75B` rev), **85.2% to 85.8%** at 100/yr (`$7.00B` rev), and **88.3% to 88.5%** at 300/yr (`$21.00B` rev). Nothing is charged separately for corporate overhead, R&D or liability cover. No source establishes external demand at 100 to 300 launches a year; Rocket Lab's own orbital fleets are what realistically drive high cadence.
 
@@ -169,8 +169,8 @@ Reviewed on 2026-12-24 against these files. The script that prints the tables, a
 
 | Item | File | What It Is |
 |---|---|---|
-| The tables | [`neutron/tables.md`](tables.md) | The study's tables (version 2, 2026-12-21; Table 7 redone on the data center's files of 2026-12-24), with the lead case's and the corners' inputs |
-| Data center | [`space/default.json`](../data_center/models/space/default.json), [`ground/default.json`](../data_center/models/ground/default.json) | Promoted files behind the `$11.396M` launch, the 17.9% launch share, the 41.7% margin of a 2036 launch and `0.87x` |
+| The tables | [`neutron/tables.md`](tables.md) | The study's tables (version 2, 2026-12-21; Table 7 redone on the data center's files of 2026-12-25), with the lead case's and the corners' inputs |
+| Data center | [`space/default.json`](../data_center/models/space/default.json), [`ground/default.json`](../data_center/models/ground/default.json) | Promoted files behind the `$11.396M` launch, the 20.4% launch share, the 41.6% margin of a 2036 launch and `0.88x` |
 | Communications | [`iridium/default.json`](../communications/models/iridium/default.json), [`product_case/default.json`](../communications/models/product_case/default.json) | Promoted files behind the FY2036 margins on the settled `$13.0M` launch, a dial in the [assumptions ledger](../communications/assumptions.md) |
 | Claim rows | [`research/SOURCE_INDEX.md`](../research/SOURCE_INDEX.md) | `NTR-001` (13 t and its orbit), `NTR-004`, `NTR-005`, `RLDC-PAYLOAD-SSO-UPGRADE`, `ELE-064` (the `$70M` price), `ELE-107` |
 | The script and its research | Not in this repository | What prints the tables, and the sources of its inputs |

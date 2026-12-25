@@ -7,6 +7,8 @@
 > **Reading guide.** Claims are tagged **[FACT]** (company-disclosed or firm reported figure), **[ESTIMATE]** (analyst / leak / press estimate for an unconfirmed number — the dominant category here, because NVIDIA publishes *no* list prices for data-center GPUs or NVL racks), **[DERIVED]** (our arithmetic) or **[PROJECTION]** (directional forecast, explicitly speculative). Every hard number is cited inline. Rows at or before 2026 are historical/near-term; rows after 2026 are **[PROJECTION]** unless noted.
 
 > **Source status (2026-05-25):** See [SOURCE_INDEX.md](../SOURCE_INDEX.md) claim IDs GPU-011 and GPU-012. Rack prices are estimates, not NVIDIA list prices. The GB300 ~$6-6.5M figure is supported by March 2026 reporting but conflicts with later reporting closer to ~$4M for some volume/training configurations. Treat it as a source-date-specific scenario, not a certified universal price.
+>
+> **Default note (2026-12-25):** a May 2026 analyst bill puts the Vera Rubin NVL72 rack at `$7.8M`, above the `$5-7M` read here; the data center's default now prices a Rubin package on it, `$108,000` (`RLDC-GPU-PACKAGE-PRICE`).
 
 ---
 

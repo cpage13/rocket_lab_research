@@ -225,7 +225,8 @@ The scenario a model publishes as `default`, sourced and investor-set values; th
 
 ### feasibility case
 The data center's bear case (`feasibility.yaml`), published beside the base case, labeled and never leading:
-dearer solar, radiator and launch, priced on the node's own cost. A scenario, not a feasibility study.
+dearer solar, radiator and launch, its own GPU table, priced on the node's own cost. A scenario, not a feasibility
+study.
 - **Avoid:** the old default, the conservative case (another scenario)
 
 ### assumptions ledger

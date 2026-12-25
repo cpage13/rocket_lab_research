@@ -13,7 +13,7 @@ Two Neutron-launched orbital businesses are modeled here: **Communications** (Ir
 | Application | Vehicle | FY2036 Headline (Promoted Default) | Conclusion |
 |---|---|---|---|
 | **Communications (Iridium L-band)** | Neutron | $10.10B/yr revenue, $8.55B/yr profit (84.6% margin) | [communications/conclusion.md](communications/conclusion.md) |
-| **Orbital AI-inference data center** | Neutron | $5.70B/yr revenue, $2.31B/yr profit (40.5% margin); 0.87x the ground's cost built and launched, about level with flying counted | [data_center/conclusion.md](data_center/conclusion.md) |
+| **Orbital AI-inference data center** | Neutron | $5.03B/yr revenue, $1.99B/yr profit (39.6% margin); 0.88x the ground's cost built and launched, about level with flying counted | [data_center/conclusion.md](data_center/conclusion.md) |
 
 ![Rocket Lab Research: Two Orbital Applications at FY2036](charts/rklb_applications_fy2036.svg)
 
@@ -61,14 +61,14 @@ The full communications case, with every number traced:
 
 ## Orbital AI Data Center
 
-The second application turns construction into an assembly line: integrate GPUs on the ground, bolt them onto a Rocket Lab bus with solar, a radiator, and laser links, and launch the same node again and again on Rocket Lab's own cadence. Two thirds of what a 2036 node costs (**66.6%**) is the GPUs, the exact same chips you buy on Earth, and the launch is **17.9%**. What is left costs less than the building, the racks and the power bill it replaces.
+The second application turns construction into an assembly line: integrate GPUs on the ground, bolt them onto a Rocket Lab bus with solar, a radiator, and laser links, and launch the same node again and again on Rocket Lab's own cadence. More than three fifths of what a 2036 node costs (**62.1%**) is the GPUs, the exact same ones you buy on Earth, and the launch is **20.4%**. What is left costs less than the building, the racks and the power bill it replaces.
 
 | FY2036 (Base Case) | Amount | Notes |
 |---|---:|---|
-| Living fleet revenue a year | **$5.70B** | 268 nodes (~200 MW), at 1.5 times what the ground pays; `$4.56B` to `$6.84B` as that runs from 1.2 to 1.8 |
-| Living fleet profit a year | **$2.31B** | A **40.5% margin** (25.7% to 50.4% across the same range) |
-| Orbital vs. ground 5-year cost | **0.87x** | `$5.73B` built and launched vs. `$6.56B`, same GPUs and power; about 1.03x once flying the fleet and lost hours are counted (an estimate) |
-| Feasibility (bear) case | **1.28x** | Solar and radiator at `$20,000` a kilowatt each; `$7.42B` a year at a 33.3% margin if customers pay 28% above the ground, 13.3% at the ground's price |
+| Living fleet revenue a year | **$5.03B** | 268 nodes (~191 MW), at 1.5 times what the ground pays; `$4.02B` to `$6.03B` as that runs from 1.2 to 1.8 |
+| Living fleet profit a year | **$1.99B** | A **39.6% margin** (24.5% to 49.6% across the same range) |
+| Orbital vs. ground 5-year cost | **0.88x** | `$5.02B` built and launched vs. `$5.73B`, same GPUs and power; about 1.03x once flying the fleet and lost hours are counted (an estimate) |
+| Feasibility (bear) case | **1.28x** | Solar and radiator at `$20,000` a kilowatt each; `$7.42B` a year at a 33.3% margin if customers pay 28% above the ground, 12.5% at the ground's price |
 
 The base case prices solar and the radiator as production-line hardware (`$3,000` and `$1,000` a kilowatt, investor-set, built up from parts in the proportions of SpaceX's AI-1) and a Neutron launch at `$11.4M`. For the unpriced upside (weight, no grid queues or permitting delays, runway past 2036), read [the structural case](data_center/structural_case.md).
 

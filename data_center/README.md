@@ -2,8 +2,8 @@
 
 Can Rocket Lab build an orbital AI-inference data center around Neutron, manufacturing the bus, solar, radiators, thermal stack, integration, and launch under one roof? This folder models that business end to end, setting a bottom-up space model beside an equivalent ground data center.
 
-- **2036 deployed scale (the baseline headline):** **90 Neutron launches and 90 new orbital nodes a year** (about **68 MW** of newly deployed compute), at about **0.87x** the five-year cost of the same GPUs and power on the ground, built and launched, and about level with it (1.03x) once flying the fleet and lost hours are counted (read more in **[conclusion.md](conclusion.md)**).
-- **2036 living fleet (separate from the cohort above):** **268 living nodes** (~200 MW) generating **$5.70B a year of revenue** and **$2.31B of annual profit**, a **40.5% margin**, selling at the ground's price. The more cautious feasibility (bear) case reads **1.28x** the ground.
+- **2036 deployed scale (the baseline headline):** **90 Neutron launches and 90 new orbital nodes a year** (about **65 MW** of newly deployed compute), at about **0.88x** the five-year cost of the same GPUs and power on the ground, built and launched, and about level with it (1.03x) once flying the fleet and lost hours are counted (read more in **[conclusion.md](conclusion.md)**).
+- **2036 living fleet (separate from the cohort above):** **268 living nodes** (~191 MW) generating **$5.03B a year of revenue** and **$1.99B of annual profit**, a **39.6% margin**, selling at the ground's price. The more cautious feasibility (bear) case reads **1.28x** the ground.
 - **Why Rocket Lab specifically:** Read **[structural_case.md](structural_case.md)** for the pitch (the engine, the vertical-integration margin Rocket Lab pays itself, what the numbers refuse to count, and the runway) and **[ai1_comparison.md](ai1_comparison.md)** for SpaceX's June 2026 design run through this same model.
 
 ### Quick Links
@@ -34,13 +34,13 @@ Neutron is the enabler: the Rocket Lab vehicle that can carry this node to orbit
 
 | 2036 node subsystem | Approx. share | What it means |
 |---|---:|---|
-| **Compute** | ~67% | The same GPUs the ground buys |
-| **Launch** | ~18% | Halving it moves the cost against the ground from ~0.87x to ~0.80x |
-| **Bus** | ~11% | The biggest hardware line left, at our estimate of an outsider's rate |
+| **Compute** | ~62% | The same GPUs the ground buys |
+| **Launch** | ~20% | Halving it moves the cost against the ground from ~0.88x to ~0.79x |
+| **Bus** | ~12% | The biggest hardware line left, at our estimate of an outsider's rate |
 | **Solar** | ~4% | Off a production line, `$3,000` a kilowatt |
 | **Radiator** | ~1% | Off a production line, `$1,000` a kilowatt |
 
-Launch is 18 percent of a 2036 node's cost, so a rival with a free launch could cut its price by 18 percent and earn the same margin. Rocket Lab could match that price and still keep about 29 percent. The bigger leverage sits in how much compute each launch carries and in the unpriced levers [the structural case](structural_case.md) inventories.
+Launch is 20 percent of a 2036 node's cost, so a rival with a free launch could cut its price by 20 percent and earn the same margin. Rocket Lab could match that price and still keep about 27 percent. The bigger leverage sits in how much compute each launch carries and in the unpriced levers [the structural case](structural_case.md) inventories.
 
 ## Worth Knowing
 

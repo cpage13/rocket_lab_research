@@ -1,8 +1,8 @@
 # Data-center model
 
 **Maturity.** Stable: two recorded ten-year runs lock the base case (the
-default) and the feasibility case. Checked against the working tree at
-791ac9e, 2026-12-24.
+default) and the feasibility case, each with its own GPU table. Checked against
+the working tree of 2026-12-25.
 
 **Health.** By module; the piece's own Health is open, since its other
 modules were never assessed:
@@ -88,7 +88,7 @@ versus living fleet, revenue multiple (R), feasibility case, margin (see
   takes the ground's cost, so what orbit alone pays (bus, solar, radiator,
   launch) moves the margin, never the revenue, while a ground value or a GPU
   price moves the revenue. The feasibility case takes its own cost, so R sets
-  its margin. The low, central and high R bands are trajectories with year
+  its margin, and it names its own GPU table (`generations:` in the scenario). The low, central and high R bands are trajectories with year
   anchors, linear between them.
 - The comparison counts building and launching. Flying the fleet and lost
   hours are a stated estimate outside the model (`RLDC-ORBIT-UNCOUNTED-2036`).

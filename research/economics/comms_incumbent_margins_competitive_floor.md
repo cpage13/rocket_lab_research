@@ -152,7 +152,7 @@ This is the conceptual core of the wave-3 supply-side question, and it is where 
 
 ### 4.1 What the data-center ratio measures
 
-The data-center track's headline is an **orbit-to-ground cost ratio of ~1.92x** [2026-12-24: at this writing; now 0.87x, and 1.28x in the feasibility case]: delivering compute from orbit costs roughly 1.92x what it costs to deliver the same compute from a *new* terrestrial data center. Critically, the ground side of that ratio is a **fresh build paying full freight**, land, power, cooling, GPUs, construction, all incurred at par with the orbital alternative. Both sides of the ratio are greenfield. The competitor is a hyperscaler who must still build the thing.
+The data-center track's headline is an **orbit-to-ground cost ratio of ~1.92x** [2026-12-24: at this writing; now 0.88x, and 1.28x in the feasibility case]: delivering compute from orbit costs roughly 1.92x what it costs to deliver the same compute from a *new* terrestrial data center. Critically, the ground side of that ratio is a **fresh build paying full freight**, land, power, cooling, GPUs, construction, all incurred at par with the orbital alternative. Both sides of the ratio are greenfield. The competitor is a hyperscaler who must still build the thing.
 
 ### 4.2 Why comms is different: the competitor has already paid
 

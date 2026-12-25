@@ -9,6 +9,8 @@
 **[FACT]** = NVIDIA-disclosed or multiply-reported confirmed figure; **[ESTIMATE]** = third-party analyst/press estimate for an unconfirmed number; **[DERIVED]** = our arithmetic from tagged inputs; **[PROJECTION]** = our directional forecast, explicitly speculative. As-of dates noted where specs are still moving. Where sources disagree, both numbers are shown.
 
 > **Source status (2026-05-25):** See [SOURCE_INDEX.md](../SOURCE_INDEX.md) claim IDs GPU-001 through GPU-012. GB200/GB300 configurations are source-certified. Vera Rubin rack power remains an estimate. Rubin Ultra 600 kW and Feynman 1 MW are roadmap/keynote targets, not shipping product specifications.
+>
+> **Default note (2026-12-25):** the data center's default takes a package's weight from Rubin on, and its price growth after Feynman, from `RLDC-GPU-PACKAGE-MASS` and `RLDC-GPU-PACKAGE-PRICE`, not from this document. The feasibility case keeps the older values.
 
 ---
 

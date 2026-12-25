@@ -324,6 +324,8 @@ code/
 ├── scenarios/
 │   ├── default.yaml           the data center's base case
 │   ├── feasibility.yaml       its feasibility (bear) case
+│   ├── generations.yaml       the base case's GPU table, a copy of the code's
+│   ├── feasibility_generations.yaml  the bear case's own GPU table
 │   ├── ground_default.yaml    the ground's costs
 │   ├── iridium.yaml
 │   ├── product_case.yaml

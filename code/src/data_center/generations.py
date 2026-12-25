@@ -238,7 +238,10 @@ KNOWN_GENS: Final[list[GenerationSpec]] = [
         source=Source(
             doc_path=DEFAULT_GENERATIONS_DOC,
             anchor=None,
-            quoted_figure=None,
+            quoted_figure=(
+                "$7.8M for a rack of 72 (GPU-012); "
+                "about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+            ),
             sourcing=SourcingClass.ESTIMATE,
         ),
     ),
@@ -253,7 +256,7 @@ KNOWN_GENS: Final[list[GenerationSpec]] = [
         source=Source(
             doc_path=DEFAULT_GENERATIONS_DOC,
             anchor=None,
-            quoted_figure=None,
+            quoted_figure="About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)",
             sourcing=SourcingClass.ESTIMATE,
         ),
     ),

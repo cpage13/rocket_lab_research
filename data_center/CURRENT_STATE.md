@@ -32,14 +32,16 @@ node at the modeled scale. The current issue is whether the economics close
 under realistic launch cadence, customer pricing, service life, and hardware
 mass assumptions.
 
-The base case in 2036 is mass-bound: 66 GPU packages and about 753 kW a node, 90
-launches in the year, 268 living nodes, about $5.70B of annual living-fleet
-revenue and a 40.5 percent margin, at about 0.87x the ground's five-year cost of
+The base case in 2036 is mass-bound: 63 GPU packages and about 719 kW a node, 90
+launches in the year, 268 living nodes, about $5.03B of annual living-fleet
+revenue and a 39.6 percent margin, at about 0.88x the ground's five-year cost of
 the same GPUs and power. The investor set this posture on 2026-12-24: solar at
 $3,000 a kilowatt and the radiator at $1,000, built up from parts in AI-1's
 proportions; a Neutron launch at $11.4M; and a price of 1.5 times what the
-ground pays, not 1.5 times the node's own cost. The feasibility (bear) case
-keeps the posture before it: 1.28x, $7.42B, a flat 33.3 percent. Both count
+ground pays, not 1.5 times the node's own cost. On 2026-12-25 the GPU table
+followed: a package is weighed as built to fly, and each generation after Feynman
+costs 25 percent more and weighs 7.5 percent more. The feasibility (bear) case
+keeps the posture before both: 1.28x, $7.42B, a flat 33.3 percent. Both count
 building and launching; with flying the fleet and lost hours counted, on project
 estimates, the base case is about level with the ground. Treat these as
 traceable model outputs, not a final recommendation.
@@ -64,7 +66,7 @@ static conclusion are the current data-center output.
 
 - Keep `conclusion.md` tied to the promoted default JSON through deliberate
   review, not automatic promotion output.
-- Say both numbers together: about 0.87x the ground, built and launched, and
+- Say both numbers together: about 0.88x the ground, built and launched, and
   about level with it once flying the fleet and lost hours are counted
   (`RLDC-ORBIT-UNCOUNTED-2036`). The feasibility case stays beside them, labeled.
 - The weights are still July 2026's: how much solar, radiator and bus weigh

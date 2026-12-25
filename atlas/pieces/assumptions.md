@@ -1,7 +1,7 @@
 # Assumptions
 
 **Maturity.** Stable. Checked against `main` at 5449106, 2026-10-14; its
-data-center lines against the working tree at 6f36490, 2026-12-24.
+data-center lines against the working tree of 2026-12-25 (the GPU table).
 
 **Role.** Where every assumption lives, in three forms. The machine form:
 the scenario files in `code/scenarios/` and the defaults behind them in
@@ -36,13 +36,14 @@ objective 2 (each input traces to a claim ID or says investor-set).
 | File | Role |
 |---|---|
 | `default.yaml` | the data-center default, the base case, promoted as `default` |
-| `feasibility.yaml` | the feasibility (bear) case, whole, promoted as `feasibility`: it prices on its own cost, and no value in it moves |
+| `feasibility.yaml` | the feasibility (bear) case, whole, promoted as `feasibility`: it prices on its own cost, names its own GPU table, and no value in it moves |
 | `ground_default.yaml` | the ground's costs, read by the ground reference and, where a scenario's `price.ground` names it, by the price; its defaults also live in `ground_config.py` |
 | `generations.yaml` | the committed copy of the code's bundled GPU roadmap (`KNOWN_GENS`); a scenario that omits `generations:` uses the bundled list |
+| `feasibility_generations.yaml` | the older GPU table, whole: the feasibility case and the three scenarios built on it name it, and no value in it moves |
 | `with_premium.yaml`, `upside_7yr.yaml` | rebased sensitivities: the default plus their stated changes |
-| `ambitious.yaml`, `conservative.yaml` | older sensitivities, not rebased: they still fly the co-mounted radiator and the pre-rebase cost dials, and price on their own cost |
-| `ai1_equivalent.yaml` | AI-1's specs on the model's dials, with its own copy of the ground's costs (racks charged by the megawatt); it fails the `pf_per_kw_in_band` rule by design, so it cannot be promoted |
-| `volume_stress.yaml` | a fixture on the co-mounted radiator that trips validation rule V15; quote nothing from it |
+| `ambitious.yaml`, `conservative.yaml` | older sensitivities, not rebased: they still fly the co-mounted radiator, the pre-rebase cost dials and the older GPU table, and price on their own cost |
+| `ai1_equivalent.yaml` | AI-1's specs on the model's dials, its silicon pinned, on the ground's file like the default; it fails the `pf_per_kw_in_band` rule by design, so it cannot be promoted |
+| `volume_stress.yaml` | a fixture on the co-mounted radiator and the older GPU table that trips validation rule V15; quote nothing from it |
 | `iridium.yaml` | the Iridium default, promoted as `communications/models/iridium/default.json`; the saturation command reads its held spectrum |
 | `product_case.yaml` | the product case's shipped scenario (the investor's prices held flat and FY2036 usage), equal to its code defaults; promoted as `communications/models/product_case/default.json`, the one path reserved for it |
 
@@ -107,13 +108,13 @@ source-status taxonomy (`CONTEXT.md`, Ambiguities).
      `code/scenarios/feasibility.yaml`, the bear case's record;
    - the GPU roadmap: `KNOWN_GENS` in `code/src/data_center/generations.py`
      and `code/scenarios/generations.yaml`
-     (`test_bundled_generations_yaml_matches_known_gens` ties them);
+     (`test_bundled_generations_yaml_matches_known_gens` ties them); never
+     `code/scenarios/feasibility_generations.yaml`, the bear case's record;
    - a ground input: its `DEFAULT_*` constant in
      `code/src/data_center/ground_config.py` and
      `code/scenarios/ground_default.yaml`
-     (`test_code_defaults_equal_the_default_scenario_file` ties them), and
-     the copy in `code/scenarios/ai1_equivalent.yaml`. Its claim and
-     rationale sit in `GROUND_INPUT_SPECS` beside the constant, and most
+     (`test_code_defaults_equal_the_default_scenario_file` ties them). Its
+     claim and rationale sit in `GROUND_INPUT_SPECS` beside the constant, and most
      ground claim IDs spell their value (such as `RLDC-GROUND-PUE-1_25`), so
      a moved value changes its source-ledger row too (step 1). It moves the
      default's price, so its revenue and margin in every year, with the
@@ -136,7 +137,7 @@ source-status taxonomy (`CONTEXT.md`, Ambiguities).
    defaults in `test_config.py`, the rationale text `test_input_manifest.py`
    checks); run the test command (charter, Project rules).
 5. Re-promote (the promotion page): `uv run rklb-value --promote` from `code/`,
-   and the feasibility case when a ground value, the roadmap or the code moved.
+   and the feasibility case when a ground value or the code moved.
 6. Review every document that quotes a moved number (the list on the
    conclusions page); a `git grep` for the old values is the quick check.
 

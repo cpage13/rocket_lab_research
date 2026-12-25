@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 306" width="820" height="306" role="img" aria-label="How Each 2036 Node&#x27;s Cost and Margin Are Built">
   <title>How Each 2036 Node's Cost and Margin Are Built</title>
-  <desc>Base case, one node launched in 2036. GPUs $42.41M, Neutron launch $11.40M, Spacecraft body (bus) $6.87M, Solar panels $2.26M, Radiator $0.75M: $63.7M to build and launch, or $12.74M a year over five years. The ground pays $14.58M a year for the same GPUs and power. Times 1.5, that is the price: $21.86M a year. What is left is $9.12M a year, a 41.7% margin.</desc>
+  <desc>Base case, one node launched in 2036. GPUs $34.61M, Neutron launch $11.40M, Spacecraft body (bus) $6.87M, Solar panels $2.16M, Radiator $0.72M: $55.7M to build and launch, or $11.15M a year over five years. The ground pays $12.74M a year for the same GPUs and power. Times 1.5, that is the price: $19.11M a year. What is left is $7.96M a year, a 41.6% margin.</desc>
   <rect x="1" y="1" width="818" height="304" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">How Each 2036 Node's Cost and Margin Are Built</text>
   <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Base case, building and launching only. The price follows what the ground pays, so a cheaper node keeps more.</text>
@@ -8,31 +8,31 @@
   <rect x="28" y="82" width="214" height="100" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
   <text x="135" y="100" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Build and Launch One Node</text>
   <text x="44" y="117" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">GPUs</text>
-  <text x="226" y="117" font-size="11.2" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$42.41M</text>
+  <text x="226" y="117" font-size="11.2" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$34.61M</text>
   <text x="44" y="131" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Neutron launch</text>
   <text x="226" y="131" font-size="11.2" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$11.40M</text>
   <text x="44" y="145" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Spacecraft body (bus)</text>
   <text x="226" y="145" font-size="11.2" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$6.87M</text>
   <text x="44" y="159" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Solar panels</text>
-  <text x="226" y="159" font-size="11.2" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$2.26M</text>
+  <text x="226" y="159" font-size="11.2" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$2.16M</text>
   <text x="44" y="173" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Radiator</text>
-  <text x="226" y="173" font-size="11.2" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$0.75M</text>
+  <text x="226" y="173" font-size="11.2" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$0.72M</text>
   <rect x="326" y="99" width="200" height="66" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
   <text x="426" y="118" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">What the Node Costs</text>
-  <text x="426" y="139" font-size="16" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$12.74M a year</text>
-  <text x="426" y="156" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$63.7M over five years</text>
+  <text x="426" y="139" font-size="16" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$11.15M a year</text>
+  <text x="426" y="156" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$55.7M over five years</text>
   <rect x="28" y="200" width="214" height="66" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
   <text x="135" y="219" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">What the Ground Pays</text>
-  <text x="135" y="240" font-size="16" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$14.58M a year</text>
+  <text x="135" y="240" font-size="16" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$12.74M a year</text>
   <text x="135" y="257" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">for the same GPUs and power</text>
   <rect x="326" y="200" width="200" height="66" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
   <text x="426" y="219" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">The Price</text>
-  <text x="426" y="240" font-size="16" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$21.86M a year</text>
+  <text x="426" y="240" font-size="16" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$19.11M a year</text>
   <text x="426" y="257" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">range: 1.2 to 1.8 times</text>
   <rect x="606" y="132.5" width="186" height="100" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
   <text x="699" y="154.5" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">What Is Left</text>
-  <text x="699" y="178.5" font-size="18" font-weight="700" fill="#15803d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$9.12M a year</text>
-  <text x="699" y="200.5" font-size="16" font-weight="700" fill="#15803d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">41.7% margin</text>
+  <text x="699" y="178.5" font-size="18" font-weight="700" fill="#15803d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$7.96M a year</text>
+  <text x="699" y="200.5" font-size="16" font-weight="700" fill="#15803d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">41.6% margin</text>
   <text x="699" y="219.5" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">the price less the cost</text>
   <line x1="242" y1="132" x2="322" y2="132" stroke="#64748b" stroke-width="2"/>
   <polygon points="326,132 318.8,135.5 318.8,128.5" fill="#64748b"/>
@@ -43,5 +43,5 @@
   <polygon points="606,162.5 598.03,163.21 600.52,156.66" fill="#64748b"/>
   <line x1="526" y1="233" x2="602.26" y2="203.92" stroke="#64748b" stroke-width="2"/>
   <polygon points="606,202.5 600.52,208.34 598.03,201.79" fill="#64748b"/>
-  <text x="28" y="292" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Worked from unrounded values. The whole 2036 fleet keeps 40.5%: its older nodes cost more to launch. Source: space/default.json</text>
+  <text x="28" y="292" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Worked from unrounded values. The whole 2036 fleet keeps 39.6%: its older nodes cost more to launch. Source: space/default.json</text>
 </svg>

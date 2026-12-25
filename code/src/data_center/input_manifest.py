@@ -792,10 +792,13 @@ SLOPE_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         label="Package cost growth per generation",
         unit="fraction/generation",
         role=AssumptionRole.DEFAULT,
-        source_status=SourceStatus.EXTRAPOLATION,
-        claim_id="GPU-012",
-        source_note="Supports GPU cost trajectory estimates.",
-        rationale="Post-Feynman package cost is extrapolated from the hardware roadmap.",
+        source_status=SourceStatus.SCENARIO,
+        claim_id="RLDC-GPU-PACKAGE-PRICE",
+        source_note="Investor-set growth, held against one package priced from its pieces.",
+        rationale=(
+            "A package takes its 20 percent more power, and about 3 percent a year for the "
+            "more that goes into it."
+        ),
     ),
     "kw_growth_per_gen": CellSpec(
         label="Package power growth per generation",
@@ -810,10 +813,13 @@ SLOPE_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         label="Package mass growth per generation",
         unit="fraction/generation",
         role=AssumptionRole.DEFAULT,
-        source_status=SourceStatus.EXTRAPOLATION,
-        claim_id="GPU-010",
-        source_note="Supports long-run hardware roadmap projection.",
-        rationale="The model assumes packaging density improves after Feynman.",
+        source_status=SourceStatus.SCENARIO,
+        claim_id="RLDC-GPU-PACKAGE-MASS",
+        source_note="Investor-set growth, held against NVIDIA's rack for space.",
+        rationale=(
+            "A package that draws more power weighs more, but by less: racks have grown as "
+            "their power to about the 0.4."
+        ),
     ),
     "pf_growth_per_gen": CellSpec(
         label="Package compute growth per generation",
