@@ -134,7 +134,7 @@ This explains the power of hotter radiator operation:
 - 60 C to 80 C saves about 28% of radiator mass.
 - 70 C to 80 C saves about 15% of radiator mass.
 
-This also clarifies the current model dial. The default post-hot-loop radiator mass is `0.012 t/kW`, or 12 kg/kW. Under this simplified one-face, 250 K sink, 5 kg/m2 calculation, 12 kg/kW corresponds to a radiator surface a little above 60 C. If the architecture truly reaches an 80 C radiator surface and keeps the effective areal density near 5 kg/m2, the physics-only value would be closer to 0.009 t/kW. If the real co-mounted system has higher effective areal density, nonuniform panels, headers, deployment mass, imperfect view factors, or single-face penalties, then 0.012 t/kW can still be consistent with an 80 C hot-loop architecture.
+This also clarifies the current model dial. The default post-hot-loop radiator mass is `0.012 t/kW`, or 12 kg/kW [2026-12-24: until 2026-07-14; since then `0.00165 t/kW`, deployed and double-sided (`RLDC-SOLAR-RADIATOR-MASS`)]. Under this simplified one-face, 250 K sink, 5 kg/m2 calculation, 12 kg/kW corresponds to a radiator surface a little above 60 C. If the architecture truly reaches an 80 C radiator surface and keeps the effective areal density near 5 kg/m2, the physics-only value would be closer to 0.009 t/kW. If the real co-mounted system has higher effective areal density, nonuniform panels, headers, deployment mass, imperfect view factors, or single-face penalties, then 0.012 t/kW can still be consistent with an 80 C hot-loop architecture.
 
 So the current `0.012 t/kW` default is best described as:
 
