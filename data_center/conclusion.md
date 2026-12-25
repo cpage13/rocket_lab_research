@@ -57,7 +57,7 @@ Keeping **30% to 40%** of the price on top of that takes about **1.5x to 1.7x**,
 | A glut: the published files' low price | 1.2 | $4.02B at 24.5% | $3.60B at 10.8% |
 | A shortage: their high price | 1.8 | $6.03B at 49.6% | $5.40B at 40.5% |
 
-**Why the base case brings in less than July and keeps more of it:** July charged for its own expensive hardware, 31% more than a ground operator would. The base case charges what the ground charges, and what the cheaper spacecraft saves becomes margin.
+**Why the base case brings in less than July and keeps more of it:** July charged for its own expensive hardware, 31% more than a ground operator would. It also flew dearer GPU modules, 66 to a launch and not 63, so even at the ground's price it brings in more. The base case charges what the ground charges, and what the cheaper spacecraft saves becomes margin.
 
 **Good years and bad.** GPU compute runs in cycles. An H100 rented for `$7` to `$10` an hour in the 2023 shortage. The market then fell about 64% from peak to trough, and rose again in 2026 ([rental rates](../research/economics/gpu_hour_rental_rates.md)). In early 2026 the biggest clouds kept about 33% to 45% of their cloud revenue, after overhead, and the clouds that mainly rent out GPUs far less ([operating margins](../research/economics/operating_margins_and_revenue_multiple_2026.md)). A fleet that launches every year sells through good years and bad, so read the range, not one year.
 
@@ -160,7 +160,7 @@ The radiator follows the design SpaceX showed with AI-1 in June 2026: a separate
 
 ## The Plan By Date: The Build-Out, Year By Year
 
-Look at one launch year alone and orbital compute looks small. The 90 launches of 2036 bring in `$1.72B` a year. But they earn it for **five years**, on top of the four years of launches already up there. **Recurring revenue stacks like enterprise subscriptions.**
+Look at one launch year alone and orbital compute looks small. The 90 launches of 2036 bring in `$1.72B` a year, built and launched. But they earn it for **five years**, on top of the four years of launches already up there. **Recurring revenue stacks like enterprise subscriptions.**
 
 In 2036 Neutron is still climbing, so the stack is only **60% full**: 268 nodes, where a steady 90 launches a year would keep 450. Hold the launches flat at 90 and the revenue still grows on its own, to **$8.6B a year** (`$7.7B` with everything counted).
 
@@ -260,12 +260,12 @@ This is the model as published until 2026-12-24, preserved whole. In it, solar a
 | Margin | 39.6% | 33.3% |
 | **Profit if both charge the ground's 1.5x price** | **$1.99B (39.6%)** | **$0.70B (12.5%)** |
 
-*It brings in more because it charges more, and because its GPU modules are dearer, 66 to a launch and not 63. Older settings cost more, still under 2x the ground: `1.69x` with both at `$40,000` a kilowatt, and `1.92x` with the heavy radiator the model carried before July 2026 as well (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
+*Older settings cost more, still under 2x the ground: `1.69x` with both at `$40,000` a kilowatt, and `1.92x` with the heavy radiator the model carried before July 2026 as well (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
 
 Five things to hold against the **0.88x** base case:
 
 1. **It counts building and launching.** Flying the fleet costs money (`$0.17B` in 2036), and a node loses about `10.5%` of its hours to shadow and fading panels. Count both, and a new 2036 launch reads about **1.03x** and the fleet keeps **28.7%** (`RLDC-ORBIT-UNCOUNTED-2036`). Both are our own estimates. Failed GPUs are charged to neither side.
-2. **The ground could be cheaper.** The reference charges its whole building and cooling plant to these five years, though a building lasts longer. Charge five years out of fifteen, and the ground costs **`$4.78B`** and not `$5.73B` (`RLDC-GROUND-COST-BASIS`). Orbit then reads **1.05x** built and launched, and **1.24x** with everything counted. At `1.5x` that cheaper ground, the fleet keeps 27.4%, or 14.3% with everything counted; at `1.7x`, 35.9% or 24.4%. The ground may also pay for part of its racks twice: without that line the base case's 39.6% reads about 34% ([the ledger](assumptions.md#ground-reference-boundary)).
+2. **The ground could be cheaper.** The reference charges its whole building and cooling plant to these five years, though a building lasts longer. Charge five years out of fifteen, and the ground costs **`$4.78B`** and not `$5.73B` (`RLDC-GROUND-COST-BASIS`). Orbit then reads **1.05x** built and launched, and **1.24x** with everything counted. At `1.5x` that cheaper ground, the fleet keeps 27.4%, or 14.3% with everything counted; at `1.7x`, 35.9% or 24.4%. The ground may also pay for part of its racks twice: take that whole line out, and the base case's 39.6% reads about 34% ([the ledger](assumptions.md#ground-reference-boundary)).
 3. **Solar and radiator prices are built up from parts, not vendor quotes.** At the high end of both parts ranges (`$7,500` and `$3,000/kW`), orbit reads **0.95x**. [Our July 2026 research](../research/node_design/solar_radiator_cost_refresh_2026_07.md) read higher still: about `$20,000` for solar, from what space panels sell for, and about `$5,400` for the radiator. At those, orbit reads about **1.1x**.
 4. **Rental prices may come in lower.** At `1.5x`, a 2036 GPU module rents for about `$35` an hour if every hour sells. Owning and running one costs the ground about `$23`. Our own [rental research](../research/economics/gpu_hour_rental_rates.md) expects `$8` to `$20` by 2036, which would not cover even that. If it is right, GPU modules must cost less than the model has them, on both sides, and revenue here falls with them.
 5. **Nothing here has flown.** Not Neutron, not an orbital compute node, and not a hot-running radiator this large. Moving GPU heat into a hot thermal loop remains open engineering ([the AI-1 page](ai1_comparison.md#the-radiator-the-bet-we-now-share)).
