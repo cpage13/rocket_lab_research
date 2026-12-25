@@ -2,21 +2,21 @@
 
 Can Rocket Lab build an orbital AI-inference data center around Neutron, manufacturing the bus, solar, radiators, thermal stack, integration, and launch under one roof? This folder models that business end to end, setting a bottom-up space model beside an equivalent ground data center.
 
-- **2036 deployed scale (the baseline headline):** **90 Neutron launches and 90 new orbital nodes a year** (about **68 MW** of newly deployed compute), earning a **33% margin** across each cohort's five-year life, at about **1.28x** the five-year cost of an equivalent ground build (read more in **[conclusion.md](conclusion.md)**).
-- **2036 living fleet (separate from the cohort above):** **268 living nodes** (~200 MW) generating **$7.42B a year of revenue** and **$2.47B of annual profit** at the same flat 33% margin.
-- **Why Rocket Lab specifically:** Read **[structural_case.md](structural_case.md)** for the pitch (the engine, the vertical-integration margin Rocket Lab pays itself, what the numbers refuse to count, and the runway) and **[ai1_comparison.md](ai1_comparison.md)** for SpaceX's June 2026 design run through this same model (reading about **0.91x**, ground cost or better).
+- **2036 deployed scale (the baseline headline):** **90 Neutron launches and 90 new orbital nodes a year** (about **68 MW** of newly deployed compute), at about **0.87x** the five-year cost of the same GPUs and power on the ground, built and launched (read more in **[conclusion.md](conclusion.md)**).
+- **2036 living fleet (separate from the cohort above):** **268 living nodes** (~200 MW) generating **$5.70B a year of revenue** and **$2.31B of annual profit**, a **40.5% margin**, selling at the ground's price. The more cautious feasibility (bear) case reads **1.28x** the ground.
+- **Why Rocket Lab specifically:** Read **[structural_case.md](structural_case.md)** for the pitch (the engine, the vertical-integration margin Rocket Lab pays itself, what the numbers refuse to count, and the runway) and **[ai1_comparison.md](ai1_comparison.md)** for SpaceX's June 2026 design run through this same model.
 
 ### Quick Links
 
 - **The verdict and charts:** [conclusion.md](conclusion.md)
 - **The structural pitch:** [structural_case.md](structural_case.md)
 - **SpaceX AI-1 comparison:** [ai1_comparison.md](ai1_comparison.md)
-- **Assumptions and promoted JSON:** [assumptions.md](assumptions.md), [space promoted JSON](models/space/default.json), and [ground promoted JSON](models/ground/default.json)
+- **Assumptions and promoted JSON:** [assumptions.md](assumptions.md), [space promoted JSON](models/space/default.json), [feasibility case JSON](models/space/feasibility.json), and [ground promoted JSON](models/ground/default.json)
 - **Running and querying the model:** [commands below](#running-the-model) and [../code/README.md](../code/README.md)
 
 ## How The Pieces Fit Together
 
-One scenario file drives both models in a single promotion, and a person reviews the promoted JSON into the static prose you read here:
+One scenario file and one file of ground costs drive both models in a single promotion, and a person reviews the promoted JSON into the static prose you read here:
 
 ![Data Center Model Flow: One Scenario to Space and Ground Outputs](charts/dc_pipeline.svg)
 
@@ -34,19 +34,19 @@ Neutron is the enabler: the Rocket Lab vehicle that can carry this node to orbit
 
 | 2036 node subsystem | Approx. share | What it means |
 |---|---:|---|
-| **Compute** | ~45% | Dominates system cost, which is what you want |
-| **Solar** | ~16% | Assembly-line vertical integration lever |
-| **Radiator** | ~16% | AI-1-class run-hot design lever |
-| **Launch** | ~15% | Halving launch price moves ratio only ~1.28x to ~1.18x |
-| **Bus** | ~7% | Smallest hardware slice |
+| **Compute** | ~67% | The same GPUs the ground buys |
+| **Launch** | ~18% | Halving it moves the cost against the ground from ~0.87x to ~0.80x |
+| **Bus** | ~11% | The biggest hardware line left, priced at an outsider's rate |
+| **Solar** | ~4% | Off a production line, `$3,000` a kilowatt |
+| **Radiator** | ~1% | Off a production line, `$1,000` a kilowatt |
 
 Any operator, on any rocket, still has to lift the same mass, so a launch-price war is not where orbital compute is won or lost. The real leverage sits in how much compute each launch carries and in the unpriced levers [the structural case](structural_case.md) inventories.
 
 ## Worth Knowing
 
-None of this stack has been designed or iterated for space yet. The model translates ground hardware assumptions into orbit with two stated investor-set bets (the run-hot radiator and manufacturing-scale prices), while keeping the historical pre-2026-07-14 conservative posture (co-mounted 12 kg/kW radiator plus $40k/kW solar and radiator dials, reading 1.92x; separate from `code/scenarios/conservative.yaml`) explicitly documented in the conclusion's hedge section.
+None of this stack has been designed or iterated for space yet. The model translates ground hardware assumptions into orbit with two stated investor-set bets (the run-hot radiator and production-line prices for solar, the radiator and the launch). The case before that second bet, 1.28x the ground, stays published as the feasibility (bear) case, in the conclusion's hedge section.
 
-The [conclusion](conclusion.md) holds the numbers, charts, and single hedge section. [The structural case](structural_case.md) holds the counted-versus-uncounted inventory (the margin Rocket Lab pays itself on buy-priced lines, the learning curve, the premium lanes) and the runway.
+The [conclusion](conclusion.md) holds the numbers, charts, and single hedge section. [The structural case](structural_case.md) holds the counted-versus-uncounted inventory (the margin Rocket Lab pays itself on buy-priced lines, learning on the bus, weight, the premium lanes) and the runway.
 
 ## Reading Path
 
@@ -54,9 +54,10 @@ The [conclusion](conclusion.md) holds the numbers, charts, and single hedge sect
 |---|---|
 | [conclusion.md](conclusion.md) | Verdict, charts, and headline numbers. Start here. |
 | [structural_case.md](structural_case.md) | Structural pitch: engine, uncounted levers, runway. |
-| [ai1_comparison.md](ai1_comparison.md) | SpaceX June 2026 AI-1 design run through this model (ground cost or better). |
+| [ai1_comparison.md](ai1_comparison.md) | SpaceX June 2026 AI-1 design: the yardstick for size, and run through this model. |
 | [assumptions.md](assumptions.md) | Default-assumption ledger and source-status taxonomy. |
-| [models/space/default.json](models/space/default.json) | Promoted space model: formula, units, and source per cell. |
+| [models/space/default.json](models/space/default.json) | Promoted space model, the base case: formula, units, and source per cell. |
+| [models/space/feasibility.json](models/space/feasibility.json) | The feasibility (bear) case, in the same form. |
 | [models/ground/default.json](models/ground/default.json) | Ground reference for the same 2036 cohort. |
 | [CURRENT_STATE.md](CURRENT_STATE.md) | Short handoff. |
 | [../research/README.md](../research/README.md) | Evidence wiki and source ledger. |

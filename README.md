@@ -13,7 +13,7 @@ Two Neutron-launched orbital businesses are modeled here: **Communications** (Ir
 | Application | Vehicle | FY2036 Headline (Promoted Default) | Conclusion |
 |---|---|---|---|
 | **Communications (Iridium L-band)** | Neutron | $10.10B/yr revenue, $8.55B/yr profit (84.6% margin) | [communications/conclusion.md](communications/conclusion.md) |
-| **Orbital AI-inference data center** | Neutron | $7.42B/yr living-fleet rev (33% margin); 2036 cohort 1.28x ground | [data_center/conclusion.md](data_center/conclusion.md) |
+| **Orbital AI-inference data center** | Neutron | $5.70B/yr revenue, $2.31B/yr profit (40.5% margin); 0.87x the ground's cost to build and launch | [data_center/conclusion.md](data_center/conclusion.md) |
 
 ![Rocket Lab Research: Two Orbital Applications at FY2036](charts/rklb_applications_fy2036.svg)
 
@@ -61,36 +61,36 @@ The full communications case, with every number traced:
 
 ## Orbital AI Data Center
 
-The second application turns Neutron into an assembly line for orbital AI inference: integrate GPUs on the ground, bolt them onto a Rocket Lab bus with solar, radiators, and laser links, and launch standardized nodes on a repeating cadence. Nearly half the five-year cost (**45.5%**) is the GPUs themselves, the exact same chips you buy on Earth, while launch is only **14.9%**.
+The second application turns construction into an assembly line: integrate GPUs on the ground, bolt them onto a Rocket Lab bus with solar, a radiator, and laser links, and launch the same node again and again on Rocket Lab's own cadence. Two thirds of what a 2036 node costs (**66.6%**) is the GPUs, the exact same chips you buy on Earth, and the launch is **17.9%**. What is left costs less than the building, the racks and the power bill it replaces.
 
-| FY2036 (Promoted Default) | Amount | Notes |
+| FY2036 (Base Case) | Amount | Notes |
 |---|---:|---|
-| Living fleet revenue a year | **$7.42B** | 268 active nodes (~200 MW); 2040 same-dial extrapolation: `$17.7B/yr` |
-| Living fleet profit a year | **$2.47B** | Flat **33.3% margin** (`2036` single cohort: 90 nodes, 68 MW, `$2.52B/yr` rev, `$840M` profit) |
-| Orbital vs. ground 5-year cost | **1.28x** | `$8.40B` build-and-launch vs. `$6.56B` ground (orbital ops excluded) |
-| Alternative brackets | **0.91x** / **1.92x** | Full SpaceX AI-1 spec reads **0.91x** ([ai1_comparison.md](data_center/ai1_comparison.md)); prior heavy-radiator fallback reads **1.92x** |
+| Living fleet revenue a year | **$5.70B** | 268 nodes (~200 MW), at 1.5 times what the ground pays; `$4.56B` to `$6.84B` as that runs from 1.2 to 1.8 |
+| Living fleet profit a year | **$2.31B** | A **40.5% margin** (25.7% to 50.4% across the same range) |
+| Orbital vs. ground 5-year cost | **0.87x** | `$5.73B` built and launched vs. `$6.56B`, same GPUs and power; about level once flying the fleet and lost hours are counted |
+| Feasibility (bear) case | **1.28x** | Solar and radiator at `$20,000` a kilowatt each; `$7.42B` a year at a 33.3% margin, priced on its own cost |
 
-The default semi-copies SpaceX's unflown June 2026 AI-1 double-sided run-hot radiator (within 10% of implied mass) and prices solar and thermal hardware at assembly-line scale (`$20k/kW` each, investor-set). For the unpriced upside (learning curve, no grid queues or permitting delays, runway past 2036), read [the structural case](data_center/structural_case.md).
+The base case prices solar and the radiator as production-line hardware (`$3,000` and `$1,000` a kilowatt, investor-set, built up from parts in the proportions of SpaceX's AI-1) and a Neutron launch at `$11.4M`. For the unpriced upside (weight, no grid queues or permitting delays, runway past 2036), read [the structural case](data_center/structural_case.md).
 
 The full data-center case, with every number traced to a source:
 
 - [data_center/conclusion.md](data_center/conclusion.md): the verdict and the headline numbers.
 - [data_center/structural_case.md](data_center/structural_case.md): the structural case, the pitch: the engine, what the numbers refuse to count, and the runway.
-- [data_center/ai1_comparison.md](data_center/ai1_comparison.md): the AI-1 comparison, SpaceX's June 2026 satellite design run through this same model.
+- [data_center/ai1_comparison.md](data_center/ai1_comparison.md): SpaceX's June 2026 satellite design: the yardstick for size, and run through this same model.
 - [data_center/README.md](data_center/README.md): how the application works and how to run the model.
-- [`models/space/default.json`](data_center/models/space/default.json): every number with its formula, units, and source.
+- [`models/space/default.json`](data_center/models/space/default.json) and [`models/space/feasibility.json`](data_center/models/space/feasibility.json): both cases, every number with its formula, units, and source.
 - [Rocket Lab Primer](rocket_lab_primer.md): a one-page catch-up on Rocket Lab, Electron, and Neutron for readers new to the company.
 
 ## Neutron At Scale And Starship Comparison
 
-Separate from the two orbital markets above, this supporting study tests how Neutron's expendable second stage and full launch cost decline at 25 to 300 launches a year (after ten years at each rate, in 2026 dollars), and compares Neutron against Starship at the same launch rate and propellant prices. The main pair is each rocket as designed (Neutron expends Stage 2, Starship reflies its ship), with one booster refurbishment share on both; pairs with equal reuse stand beside it. It is a launch-economics reference; no settled launch cost inside the promoted application JSONs moves here.
+Separate from the two orbital markets above, this supporting study tests how Neutron's expendable second stage and full launch cost decline at 25 to 300 launches a year (after ten years at each rate, in 2026 dollars), and compares Neutron against Starship at the same launch rate and propellant prices. The main pair is each rocket as designed (Neutron expends Stage 2, Starship reflies its ship), with one booster refurbishment share on both; pairs with equal reuse stand beside it. It is a launch-economics reference: the applications set their own launch costs.
 
 | Held Rate (10 Years) | Stage 2 Alone | Full Internal Launch Cost (Tooling Out To In) | Cost / kg (13 t LEO, `NTR-001`) |
 |---|---:|---:|---:|
 | 25 launches / year | $8.47M | $17.00M to $18.80M | $1,307 to $1,446 |
 | 100 launches / year | $5.70M | $9.93M to $10.38M | $764 to $798 |
 | 300 launches / year | $4.63M | $8.06M to $8.21M | $620 to $632 |
-| FY2036 ramp state (90/yr, 301 built) | $6.66M | $11.10M to $11.60M | cross-check vs. $13.0M / $13.904M settled |
+| FY2036 ramp state (90/yr, 301 built) | $6.66M | $11.10M to $11.60M | cross-check: $13.0M in Communications, $11.396M in the data center |
 
 - **Why Starship is cheaper per kg:** At 100 launches a year, with no common orbit established, Neutron runs **4.22x to 4.41x** Starship's cost per kg as designed, both boosters charged 6.7% of their build per flight (`$3M` Falcon 9 ground ops; **3.62x to 3.78x** at `$6M`, **3.04x to 3.18x** at `$10M`), or **3.04x to 3.47x** at `$3M` if both were ideally reusable, with no refurbishment (**2.39x to 2.72x** at `$6M`, **1.85x to 2.11x** at `$10M`). So at `$3M`, roughly **77% to 84%** of the gap (in logarithms) would stay with ideal reuse: vehicle size, orbit and cost basis together (**76% to 78%** with size taken first).
 - **Read the full study:** [neutron/conclusion.md](neutron/conclusion.md), [neutron/tables.md](neutron/tables.md), and [neutron/README.md](neutron/README.md).

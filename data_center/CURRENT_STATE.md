@@ -10,9 +10,13 @@ reviewed conclusion.
 - The static conclusion is `data_center/conclusion.md`.
 - The companion public documents are `data_center/structural_case.md` (the
   pitch) and `data_center/ai1_comparison.md` (the AI-1 brackets).
-- The promoted space model is `data_center/models/space/default.json`.
+- The promoted space model, the base case, is
+  `data_center/models/space/default.json`; the feasibility (bear) case, the
+  default until 2026-12-24, is `data_center/models/space/feasibility.json`.
 - The promoted ground reference is `data_center/models/ground/default.json`.
-- The default assumptions live in `code/scenarios/default.yaml`.
+- The assumptions live in `code/scenarios/default.yaml`,
+  `code/scenarios/feasibility.yaml` and `code/scenarios/ground_default.yaml`
+  (the ground, which both the price and the ground reference read).
 - The active model code lives in `code/src/data_center/`, with the shared
   pieces in `code/src/common/`: the cadence spine both applications fly, the
   command-line and file I/O conventions, and the contract helpers. The
@@ -28,19 +32,17 @@ node at the modeled scale. The current issue is whether the economics close
 under realistic launch cadence, customer pricing, service life, and hardware
 mass assumptions.
 
-The promoted default 2036 block-upgrade central case is mass-bound, with 66 GPU
-packages per node, about 753 kW per node, 90 launches in the year, 268 living
-nodes, about $7.42B in annual living-fleet revenue, and a flat 33.3 percent
-margin, at about 1.28x the equivalent ground cohort's five-year cost. The
-2026-07-14 investor rebase set this posture: an AI-1-class deployed
-double-sided run-hot radiator at 0.00165 t/kW (semi-copying the architecture
-SpaceX's June 2026 AI-1 reveal validated) and solar and radiator cost dials of
-$0.02M/kW each, reasoned from assembly-line manufacturing scale with in-house
-vertical integration; the prior heavy co-mounted posture at $0.04M/kW (1.92x)
-is the labeled conservative exception. Treat those as traceable model outputs
-from `data_center/models/space/default.json`, not a final recommendation. A
-refreshed solar and radiator cost analysis is
-`research/node_design/solar_radiator_cost_refresh_2026_07.md`.
+The base case in 2036 is mass-bound: 66 GPU packages and about 753 kW a node, 90
+launches in the year, 268 living nodes, about $5.70B of annual living-fleet
+revenue and a 40.5 percent margin, at about 0.87x the ground's five-year cost of
+the same GPUs and power. The investor set this posture on 2026-12-24: solar at
+$3,000 a kilowatt and the radiator at $1,000, built up from parts in AI-1's
+proportions; a Neutron launch at $11.4M; and a price of 1.5 times what the
+ground pays, not 1.5 times the node's own cost. The feasibility (bear) case
+keeps the posture before it: 1.28x, $7.42B, a flat 33.3 percent. Both count
+building and launching; with flying the fleet and lost hours counted, on project
+estimates, the base case is about level with the ground. Treat these as
+traceable model outputs, not a final recommendation.
 
 The ground reference is an order-of-magnitude check for the same 2036
 deployed-year cohort. Its conclusion label is `same_order_of_magnitude` after
@@ -62,9 +64,11 @@ static conclusion are the current data-center output.
 
 - Keep `conclusion.md` tied to the promoted default JSON through deliberate
   review, not automatic promotion output.
-- Do not make parity claims; the current default is about 1.28x ground, and
-  only the AI-1-equivalent bracket at the same cost dials reads below parity
-  (about 0.91x), as a labeled scenario.
+- Say both numbers together: about 0.87x the ground, built and launched, and
+  about level with it once flying the fleet and lost hours are counted
+  (`RLDC-ORBIT-UNCOUNTED-2036`). The feasibility case stays beside them, labeled.
+- The weights are still July 2026's: how much solar, radiator and bus weigh
+  sets how many GPUs ride on each launch, and that is the next thing to refresh.
 - Keep model JSON under `models/` and conclusions at the application level.
 - Keep public launch and deployed-node counts as integers. The model may use a
   smooth curve to shape cadence, but raw fractional rates must never appear as
