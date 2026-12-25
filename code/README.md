@@ -303,9 +303,9 @@ jq '.meta.validation_results[]? | select(.severity=="fail")' ../data_center/mode
 
 ## Validation Warnings
 
-The complete space verdict list is `meta.validation_results`: the 16 V-rules,
+The complete space verdict list is `meta.validation_results`: the 17 V-rules,
 the model invariants that hold for any scenario, and, for the canonical default
-scenario only, the default guards (22 checks in the default artifact), each
+scenario only, the default guards (23 checks in the default artifact), each
 with a `severity` of `pass`, `warn`, or `fail`. Read it first; the text report
 and the embedded `validation_warnings` query read the same list.
 `meta.validation.rules[]` mirrors the V-rules alone (`pass_check`). `--promote`

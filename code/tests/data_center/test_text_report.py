@@ -231,7 +231,7 @@ def test_validation_block_renders_every_validation_result(
 ) -> None:
     """Objective: the report shows the one public verdict list.
 
-    Expected: every ``meta.validation_results`` entry (the 16 V-rules plus
+    Expected: every ``meta.validation_results`` entry (the 17 V-rules plus
     the model invariants) appears by id, so the report cannot drop a check
     the JSON publishes.
     """

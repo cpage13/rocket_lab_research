@@ -29,7 +29,7 @@ Per-year data is keyed by a JSON-string year (``YearString``, e.g.
 what a cold agent's ``jq`` queries address (``.physical.years."2036"``).
 
 ``ValidationCheck`` / ``Severity`` are the cycle-1 types, reused verbatim
-for the 16 wired rules (V1-V10 and V12-V17; V11 retired): cycle 2 does
+for the 17 wired rules (V1-V10 and V12-V18; V11 retired): cycle 2 does
 **not** define a new validation type.
 
 References:
@@ -542,7 +542,7 @@ class MetaBlock(BaseModel):
     validation: ValidationReport = Field(
         ...,
         description=(
-            "The engine-computed V-rule report: 16 rules, V1-V10 and V12-V17 (V11 retired)."
+            "The engine-computed V-rule report: 17 rules, V1-V10 and V12-V18 (V11 retired)."
         ),
     )
     data_dictionary: list[DataDictEntry] = Field(

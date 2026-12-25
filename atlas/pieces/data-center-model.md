@@ -2,7 +2,7 @@
 
 **Maturity.** Stable: two recorded ten-year runs lock the base case (the
 default) and the feasibility case. Checked against the working tree at
-abe1638, 2026-12-24.
+791ac9e, 2026-12-24.
 
 **Health.** By module; the piece's own Health is open, since its other
 modules were never assessed:
@@ -180,8 +180,8 @@ rest under the first.
       queries in one file: modules by contract, the boxes it already has.
     - Its inputs are listed in several homes in `ground_config.py` (the
       `DEFAULT_*` constants, `GroundReferenceConfig`,
-      `GroundAssumptionInputTree`, `GROUND_INPUT_SPECS`,
-      `default_ground_config`) and again in YAML: one input table.
+      `GroundAssumptionInputTree`, `GROUND_INPUT_SPECS`) and again in YAML:
+      one input table.
     - Facts are computed or published twice (the anchor's kW, then checked
       against the space artifact within `ANCHOR_KW_RELATIVE_TOLERANCE`; the
       orbital-scope warning, in several places; `uses` against
