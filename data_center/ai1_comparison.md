@@ -2,7 +2,7 @@
 
 *Companion to the [conclusion](conclusion.md) (the numbers) and the [structural case](structural_case.md) (the why), source-linked through the [assumptions](assumptions.md). On June 8, 2026, SpaceX revealed AI-1, its orbital AI data-center satellite. AI-1 is an unflown design revealed three days before SpaceX's IPO; every AI-1 figure here comes from that reveal ([sources](../research/competitors/starship_addendum.md)), and this page takes it as real. Said once, not repeated.*
 
-**The short version: AI-1 is the yardstick.** It is the best public look at an orbital data center designed by a company that already builds satellites by the thousand. We use it for proportion, not as a blueprint: how much solar and how much radiator a kilowatt of compute needs. On those proportions, solar and a radiator off a production line come to about $3,000 and $1,000 a kilowatt, and that is most of what took the model from 1.28x the ground to **0.87x**. Build a Neutron node to AI-1's own published sizes, with today's GPUs, and the same model reads **0.78x**.
+**The short version: AI-1 is the yardstick.** It is the best public look at an orbital data center designed by a company that already builds satellites by the thousand. We use it for proportion, not as a blueprint: how much solar and how much radiator a kilowatt of compute needs. On those proportions, solar and a radiator off a production line come to about $3,000 and $1,000 a kilowatt, and that is most of what took the model from 1.28x the ground to **0.87x**. Scale a Neutron node from AI-1's published figures, with today's GPUs, and the same model reads **0.78x**.
 
 ## What AI-1 Says About Size
 
@@ -11,13 +11,13 @@
 | Solar | about 600 m2 | 5.0 m2 | 4.25 m2 | about $2,800, set at **$3,000** |
 | Radiator | up to 110 m2 | 0.92 m2 | 0.78 m2 | about $1,020, set at **$1,000** |
 
-AI-1 averages 120 kW of compute. The model sizes hardware by installed power and runs it at 85 percent on average, so each installed kilowatt needs 85 percent of that area. What a square meter costs, part by part, is in the [assumptions ledger](assumptions.md#what-a-square-meter-costs).
+AI-1 averages 120 kW of compute. The model counts installed power and assumes the same 85 percent average load the ground's side does, so each installed kilowatt needs 85 percent of that area. What a square meter costs, part by part, is in the [assumptions ledger](assumptions.md#what-a-square-meter-costs).
 
 The GPUs will change every couple of years and the satellite with them, so nobody will fly this exact design in 2036. The proportions are what carry over.
 
 ## The Numbers
 
-Same model, same 12.5 t, same costs, same launch price; only AI-1's remaining sizes swapped in (B300/GB300 GPUs held at 2026, solar at 3 kg a kilowatt, a 0.10 t bus; the settings are [`code/scenarios/ai1_equivalent.yaml`](../code/scenarios/ai1_equivalent.yaml), a labeled comparison and never published as a case). The node is not one AI-1: it packs about six to seven AI-1s' worth of hardware into one launch. What each year's launches earn a year (verified runs):
+Same model, same 12.5 t, same costs, same launch price; the node is scaled to AI-1's 70 kW a tonne instead (B300/GB300 GPUs held at 2026, solar at 3 kg a kilowatt, the radiator at 1.5, a 0.10 t bus). SpaceX publishes the whole satellite's figure, not its parts, so that split of the weight is ours. One ground setting moves with it: racks and networking are charged by the megawatt, as the base case's come out in 2036, so the ground does not pay $80,000 for each of 440 small GPU packages. The settings are [`code/scenarios/ai1_equivalent.yaml`](../code/scenarios/ai1_equivalent.yaml), a labeled comparison and never published as a case. The node is not one AI-1: it packs about six to seven AI-1s' worth of hardware into one launch. What each year's launches earn a year (verified runs):
 
 | Launch Year | Launches | Revenue / Yr: Base Case | Revenue / Yr: AI-1 Sizes |
 |---|---:|---:|---:|
@@ -49,7 +49,7 @@ How the model got here, each step one it tracks:
 | **The base case: $3,000 and $1,000 a kilowatt, an $11.4M launch** | **0.87x** |
 | AI-1's sizes and today's GPUs, at the base case's costs | 0.78x |
 
-*A correction. Until 2026-12-24 this page gave the AI-1 sizes 0.91x, at the feasibility case's costs. That figure charged the ground $80,000 of racks and networking for each of 440 small GPU packages. Charged by the megawatt, as the base case's ground is in 2036, it was 1.30x (`RLDC-AI1-EQUIVALENT`).*
+*A correction. Until 2026-12-24 this page gave the AI-1 sizes 0.91x, at the feasibility case's costs, with the ground paying for racks by the package. By the megawatt it was 1.30x (`RLDC-AI1-EQUIVALENT`).*
 
 ## Ten Years Out
 
@@ -64,7 +64,7 @@ AI-1 carries today's silicon (about one GB300 NVL72 rack), so the AI-1-sized nod
 
 Today's rack buys a 2x head start; advancing silicon takes over within three years.
 
-How much could a Neutron node carry at AI-1's own density? At its published 70 kW a tonne, a 12.5 t node is about **0.9 MW**, against the base case's 753 kW, and that still fits the fairing (`RLDC-FAIRING-VOLUME-80M3`). An earlier version of this page said 2.4 MW by 2036. It counted two thirds of the node's weight as GPUs, which get lighter for each kilowatt every generation, so it grew past anything AI-1 itself claims (`RLDC-AI1-ADVANCING-VOLUME-2036`).
+How much could a Neutron node carry at AI-1's own density? At its published 70 kW a tonne, a 12.5 t node is about **0.9 MW**, against the base case's 753 kW, and by volume it has room in the fairing (`RLDC-FAIRING-VOLUME-80M3`). An earlier version of this page said 2.4 MW by 2036. It counted two thirds of the node's weight as GPUs, which get lighter for each kilowatt every generation, so it grew past anything AI-1 itself claims (`RLDC-AI1-ADVANCING-VOLUME-2036`).
 
 ## What AI-1 Is
 
@@ -85,13 +85,12 @@ Two readings matter. The headline power is compute power, the same basis as our 
 
 Our original node-mass write-up assumed the radiator co-mounts on the back of the solar array ([node_mass_model.md](../research/node_design/node_mass_model.md) Section 4; the model's `single_face_co_mounted` architecture, kept as an older, heavier setting). AI-1 flies a separate, double-sided, knife-edge radiator run hot instead, and since 2026-07-14 so does the model: a radiator backed by the solar array loses a radiating face and absorbs array heat, so the separated wing is simply the better architecture. The physics is one line: radiated flux scales as temperature to the fourth power, so a hotter loop sheds more heat from less area.
 
-| Radiator | Flux | What buys it |
+| Radiator | Heat It Sheds | What Buys It |
 |---|---:|---|
-| ISS heat-rejection system, flown | 147 W/m2 | ammonia near 0 C, crew loop |
-| ISS photovoltaic radiator, flown | 330 W/m2 | warmer electronics loop |
-| The old co-mounted dial | 350 to 417 W/m2 | just above flown practice |
-| AI-1 and both cases today, 110 m2-class at 120 to 150 kW | 1,091 to 1,400 W/m2 | 74 to 97 C double-sided hot loop |
+| The model's before July 2026, on the back of the array | 350 to 417 W/m2 | one face, and the array's own heat |
+| Redwire's May 2026 study | 757 W/m2 | a 48 C interface |
+| AI-1, and both cases today: 110 m2 at 120 to 150 kW | 1,091 to 1,400 W/m2 | both faces, 74 to 97 C |
 
-Same panel mass class on both sides (theirs implies 3.6 to 5.5 kg per square meter, ours sat at 4.2 to 5.0): the advantage is temperature, not material, and not a heat pump (studied for decades, never flown as a primary spacecraft thermal system, and mass-negative on our dials). Redwire's May 2026 study independently shows 757 W/m2 at a 48 C interface, so the regime is engineering, not magic. The open engineering is the chip-to-coolant-to-panel path at that temperature (`RLDC-SOLAR-RADIATOR-MASS`).
+None of these has flown at this size. The advantage is temperature, not material, and not a heat pump (mass-negative on our dials). The open engineering is the path from chip to coolant to panel at that temperature (`RLDC-SOLAR-RADIATOR-MASS`).
 
 The model still polices the comparison: the AI-1-sized run trips the pinned-silicon validation flag by design, labeling itself. A literal AI-1 does not fit Neutron (a 70 m span built for a 9 m fairing): the mass ratios carry over, the form factor does not, and volume stays comfortable below about 1 MW (`RLDC-FAIRING-VOLUME-80M3`).

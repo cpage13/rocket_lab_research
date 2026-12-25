@@ -19,7 +19,7 @@ This is the base case: what is reasonable once the hardware comes off a line. Th
 | **The GPUs' share of a node** | **66.6%** (`$42.4M` of `$63.7M`) | The same chips on both sides; the launch is **17.9%** (`$11.4M`) |
 | **2040, same dials** | **$13.9B a year** (`$5.6B` profit) | 591 nodes, about 448 MW, at 139 launches a year (`RLDC-FORWARD-WINDOW-2040`) |
 
-*Scope note: this is a bounded model built from source-linked assumptions, not a forecast or a DCF. The cost is building and launching. Flying the fleet, insurance, financing and taxes sit outside it, and [the hedge](#the-one-hedge-the-feasibility-bear-case) says what flying the fleet would do to it.*
+*Scope note: this is a bounded model built from source-linked assumptions, not a forecast or a DCF. The cost is building and launching. Flying the fleet, insurance, financing and taxes sit outside it, and [the hedge](#the-one-hedge-the-feasibility-bear-case) says what they would do to it: count flying the fleet and the hours a node loses, on our own estimates, and orbit is about level with the ground (1.03x).*
 
 ![Living Fleet Annual Revenue and Profit (2030, 2033, 2036)](charts/dc_living_fleet_economics.svg)
 
@@ -106,7 +106,7 @@ Rocket Lab is a rocket company. It is also a manufacturing and assembly company,
 - **It sets its own cadence.** A launch company normally flies when its customers are ready. With its own fleet to fill, Rocket Lab plans the rate, spreads the factory and the pads over it, and the other costs fall with it.
 - **It does not need a big share of anything.** The whole 2036 fleet is about 200 MW, two tenths of one percent of a rough 100 GW of AI capacity (`RLDC-MARKET-100GW-2036`).
 
-**Why Starship does not take the margin away.** Starship will probably carry most of what goes up, and more cheaply. But the launch is 18% of a 2036 node and the GPUs are 67%, and a rival pays the same for those. Give that rival its launch for free, and its margin on the same node at the same price is 52% against 42%. That is better, not a different business. Neutron only has to be competitive, and once its booster lands, only the second stage is thrown away.
+**What about Starship?** It will probably carry most of what goes up, and more cheaply. But the launch is 18% of a 2036 node and the GPUs are 67%, and a rival pays the same for those. So take the hardest case: give that rival its launch for free. At the same price, its margin is 52% against 42%. If it gave the whole saving away in a lower price instead, Rocket Lab could match it and still keep 29%. Neutron only has to be competitive, and once its booster lands, only the second stage is thrown away.
 
 ### What The Prices Already Count
 
@@ -124,7 +124,7 @@ The radiator is the design SpaceX showed with AI-1 in June 2026: a separate wing
 
 ## The Plan By Date: The Build-Out, Year By Year
 
-Launches climb from 2 in 2027 to 90 in 2036, and pass 100 the year after. Each launch carries one node. As the launch gets cheaper and the GPUs get denser, the cost against the ground falls and the margin widens.
+Launches climb from 2 in 2027 to 90 in 2036, and pass 100 the year after. Each launch carries one node. As launches get more frequent each one costs less, so the cost against the ground falls and the margin widens.
 
 ### Living Fleet Snapshot (Every Three Years)
 
@@ -225,7 +225,7 @@ If the production line never gets there, this is the case that stands. It is the
 | Living fleet profit | $2.31B | $2.47B |
 | Margin | 40.5% | 33.3% |
 
-*The feasibility case brings in more revenue only because it charges more: 28% above the ground, to cover its own higher cost (`RLDC-FEASIBILITY-CASE-1_28X`). Older settings read worse, still under 2x: about 1.69x with both at `$40,000` a kilowatt, and about 1.92x with the heavy radiator the model carried before July 2026 (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
+*The feasibility case brings in more revenue only because it charges more, to cover its own higher cost: 28% more than the base case for a 2036 launch, 30% more across the fleet (`RLDC-FEASIBILITY-CASE-1_28X`). Older settings read worse, still under 2x: about 1.69x with both at `$40,000` a kilowatt, and about 1.92x with the heavy radiator the model carried before July 2026 (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
 
 Three things to hold against the 0.87x:
 

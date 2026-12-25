@@ -18,7 +18,7 @@ Can Rocket Lab build an orbital AI-inference data center around Neutron, manufac
 
 One scenario file and one file of ground costs drive both models in a single promotion, and a person reviews the promoted JSON into the static prose you read here:
 
-![Data Center Model Flow: One Scenario to Space and Ground Outputs](charts/dc_pipeline.svg)
+![Data Center Model Flow: Scenarios to Space and Ground Outputs](charts/dc_pipeline.svg)
 
 *[Open full-size chart](charts/dc_pipeline.svg)*
 
@@ -71,9 +71,10 @@ Run or promote both JSON artifacts from the repository root:
 cd code
 uv run rklb-value scenarios/default.yaml --json | tee /tmp/rklb_model_output.json
 uv run rklb-value --promote 2>&1 | tee /tmp/rklb_promote.txt
+uv run rklb-value scenarios/feasibility.yaml --promote --output-name feasibility
 ```
 
-Pipe only stdout when saving the JSON, because status and errors go to stderr. `--promote` refreshes `models/space/default.json` and `models/ground/default.json`, and refuses, writing nothing, if any validation check fails. The name `default` belongs to `scenarios/default.yaml`: any other scenario is promoted only under its own lowercase `--output-name`. Promotion does not rewrite [conclusion.md](conclusion.md). After a scenario change, review the JSON and update the conclusion deliberately.
+Pipe only stdout when saving the JSON, because status and errors go to stderr. `--promote` refreshes `models/space/default.json` and `models/ground/default.json`, and the last line refreshes the feasibility case. Either refuses, writing nothing, if any validation check fails. The name `default` belongs to `scenarios/default.yaml`: any other scenario is promoted only under its own lowercase `--output-name`. Promotion does not rewrite [conclusion.md](conclusion.md). After a scenario change, review the JSON and update the conclusion deliberately.
 
 ## Querying The JSON
 

@@ -30,7 +30,7 @@ An in-house data center turns that on its head. Rocket Lab becomes its own paylo
 
 The high-cadence regime is reachable, not wishful, because Rocket Lab is not a one-product company. It flies rockets, builds satellites, and sells components. A data center adds a large, steady, in-house customer for Neutron that helps pull the whole fleet up the cadence curve, while the fixed base (pads, factories, crews) is shared across every other launch and contract. The data center does not just benefit from the cadence. It helps create it.
 
-**What about Starship?** It will probably carry most of what goes to orbit, and more cheaply. That matters less here than it sounds. In 2036 the launch is 18 percent of what a node costs and the GPUs are 67 percent, and every rival buys the same GPUs. Hand a rival its launch for free and its margin on the same node at the same price is 52 percent against 42. Better, not a different business. Neutron only has to be competitive, and once its booster lands, only the second stage is thrown away.
+**What about Starship?** It will probably carry most of what goes to orbit, and more cheaply. That matters less here than it sounds. In 2036 the launch is 18 percent of what a node costs and the GPUs are 67 percent, and every rival buys the same GPUs. Hand a rival its launch for free, and at the same price its margin is 52 percent against 42. If it gives the whole saving away in a lower price instead, Rocket Lab can match it and still keep 29 percent. Neutron only has to be competitive, and once its booster lands, only the second stage is thrown away.
 
 See [self_launch_cadence_and_manufacturing_advantage_2026.md](../research/strategy/self_launch_cadence_and_manufacturing_advantage_2026.md).
 

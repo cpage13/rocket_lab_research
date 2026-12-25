@@ -383,6 +383,18 @@ def test_v3_trips_when_margin_negative(default_output: SpaceModelOutput) -> None
     assert not check_positive_margin_floor(mutated).pass_check
 
 
+def test_v3_trips_when_the_price_overflows() -> None:
+    """A margin that is not a number trips V3.
+
+    The original trigger: an overflowing ground cost priced the fleet at
+    infinity, the margin came out NaN, and every check passed.
+    """
+    output = run_valuation(
+        config_from_dict({"price": {"ground": {"energy_price_usd_per_mwh": 1e308}}})
+    )
+    assert not check_positive_margin_floor(output).pass_check
+
+
 # ---------------------------------------------------------------------------
 # V4: gpu_count_positive
 # ---------------------------------------------------------------------------

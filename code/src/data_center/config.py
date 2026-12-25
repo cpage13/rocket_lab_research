@@ -21,8 +21,9 @@ fleet / volume / cadence / R-band blocks:
     * ``r_band: RBand``: the three R trajectories (low/central/high).
     * ``price: PriceDials``: whose annual cost R multiplies, and the ground's
       costs it is read from.
-    * ``launch_cost: LaunchCostDials``: cadence-indexed launch-cost dials
-      (the shared :class:`common.cadence.LaunchCostDials`).
+    * ``launch_cost: DataCenterLaunchCostDials``: cadence-indexed launch-cost
+      dials (the shared :class:`common.cadence.LaunchCostDials` with the data
+      center's own cost at high cadence).
 
 Cycle-2 categorical enums (:class:`WorkloadType`, :class:`OperatorModel`,
 :class:`RadiatorArchitecture`, :class:`BindingConstraint`) are defined
@@ -578,6 +579,20 @@ class PriceDials(BaseModel):
     )
 
 
+class DataCenterLaunchCostDials(LaunchCostDials):
+    """The shared launch curve with the data center's own cost at 100 launches a year.
+
+    A scenario that leaves the cost out takes this one, never the shared default.
+    """
+
+    high_cadence_cost_musd: float = Field(
+        default=HIGH_CADENCE_LAUNCH_COST_MUSD,
+        gt=0,
+        strict=True,
+        description="Launch cost at the high-cadence anchor, $M.",
+    )
+
+
 class ValuationConfig(BaseModel):
     """The complete configuration for one GPU-first valuation run.
 
@@ -666,8 +681,8 @@ class ValuationConfig(BaseModel):
         description="What R multiplies, and the ground's costs it is read from.",
     )
 
-    launch_cost: LaunchCostDials = Field(
-        default_factory=lambda: _default_launch_cost(),
+    launch_cost: DataCenterLaunchCostDials = Field(
+        default_factory=DataCenterLaunchCostDials,
         description="Cadence-indexed launch-cost dials (log-linear curve).",
     )
 
@@ -723,11 +738,6 @@ class ValuationConfig(BaseModel):
 # ===========================================================================
 # 3. Default-builder helpers
 # ===========================================================================
-
-
-def _default_launch_cost() -> LaunchCostDials:
-    """The data center's launch curve: the shared one with its own 100-a-year end."""
-    return LaunchCostDials(high_cadence_cost_musd=HIGH_CADENCE_LAUNCH_COST_MUSD)
 
 
 def _default_metadata() -> MetadataConfig:
@@ -814,6 +824,7 @@ def load_config(path: str | Path) -> ValuationConfig:
 
 
 __all__ = [
+    "DataCenterLaunchCostDials",
     "BindingConstraint",
     "FleetDials",
     "GospelInputs",

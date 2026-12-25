@@ -329,7 +329,8 @@ def _promote(
 
     Returns:
         :data:`~common.cli.EXIT_OK`, or :data:`~common.cli.EXIT_ERROR` when the
-        model cannot run the scenario, the ground scenario cannot be loaded, a
+        model cannot run the scenario, the ground scenario cannot be loaded, the
+        default's price reads other ground costs than the ground reference, a
         validation check fails, or an artifact cannot be written.
     """
     # Imported here: only promotion builds the ground reference, so a report
@@ -349,9 +350,15 @@ def _promote(
         failed = _failed_checks(output.meta.validation_results)
         if is_default:
             ground_scenario = checkout.repo_dir / DEFAULT_GROUND_SCENARIO_PATH
+            ground_config = load_ground_config(ground_scenario)
+            if config.price.ground != ground_config:
+                raise ValueError(
+                    f"its price reads other ground costs than {DEFAULT_GROUND_SCENARIO_PATH}, "
+                    "which the ground reference reads; nothing was written"
+                )
             ground = build_ground_reference_output(
                 output,
-                load_ground_config(ground_scenario),
+                ground_config,
                 space_model_path=checkout.repo_relative(space_path),
                 ground_scenario_path=checkout.repo_relative(ground_scenario),
             )

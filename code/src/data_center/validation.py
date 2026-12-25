@@ -80,7 +80,7 @@ from common.provenance import (
     as_int,
 )
 
-from .config import OperatorModel, RadiatorArchitecture, anchor_year
+from .config import OperatorModel, PriceBasis, RadiatorArchitecture, anchor_year
 from .constants import (
     ANCHOR_MODEL_YEAR,
     PACKAGE_FIT_TOLERANCE,
@@ -287,14 +287,16 @@ def check_positive_margin_floor(output: SpaceModelOutput) -> ValidationCheck:
     At R = 1.50 on the ground's cost, a 25% floor means the fleet costs at most
     1.125 times the ground; on the node's own cost it means R is at least 4/3.
     No-fleet years are excluded because their revenue and margin are
-    mechanically zero.
+    mechanically zero. A margin that is not a number fails.
     """
     years = output.business.years
     active_years = {
         fy: by for fy, by in years.items() if as_float(by.revenue_annual_fleet_musd_central) > 0
     }
     failing = [
-        fy for fy, by in active_years.items() if as_float(by.margin_central_pct) < MARGIN_PCT_MIN
+        fy
+        for fy, by in active_years.items()
+        if not as_float(by.margin_central_pct) >= MARGIN_PCT_MIN
     ]
     if failing:
         computed = f"failed years: {sorted(failing)}"
@@ -496,8 +498,8 @@ def check_revenue_above_cost_per_node(output: SpaceModelOutput) -> ValidationChe
     failing = [
         fy
         for fy, py in years.items()
-        if as_float(py.revenue_annual_per_node_musd_central)
-        <= as_float(py.cost_annual_per_node_musd)
+        if not as_float(py.revenue_annual_per_node_musd_central)
+        > as_float(py.cost_annual_per_node_musd)
     ]
     if failing:
         computed = f"failed years: {sorted(failing)}"
@@ -533,10 +535,10 @@ def check_revenue_above_cost_per_node(output: SpaceModelOutput) -> ValidationChe
 
 
 def check_node_total_in_band(output: SpaceModelOutput) -> ValidationCheck:
-    """Every year's per-node total build + launch cost must lie in [50, 200] $M.
+    """Every year's per-node total build + launch cost must lie in the sanity band.
 
     Reads ``physical.years[].cost_breakdown.node_total``, the
-    life-independent per-node cost, with the cycle-1 V9 band. (The
+    life-independent per-node cost. (The
     annualized cost is this total divided by the service life, so banding it
     instead would flip the verdict on the service-life dial alone.)
     """
@@ -1195,7 +1197,8 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
     Each compares the promoted default with the code defaults in
     :mod:`data_center.constants` (which ``code/scenarios/default.yaml``
     mirrors): the anchor-year deployed capacity band, the central R at the
-    base year, and the service life. They are never emitted for another
+    base year and the ground's cost it multiplies, and the service life. They
+    are never emitted for another
     scenario, which differs from the default by design.
 
     Args:
@@ -1209,6 +1212,7 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
     business_year = output.business.years[str(anchor)]
     deployed_kw = as_float(business_year.kw_deployed_this_year)
     first_central_r = as_float(output.inputs.config.revenue.central[0])
+    basis = output.inputs.config.price.basis.value
     service_life = as_int(output.inputs.config.fleet.service_life_years)
     return [
         _result(
@@ -1227,15 +1231,20 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
         ),
         _result(
             validation_id="default_revenue_multiple_is_1_5x",
-            passed=first_central_r == DEFAULT_CENTRAL_R_AT_BASE_YEAR,
-            what_tested=(
-                "Default central R-band starts at the code default "
-                f"({DEFAULT_CENTRAL_R_AT_BASE_YEAR:g}x)."
+            passed=(
+                first_central_r == DEFAULT_CENTRAL_R_AT_BASE_YEAR
+                and basis == PriceBasis.GROUND_COST
             ),
-            expected_condition=f"first central R anchor == {DEFAULT_CENTRAL_R_AT_BASE_YEAR:g}",
-            observed_result=f"{first_central_r:g}",
-            related_json_paths=["inputs.config.revenue.central"],
-            remediation_hint="Check default scenario R-band anchors.",
+            what_tested=(
+                f"The default sells at {DEFAULT_CENTRAL_R_AT_BASE_YEAR:g} times the ground's cost."
+            ),
+            expected_condition=(
+                f"first central R anchor == {DEFAULT_CENTRAL_R_AT_BASE_YEAR:g} "
+                f"and price basis == {PriceBasis.GROUND_COST}"
+            ),
+            observed_result=f"{first_central_r:g}, {basis}",
+            related_json_paths=["inputs.config.revenue.central", "inputs.config.price.basis"],
+            remediation_hint="Check the default scenario's R band and price block.",
         ),
         _result(
             validation_id="default_service_life_is_five_years",

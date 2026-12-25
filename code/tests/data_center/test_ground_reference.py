@@ -167,6 +167,18 @@ def test_ground_pue_below_one_fails_at_load(pue: float) -> None:
         ground_config_from_dict({"pue": pue})
 
 
+@pytest.mark.parametrize("written", [True, "85", float("inf")])
+def test_a_ground_cost_is_a_plain_finite_number(written: object) -> None:
+    """Objective: a boolean, a quoted number or an infinity never prices the ground.
+
+    The original trigger: ``energy_price_usd_per_mwh: true`` loaded as $1.
+    Expected: each is refused at load, naming the field; the integer 85 loads.
+    """
+    with pytest.raises(ValidationError, match="energy_price_usd_per_mwh"):
+        ground_config_from_dict({"energy_price_usd_per_mwh": written})
+    assert ground_config_from_dict({"energy_price_usd_per_mwh": 85}) == GroundReferenceConfig()
+
+
 def test_ground_utilization_above_one_fails_at_load() -> None:
     """Objective: average IT utilization above 1 is rejected by its own bound.
 

@@ -118,9 +118,13 @@ HOURS_PER_YEAR: Final[float] = HOURS_PER_DAY * DAYS_PER_YEAR
 
 
 class GroundReferenceConfig(BaseModel):
-    """Validated ground-reference assumptions loaded from YAML."""
+    """Validated ground-reference assumptions loaded from YAML.
 
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    Every number is strict and finite: a YAML boolean, a quoted number or an
+    infinity is refused at load, never priced.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
 
     scenario_name: str = Field(
         default="Default ground reference scenario",
@@ -128,31 +132,37 @@ class GroundReferenceConfig(BaseModel):
     )
     gpu_package_cost_multiplier: float = Field(
         default=DEFAULT_GPU_PACKAGE_COST_MULTIPLIER,
+        strict=True,
         gt=ZERO_COST,
         description="Multiplier applied to the space model's anchor-year package cost.",
     )
     facility_shell_fitout_musd_per_mw: float = Field(
         default=DEFAULT_FACILITY_SHELL_FITOUT_MUSD_PER_MW,
+        strict=True,
         ge=ZERO_COST,
         description="Facility shell and fit-out allocation per MW, charged to the anchor cohort.",
     )
     racked_power_network_musd_per_gpu_package: float = Field(
         default=DEFAULT_RACKED_POWER_NETWORK_MUSD_PER_GPU_PACKAGE,
+        strict=True,
         ge=ZERO_COST,
         description="Racked power and networking allocation per GPU package.",
     )
     energy_price_usd_per_mwh: float = Field(
         default=DEFAULT_ENERGY_PRICE_USD_PER_MWH,
+        strict=True,
         ge=ZERO_COST,
         description="Delivered electricity price for the ground cohort.",
     )
     pue: float = Field(
         default=DEFAULT_PUE,
+        strict=True,
         ge=MIN_PUE,
         description="Power usage effectiveness applied to IT load.",
     )
     utilization: float = Field(
         default=DEFAULT_UTILIZATION,
+        strict=True,
         ge=MIN_UTILIZATION,
         le=MAX_UTILIZATION,
         description=(
@@ -162,11 +172,13 @@ class GroundReferenceConfig(BaseModel):
     )
     operations_maintenance_musd_per_mw_year: float = Field(
         default=DEFAULT_OPERATIONS_MAINTENANCE_MUSD_PER_MW_YEAR,
+        strict=True,
         ge=ZERO_COST,
         description="Annual operations, maintenance, and labor allocation per MW.",
     )
     cooling_cost_musd_per_mw: float = Field(
         default=DEFAULT_COOLING_COST_MUSD_PER_MW,
+        strict=True,
         ge=ZERO_COST,
         description="Cooling infrastructure allocation per MW.",
     )
