@@ -3,8 +3,8 @@
 **Maturity.** Stable discipline; the prose is reviewed by hand whenever a
 default changes. Checked against `main` at 5449106 with its documents,
 2026-10-14; its Electron study lines against the working tree at e19bb39,
-2026-12-08; its documents table and its charts against the rewritten
-documents, 2026-12-22.
+2026-12-08; its documents table and its charts, 2026-12-22; its data-center
+lines against the working tree at 6f36490, 2026-12-24.
 
 **Role.** Each application's feasibility verdict and the public documents
 around it, and the Electron study's verdict: static prose a person writes
@@ -28,7 +28,7 @@ output-anchor sections of both assumptions ledgers.
 
 | File | What it is |
 |---|---|
-| `data_center/conclusion.md` * | the data-center verdict and headline numbers |
+| `data_center/conclusion.md` * | the data-center verdict and headline numbers: the base case, with the feasibility (bear) case in its one hedge |
 | `data_center/structural_case.md` * | the pitch: the engine, what the numbers refuse to count, the runway |
 | `data_center/ai1_comparison.md` * | SpaceX's AI-1 design run through the same model |
 | `communications/conclusion.md` * | the communications verdict: the engineering case and the product case side by side, never added |
@@ -40,7 +40,7 @@ output-anchor sections of both assumptions ledgers.
 | `electron/conclusion.md` | the Electron study's verdict: Electron's price a kilogram at 24 to 400 launches a year against SpaceX's rideshare, both orbits and both pricing settings side by side; unmarked, since it quotes its tables, not a model, and the stale check below reviews it |
 | `electron/tables.md` | the tables that conclusion picks from, each row as its script prints it |
 | `electron/README.md` | the Electron folder's front page: where to start and how to re-run the scripts |
-| `neutron/conclusion.md`, `neutron/tables.md`, `neutron/README.md` | the supporting Neutron Stage 2 scale and like-for-like Starship comparison study, separate from the two orbital applications |
+| `neutron/conclusion.md` *, `neutron/tables.md` *, `neutron/README.md` * | the supporting Neutron Stage 2 scale and like-for-like Starship comparison study, separate from the two orbital applications, whose promoted numbers it quotes |
 | `charts/` *, `data_center/charts/` *, `communications/charts/` *, `electron/charts/` | the documents' charts: standalone SVG files, static like the prose, each shown by a document beside it; the applications' plot promoted numbers, the Electron study's its tables |
 | `rocket_lab_primer.md` | a one-page catch-up on Rocket Lab and its rockets, linked from the README; it quotes Neutron's published figures (the research page, Open) and names the communications application |
 
@@ -52,7 +52,7 @@ output-anchor sections of both assumptions ledgers.
   its promoted JSON, a claim ID or status it cites, or code that changes
   default semantics has changed; update it deliberately, or label it stale
   before publication. Data center:
-  `git diff -- data_center/models/space/default.json data_center/models/ground/default.json data_center/conclusion.md`;
+  `git diff -- data_center/models/ data_center/conclusion.md`;
   communications: the same over `communications/models/iridium/default.json`,
   `communications/models/product_case/default.json`,
   `communications/conclusion.md`, `communications/how_it_works.md` and
@@ -63,7 +63,7 @@ output-anchor sections of both assumptions ledgers.
 - **Source rules.** A model output cites its promoted JSON path and, in
   public prose, its claim ID. A scenario or source assumption cites its
   claim ID and the source ledger or research path. A derived
-  interpretation (the same-margin token premium, say) cites the JSON
+  interpretation (the same-margin token price, say) cites the JSON
   comparison path and its claim ID. Soft strategic rationale (cadence
   learning, infrastructure bootstrapping) stays qualitative unless a model
   value or a sourced claim supports a hard number. Public prose uses human
@@ -74,22 +74,26 @@ output-anchor sections of both assumptions ledgers.
 line (pending the investor's OK, as the charter's lines are):
 - Structure: the answer, the plan by date, the engine, the unpriced upside
   named, the runway, then the one hedge.
-- Never count again what a dial already prices: launch-cost gains are in
-  the launch price, and scale is in the solar and radiator cost dials.
+- Never count again what a dial already prices: launch-cost gains are in the
+  launch price, and scale and learning in the solar and radiator cost dials.
 - Before bolder language ships, a fresh agent checks it adversarially.
 
 **Guardrails for public claims.** Presentation follows the charter's
 Quality bar; these add the claim boundaries:
 - The data-center product is orbital AI inference, not frontier training.
-- The default translates ground hardware into orbit; it is not an
-  engineered space-optimized design. Engineering upside (thermal path,
-  derating, packaging, cadence learning) is a future design argument, never
-  a hidden input to the default.
-- The ground comparison is never parity: the default reads above parity,
-  and only a labeled AI-1-equivalent bracket reads below.
-- The same-margin token premium, the solar and radiator cost sensitivity
-  and the superseded thermal package-density sensitivity are separate
-  claims.
+- The default translates ground hardware into orbit, with two stated bets
+  (the run-hot radiator; a production line's solar, radiator and launch
+  prices); it is not an engineered space-optimized design. Engineering upside
+  (thermal path, derating, packaging, learning on the bus) is a future design
+  argument, never a hidden input to the default.
+- The ground comparison is a cost comparison, never proof or market
+  validation. Say both numbers together: 0.87x the ground, built and launched
+  (`RLDC-GROUND-ORBIT-RATIO-2036`), and about 1.03x with flying the fleet and
+  lost hours counted, an estimate (`RLDC-ORBIT-UNCOUNTED-2036`).
+- The feasibility (bear) case, 1.28x (`RLDC-FEASIBILITY-CASE-1_28X`), stays
+  visible, labeled, and never leads.
+- The same-margin token price, the solar and radiator cost sensitivity and the
+  superseded thermal package-density sensitivity are separate claims.
 - Launch cost and cadence are scenario assumptions, not Rocket Lab guidance.
 - Lead the data-center headline with cadence and scale (that year's
   launches, new nodes and newly deployed megawatts); the living fleet's
@@ -119,19 +123,15 @@ Quality bar; these add the claim boundaries:
 **Terms.** feasibility study, margin, device class, the three lanes,
 investor-set (see `CONTEXT.md`).
 
-**State.** Both applications have a conclusion; the data center's is
-reviewed against its promoted JSON and has the structural case and the
-AI-1 comparison beside it; the communications one was rewritten against the
-Iridium artifact (`iridium-v7`) and the product case's (`product-case-v1`),
-the two cases side by side (2026-10-13), and names all three promoted files
-in its Source Snapshot. The Electron study's is reviewed against its scripts'
-outputs and names them in its Source Snapshot. The Neutron study's names its
-tables and the promoted files it quotes there, and says that its script and
-research are not in this repository.
+**State.** Both applications have a conclusion. The data center's names its
+three promoted files in its Source Snapshot and has the structural case and
+the AI-1 comparison beside it; the communications one names its own three, the
+engineering case (`iridium-v7`) and the product case (`product-case-v1`) side
+by side. The Electron study's names its scripts' outputs there; the Neutron
+study's, its tables and the promoted files it quotes, and says that its script
+and research are not in this repository.
 
-**Open.** Nothing open on this page: the product case's artifact the
-communications documents cite is promoted (stamp 2026-12-13), and their links
-to it resolve.
+**Open.** Nothing on this page.
 
 **Tests.** The em-dash guard covers every `*.md` in `data_center/`,
 `communications/` and `docs/`, every file in `electron/`, and the root

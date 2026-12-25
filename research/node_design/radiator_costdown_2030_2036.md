@@ -39,7 +39,9 @@ model is linked to area, mass, or manufacturing complexity rather than to kW.
 
 ## Current Radiator Model Anchor
 
-The current promoted model uses:
+The promoted model used, at this writing [2026-12-24: the cost dial moved to
+`$20k/kW` on 2026-07-14, now the feasibility case's, and to `$1,000/kW` on
+2026-12-24; the mass dial to `0.00165 t/kW` on 2026-07-14]:
 
 | Quantity | Value | Formula or interpretation |
 |---|---:|---|
@@ -50,8 +52,8 @@ The current promoted model uses:
 | Radiator cost per node | `$16.879M` | `421.9776 * $40k/kW` |
 | 2036 radiator cohort cost | `$1.519B` | `$16.879M * 90 nodes` |
 
-Those values align with the public source ledger entry
-`RLDC-SOLAR-RADIATOR-COST`, which records solar and radiator cost dials of
+Those values aligned with the public source ledger entry
+`RLDC-SOLAR-RADIATOR-COST`, which then recorded solar and radiator cost dials of
 `$0.04M/kW` each as scenario values, and with `THR-003`, which records the
 hot-loop radiator mass lever as a derived estimate. They should not be described
 as vendor-quoted radiator costs.

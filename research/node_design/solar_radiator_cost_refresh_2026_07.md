@@ -10,7 +10,7 @@
 
 ## Central Question
 
-On 2026-07-14 the model moved its solar and radiator cost defaults to `$20,000/kW` each (`$0.02M/kW`), down from the prior `$40,000/kW` cautious defaults, which were uncited cycle-1 estimates. The move was paired with an AI-1-class light radiator at `1.65 kg/kW` deployed double-sided and run hot (the mass dial), and it assumes a five-year LEO service life plus in-house, vertically integrated, assembly-line production. The investor believes `20/20` is conservative at that scale.
+On 2026-07-14 the model moved its solar and radiator cost defaults to `$20,000/kW` each (`$0.02M/kW`), down from the prior `$40,000/kW` cautious defaults, which were uncited cycle-1 estimates. The move was paired with an AI-1-class light radiator at `1.65 kg/kW` deployed double-sided and run hot (the mass dial), and it assumes a five-year LEO service life plus in-house, vertically integrated, assembly-line production. The investor believes `20/20` is conservative at that scale. [2026-12-24: the default now carries `$3,000/kW` for solar and `$1,000/kW` for the radiator, built up from parts (`RLDC-SOLAR-RADIATOR-COST`) and below this memo's bands; `20/20` is now the feasibility case's.]
 
 This memo asks one thing, on fresh 2025-2026 web evidence: is investor-set `$20k/kW` solar and `$20k/kW` radiator **conservative, central, or aggressive**? It treats cost on its own feet. It does not re-derive the mass dial.
 
@@ -179,7 +179,7 @@ Facts over comfort. These are the honest counts against the default:
 - Starpath advertises space-rated silicon panels at `$11.20/W` (flight) to `$15/W` (Air) in 2026, and is building production capacity ([Payload](https://payloadspace.com/exclusive-starpath-unveils-new-ultra-thin-space-solar-panels/)).
 - Solestial claims space-silicon manufacturing costs `90%` below III-V multijunction and is delivering modules in 2026 ([Solestial](https://solestial.com/)).
 - SpaceX's AI-1 uses `~110 m^2` of deployable liquid radiators (`~1,400 W/m^2` double-sided) and `150 kW` of in-house solar, proving the large productized architecture exists at datacenter-satellite scale ([Data Center Dynamics](https://www.datacenterdynamics.com/en/news/spacex-details-ai1-satellite-data-center-claims-150kw-peak-compute/)).
-- The model's `$20k/kW` solar default implies an array price of about `$15/W`, which is inside the current advertised space-silicon market.
+- The `$20k/kW` solar dial (the default until 2026-12-24, now the feasibility case's) implies an array price of about `$15/W`, which is inside the current advertised space-silicon market.
 - A bottom-up productized radiator BOM at `750 kW`-class lands well under `$20k/kW`, but this is a sketch, not a vendor quote.
 - `$20k/kW` solar and radiator are defensible, estimate-class defaults on 2026 evidence, and are not aggressive.
 

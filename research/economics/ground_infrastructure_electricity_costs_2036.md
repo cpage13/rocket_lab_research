@@ -11,8 +11,9 @@ promoted ground JSON points to those entries.
 **Contract note (2026-09-23):** the JSON paths below use the current ground-v2
 names, and the comparison window is now the anchor cohort's service life (the
 `comparison_period_years` dial was removed); the values remain this pass's
-2026-05-28 read of the pre-rebase default, not current output (the promoted
-reference now reads about `$6.56B` ground, `$8.40B` orbital, `1.28x`).
+2026-05-28 read of the pre-rebase default, not current output (since 2026-12-24
+the promoted reference reads about `$6.56B` ground, `$5.73B` orbital, `0.87x`;
+`$8.40B` and `1.28x`, the default until then, are now the feasibility case).
 
 ## Central Finding
 
@@ -138,8 +139,8 @@ jq '{nodes: .business.years."2036".nodes_deployed_this_year.value, packages_per_
 
 ## Current Ground Math
 
-The current model formulas live in `code/src/data_center/ground.py`. The
-relevant formulas are:
+The current model formulas live in `code/src/data_center/ground.py` and, for the
+ground's costs, `code/src/data_center/ground_config.py`. The relevant formulas are:
 
 ```text
 anchor.gpu_packages = nodes_deployed_this_year * gpus_per_node
@@ -413,8 +414,10 @@ What cannot be claimed publicly yet:
 
 - Do not say the ground total is a certified 2036 fact. It is a
   source-backed scenario/derived estimate.
-- Do not say orbital is cheaper than ground. The current default says the
-  opposite on raw cost.
+- Do not say orbital is cheaper than ground: at this read the default said the
+  opposite. Since 2026-12-24, say both numbers together: `0.87x` built and
+  launched, about `1.03x` with flying the fleet and lost hours counted
+  (`RLDC-ORBIT-UNCOUNTED-2036`).
 - Do not say the project has proven a `1.9x` production token price can clear
   the market. The ratio is a cost requirement under comparable-margin framing,
   not demand evidence.

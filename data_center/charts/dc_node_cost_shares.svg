@@ -1,32 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 382" width="820" height="382" role="img" aria-label="2036 Cohort Five-Year Build &amp; Launch Cost Share ($8.40B, 90 Nodes)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 382" width="820" height="382" role="img" aria-label="What The 90 Nodes Launched In 2036 Cost Over Five Years ($5.73B)">
+  <title>What The 90 Nodes Launched In 2036 Cost Over Five Years ($5.73B)</title>
+  <desc>Base case, $63.7M a node to build and launch. GPUs (Compute): 66.6%, $3.82B. Neutron Launch: 17.9%, $1.03B. Spacecraft Body (Bus): 10.8%, $0.62B. Solar Panels: 3.5%, $0.20B. Radiator (Cooling): 1.2%, $0.07B.</desc>
   <rect x="1" y="1" width="818" height="380" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">2036 Cohort Five-Year Build &amp; Launch Cost Share ($8.40B, 90 Nodes)</text>
-  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Per-node total $93.3M (0-100% full-track scale); compute dominates at 45%, solar &amp; radiator 16% each</text>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">What The 90 Nodes Launched In 2036 Cost Over Five Years ($5.73B)</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Base case: $63.7M a node to build and launch. The GPUs would cost the same on the ground.</text>
   <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="28" y="111" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Compute Hardware</text>
-  <text x="28" y="128" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$3.82B cohort ($42.4M/node)</text>
+  <text x="28" y="111" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">GPUs (Compute)</text>
+  <text x="28" y="128" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$3.82B in all ($42.4M a node)</text>
   <rect x="256" y="100" width="409" height="28" rx="6" fill="#f1f5f9"/>
-  <rect x="256" y="100" width="186.1" height="28" rx="6" fill="#1d4ed8"/>
-  <text x="679" y="119" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">45%</text>
-  <text x="28" y="163" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Solar / Power</text>
-  <text x="28" y="180" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$1.35B cohort ($15.1M/node)</text>
+  <rect x="256" y="100" width="272.37" height="28" rx="6" fill="#1d4ed8"/>
+  <text x="679" y="119" font-size="14" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">66.6%</text>
+  <text x="392.18" y="118.5" font-size="13" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Two thirds of the bill</text>
+  <text x="28" y="163" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Neutron Launch</text>
+  <text x="28" y="180" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$1.03B in all ($11.4M a node)</text>
   <rect x="256" y="152" width="409" height="28" rx="6" fill="#f1f5f9"/>
-  <rect x="256" y="152" width="65.8" height="28" rx="6" fill="#ea580c"/>
-  <text x="679" y="171" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">16%</text>
-  <text x="28" y="215" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Radiator / Thermal</text>
-  <text x="28" y="232" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$1.35B cohort ($15.1M/node)</text>
+  <rect x="256" y="152" width="73.18" height="28" rx="6" fill="#6d28d9"/>
+  <text x="679" y="171" font-size="14" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">17.9%</text>
+  <text x="28" y="215" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Spacecraft Body (Bus)</text>
+  <text x="28" y="232" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$0.62B in all ($6.9M a node)</text>
   <rect x="256" y="204" width="409" height="28" rx="6" fill="#f1f5f9"/>
-  <rect x="256" y="204" width="65.8" height="28" rx="6" fill="#ea580c"/>
-  <text x="679" y="223" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">16%</text>
-  <text x="28" y="267" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Neutron Launch</text>
-  <text x="28" y="284" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$1.25B cohort ($13.9M/node)</text>
+  <rect x="256" y="204" width="44.12" height="28" rx="6" fill="#64748b"/>
+  <text x="679" y="223" font-size="14" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">10.8%</text>
+  <text x="28" y="267" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Solar Panels</text>
+  <text x="28" y="284" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$0.20B in all ($2.3M a node)</text>
   <rect x="256" y="256" width="409" height="28" rx="6" fill="#f1f5f9"/>
-  <rect x="256" y="256" width="60.9" height="28" rx="6" fill="#6d28d9"/>
-  <text x="679" y="275" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">15%</text>
-  <text x="28" y="319" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Bus / Platform</text>
-  <text x="28" y="336" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$0.62B cohort ($6.9M/node)</text>
+  <rect x="256" y="256" width="14.5" height="28" rx="5.8" fill="#ea580c"/>
+  <text x="679" y="275" font-size="14" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">3.5%</text>
+  <text x="28" y="319" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Radiator (Cooling)</text>
+  <text x="28" y="336" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">$0.07B in all ($0.8M a node)</text>
   <rect x="256" y="308" width="409" height="28" rx="6" fill="#f1f5f9"/>
-  <rect x="256" y="308" width="30.3" height="28" rx="6" fill="#64748b"/>
-  <text x="679" y="327" font-size="13" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">7%</text>
-  <text x="28" y="368" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Full grey track = 100% ($8.40B cohort; $93.3M/node). Orbital ops excluded. Source: space/default.json &amp; ground/default.json</text>
+  <rect x="256" y="308" width="4.83" height="28" rx="1.93" fill="#ea580c"/>
+  <text x="679" y="327" font-size="14" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">1.2%</text>
+  <text x="28" y="368" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Full grey track = the whole $5.73B. Amounts are rounded. Flying the fleet is not counted. Sources: space/default.json, ground/default.json</text>
 </svg>

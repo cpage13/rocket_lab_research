@@ -3,9 +3,61 @@
 All notable changes to the `code/` model package: the `rklb-value` orbital
 data-center valuation calculator and, from July 2026, the communications model
 families. Versions track each output JSON **schema version** (the data center:
-space v9 and ground reference ground-v2; the communications application: the
+space v10 and ground reference ground-v2; the communications application: the
 saturation curve saturation-v2, the Iridium model iridium-v7 and the product
 case product-case-v1).
+
+## Data center, space schema v10 (2026-12-24), priced at the ground's cost
+
+The investor moved four values of the default. Solar, the radiator and the launch take a
+production line's cost, and a node sells for 1.5 times what the ground pays a year for the same
+GPUs and power, no longer 1.5 times its own cost. The default until that day is kept whole and
+published beside it as the feasibility (bear) case.
+
+What a reader of the old files must know: in FY2036 the living fleet's revenue fell from $7.42B
+to $5.70B because the price is now the ground's, while the margin rose from 33.3 to 40.5 percent
+because the node costs less (profit $2.47B to $2.31B). Building and launching moved from 1.2802
+to 0.8739 times the ground's five-year cost. No launch, node, GPU package or megawatt moved, and
+neither did the ground's own cost ($6.56B) or its schema (ground-v2). Every value of the old
+default stands in `data_center/models/space/feasibility.json`.
+
+### Added
+
+- **The price's basis, `inputs.config.price`.** `basis` names the yearly cost R multiplies:
+  `ground_cost` (the default) or `own_cost` (the rule until now). `ground` holds the ground's
+  costs, which a scenario reads from their one home (`ground: ground_default.yaml`, a path
+  beside the scenario file).
+- **`physical.years[].ground_cost_annual_per_node_musd`**, what the ground pays a year for a
+  node's GPUs and power, with two formulas (`ground_cost_annual_per_node`,
+  `revenue_annual_per_node_from_ground_cost_and_r`) and nine more entries in
+  `inputs.assumption_index`. No field is gone.
+- **The feasibility case**: `scenarios/feasibility.yaml`, promoted by name to
+  `data_center/models/space/feasibility.json`, which Git tracks.
+- **Two modules.** `price.py` holds what a node sells for and earns, moved out of `engine.py`;
+  `ground_config.py` holds the ground's settings, their claim table and their sums, moved out
+  of `ground.py`, so the price and the ground reference read the same ones.
+
+### Changed
+
+- **The four values** (investor-set). Solar goes from $20,000 to $3,000 a kilowatt and the
+  radiator from $20,000 to $1,000 (RLDC-SOLAR-RADIATOR-COST). The launch curve's cost at 100
+  launches a year goes from $13.5M to $10.9M, so a 2036 launch, at 90 a year, costs $11.4M and
+  not $13.9M (RLDC-LAUNCH-COST-2036). The price is RLDC-PRICE-GROUND-BASIS. The launch cost is
+  the data center's own constant, `HIGH_CADENCE_LAUNCH_COST_MUSD`: the shared default in
+  `common/cadence.py`, which communications inherits, did not move.
+- **The margin is a result now**, 25.6 percent in FY2027 to 40.5 in FY2036, where it was 33.3 in
+  every year.
+- **The other scenarios.** `with_premium.yaml` and `upside_7yr.yaml` follow the new default;
+  `ambitious.yaml`, `conservative.yaml` and `volume_stress.yaml` keep pricing on their own cost.
+  `ai1_equivalent.yaml` charges the ground's racks by the megawatt, no longer by each of its 440
+  small GPU packages: the 0.91x published before is 1.30x on that count, and 0.78x at the new
+  default's costs (RLDC-AI1-EQUIVALENT).
+- **The node-cost check** (`node_total_in_band`) starts at $40M, not $50M: the FY2027 node now
+  costs $47M.
+- **The text report** names the cost the price is built on, and its three columns of the fleet's
+  revenue over its own cost are `x_low`, `x_ctr` and `x_high`, no longer called R.
+- **Tests.** The recorded run holds both cases, year by year, and both published space files are
+  held to a fresh run, value for value.
 
 ## The stall floor's start and the passes setting retired, schema saturation-v2 (2026-12-13)
 

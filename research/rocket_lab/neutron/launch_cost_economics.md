@@ -281,7 +281,7 @@ Using the project's working SSO payload of **~9,500 kg reusable (DRL) to SSO** (
 
 ## 7. Recommendation for the valuation model's two dials
 
-The valuation model anchors launch cost on a cadence curve: **~$25M/flight at low cadence (≤5/yr)** declining to **~$13M at high cadence (≥100/yr)** for ~12.5 t to SSO.
+The valuation model anchors launch cost on a cadence curve: **~$25M/flight at low cadence (≤5/yr)** declining to **~$13M at high cadence (≥100/yr)** for ~12.5 t to SSO. [2026-12-24: the data center's default now ends at `$10.9M` at 100 a year (`RLDC-LAUNCH-COST-2036`), on the later Neutron study (`neutron/conclusion.md`), just under the ~$11M this section advises as the curve's low; `$13.5M` is the feasibility case's.]
 
 ### Verdict: KEEP both anchors. They are well-supported by this bottom-up build.
 
