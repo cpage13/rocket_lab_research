@@ -65,12 +65,7 @@ One honest exclusion from this list: operational learning. The build-and-launch 
 
 ## The Runway
 
-Carry the plan forward and revenue stacks like a subscription business. The ten years modeled end in 2036 with Neutron's cadence still climbing, and the five-year pipe is only 60 percent full (`268` living nodes out of `450` at a steady `90/yr`). Run the same model on to 2040, with launches climbing to **300 a year** (`122`, `164`, and `222` on the way), and the living fleet more than triples, to **898 nodes** and about **651 MW**.
-
-| The 2040 Fleet, A Year | Built And Launched | Flying And Lost Hours Counted Too |
-|---|---:|---:|
-| At `1.5x` what the ground pays | **$18.11B** at 41.9% | **$16.21B** at 31.4% |
-| At `1.7x` | **$20.53B** at 48.7% | **$18.37B** at 39.5% |
+Carry the plan forward and revenue stacks like a subscription business. The ten years modeled end in 2036 with Neutron's cadence still climbing, and the five-year pipe is only 60 percent full (`268` living nodes out of `450` at a steady `90/yr`). Run the same model on to 2040, with launches climbing to **300 a year** (`122`, `164`, and `222` on the way), and the living fleet more than triples, to **898 nodes** and about **651 MW**. At `1.5x` what the ground pays, it earns about **$18.1 billion a year** at a 41.9 percent margin, built and launched, or **$16.2 billion** at 31.4 percent with flying and lost hours counted too ([the conclusion](conclusion.md#the-plan-by-date-the-build-out-year-by-year) has `1.7x` beside it).
 
 Nothing in physics stops launches at 90, or at the 150 a year the ten-year window's pads and rockets support (`RLDC-CADENCE-CEILING-150`): 300 takes more of both. The 2036 node already flies a GPU generation nobody has announced, and 2040 leans on more of them. So read these four years as a direction, not a result (`RLDC-FORWARD-WINDOW-2040`; the flying and lost-hours estimates are 2036's, carried on, `RLDC-ORBIT-UNCOUNTED-2036`).
 
