@@ -11,7 +11,7 @@
 #      flat per-cohort multiple with no in-life decay, because a fixed
 #      long-term contract fixes the price.
 # The low / high R brackets and every other dial are identical to the default.
-# Rebased 2026-12-24 onto the current default dials (production-line costs,
+# Rebased 2026-12-25 onto the current default dials (production-line costs,
 # sold at the ground's price).
 #
 # Why this scenario: a 7-year cohort life keeps each node revenue-bearing two
@@ -102,11 +102,11 @@ gospel:
   release_cadence_yr: 1.5
 
 slopes:
-  usd_growth_per_gen: 0.30
+  usd_growth_per_gen: 0.25        # the default (investor-set 2026-12-25)
   # 0.20: per-package power growth/gen; corrected from 0.30
   # (assembly-rate misapplied) per validation V-A, sourcing_audit_05_21.md.
   kw_growth_per_gen: 0.20
-  kg_growth_per_gen: -0.10
+  kg_growth_per_gen: 0.075        # the default (investor-set 2026-12-25)
   pf_growth_per_gen: 0.625
 
 # generations: omitted = KNOWN_GENS.

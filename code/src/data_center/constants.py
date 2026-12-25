@@ -219,10 +219,13 @@ step is real."""
 # Slopes (D12)
 # ============================================================
 
-USD_GROWTH_PER_GEN_DEFAULT: Final[float] = 0.30
-"""EXTRAPOLATION (GPU-012). Default post-Feynman $/package growth per
-generation (+30%). The single source for the
-:class:`data_center.generations.GenerationSlopes` field default."""
+USD_GROWTH_PER_GEN_DEFAULT: Final[float] = 0.25
+"""INVESTOR_SET (2026-12-25; was 0.30, now the feasibility case). Default
+post-Feynman $/package growth per generation (+25%): the package's 20% more
+power, and about 3% a year for the more that goes into it
+(RLDC-GPU-PACKAGE-PRICE). At +20% the price only keeps pace with the power.
+The single source for the :class:`data_center.generations.GenerationSlopes`
+field default."""
 
 KW_GROWTH_PER_GEN_DEFAULT: Final[float] = 0.20
 """EXTRAPOLATION (GPU-010). Default post-Feynman per-package power growth
@@ -231,9 +234,11 @@ assembly-level growth rate, which double-counts when applied per package.
 The single source for the :class:`data_center.generations.GenerationSlopes`
 field default."""
 
-KG_GROWTH_PER_GEN_DEFAULT: Final[float] = -0.10
-"""EXTRAPOLATION (GPU-010). Default post-Feynman per-package mass growth per
-generation (-10%, denser packaging). The single source for the
+KG_GROWTH_PER_GEN_DEFAULT: Final[float] = 0.075
+"""INVESTOR_SET (2026-12-25; was -0.10, now the feasibility case). Default
+post-Feynman per-package mass growth per generation (+7.5%): a package that
+draws 20% more power weighs more, as its power to the 0.4, the way racks have
+grown (RLDC-GPU-PACKAGE-MASS). The single source for the
 :class:`data_center.generations.GenerationSlopes` field default."""
 
 PF_GROWTH_PER_GEN_DEFAULT: Final[float] = 0.625

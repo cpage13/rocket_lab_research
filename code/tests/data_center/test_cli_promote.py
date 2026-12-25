@@ -113,8 +113,8 @@ def test_promote_writes_default_space_and_ground_artifacts(tmp_path: Path) -> No
     ground_text = (models_dir / "ground" / "default.json").read_text(encoding="utf-8")
     space = SpaceModelOutput.model_validate(json.loads(space_text))
     ground = GroundReferenceOutput.model_validate(json.loads(ground_text))
-    assert space.metadata.schema_version == "v10"
-    assert ground.metadata.schema_version == "ground-v2"
+    assert space.metadata.schema_version == "v11"
+    assert ground.metadata.schema_version == "ground-v3"
     assert space.metadata.artifact_role == "promoted_default"
     assert space.inputs.scenario.is_default
     assert ground.metadata.artifact_role == "promoted_ground_default"

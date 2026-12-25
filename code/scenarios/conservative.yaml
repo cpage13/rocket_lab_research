@@ -89,3 +89,6 @@ slopes:
 
 # slopes: the conservative scenario does not bet on a slower technology
 # trajectory: it bets on a hostile envelope, thinner margin, shorter life.
+
+# The GPU table this scenario was built on, not the default's current one.
+generations: feasibility_generations.yaml

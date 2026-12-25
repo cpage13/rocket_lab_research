@@ -972,7 +972,6 @@ def compute_year(
         config,
         fy=fy_calendar,
         year_path=fy_path,
-        gpu_packages=n,
         kw=node_kw,
         compute_cost_musd=as_float(breakdown.compute),
         cost_annual_musd=cost_annual_musd,

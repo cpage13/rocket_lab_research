@@ -134,10 +134,10 @@ MASS_UTIL_FIT_SLACK_PCT: Final[float] = (
 USD_PER_PKG_MAX: Final[int] = 5_000_000
 
 # V3: active-fleet margin floor, a warning. On the ground's price the margin
-# falls with every dearer cost line and every lower multiple, so a run inside
-# the investor's own ranges (solar at $7,500 a kilowatt, a price of 1.45) dips
-# under it in the thin first years. V8 is the rule that stops a year from
-# selling below its cost. The artifact carries margin as a PERCENT (0-100).
+# falls with every dearer cost line and every lower multiple, and the default
+# itself is under it on its first ten nodes (2027 to 2029), when a launch costs
+# most. V8 is the rule that stops a year from selling below its cost. The
+# artifact carries margin as a PERCENT (0-100).
 # No-fleet years are ignored because revenue is zero.
 MARGIN_PCT_MIN: Final[float] = 25.0
 

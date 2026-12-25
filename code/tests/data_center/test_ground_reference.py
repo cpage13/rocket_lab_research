@@ -34,16 +34,16 @@ ANCHOR_YEAR = 2036
 ANCHOR_YEAR_KEY = str(ANCHOR_YEAR)
 SPACE_MODEL_PATH = "data_center/models/space/default.json"
 
-# The 2036 cohort's recorded five-year totals, $M, and orbit over the ground.
-RECORDED_GROUND_TOTAL_MUSD = 6558.813903312
-RECORDED_ORBIT: dict[str, tuple[float, float]] = {
-    "default": (5732.072215578055, 0.8739495128354738),
-    "feasibility": (8396.644819805533, 1.2802078155572436),
+# The 2036 cohort's recorded five-year totals, the ground's and orbit's, $M, and
+# orbit over the ground.
+RECORDED_COMPARISON: dict[str, tuple[float, float, float]] = {
+    "default": (5731.661798855999, 5017.196401578055, 0.8753476003380822),
+    "feasibility": (6558.841654991999, 8396.644819805533, 1.2802023987596596),
 }
 REQUIRED_GROUND_INPUTS = {
     "inputs.config.gpu_package_cost_multiplier",
     "inputs.config.facility_shell_fitout_musd_per_mw",
-    "inputs.config.racked_power_network_musd_per_gpu_package",
+    "inputs.config.racked_power_network_musd_per_mw",
     "inputs.config.energy_price_usd_per_mwh",
     "inputs.config.pue",
     "inputs.config.utilization",
@@ -202,18 +202,16 @@ def _ground_for(
     )
 
 
-@pytest.mark.parametrize("scenario", sorted(RECORDED_ORBIT))
+@pytest.mark.parametrize("scenario", sorted(RECORDED_COMPARISON))
 def test_the_ground_comparison_reproduces_the_record(
     scenario: str, scenarios_dir: Path, default_ground_config: GroundReferenceConfig
 ) -> None:
-    """The default reads 0.87 times the ground and the feasibility case 1.28, over five years."""
-    orbital_total, orbit_to_ground = RECORDED_ORBIT[scenario]
+    """The default reads 0.88 times the ground and the feasibility case 1.28, over five years."""
+    ground_total, orbital_total, orbit_to_ground = RECORDED_COMPARISON[scenario]
     space = run_valuation(load_config(scenarios_dir / f"{scenario}.yaml"))
     reference = _ground_for(space, default_ground_config)
     comparison = reference.comparison
-    assert comparison.ground_total_service_life_cost.value == pytest.approx(
-        RECORDED_GROUND_TOTAL_MUSD, rel=1e-12
-    )
+    assert comparison.ground_total_service_life_cost.value == pytest.approx(ground_total, rel=1e-12)
     assert comparison.orbital_total_service_life_cost.value == pytest.approx(
         orbital_total, rel=1e-12
     )

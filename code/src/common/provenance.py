@@ -207,8 +207,8 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
     "ground_cost_annual_per_node": FormulaSpec(
         formula=(
             "(compute x gpu_package_cost_multiplier "
-            "+ gpus_per_node x racked_power_network_musd_per_gpu_package "
-            "+ MW x (facility_shell_fitout + cooling)) / service_life_years "
+            "+ MW x (facility_shell_fitout + racked_power_network + cooling)) "
+            "/ service_life_years "
             "+ MW x (operations_maintenance + energy a year at pue, utilization and price)"
         ),
         description="What the ground pays a year for the same GPUs and power.",
@@ -330,8 +330,8 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
         formula="anchor_mw x facility_shell_fitout_musd_per_mw",
         description="Ground facility shell and fit-out allocation.",
     ),
-    "ground_racked_power_network_from_package_count": FormulaSpec(
-        formula="anchor_gpu_packages x racked_power_network_musd_per_gpu_package",
+    "ground_racked_power_network_from_mw": FormulaSpec(
+        formula="anchor_mw x racked_power_network_musd_per_mw",
         description="Ground racked-power and networking allocation.",
     ),
     "ground_energy_cost_from_kw_pue_utilization": FormulaSpec(

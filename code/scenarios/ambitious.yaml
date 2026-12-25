@@ -84,3 +84,6 @@ slopes:
 
 # slopes: the ambitious scenario does not bet on a faster technology
 # trajectory: it bets on a generous envelope, richer margin, lighter node.
+
+# The GPU table this scenario was built on, not the default's current one.
+generations: feasibility_generations.yaml

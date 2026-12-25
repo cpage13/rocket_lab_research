@@ -47,6 +47,7 @@ from data_center.generations import (
     KNOWN_GENS,
     GenerationSpec,
     extend_generations,
+    load_generations_yaml,
 )
 from data_center.output import (
     SCHEMA_VERSION,
@@ -216,7 +217,7 @@ def test_compute_n_packages_keeps_the_last_package_at_an_exact_fit() -> None:
     assert short.value == 139
 
 
-def test_exact_fit_scenario_packs_140_and_passes_every_rule() -> None:
+def test_exact_fit_scenario_packs_140_and_passes_every_rule(scenarios_dir: Path) -> None:
     """Objective: the exact-fit trigger end to end (envelope 12.5 t, fixed 2.0 t).
 
     With solar and radiator both at 0.010 t/kW, FY2027's Rubin VR200 fills
@@ -228,6 +229,10 @@ def test_exact_fit_scenario_packs_140_and_passes_every_rule() -> None:
     cfg = config_from_dict(
         {
             "price": {"basis": "own_cost"},
+            "generations": [
+                g.model_dump(mode="json")
+                for g in load_generations_yaml(scenarios_dir / "feasibility_generations.yaml")
+            ],
             "gospel": {
                 "mass_envelope_t": 12.5,
                 "node_mass_fixed_t": 2.0,
@@ -255,7 +260,7 @@ def test_default_package_counts_are_unchanged_by_the_fit_tolerance(
     """
     out = default_output
     counts = [as_int(py.gpus_per_node) for py in out.physical.years.values()]
-    assert counts == [223, 178, 133, 125, 125, 108, 92, 92, 78, 66, 66]
+    assert counts == [223, 250, 163, 125, 125, 106, 89, 89, 75, 63, 63]
 
 
 def test_compute_kw_per_node_is_n_times_kw_per_pkg() -> None:
@@ -357,11 +362,11 @@ def test_compute_year_zero_picks_b300_and_yields_223_packages() -> None:
     assert yc.n_packages == 223
 
 
-def test_compute_year_ten_yields_66_packages() -> None:
-    """FY2036 packs 66 packages (2026-07-14 AI-1-class radiator rebase; was 37)."""
+def test_compute_year_ten_yields_63_packages() -> None:
+    """FY2036 packs 63 packages (the GPU table of 2026-12-25; 66 before it)."""
     yc = compute_year(10, ValuationConfig(), _default_gens())
     assert yc.fy == 2036
-    assert yc.n_packages == 66
+    assert yc.n_packages == 63
 
 
 def test_compute_year_produces_a_full_physical_year() -> None:
@@ -627,15 +632,15 @@ def test_run_valuation_emits_horizon_plus_one_years(default_output: SpaceModelOu
     assert "2036" in out.physical.years
 
 
-def test_run_valuation_validation_populated_with_seventeen_passing_checks(
+def test_run_valuation_validation_populated_with_seventeen_checks(
     default_output: SpaceModelOutput,
 ) -> None:
-    """run_valuation runs the 17 wired V-rules and they all pass on the default scenario."""
+    """run_valuation runs the 17 wired V-rules; only the margin floor warns on the default."""
     out = default_output
     rules = out.meta.validation.rules
     assert len(rules) == 17
     failed = [r.name for r in rules if not r.pass_check]
-    assert not failed, f"unexpected failing checks: {failed}"
+    assert failed == ["positive_margin_floor"]
 
 
 def test_run_valuation_data_dictionary_is_introspected(default_output: SpaceModelOutput) -> None:
@@ -658,10 +663,10 @@ def test_run_valuation_year_zero_n_is_223(default_output: SpaceModelOutput) -> N
     assert as_int(out.physical.years["2026"].gpus_per_node) == 223
 
 
-def test_run_valuation_year_ten_n_is_66(default_output: SpaceModelOutput) -> None:
-    """Year 10 (FY2036) packs 66 packages (2026-07-14 AI-1-class radiator rebase)."""
+def test_run_valuation_year_ten_n_is_63(default_output: SpaceModelOutput) -> None:
+    """Year 10 (FY2036) packs 63 packages (the GPU table of 2026-12-25)."""
     out = default_output
-    assert as_int(out.physical.years["2036"].gpus_per_node) == 66
+    assert as_int(out.physical.years["2036"].gpus_per_node) == 63
 
 
 def test_run_valuation_uses_integer_launch_counts_for_business_math(
@@ -693,7 +698,7 @@ def test_default_yaml_loads_and_runs(default_output: SpaceModelOutput) -> None:
     """The repository's default scenario loads and runs end-to-end."""
     out = default_output
     assert len(out.physical.years) == 11
-    assert out.metadata.schema_version == "v10"
+    assert out.metadata.schema_version == "v11"
 
 
 def test_all_five_scenarios_load_and_run(scenarios_dir: Path) -> None:

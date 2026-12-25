@@ -4,7 +4,8 @@
 #
 # The default until 2026-12-24, kept whole on the investor's word as the
 # labeled feasibility (bear) case: solar and the radiator at $20,000 a kilowatt
-# each, a $13.9M launch in 2036, and a price of 1.5 times the node's own cost,
+# each, a $13.9M launch in 2036, its own GPU table
+# (feasibility_generations.yaml), and a price of 1.5 times the node's own cost,
 # so its margin is 33.3% in every year. Its recorded numbers are held by
 # code/tests/data_center/test_parity.py. Do not move a value here.
 #
@@ -137,5 +138,6 @@ slopes:
   kg_growth_per_gen: -0.10        # mass falls per gen (denser packaging)
   pf_growth_per_gen: 0.625        # implied PF/kW slope ~25%/gen (D12)
 
-# `generations:` omitted = use the bundled KNOWN_GENS (5 sourced gens:
-# B200/GB200, B300/GB300, Rubin VR200, Rubin Ultra, Feynman).
+# The GPU table this case was recorded on, kept whole (Rubin at $70,000 and 23 kg;
+# each generation after Feynman 30% dearer and 10% lighter, the slopes above).
+generations: feasibility_generations.yaml

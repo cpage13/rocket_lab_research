@@ -1,5 +1,5 @@
 # =============================================================================
-# rklb-value: DEFAULT ground reference assumptions (artifact schema ground-v2)
+# rklb-value: DEFAULT ground reference assumptions (artifact schema ground-v3)
 # =============================================================================
 #
 # This is a deliberately small terrestrial input with two readers. It sets the
@@ -17,7 +17,10 @@ scenario_name: "Default ground reference scenario"
 
 gpu_package_cost_multiplier: 1.0
 facility_shell_fitout_musd_per_mw: 18.0
-racked_power_network_musd_per_gpu_package: 0.08
+# By the megawatt since 2026-12-25, as its source has it. It is what the earlier
+# $80,000 a GPU package comes to on the 11.4 kW package it was sized on, so 2036
+# does not move; smaller, earlier packages are no longer charged for a big one.
+racked_power_network_musd_per_mw: 7.015
 energy_price_usd_per_mwh: 85.0
 pue: 1.25
 utilization: 0.85

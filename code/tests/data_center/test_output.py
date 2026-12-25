@@ -329,7 +329,7 @@ def test_run_metadata_carries_schema_version_and_generated_at() -> None:
 def test_minimal_valuation_output_constructs() -> None:
     """A minimum-valid SpaceModelOutput can be built."""
     out = _make_minimal_output()
-    assert out.metadata.schema_version == "v10"
+    assert out.metadata.schema_version == "v11"
     assert "2026" in out.physical.years
     assert "2026" in out.business.years
     assert len(out.meta.validation.rules) == 1
@@ -404,10 +404,10 @@ def test_engine_stamps_the_current_schema_version(default_output: SpaceModelOutp
     """Objective: the artifact records the schema it follows.
 
     Expected: ``metadata.schema_version`` is :data:`SCHEMA_VERSION`, pinned
-    here to ``v10`` so a schema bump is always a deliberate test change.
+    here to ``v11`` so a schema bump is always a deliberate test change.
     """
     out = default_output
-    assert out.metadata.schema_version == SCHEMA_VERSION == "v10"
+    assert out.metadata.schema_version == SCHEMA_VERSION == "v11"
     assert out.metadata.base_year == 2026
     assert out.metadata.horizon_years == 10
 
@@ -588,7 +588,7 @@ def test_engine_output_roundtrips_via_model_validate(default_output: SpaceModelO
     """The engine's space artifact round-trips through JSON."""
     out = default_output
     rebuilt = SpaceModelOutput.model_validate(json.loads(out.model_dump_json()))
-    assert rebuilt.metadata.schema_version == "v10"
+    assert rebuilt.metadata.schema_version == "v11"
     assert len(rebuilt.physical.years) == 11
     assert rebuilt.physical.years["2026"].gpus_per_node.value == 223
 

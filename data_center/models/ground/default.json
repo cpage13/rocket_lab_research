@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "schema_version": "ground-v2",
+    "schema_version": "ground-v3",
     "scenario_name": "Default ground reference scenario",
     "base_year": 2026,
     "horizon_years": 10,
@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-25T02:03:53.373978+00:00",
+    "generated_at": "2026-12-25T16:22:06.255843+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_ground_default",
@@ -19,8 +19,8 @@
     "year": 2036,
     "basis": "deployed_this_year",
     "nodes": 90,
-    "gpu_packages": 5940,
-    "kw": 67744.51199999999,
+    "gpu_packages": 5670,
+    "kw": 64665.21599999998,
     "service_life_years": 5,
     "note": "Annual deployment cohort, not living fleet market share.",
     "source_paths": [
@@ -101,12 +101,12 @@
         "rationale": "Captures terrestrial building and AI-hall fit-out costs.",
         "notes": null
       },
-      "racked_power_network_musd_per_gpu_package": {
-        "path": "inputs.config.racked_power_network_musd_per_gpu_package",
+      "racked_power_network_musd_per_mw": {
+        "path": "inputs.config.racked_power_network_musd_per_mw",
         "label": "Racked power and networking",
-        "value": 0.08,
-        "unit": "MUSD/package",
-        "description": "Racked power and networking allocation per GPU package.",
+        "value": 7.015,
+        "unit": "MUSD/MW",
+        "description": "Racked power and networking allocation per MW.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -351,12 +351,12 @@
         "rationale": "Captures terrestrial building and AI-hall fit-out costs.",
         "notes": null
       },
-      "inputs.config.racked_power_network_musd_per_gpu_package": {
-        "path": "inputs.config.racked_power_network_musd_per_gpu_package",
+      "inputs.config.racked_power_network_musd_per_mw": {
+        "path": "inputs.config.racked_power_network_musd_per_mw",
         "label": "Racked power and networking",
-        "value": 0.08,
-        "unit": "MUSD/package",
-        "description": "Racked power and networking allocation per GPU package.",
+        "value": 7.015,
+        "unit": "MUSD/MW",
+        "description": "Racked power and networking allocation per MW.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -545,7 +545,7 @@
         "name": "gpu_package_acquisition",
         "label": "GPU/package acquisition",
         "cost": {
-          "value": 3817.17468,
+          "value": 3114.61605,
           "unit": "MUSD",
           "formula": "anchor_gpu_packages x space_package_cost x ground_cost_multiplier",
           "formula_name": "ground_gpu_acquisition_from_space_package_cost",
@@ -575,7 +575,7 @@
         "name": "facility_shell_fitout",
         "label": "Facility shell / fit-out allocation",
         "cost": {
-          "value": 1219.4012159999997,
+          "value": 1163.9738879999995,
           "unit": "MUSD",
           "formula": "anchor_mw x facility_shell_fitout_musd_per_mw",
           "formula_name": "ground_facility_cost_from_mw",
@@ -604,15 +604,15 @@
         "name": "racked_power_networking",
         "label": "Racked power and networking",
         "cost": {
-          "value": 475.2,
+          "value": 453.6264902399998,
           "unit": "MUSD",
-          "formula": "anchor_gpu_packages x racked_power_network_musd_per_gpu_package",
-          "formula_name": "ground_racked_power_network_from_package_count",
+          "formula": "anchor_mw x racked_power_network_musd_per_mw",
+          "formula_name": "ground_racked_power_network_from_mw",
           "uses": [
-            "anchor.gpu_packages",
+            "anchor.kw",
             "space:business.years.\"2036\".nodes_deployed_this_year",
-            "space:physical.years.\"2036\".gpus_per_node",
-            "inputs.config.racked_power_network_musd_per_gpu_package"
+            "space:physical.years.\"2036\".kw_per_node",
+            "inputs.config.racked_power_network_musd_per_mw"
           ],
           "sources": [
             "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE"
@@ -623,8 +623,8 @@
         },
         "included": true,
         "source_paths": [
-          "anchor.gpu_packages",
-          "inputs.config.racked_power_network_musd_per_gpu_package"
+          "anchor.kw",
+          "inputs.config.racked_power_network_musd_per_mw"
         ],
         "notes": "Scenario non-GPU rack allocation with sourced support."
       },
@@ -632,7 +632,7 @@
         "name": "energy",
         "label": "Energy over the comparison period",
         "cost": {
-          "value": 267.97611931199987,
+          "value": 255.7953866159999,
           "unit": "MUSD",
           "formula": "anchor_kw x PUE x utilization x hours_per_year x service_life_years / 1000 x usd_per_mwh / 1_000_000",
           "formula_name": "ground_energy_cost_from_kw_pue_utilization",
@@ -669,7 +669,7 @@
         "name": "cooling",
         "label": "Cooling infrastructure",
         "cost": {
-          "value": 270.97804799999994,
+          "value": 258.6608639999999,
           "unit": "MUSD",
           "formula": "anchor_mw x cooling_cost_musd_per_mw",
           "formula_name": "ground_cooling_cost_from_mw",
@@ -698,7 +698,7 @@
         "name": "operations_maintenance_labor",
         "label": "Operations, maintenance, and labor",
         "cost": {
-          "value": 508.0838399999999,
+          "value": 484.98911999999973,
           "unit": "MUSD",
           "formula": "anchor_mw x operations_maintenance_musd_per_mw_year x service_life_years",
           "formula_name": "ground_operations_cost_from_mw_year",
@@ -726,7 +726,7 @@
       }
     ],
     "total_service_life_cost": {
-      "value": 6558.813903312,
+      "value": 5731.661798855999,
       "unit": "MUSD",
       "formula": "sum(component_costs)",
       "formula_name": "total_cost_from_components",
@@ -746,7 +746,7 @@
       "notes": null
     },
     "annualized_cost": {
-      "value": 1311.7627806624,
+      "value": 1146.3323597712,
       "unit": "MUSD/year",
       "formula": "total_cost / anchor.service_life_years (the comparison period)",
       "formula_name": "annualized_cost_from_total_and_period",
@@ -763,7 +763,7 @@
       "notes": null
     },
     "cost_per_gpu_package_service_life": {
-      "value": 1.1041774248,
+      "value": 1.0108750967999998,
       "unit": "MUSD/package",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
@@ -781,7 +781,7 @@
       "notes": null
     },
     "cost_per_mw_service_life": {
-      "value": 96.81690382996635,
+      "value": 88.63593371212124,
       "unit": "MUSD/MW",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
@@ -821,7 +821,7 @@
         "name": "compute",
         "label": "Compute hardware",
         "cost": {
-          "value": 3817.17468,
+          "value": 3114.61605,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -874,7 +874,7 @@
         "name": "solar",
         "label": "Solar/power",
         "cost": {
-          "value": 203.23353599999996,
+          "value": 193.99564799999993,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -901,7 +901,7 @@
         "name": "radiator",
         "label": "Radiator/thermal",
         "cost": {
-          "value": 67.74451199999999,
+          "value": 64.66521599999997,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -953,7 +953,7 @@
       }
     ],
     "total_build_and_launch_cost": {
-      "value": 5732.072215578055,
+      "value": 5017.196401578055,
       "unit": "MUSD",
       "formula": "sum(orbital cohort component costs)",
       "formula_name": "orbital_total_cost_from_space_node_total",
@@ -972,7 +972,7 @@
       "notes": null
     },
     "cost_per_gpu_package_service_life": {
-      "value": 0.964995322487888,
+      "value": 0.8848670902254065,
       "unit": "MUSD/package",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
@@ -990,7 +990,7 @@
       "notes": null
     },
     "cost_per_mw_service_life": {
-      "value": 84.61308593643801,
+      "value": 77.58725187863065,
       "unit": "MUSD/MW",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
@@ -1008,7 +1008,7 @@
       "notes": null
     },
     "kw": {
-      "value": 67744.51199999999,
+      "value": 64665.21599999998,
       "unit": "kW",
       "formula": "nodes_deployed_this_year x kw_per_node",
       "formula_name": "kw_deployed_this_year_from_nodes",
@@ -1024,7 +1024,7 @@
       "notes": null
     },
     "gpu_packages": {
-      "value": 5940,
+      "value": 5670,
       "unit": "count",
       "formula": "nodes_deployed_this_year x gpus_per_node",
       "formula_name": "ground_anchor_gpu_packages_from_nodes_and_packages",
@@ -1062,7 +1062,7 @@
   },
   "comparison": {
     "ground_total_service_life_cost": {
-      "value": 6558.813903312,
+      "value": 5731.661798855999,
       "unit": "MUSD",
       "formula": "sum(component_costs)",
       "formula_name": "total_cost_from_components",
@@ -1082,7 +1082,7 @@
       "notes": null
     },
     "orbital_total_service_life_cost": {
-      "value": 5732.072215578055,
+      "value": 5017.196401578055,
       "unit": "MUSD",
       "formula": "sum(orbital cohort component costs)",
       "formula_name": "orbital_total_cost_from_space_node_total",
@@ -1101,7 +1101,7 @@
       "notes": null
     },
     "absolute_delta": {
-      "value": 826.7416877339447,
+      "value": 714.4653972779442,
       "unit": "MUSD",
       "formula": "ground_cost - orbital_cost",
       "formula_name": "absolute_delta_from_totals",
@@ -1117,7 +1117,7 @@
       "notes": null
     },
     "ground_to_orbit_ratio": {
-      "value": 1.1442308569468314,
+      "value": 1.1424033145390171,
       "unit": "ratio",
       "formula": "numerator / denominator",
       "formula_name": "ratio_from_totals",
@@ -1133,7 +1133,7 @@
       "notes": null
     },
     "orbit_to_ground_ratio": {
-      "value": 0.8739495128354738,
+      "value": 0.8753476003380822,
       "unit": "ratio",
       "formula": "numerator / denominator",
       "formula_name": "ratio_from_totals",
@@ -1149,7 +1149,7 @@
       "notes": null
     },
     "cost_per_gpu_package_delta": {
-      "value": 0.13918210231211203,
+      "value": 0.1260080065745932,
       "unit": "MUSD",
       "formula": "ground_cost - orbital_cost",
       "formula_name": "absolute_delta_from_totals",
@@ -1165,7 +1165,7 @@
       "notes": null
     },
     "cost_per_mw_delta": {
-      "value": 12.203817893528338,
+      "value": 11.04868183349059,
       "unit": "MUSD",
       "formula": "ground_cost - orbital_cost",
       "formula_name": "absolute_delta_from_totals",
@@ -1184,7 +1184,7 @@
       {
         "name": "compute",
         "ground_cost": {
-          "value": 3817.17468,
+          "value": 3114.61605,
           "unit": "MUSD",
           "formula": "anchor_gpu_packages x space_package_cost x ground_cost_multiplier",
           "formula_name": "ground_gpu_acquisition_from_space_package_cost",
@@ -1203,7 +1203,7 @@
           "notes": null
         },
         "orbital_reference_cost": {
-          "value": 3817.17468,
+          "value": 3114.61605,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -1256,7 +1256,7 @@
       {
         "name": "platform_vs_facility",
         "ground_cost": {
-          "value": 1694.6012159999998,
+          "value": 1617.6003782399994,
           "unit": "MUSD",
           "formula": "sum(component_costs)",
           "formula_name": "total_cost_from_components",
@@ -1290,7 +1290,7 @@
           "notes": null
         },
         "absolute_delta": {
-          "value": 1076.312717496,
+          "value": 999.3118797359995,
           "unit": "MUSD",
           "formula": "ground_cost - orbital_cost",
           "formula_name": "absolute_delta_from_totals",
@@ -1306,7 +1306,7 @@
           "notes": null
         },
         "ground_to_orbit_ratio": {
-          "value": 2.740793691133229,
+          "value": 2.6162550041831882,
           "unit": "ratio",
           "formula": "numerator / denominator",
           "formula_name": "ratio_from_totals",
@@ -1326,7 +1326,7 @@
       {
         "name": "power_thermal_operations",
         "ground_cost": {
-          "value": 1047.0380073119998,
+          "value": 999.4453706159995,
           "unit": "MUSD",
           "formula": "sum(component_costs)",
           "formula_name": "total_cost_from_components",
@@ -1343,7 +1343,7 @@
           "notes": null
         },
         "orbital_reference_cost": {
-          "value": 270.97804799999994,
+          "value": 258.6608639999999,
           "unit": "MUSD",
           "formula": "sum(component_costs)",
           "formula_name": "total_cost_from_components",
@@ -1359,7 +1359,7 @@
           "notes": null
         },
         "absolute_delta": {
-          "value": 776.0599593119998,
+          "value": 740.7845066159996,
           "unit": "MUSD",
           "formula": "ground_cost - orbital_cost",
           "formula_name": "absolute_delta_from_totals",
@@ -1881,9 +1881,9 @@
         "source_class": "input"
       },
       {
-        "path": "inputs.config.racked_power_network_musd_per_gpu_package",
+        "path": "inputs.config.racked_power_network_musd_per_mw",
         "description": "Racked power and networking allocation input.",
-        "unit": "MUSD/package",
+        "unit": "MUSD/MW",
         "type": "cell",
         "source_class": "input"
       },
@@ -2190,7 +2190,7 @@
       },
       {
         "path": "metadata.schema_version",
-        "description": "The artifact's JSON schema version ('v10' for the space model, 'ground-v2' for the ground reference).",
+        "description": "The artifact's JSON schema version ('v11' for the space model, 'ground-v3' for the ground reference).",
         "unit": "",
         "type": "string",
         "source_class": "constant"
@@ -2349,7 +2349,7 @@
         "severity": "pass",
         "what_tested": "The ground anchor is the space run's anchor-year deployed-year cohort.",
         "expected_condition": "year=2036, basis=deployed_this_year, and nodes, GPU packages, kW, and service life equal the space output's anchor-year cohort.",
-        "observed_result": "year=2036; basis=deployed_this_year; nodes=90 (space 90); gpu_packages=5940 (space 5940); kw=67744.5 (space 67744.5); service_life_years=5 (space 5).",
+        "observed_result": "year=2036; basis=deployed_this_year; nodes=90 (space 90); gpu_packages=5670 (space 5670); kw=64665.2 (space 64665.2); service_life_years=5 (space 5).",
         "related_json_paths": [
           "anchor.year",
           "anchor.basis",
@@ -2436,6 +2436,6 @@
       "placeholder": 0,
       "stale": 0
     },
-    "schema_version_notes": "ground-v2 reference output anchored to the 2036 deployed-year space-model cohort over its service life; ground assumptions are source-status tagged through the research wiki source ledger. A 'uses' entry prefixed 'space:' resolves in the space artifact at anchor.space_model_path; every other entry resolves in this artifact. Since ground-v1 the cost fields over the comparison period are named *_service_life* (they were *_five_year*), the duplicate orbital_reference.five_year_cost_view is gone (read orbital_reference.total_build_and_launch_cost), and the data dictionary's source_class is lowercase."
+    "schema_version_notes": "ground-v3 reference output anchored to the 2036 deployed-year space-model cohort over its service life; ground assumptions are source-status tagged through the research wiki source ledger. A 'uses' entry prefixed 'space:' resolves in the space artifact at anchor.space_model_path; every other entry resolves in this artifact. New in ground-v3: racked power and networking are charged by the megawatt (inputs.config.racked_power_network_musd_per_mw), not by the GPU package. Since ground-v1 the cost fields over the comparison period are named *_service_life* (they were *_five_year*), the duplicate orbital_reference.five_year_cost_view is gone (read orbital_reference.total_build_and_launch_cost), and the data dictionary's source_class is lowercase."
   }
 }

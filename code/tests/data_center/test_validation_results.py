@@ -44,7 +44,7 @@ _EXPECTED_FAILURES: dict[str, set[str]] = {
     "ambitious": set(),
     "conservative": set(),
     "feasibility": set(),
-    "upside_7yr": set(),
+    "upside_7yr": {"positive_margin_floor"},
     "with_premium": set(),
     "volume_stress": {"volume_fits_horizon"},
     "ai1_equivalent": {"pf_per_kw_in_band"},
@@ -76,14 +76,15 @@ def _not_passing(output: SpaceModelOutput) -> set[str]:
     return {r.validation_id for r in output.meta.validation_results if r.severity != "pass"}
 
 
-def test_default_scenario_passes_every_check_including_the_default_guards(
+def test_default_scenario_fails_no_check_including_the_default_guards(
     run_scenario: RunScenario,
 ) -> None:
-    """Objective: the canonical default passes all 23 published checks.
+    """Objective: the canonical default publishes 23 checks and fails none.
 
     Expected: 17 mirrored V-rules, the three model invariants (year-10
     cadence, living fleet distinct from the deployed cohort, no placeholder
-    or stale input), and the three default guards, every one ``pass``.
+    or stale input), and the three default guards, every one ``pass`` but the
+    margin floor, which warns on the thin first years.
     """
     output = run_scenario("default")
     assert output.inputs.scenario.path == DEFAULT_SCENARIO_PATH
@@ -95,7 +96,8 @@ def test_default_scenario_passes_every_check_including_the_default_guards(
         "living_fleet_distinct_from_deployed_year_cohort",
         "release_critical_inputs_have_no_placeholder_or_stale_status",
     } <= set(ids)
-    assert not _not_passing(output)
+    assert _not_passing(output) == {"positive_margin_floor"}
+    assert not [r for r in output.meta.validation_results if r.severity == "fail"]
 
 
 @pytest.mark.parametrize("name", sorted(_EXPECTED_FAILURES))
@@ -108,7 +110,7 @@ def test_shipped_scenarios_carry_no_default_pinned_check(
     year-10 cadence invariant passes against the scenario's own dial, and
     the only non-passing checks are the documented real ones (volume_stress
     overfills the fairing; ai1_equivalent's pinned silicon sits below the
-    PF/kW band).
+    PF/kW band; upside_7yr warns on its first year's margin).
     """
     output = run_scenario(name)
     ids = {r.validation_id for r in output.meta.validation_results}

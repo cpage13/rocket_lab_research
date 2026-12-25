@@ -44,35 +44,52 @@ class RecordedMoney:
     fleet_revenue: float
 
 
-# The hardware is the same in both runs.
-RECORDED_NODES: tuple[RecordedNode, ...] = (
-    RecordedNode(223, "B300/GB300", 457.150, 12.4976, 3345.0),
-    RecordedNode(178, "Rubin VR200", 462.800, 12.4484, 6052.0),
-    RecordedNode(133, "Rubin Ultra", 554.610, 12.4418, 6916.0),
-    RecordedNode(125, "Feynman", 687.500, 12.4469, 12500.0),
-    RecordedNode(125, "Feynman", 687.500, 12.4469, 12500.0),
-    RecordedNode(108, "Gen+1(extrap)", 712.800, 12.4889, 17550.0),
-    RecordedNode(92, "Gen+2(extrap)", 728.640, 12.4625, 24293.75),
-    RecordedNode(92, "Gen+2(extrap)", 728.640, 12.4625, 24293.75),
-    RecordedNode(78, "Gen+3(extrap)", 741.312, 12.4462, 33469.9219),
-    RecordedNode(66, "Gen+4(extrap)", 752.7168, 12.4549, 46021.1426),
-    RecordedNode(66, "Gen+4(extrap)", 752.7168, 12.4549, 46021.1426),
-)
+RECORDED_NODES: dict[str, tuple[RecordedNode, ...]] = {
+    # The GPU table of 2026-12-25: Rubin on as built to fly, heavier each generation.
+    "default": (
+        RecordedNode(223, "B300/GB300", 457.150, 12.4976, 3345.0),
+        RecordedNode(250, "Rubin VR200", 650.000, 12.4725, 8500.0),
+        RecordedNode(163, "Rubin Ultra", 679.710, 12.4838, 8476.0),
+        RecordedNode(125, "Feynman", 687.500, 12.4469, 12500.0),
+        RecordedNode(125, "Feynman", 687.500, 12.4469, 12500.0),
+        RecordedNode(106, "Gen+1(extrap)", 699.600, 12.4894, 17225.0),
+        RecordedNode(89, "Gen+2(extrap)", 704.880, 12.4452, 23501.5625),
+        RecordedNode(89, "Gen+2(extrap)", 704.880, 12.4452, 23501.5625),
+        RecordedNode(75, "Gen+3(extrap)", 712.800, 12.4486, 32182.6172),
+        RecordedNode(63, "Gen+4(extrap)", 718.5024, 12.4304, 43929.2725),
+        RecordedNode(63, "Gen+4(extrap)", 718.5024, 12.4304, 43929.2725),
+    ),
+    # The table the bear case was recorded on (feasibility_generations.yaml).
+    "feasibility": (
+        RecordedNode(223, "B300/GB300", 457.150, 12.4976, 3345.0),
+        RecordedNode(178, "Rubin VR200", 462.800, 12.4484, 6052.0),
+        RecordedNode(133, "Rubin Ultra", 554.610, 12.4418, 6916.0),
+        RecordedNode(125, "Feynman", 687.500, 12.4469, 12500.0),
+        RecordedNode(125, "Feynman", 687.500, 12.4469, 12500.0),
+        RecordedNode(108, "Gen+1(extrap)", 712.800, 12.4889, 17550.0),
+        RecordedNode(92, "Gen+2(extrap)", 728.640, 12.4625, 24293.75),
+        RecordedNode(92, "Gen+2(extrap)", 728.640, 12.4625, 24293.75),
+        RecordedNode(78, "Gen+3(extrap)", 741.312, 12.4462, 33469.9219),
+        RecordedNode(66, "Gen+4(extrap)", 752.7168, 12.4549, 46021.1426),
+        RecordedNode(66, "Gen+4(extrap)", 752.7168, 12.4549, 46021.1426),
+    ),
+}
 
 RECORDED_MONEY: dict[str, tuple[RecordedMoney, ...]] = {
-    # Production-line costs, sold at 1.50 times the ground's cost (2026-12-24).
+    # Production-line costs, sold at 1.50 times the ground's cost (2026-12-24), on
+    # the GPU table and the ground's racks by the megawatt of 2026-12-25.
     "default": (
-        RecordedMoney(10.08772, 14.62328, 0, 0.0),
-        RecordedMoney(9.41424, 12.65499, 2, 25.3100),
-        RecordedMoney(11.73713, 15.94046, 5, 73.1313),
-        RecordedMoney(12.63528, 18.33774, 10, 164.8200),
-        RecordedMoney(12.03816, 18.33774, 19, 329.8596),
-        RecordedMoney(12.29299, 19.22316, 33, 598.9839),
-        RecordedMoney(12.55879, 20.01605, 53, 1014.0270),
-        RecordedMoney(12.12173, 20.01605, 85, 1666.7672),
-        RecordedMoney(12.49234, 20.87954, 131, 2639.9348),
-        RecordedMoney(12.97451, 21.86271, 192, 4005.2851),
-        RecordedMoney(12.73794, 21.86271, 268, 5703.8050),
+        RecordedMoney(10.08772, 10.23335, 0, 0.0),
+        RecordedMoney(12.47200, 15.99178, 2, 31.9836),
+        RecordedMoney(12.91721, 17.05450, 5, 83.1471),
+        RecordedMoney(12.63528, 16.78458, 10, 167.0700),
+        RecordedMoney(12.03816, 16.78458, 19, 318.1312),
+        RecordedMoney(11.92693, 17.43774, 33, 562.2595),
+        RecordedMoney(11.80099, 17.94480, 53, 925.0615),
+        RecordedMoney(11.36392, 17.94480, 85, 1501.9660),
+        RecordedMoney(11.34984, 18.54192, 131, 2363.6811),
+        RecordedMoney(11.38590, 19.10554, 192, 3550.0076),
+        RecordedMoney(11.14933, 19.10554, 268, 5025.3778),
     ),
     # Solar and radiator at $20,000 a kilowatt, sold at 1.50 times its own cost.
     "feasibility": (
@@ -112,9 +129,9 @@ def test_code_defaults_equal_the_default_scenario_file(scenarios_dir: Path) -> N
     assert from_file == from_code
 
 
-def test_every_years_node_matches_the_record(output: SpaceModelOutput) -> None:
+def test_every_years_node_matches_the_record(scenario: str, output: SpaceModelOutput) -> None:
     """The GPU packages, their generation, power, mass and compute, 2026 to 2036."""
-    for fy, recorded in zip(RECORDED_YEARS, RECORDED_NODES, strict=True):
+    for fy, recorded in zip(RECORDED_YEARS, RECORDED_NODES[scenario], strict=True):
         node = output.physical.years[fy]
         assert as_int(node.gpus_per_node) == recorded.gpu_packages, fy
         assert node.frontier_generation.value == recorded.frontier, fy

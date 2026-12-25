@@ -80,8 +80,11 @@ from data_center.output import YEAR_UNIT, YEARS_UNIT, ArtifactRole, RunMetadata,
 
 logger = logging.getLogger(__name__)
 
-GROUND_SCHEMA_VERSION: Final[str] = "ground-v2"
-"""Public schema version for the ground reference artifact. ``ground-v2``
+GROUND_SCHEMA_VERSION: Final[str] = "ground-v3"
+"""Public schema version for the ground reference artifact. ``ground-v3``
+(2026-12-25) charges racked power and networking by the megawatt:
+``inputs.config.racked_power_network_musd_per_mw`` replaces
+``racked_power_network_musd_per_gpu_package``. ``ground-v2``
 (2026-09-23) renames the fields that hold costs over the comparison period,
 which is the anchor cohort's service life (not a fixed five years):
 ``ground.total_service_life_cost``, ``ground.cost_per_gpu_package_service_life``,
@@ -424,6 +427,9 @@ def build_ground_reference_output(
             "source-status tagged through the research wiki source ledger. A 'uses' "
             f"entry prefixed '{SPACE_PATH_PREFIX}' resolves in the space artifact at "
             "anchor.space_model_path; every other entry resolves in this artifact. "
+            "New in ground-v3: racked power and networking are charged by the "
+            "megawatt (inputs.config.racked_power_network_musd_per_mw), not by the "
+            "GPU package. "
             "Since ground-v1 the cost fields over the comparison period are named "
             "*_service_life* (they were *_five_year*), the duplicate "
             "orbital_reference.five_year_cost_view is gone (read "
@@ -698,7 +704,6 @@ def _ground_components(
         ground_config,
         compute_cost_musd=float(anchor.nodes)
         * as_float(space_output.physical.years[key].cost_breakdown.compute),
-        gpu_packages=float(anchor.gpu_packages),
         kw=float(anchor.kw),
         service_life_years=float(anchor.service_life_years),
     )
@@ -751,19 +756,16 @@ def _ground_components(
             cost=_provenance_cell(
                 value=lines.racked_power_network,
                 unit="MUSD",
-                formula_name="ground_racked_power_network_from_package_count",
+                formula_name="ground_racked_power_network_from_mw",
                 uses=[
-                    *_anchor_uses(anchor, AnchorQuantity.GPU_PACKAGES),
-                    "inputs.config.racked_power_network_musd_per_gpu_package",
+                    *_anchor_uses(anchor, AnchorQuantity.KW),
+                    "inputs.config.racked_power_network_musd_per_mw",
                 ],
                 sources=[GROUND_RACKED_POWER_NETWORK_CLAIM_ID],
                 source_status=SourceStatus.DERIVED_ESTIMATE,
                 description="Racked power distribution and networking allocation.",
             ),
-            source_paths=[
-                "anchor.gpu_packages",
-                "inputs.config.racked_power_network_musd_per_gpu_package",
-            ],
+            source_paths=["anchor.kw", "inputs.config.racked_power_network_musd_per_mw"],
             notes="Scenario non-GPU rack allocation with sourced support.",
         ),
         _component(

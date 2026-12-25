@@ -65,9 +65,12 @@ from data_center.input_manifest import InputManifest
 
 logger = logging.getLogger(__name__)
 
-SCHEMA_VERSION: Final[str] = "v10"
+SCHEMA_VERSION: Final[str] = "v11"
 """The space artifact's schema version, the single place it is defined (mirrors
-``GROUND_SCHEMA_VERSION`` in ``ground.py``). ``v10`` (2026-12-24) prices a node
+``GROUND_SCHEMA_VERSION`` in ``ground.py``). ``v11`` (2026-12-25) charges the
+ground's racked power and networking by the megawatt:
+``inputs.config.price.ground.racked_power_network_musd_per_mw`` replaces
+``racked_power_network_musd_per_gpu_package``. ``v10`` (2026-12-24) prices a node
 on the ground's cost of the same GPUs and power (``inputs.config.price``) and
 publishes that cost, ``physical.years[].ground_cost_annual_per_node_musd``.
 ``v9`` (2026-09-23) removes the
@@ -130,8 +133,8 @@ class RunMetadata(BaseModel):
     schema_version: str = Field(
         ...,
         description=(
-            "The artifact's JSON schema version ('v10' for the space model, "
-            "'ground-v2' for the ground reference)."
+            "The artifact's JSON schema version ('v11' for the space model, "
+            "'ground-v3' for the ground reference)."
         ),
     )
     scenario_name: str = Field(

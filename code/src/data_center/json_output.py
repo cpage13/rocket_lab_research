@@ -207,7 +207,10 @@ def build_output(
         schema_version_notes=(
             f"{SCHEMA_VERSION} space output: the typed input manifest, source-status "
             "summary, formula definitions, validation_results, and query examples. "
-            "New in v10: revenue is R times the annual cost inputs.config.price.basis "
+            "New in v11: the ground's racked power and networking are charged by the "
+            "megawatt (inputs.config.price.ground.racked_power_network_musd_per_mw), not "
+            "by the GPU package. "
+            "Since v10 revenue is R times the annual cost inputs.config.price.basis "
             "names (v9 had only the node's own), by default the ground's cost of the "
             "same GPUs and power, which physical.years[].ground_cost_annual_per_node_musd "
             "publishes."

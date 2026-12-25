@@ -9,7 +9,7 @@
 #
 # With-premium intent: central R band lifted above the default (premium
 # capture); everything else identical to the default scenario. Rebased
-# 2026-12-24 onto the current default dials (production-line costs, sold at
+# 2026-12-25 onto the current default dials (production-line costs, sold at
 # the ground's price). The central R band is the one change: 1.65 in 2026, the
 # default's price plus 10 percent, easing to the default's 1.50 by 2036.
 #
@@ -78,11 +78,11 @@ gospel:
   release_cadence_yr: 1.5
 
 slopes:
-  usd_growth_per_gen: 0.30
+  usd_growth_per_gen: 0.25        # the default (investor-set 2026-12-25)
   # 0.20: per-package power growth/gen; corrected from 0.30
   # (assembly-rate misapplied) per validation V-A, sourcing_audit_05_21.md.
   kw_growth_per_gen: 0.20
-  kg_growth_per_gen: -0.10
+  kg_growth_per_gen: 0.075        # the default (investor-set 2026-12-25)
   pf_growth_per_gen: 0.625
 
 # generations: omitted = KNOWN_GENS.

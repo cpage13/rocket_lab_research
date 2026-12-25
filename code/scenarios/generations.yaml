@@ -25,9 +25,9 @@ generations:
     sourcing: fact
 - name: Rubin VR200
   year_available: 2026.5
-  usd_per_pkg: 70000
+  usd_per_pkg: 108000
   kw_per_pkg: 2.6
-  kg_per_pkg: 23.0
+  kg_per_pkg: 7.0
   pf_per_pkg: 34.0
   die_count: 2
   source:
@@ -39,7 +39,7 @@ generations:
   year_available: 2027.5
   usd_per_pkg: 180000
   kw_per_pkg: 4.17
-  kg_per_pkg: 22.0
+  kg_per_pkg: 8.5
   pf_per_pkg: 52.0
   die_count: 4
   source:

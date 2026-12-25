@@ -7,10 +7,8 @@
 # radiator, on AI1's stated silicon (one GB300 NVL72 = B300 GPUs).
 #
 # UNCHANGED from default: mass_envelope_t (12.5 t SSO), launch_cost, cadence,
-# fleet.service_life_years (5 y), r_band (central 1.50x). Only the mass/thermal
-# dials, the pinned silicon and the ground's rack rate change. That rate is the
-# default's 2036 cost a megawatt ($7.0M) for a 2.05 kW package, so the ground is
-# not charged $80,000 for each of this node's 440 small packages.
+# fleet.service_life_years (5 y), r_band (central 1.50x), the ground's costs.
+# Only the mass/thermal dials and the pinned silicon change.
 #
 # AI1's 0.0143 t/kW is a WHOLE-SATELLITE ratio (its own light bus included), so
 # we REDUCE node_mass_fixed_t to 0.10 t (do not stack our heavy 2.5 t dedicated
@@ -61,16 +59,7 @@ volume:             # UNCHANGED from default (note: model volume math never bind
 
 price:
   basis: ground_cost               # UNCHANGED from default
-  ground:                          # the default's ground, but for racks and networking
-    scenario_name: "Default ground reference, racks and networking by the megawatt"
-    gpu_package_cost_multiplier: 1.0
-    facility_shell_fitout_musd_per_mw: 18.0
-    racked_power_network_musd_per_gpu_package: 0.01438   # $7.015M a MW x 2.05 kW (default: 0.08)
-    energy_price_usd_per_mwh: 85.0
-    pue: 1.25
-    utilization: 0.85
-    operations_maintenance_musd_per_mw_year: 1.5
-    cooling_cost_musd_per_mw: 4.0
+  ground: ground_default.yaml
 
 launch_cost:        # UNCHANGED from default
   low_cadence_cost_musd: 25.0

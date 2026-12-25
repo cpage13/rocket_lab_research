@@ -1,7 +1,7 @@
 """Tests for ``data_center.generations``: the typed per-generation input layer.
 
 Coverage:
-    - KNOWN_GENS parity: every field of every entry matches plan § 0's table.
+    - KNOWN_GENS parity: every field of every entry matches the table below.
     - YAML round-trip: dump → load → equal-to-original (via the in-memory
       string round-trip, and via the bundled ``scenarios/generations.yaml``).
     - extend_generations: empty-list rejection; correct cadence + count;
@@ -49,8 +49,8 @@ from data_center.generations import (
     load_generations_yaml,
 )
 
-# Plan § 0 KNOWN_GENS table, replicated here to assert parity. Any change
-# to the gospel must update both the production list and this fixture.
+# The KNOWN_GENS table, replicated here to assert parity. Any change to it
+# must update both the production list and this fixture.
 EXPECTED_KNOWN_GENS: Final[list[dict[str, object]]] = [
     {
         "name": "B200/GB200",
@@ -75,9 +75,9 @@ EXPECTED_KNOWN_GENS: Final[list[dict[str, object]]] = [
     {
         "name": "Rubin VR200",
         "year_available": 2026.5,
-        "usd_per_pkg": 70_000,
+        "usd_per_pkg": 108_000,
         "kw_per_pkg": 2.60,
-        "kg_per_pkg": 23.0,
+        "kg_per_pkg": 7.0,
         "pf_per_pkg": 34.0,
         "die_count": 2,
         "sourcing": SourcingClass.ESTIMATE,
@@ -87,7 +87,7 @@ EXPECTED_KNOWN_GENS: Final[list[dict[str, object]]] = [
         "year_available": 2027.5,
         "usd_per_pkg": 180_000,
         "kw_per_pkg": 4.17,
-        "kg_per_pkg": 22.0,
+        "kg_per_pkg": 8.5,
         "pf_per_pkg": 52.0,
         "die_count": 4,
         "sourcing": SourcingClass.ESTIMATE,
@@ -119,7 +119,7 @@ def test_known_gens_count():
 
 
 def test_known_gens_fields_match_plan_table():
-    """Every field of every KNOWN_GENS entry matches plan § 0's table."""
+    """Every field of every KNOWN_GENS entry matches the table above."""
     assert len(KNOWN_GENS) == len(EXPECTED_KNOWN_GENS)
     for gen, expected in zip(KNOWN_GENS, EXPECTED_KNOWN_GENS):
         assert gen.name == expected["name"]
@@ -309,7 +309,7 @@ def test_extend_generations_gen_plus_one_values_match_prototype():
     """Gen+1 values must match the prototype's `extend()` output exactly.
 
     Feynman base: usd=225_000, kw=5.50, kg=10.0, pf=100.0.
-    Slopes (defaults): usd=+30%, kw=+20%, kg=-10%, pf=+62.5%.
+    Slopes (defaults): usd=+25%, kw=+20%, kg=+7.5%, pf=+62.5%.
     (kw corrected 0.30 -> 0.20 per validation V-A, sourcing_audit_05_21.md.)
     """
     out = extend_generations(list(KNOWN_GENS), GenerationSlopes(), 1.5, 2031.0)
@@ -317,10 +317,10 @@ def test_extend_generations_gen_plus_one_values_match_prototype():
     gen1 = out[-1]
     assert gen1.name == "Gen+1(extrap)"
     assert gen1.year_available == pytest.approx(2030.5, abs=1e-12)
-    # int(225000 * 1.30) = int(292500.0) = 292500
-    assert gen1.usd_per_pkg == 292_500
+    # int(225000 * 1.25) = int(281250.0) = 281250
+    assert gen1.usd_per_pkg == 281_250
     assert math.isclose(gen1.kw_per_pkg, 5.50 * 1.20, abs_tol=EXTRAP_TOLERANCE)
-    assert math.isclose(gen1.kg_per_pkg, 10.0 * 0.90, abs_tol=EXTRAP_TOLERANCE)
+    assert math.isclose(gen1.kg_per_pkg, 10.0 * 1.075, abs_tol=EXTRAP_TOLERANCE)
     assert math.isclose(gen1.pf_per_pkg, 100.0 * 1.625, abs_tol=EXTRAP_TOLERANCE)
 
 
@@ -329,15 +329,15 @@ def test_extend_generations_gen_plus_five_compounds_correctly():
     out = extend_generations(list(KNOWN_GENS), GenerationSlopes(), 1.5, 2037.0)
     gen5 = out[-1]
     assert gen5.name == "Gen+5(extrap)"
-    # Compound usd: int(int(int(int(int(225000*1.30)*1.30)*1.30)*1.30)*1.30)
+    # Compound usd: int(int(int(int(int(225000*1.25)*1.25)*1.25)*1.25)*1.25)
     expected_usd = 225_000
     for _ in range(5):
-        expected_usd = int(expected_usd * 1.30)
+        expected_usd = int(expected_usd * 1.25)
     assert gen5.usd_per_pkg == expected_usd
     # Floats: simple compounding (no int truncation).
     # kw slope corrected 0.30 -> 0.20 per validation V-A (sourcing_audit_05_21.md).
     assert math.isclose(gen5.kw_per_pkg, 5.50 * (1.20**5), abs_tol=1e-6)
-    assert math.isclose(gen5.kg_per_pkg, 10.0 * (0.90**5), abs_tol=1e-6)
+    assert math.isclose(gen5.kg_per_pkg, 10.0 * (1.075**5), abs_tol=1e-6)
     assert math.isclose(gen5.pf_per_pkg, 100.0 * (1.625**5), abs_tol=1e-6)
 
 

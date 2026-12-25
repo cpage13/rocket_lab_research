@@ -190,12 +190,12 @@ def test_compute_validation_returns_exactly_seventeen_checks(
     assert len(compute_validation(default_output)) == 17
 
 
-def test_compute_validation_default_scenario_all_pass(
+def test_compute_validation_default_scenario_warns_only_on_its_first_margins(
     default_output: SpaceModelOutput,
 ) -> None:
-    """Every wired rule passes on the default scenario."""
+    """Every wired rule passes on the default scenario but the margin floor, a warning."""
     failing = [c for c in compute_validation(default_output) if not c.pass_check]
-    assert not failing, f"unexpected failing checks: {[(c.name, c.computed) for c in failing]}"
+    assert [(c.name, c.severity) for c in failing] == [("positive_margin_floor", Severity.MINOR)]
 
 
 def test_compute_validation_preserves_declaration_order(
@@ -373,10 +373,10 @@ def test_v2_usd_per_pkg_max_constant() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_v3_default_scenario_passes(default_output: SpaceModelOutput) -> None:
-    """Default active-fleet central margin stays above the 25% floor."""
+def test_v3_warns_on_the_defaults_thin_first_years(default_output: SpaceModelOutput) -> None:
+    """The default's margin is under the 25% floor on its first ten nodes, and over it after."""
     check = check_positive_margin_floor(default_output)
-    assert check.pass_check
+    assert check.computed == "failed years: ['2027', '2028', '2029']"
     assert check.severity == Severity.MINOR
 
 

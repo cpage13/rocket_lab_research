@@ -177,7 +177,7 @@ class GenerationSlopes(BaseModel):
     )
     kg_growth_per_gen: float = Field(
         default=KG_GROWTH_PER_GEN_DEFAULT,
-        description=("kg/pkg growth per generation (negative = denser packaging)."),
+        description="kg/pkg growth per generation (negative = lighter each generation).",
         ge=GENERATION_SLOPE_MIN,
         le=GENERATION_SLOPE_MAX,
     )
@@ -230,9 +230,9 @@ KNOWN_GENS: Final[list[GenerationSpec]] = [
     GenerationSpec(
         name="Rubin VR200",
         year_available=2026.5,
-        usd_per_pkg=70_000,
+        usd_per_pkg=108_000,
         kw_per_pkg=2.60,
-        kg_per_pkg=23.0,
+        kg_per_pkg=7.0,
         pf_per_pkg=34.0,
         die_count=2,
         source=Source(
@@ -247,7 +247,7 @@ KNOWN_GENS: Final[list[GenerationSpec]] = [
         year_available=2027.5,
         usd_per_pkg=180_000,
         kw_per_pkg=4.17,
-        kg_per_pkg=22.0,
+        kg_per_pkg=8.5,
         pf_per_pkg=52.0,
         die_count=4,
         source=Source(
@@ -276,7 +276,11 @@ KNOWN_GENS: Final[list[GenerationSpec]] = [
 """The five sourced GPU generations covering FY2024.5–FY2029.
 
 Origin: ``research/ai_hardware/gpu_generational_roadmap.md`` (numerical
-values), with claim-status cross-checks in ``research/SOURCE_INDEX.md``.
+values), with claim-status cross-checks in ``research/SOURCE_INDEX.md``. Two
+exceptions, set 2026-12-25: Rubin's price is its rack's, $7.8M over 72 packages
+(``RLDC-GPU-PACKAGE-PRICE``), and Rubin and Rubin Ultra weigh what they would
+built to fly, not in a ground rack (``RLDC-GPU-PACKAGE-MASS``). B200 and B300
+keep their ground-rack weights: no default launch carries either.
 
 The exact values **must** match the sourced generation table in this module and
 the source ledger; this is tested by the parity test in

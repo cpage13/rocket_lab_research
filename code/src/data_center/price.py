@@ -117,7 +117,6 @@ def compute_price_year(
     *,
     fy: int,
     year_path: FieldPath,
-    gpu_packages: int,
     kw: float,
     compute_cost_musd: float,
     cost_annual_musd: float,
@@ -128,7 +127,6 @@ def compute_price_year(
         config: The run's config (the basis, the ground's settings, R, the life).
         fy: The launch year.
         year_path: Public path of the year's per-node record.
-        gpu_packages: GPU packages on the node.
         kw: The node's installed power, kW.
         compute_cost_musd: What the node's GPU packages cost, $M.
         cost_annual_musd: The node's own cost a year, $M.
@@ -138,7 +136,6 @@ def compute_price_year(
         value=ground_cost_lines(
             config.price.ground,
             compute_cost_musd=compute_cost_musd,
-            gpu_packages=float(gpu_packages),
             kw=kw,
             service_life_years=float(life),
         ).total
@@ -147,7 +144,6 @@ def compute_price_year(
         formula_name="ground_cost_annual_per_node",
         uses=[
             f"{year_path}.cost_breakdown.compute",
-            f"{year_path}.gpus_per_node",
             f"{year_path}.kw_per_node",
             SERVICE_LIFE_PATH,
             *(f"{GROUND_SETTINGS_PATH}.{name}" for name in GROUND_INPUT_SPECS),

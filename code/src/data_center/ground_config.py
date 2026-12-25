@@ -59,8 +59,9 @@ DEFAULT_GPU_PACKAGE_COST_MULTIPLIER: Final[float] = 1.0
 DEFAULT_FACILITY_SHELL_FITOUT_MUSD_PER_MW: Final[float] = 18.0
 """Source-linked facility shell / fit-out allocation per MW."""
 
-DEFAULT_RACKED_POWER_NETWORK_MUSD_PER_GPU_PACKAGE: Final[float] = 0.08
-"""Scenario racked-power and networking allocation per GPU package."""
+DEFAULT_RACKED_POWER_NETWORK_MUSD_PER_MW: Final[float] = 7.015
+"""Scenario racked-power and networking allocation per MW: $80,000 on the
+11.4 kW package of 2036 it was sized on."""
 
 DEFAULT_ENERGY_PRICE_USD_PER_MWH: Final[float] = 85.0
 """Source-linked delivered electricity price in USD per MWh."""
@@ -142,11 +143,11 @@ class GroundReferenceConfig(BaseModel):
         ge=ZERO_COST,
         description="Facility shell and fit-out allocation per MW.",
     )
-    racked_power_network_musd_per_gpu_package: float = Field(
-        default=DEFAULT_RACKED_POWER_NETWORK_MUSD_PER_GPU_PACKAGE,
+    racked_power_network_musd_per_mw: float = Field(
+        default=DEFAULT_RACKED_POWER_NETWORK_MUSD_PER_MW,
         strict=True,
         ge=ZERO_COST,
-        description="Racked power and networking allocation per GPU package.",
+        description="Racked power and networking allocation per MW.",
     )
     energy_price_usd_per_mwh: float = Field(
         default=DEFAULT_ENERGY_PRICE_USD_PER_MWH,
@@ -192,7 +193,7 @@ class GroundAssumptionInputTree(BaseModel):
     facility_shell_fitout_musd_per_mw: InputCell = Field(
         ..., description="Facility shell / fit-out allocation input."
     )
-    racked_power_network_musd_per_gpu_package: InputCell = Field(
+    racked_power_network_musd_per_mw: InputCell = Field(
         ..., description="Racked power and networking allocation input."
     )
     energy_price_usd_per_mwh: InputCell = Field(..., description="Energy-price input.")
@@ -232,7 +233,6 @@ def ground_cost_lines(
     config: GroundReferenceConfig,
     *,
     compute_cost_musd: float,
-    gpu_packages: float,
     kw: float,
     service_life_years: float,
 ) -> GroundCostLines:
@@ -244,7 +244,6 @@ def ground_cost_lines(
     Args:
         config: The ground's assumptions.
         compute_cost_musd: What orbit pays for the cohort's GPU packages, $M.
-        gpu_packages: The cohort's GPU packages.
         kw: The cohort's installed IT power, kW.
         service_life_years: The years the cohort runs.
     """
@@ -252,7 +251,7 @@ def ground_cost_lines(
     return GroundCostLines(
         gpu_packages=compute_cost_musd * config.gpu_package_cost_multiplier,
         facility=mw * config.facility_shell_fitout_musd_per_mw,
-        racked_power_network=gpu_packages * config.racked_power_network_musd_per_gpu_package,
+        racked_power_network=mw * config.racked_power_network_musd_per_mw,
         energy=(
             kw
             * config.pue
@@ -312,9 +311,9 @@ GROUND_INPUT_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         claim_id=GROUND_FACILITY_FITOUT_CLAIM_ID,
         source_status=SourceStatus.SOURCED_ESTIMATE,
     ),
-    "racked_power_network_musd_per_gpu_package": _ground_spec(
+    "racked_power_network_musd_per_mw": _ground_spec(
         label="Racked power and networking",
-        unit="MUSD/package",
+        unit="MUSD/MW",
         rationale="Captures non-GPU rack-side electrical and network integration.",
         claim_id=GROUND_RACKED_POWER_NETWORK_CLAIM_ID,
         source_status=SourceStatus.SCENARIO,

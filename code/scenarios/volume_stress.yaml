@@ -119,5 +119,5 @@ slopes:
   kg_growth_per_gen: -0.10        # mass falls per gen (denser packaging)
   pf_growth_per_gen: 0.625        # implied PF/kW slope ~25%/gen (D12)
 
-# `generations:` omitted = use the bundled KNOWN_GENS (5 sourced gens:
-# B200/GB200, B300/GB300, Rubin VR200, Rubin Ultra, Feynman).
+# The GPU table this scenario was built on, not the default's current one.
+generations: feasibility_generations.yaml

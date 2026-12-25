@@ -130,11 +130,11 @@ gospel:
 
 slopes:
   # Post-Feynman per-generation growth slopes (every ~18 months).
-  usd_growth_per_gen: 0.30
+  usd_growth_per_gen: 0.25        # investor-set 2026-12-25 (was 0.30); RLDC-GPU-PACKAGE-PRICE
   # 0.20: per-package power growth/gen; corrected from 0.30
   # (assembly-rate misapplied) per validation V-A, sourcing_audit_05_21.md.
   kw_growth_per_gen: 0.20
-  kg_growth_per_gen: -0.10        # mass falls per gen (denser packaging)
+  kg_growth_per_gen: 0.075        # investor-set 2026-12-25 (was -0.10): more power, more to carry; RLDC-GPU-PACKAGE-MASS
   pf_growth_per_gen: 0.625        # implied PF/kW slope ~25%/gen (D12)
 
 # `generations:` omitted = use the bundled KNOWN_GENS (5 sourced gens:
