@@ -37,7 +37,7 @@ What it checks, on every line of every page:
     ``comms_cadence.share_of_fleet``) is, each dotted part, a code word: an identifier of the
     code (``code/src/``) or a word of a string literal there that is not a docstring, the
     source class a docstring opens with (``SOURCED_FACT``), a word of the scenarios or of the
-    five promoted JSON artifacts, or a name a test module defines at its top level. A word
+    six promoted JSON artifacts, or a name a test module defines at its top level. A word
     the code keeps only in a comment or a docstring (a history note naming a removed field)
     is not a code word. The level names the commands print (``ERROR``) count as names;
   - a code-name pattern matches at least one code word (``*_SPECS``), and a dotted one part
@@ -112,12 +112,13 @@ _SOURCE_LEDGER = "research/SOURCE_INDEX.md"
 
 _PROMOTED_ARTIFACTS = (
     "data_center/models/space/default.json",
+    "data_center/models/space/feasibility.json",
     "data_center/models/ground/default.json",
     "communications/models/iridium/default.json",
     "communications/models/iridium/saturation_curve.json",
     "communications/models/product_case/default.json",
 )
-"""The five promoted JSON artifacts, whose keys and values are code names a page may cite."""
+"""The six promoted JSON artifacts, whose keys and values are code names a page may cite."""
 
 _SCENARIOS_DIR = "code/scenarios"
 """The scenario files, whose keys are the dials a page may cite."""
@@ -604,7 +605,7 @@ def _jq_problems(repo_dir: Path, page: Path, arguments: list[str]) -> Iterator[t
 
     ``arguments`` are the command's words after ``jq``: flags, the filter, then the files it
     reads, up to the next command. With no file that resolves to a JSON file, the fields are
-    looked up in the five promoted artifacts.
+    looked up in the six promoted artifacts.
     """
     operands: list[str] = []
     for word in arguments:

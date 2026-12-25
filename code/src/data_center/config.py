@@ -389,8 +389,8 @@ class GospelInputs(BaseModel):
 class YearRValue(BaseModel):
     """A single (fiscal year, R) anchor on an R-band trajectory.
 
-    R is the revenue-to-cost multiplier; ``revenue = R x cost``. The
-    engine linearly interpolates R between adjacent anchors.
+    R is the revenue multiple: revenue is R times the annual cost that
+    ``price.basis`` names. The engine interpolates R between adjacent anchors.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -402,7 +402,7 @@ class YearRValue(BaseModel):
     )
     r: float = Field(
         gt=0,
-        description="Revenue-to-cost multiplier R at this fiscal year.",
+        description="Revenue multiple R at this fiscal year.",
     )
 
 

@@ -2,7 +2,7 @@
 
 Space wins here because it turns construction into an assembly line. On the ground, every AI data center is its own building project: land, permits, water, a grid hookup and years of local work. In orbit it is a product. A node comes off the line, rides a Neutron up, and the next one is already behind it.
 
-By 2036, with Neutron flying 90 times a year, that fleet brings in **$5.7B a year** and keeps **$2.3B** of it, a **41% margin**. It charges what a ground operator would charge for the same GPUs and power, and it costs **13% less** to build and launch.
+By 2036 Neutron flies 90 times a year and carries up about 68 MW of new compute that year. The fleet in orbit then brings in **$5.7B a year** and keeps **$2.3B** of it, a **41% margin**. It charges what a ground operator would charge for the same GPUs and power, and it costs **13% less** to build and launch.
 
 The reason is simple. Both sides buy the same GPUs, and in orbit the GPUs are two thirds of the bill. What is left on the ground is a building, racks, a power bill and cooling. What is left in orbit is a satellite bus, solar panels, a radiator and a launch. Put those on a production line, fly them at your own cadence, and together they cost less than what they replace.
 
@@ -156,7 +156,7 @@ What each year's launches add, and what **they alone** earn a year for their fiv
 | 2035 | 70 | 52.7 | 192 | $1.53B | $622M | 0.89x |
 | **2036** | **90** | **67.7** | **268** | **$1.97B** | **$821M** | **0.87x** |
 
-*The first few years are flattered twice. The hardware prices are a full production line's from the first node. And the ground's racks are charged by the GPU package, which costs it more while packages are small: charged by the megawatt, orbit passes the ground in 2032 instead of 2030, and 2036 does not change. Those years are small: 19 of the 301 launches fly by 2030.*
+*The first few years are flattered twice. The hardware prices are a full production line's from the first node. And the ground's racks are charged by the GPU package, which costs it more while packages are small: charged by the megawatt, orbit passes the ground in 2032 instead of 2030. A 2036 launch does not change, and the 2036 fleet, which still flies older launches, brings in about 1% less. Those years are small: 19 of the 301 launches fly by 2030.*
 
 **Nothing in physics stops at 90 a year.** The model's 150-a-year setting (`RLDC-CADENCE-CEILING-150`) is an assumption about one ten-year window, not a ceiling on the business. 2036 sits in the steep part of the climb.
 

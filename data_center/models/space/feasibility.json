@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-25T01:20:17.224429+00:00",
+    "generated_at": "2026-12-25T01:45:57.545521+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_named",
@@ -684,7 +684,7 @@
             "label": "central R anchor 2026",
             "value": 1.5,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "default",
             "source_status": "scenario",
             "source_refs": [
@@ -692,7 +692,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
                 "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -709,7 +709,7 @@
             "label": "central R anchor 2028",
             "value": 1.5,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "default",
             "source_status": "scenario",
             "source_refs": [
@@ -717,7 +717,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
                 "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -734,7 +734,7 @@
             "label": "central R anchor 2030",
             "value": 1.5,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "default",
             "source_status": "scenario",
             "source_refs": [
@@ -742,7 +742,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
                 "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -759,7 +759,7 @@
             "label": "central R anchor 2032",
             "value": 1.5,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "default",
             "source_status": "scenario",
             "source_refs": [
@@ -767,7 +767,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
                 "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -784,7 +784,7 @@
             "label": "central R anchor 2034",
             "value": 1.5,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "default",
             "source_status": "scenario",
             "source_refs": [
@@ -792,7 +792,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
                 "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -809,7 +809,7 @@
             "label": "central R anchor 2036",
             "value": 1.5,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "default",
             "source_status": "scenario",
             "source_refs": [
@@ -817,7 +817,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
                 "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -836,7 +836,7 @@
             "label": "low R anchor 2026",
             "value": 1.2,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -844,7 +844,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -861,7 +861,7 @@
             "label": "low R anchor 2028",
             "value": 1.2,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -869,7 +869,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -886,7 +886,7 @@
             "label": "low R anchor 2030",
             "value": 1.2,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -894,7 +894,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -911,7 +911,7 @@
             "label": "low R anchor 2032",
             "value": 1.2,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -919,7 +919,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -936,7 +936,7 @@
             "label": "low R anchor 2034",
             "value": 1.2,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -944,7 +944,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -961,7 +961,7 @@
             "label": "low R anchor 2036",
             "value": 1.2,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -969,7 +969,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -988,7 +988,7 @@
             "label": "high R anchor 2026",
             "value": 1.8,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -996,7 +996,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -1013,7 +1013,7 @@
             "label": "high R anchor 2028",
             "value": 1.8,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -1021,7 +1021,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -1038,7 +1038,7 @@
             "label": "high R anchor 2030",
             "value": 1.8,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -1046,7 +1046,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -1063,7 +1063,7 @@
             "label": "high R anchor 2032",
             "value": 1.8,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -1071,7 +1071,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -1088,7 +1088,7 @@
             "label": "high R anchor 2034",
             "value": 1.8,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -1096,7 +1096,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -1113,7 +1113,7 @@
             "label": "high R anchor 2036",
             "value": 1.8,
             "unit": "ratio",
-            "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+            "description": "Revenue multiple anchor for one fiscal year.",
             "assumption_role": "sensitivity",
             "source_status": "scenario",
             "source_refs": [
@@ -1121,7 +1121,7 @@
                 "ref_type": "source_index",
                 "ref": "research/SOURCE_INDEX.md#REV-008",
                 "claim_id": "REV-008",
-                "note": "Supports the revenue-to-cost multiple trajectory."
+                "note": "Supports the revenue multiple's trajectory."
               },
               {
                 "ref_type": "research_doc",
@@ -4282,7 +4282,7 @@
         "label": "central R anchor 2026",
         "value": 1.5,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4290,7 +4290,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
             "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4307,7 +4307,7 @@
         "label": "central R anchor 2028",
         "value": 1.5,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4315,7 +4315,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
             "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4332,7 +4332,7 @@
         "label": "central R anchor 2030",
         "value": 1.5,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4340,7 +4340,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
             "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4357,7 +4357,7 @@
         "label": "central R anchor 2032",
         "value": 1.5,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4365,7 +4365,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
             "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4382,7 +4382,7 @@
         "label": "central R anchor 2034",
         "value": 1.5,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4390,7 +4390,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
             "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4407,7 +4407,7 @@
         "label": "central R anchor 2036",
         "value": 1.5,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4415,7 +4415,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#RLDC-REVENUE-MULTIPLE-1_5X",
             "claim_id": "RLDC-REVENUE-MULTIPLE-1_5X",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4432,7 +4432,7 @@
         "label": "low R anchor 2026",
         "value": 1.2,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4440,7 +4440,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4457,7 +4457,7 @@
         "label": "low R anchor 2028",
         "value": 1.2,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4465,7 +4465,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4482,7 +4482,7 @@
         "label": "low R anchor 2030",
         "value": 1.2,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4490,7 +4490,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4507,7 +4507,7 @@
         "label": "low R anchor 2032",
         "value": 1.2,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4515,7 +4515,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4532,7 +4532,7 @@
         "label": "low R anchor 2034",
         "value": 1.2,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4540,7 +4540,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4557,7 +4557,7 @@
         "label": "low R anchor 2036",
         "value": 1.2,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4565,7 +4565,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4582,7 +4582,7 @@
         "label": "high R anchor 2026",
         "value": 1.8,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4590,7 +4590,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4607,7 +4607,7 @@
         "label": "high R anchor 2028",
         "value": 1.8,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4615,7 +4615,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4632,7 +4632,7 @@
         "label": "high R anchor 2030",
         "value": 1.8,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4640,7 +4640,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4657,7 +4657,7 @@
         "label": "high R anchor 2032",
         "value": 1.8,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4665,7 +4665,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4682,7 +4682,7 @@
         "label": "high R anchor 2034",
         "value": 1.8,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4690,7 +4690,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -4707,7 +4707,7 @@
         "label": "high R anchor 2036",
         "value": 1.8,
         "unit": "ratio",
-        "description": "Revenue-to-cost multiple anchor for one fiscal year.",
+        "description": "Revenue multiple anchor for one fiscal year.",
         "assumption_role": "sensitivity",
         "source_status": "scenario",
         "source_refs": [
@@ -4715,7 +4715,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#REV-008",
             "claim_id": "REV-008",
-            "note": "Supports the revenue-to-cost multiple trajectory."
+            "note": "Supports the revenue multiple's trajectory."
           },
           {
             "ref_type": "research_doc",
@@ -19042,6 +19042,6 @@
       "placeholder": 0,
       "stale": 0
     },
-    "schema_version_notes": "v10 space output: the typed input manifest, source-status summary, formula definitions, validation_results, and query examples. Since v9 revenue is R times the annual cost inputs.config.price.basis names, by default the ground's cost of the same GPUs and power, which physical.years[].ground_cost_annual_per_node_musd publishes."
+    "schema_version_notes": "v10 space output: the typed input manifest, source-status summary, formula definitions, validation_results, and query examples. In v10 revenue is R times the annual cost inputs.config.price.basis names, by default the ground's cost of the same GPUs and power, which physical.years[].ground_cost_annual_per_node_musd publishes."
   }
 }

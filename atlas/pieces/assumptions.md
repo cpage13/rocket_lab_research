@@ -284,7 +284,7 @@ terminals' prices in the Iridium and product-case scenarios; no test reads
 every stated line at every setting; and a new data-center scenario's checks
 and citations are tested only once it joins the hand-kept lists
 `_EXPECTED_FAILURES` (`test_validation_results.py`) and `_SCENARIO_NAMES`
-(`test_provenance_uses.py`), which the feasibility case has not.
+(`test_provenance_uses.py`).
 
 **If this changes, update here.** A scenario added, retired or rebased (a
 new data-center scenario also joins those two lists); a ledger section; a

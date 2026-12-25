@@ -898,7 +898,7 @@ def _revenue_cells(
             role=role,
             source_status=SourceStatus.SCENARIO,
             claim_id=claim_id,
-            source_note="Supports the revenue-to-cost multiple trajectory.",
+            source_note="Supports the revenue multiple's trajectory.",
             rationale=(
                 "The central R band is the public default; low/high bands are sensitivities."
             ),
@@ -909,7 +909,7 @@ def _revenue_cells(
                 revenue_anchor_path(band_name, anchor.fy),
                 anchor.r,
                 default_by_year.get(anchor.fy),
-                "Revenue-to-cost multiple anchor for one fiscal year.",
+                "Revenue multiple anchor for one fiscal year.",
                 spec,
                 scenario_path,
             )

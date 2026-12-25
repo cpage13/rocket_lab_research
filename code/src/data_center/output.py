@@ -9,8 +9,8 @@ exactly five keys (D21):
 * ``metadata``: the run's identity (schema version, base year, horizon,
   the three investor-locked enums, generated-at timestamp).
 * ``inputs``: the gospel anchors, the post-Feynman slopes, and the
-  dial blocks (cadence / fleet / volume / R-band / launch-cost) plus the
-  per-generation list.
+  dial blocks (cadence / fleet / volume / R-band / price / launch-cost)
+  plus the per-generation list.
 * ``physical``: the per-year per-node trajectory, each leaf wrapped in a
   :class:`common.provenance.ProvenanceCell`.
 * ``business``: the per-year living-fleet rollup, each leaf a

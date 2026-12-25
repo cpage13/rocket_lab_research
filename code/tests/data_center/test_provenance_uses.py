@@ -71,6 +71,7 @@ from data_center.output import SpaceModelOutput
 
 _SCENARIO_NAMES = (
     "default",
+    "feasibility",
     "conservative",
     "ambitious",
     "upside_7yr",

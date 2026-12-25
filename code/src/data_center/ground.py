@@ -11,7 +11,8 @@ and operations lines always cover the life the orbital cohort is built for.
 It is a small deep module: callers provide a typed :class:`SpaceModelOutput`,
 a typed ground-assumption config, and the repository paths of the space
 artifact and the ground scenario actually used; this module owns the anchor
-selection, input manifest, cost arithmetic, validation, and output contract.
+selection, input manifest, validation, and output contract. The sums are
+:func:`data_center.ground_config.ground_cost_lines`, which the price reads too.
 
 Provenance: every ``uses`` entry resolves. A path without a prefix resolves
 inside the ground artifact (``anchor.*``, ``inputs.config.*``,

@@ -4,14 +4,14 @@
 #
 # The default dial set (scenarios/default.yaml) with an elevated central R
 # band, encoding the orbital-premium uplift (sovereignty + schedule +
-# isolation premium) on top of the cost-coupled rate. The model has no
+# isolation premium) on top of the ground's price. The model has no
 # separate premium dial; the premium folds into the R band.
 #
 # With-premium intent: central R band lifted above the default (premium
 # capture); everything else identical to the default scenario. Rebased
 # 2026-12-24 onto the current default dials (production-line costs, sold at
-# the ground's price); the central R band is the one change. R multiplies the
-# ground's cost, so 1.65 is the ground's price plus 10 percent.
+# the ground's price). The central R band is the one change: 1.65 in 2026, the
+# default's price plus 10 percent, easing to the default's 1.50 by 2036.
 #
 # To run:   uv run rklb-value scenarios/with_premium.yaml
 # =============================================================================

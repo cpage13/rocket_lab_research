@@ -43,6 +43,7 @@ _DEFAULT_GUARD_IDS = {
 _EXPECTED_FAILURES: dict[str, set[str]] = {
     "ambitious": set(),
     "conservative": set(),
+    "feasibility": set(),
     "upside_7yr": set(),
     "with_premium": set(),
     "volume_stress": {"volume_fits_horizon"},

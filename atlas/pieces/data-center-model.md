@@ -2,7 +2,7 @@
 
 **Maturity.** Stable: two recorded ten-year runs lock the base case (the
 default) and the feasibility case. Checked against the working tree at
-6f36490, 2026-12-24.
+abe1638, 2026-12-24.
 
 **Health.** By module; the piece's own Health is open, since its other
 modules were never assessed:
@@ -55,7 +55,7 @@ reference: callers never recreate their internal logic.
 
 | Module | Owns |
 |---|---|
-| `config.py` | the typed scenario boundary (`ValuationConfig`, `PriceBasis`, `load_config`, `anchor_year`) |
+| `config.py` | the typed scenario boundary (`ValuationConfig`, `PriceBasis`, `DataCenterLaunchCostDials`, `load_config`, `anchor_year`) |
 | `engine.py` | the run: `run_valuation`, the per-node math, the cadence year |
 | `generations.py` | the GPU roadmap: `KNOWN_GENS`, extrapolation, `frontier_at` |
 | `fleet.py` | cohorts, R interpolation, the living-fleet rollup |
@@ -64,7 +64,7 @@ reference: callers never recreate their internal logic.
 | `input_manifest.py` | the input tree, the `*_SPECS` claim tables, the flat `inputs.assumption_index` |
 | `output.py` | the artifact schema and its `SCHEMA_VERSION` |
 | `json_output.py` | artifact assembly, its data dictionary built by the shared walker in `code/src/common/meta.py` |
-| `validation.py` | `meta.validation_results`: the V-rules, the model invariants and, for the default only, three default guards: the anchor-year capacity band (a fixed range, so a moved default can fail it), and the central R and the service life (each compared with its code default, so it moves with the default, though its check ID spells the value) |
+| `validation.py` | `meta.validation_results`: the V-rules, the model invariants and, for the default only, three default guards: the anchor-year capacity band (a fixed range, so a moved default can fail it), the central R, sold on the ground's cost, and the service life (each compared with its code default, so it moves with the default, though its check ID spells the value) |
 | `query_examples.py` | the worked `jq` examples, addressed to the anchor year |
 | `ground_config.py` | the ground's settings (`GroundReferenceConfig`), their claim table `GROUND_INPUT_SPECS`, and the one home of the ground's sums (`ground_cost_lines`) |
 | `ground.py` | the ground reference: anchor, input manifest, cost lines, comparison |

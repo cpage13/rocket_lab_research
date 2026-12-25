@@ -52,6 +52,11 @@ default stands in `data_center/models/space/feasibility.json`.
   `ai1_equivalent.yaml` charges the ground's racks by the megawatt, no longer by each of its 440
   small GPU packages: the 0.91x published before is 1.30x on that count, and 0.78x at the new
   default's costs (RLDC-AI1-EQUIVALENT).
+- **What it refuses.** The default promotion refuses a price that reads other ground costs than
+  the ground reference reads, and its guard on R (`default_revenue_multiple_is_1_5x`) also asks
+  for the ground's cost as the basis. A ground cost must be a plain finite number, and a revenue
+  or a margin that is not a number fails its check. A scenario that sets part of `launch_cost`
+  keeps the data center's $10.9M for the rest (`DataCenterLaunchCostDials`).
 - **The node-cost check** (`node_total_in_band`) starts at $40M, not $50M: the FY2027 node now
   costs $47M.
 - **The text report** names the cost the price is built on, and its three columns of the fleet's

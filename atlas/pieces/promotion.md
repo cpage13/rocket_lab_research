@@ -61,7 +61,8 @@ nothing, on any `fail` in either artifact's `meta.validation_results`: the
 V-rules, the model invariants and, for the default scenario only, the
 default guards (the data-center page, `validation.py`). It also refuses a
 destination that is a symbolic link or not a regular file and, in the
-default promotion, an empty anchor-year cohort. The name `default` belongs
+default promotion, an empty anchor-year cohort or a price that reads other
+ground costs than `ground_default.yaml`, which the ground reference reads. The name `default` belongs
 to `scenarios/default.yaml`; any other scenario needs a lowercase
 `--output-name`; the artifact role (`promoted_default` or
 `promoted_named`) follows the scenario, never the name.

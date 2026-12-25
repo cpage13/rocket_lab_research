@@ -16,7 +16,7 @@ Can Rocket Lab build an orbital AI-inference data center around Neutron, manufac
 
 ## How The Pieces Fit Together
 
-One scenario file and one file of ground costs drive both models in a single promotion, and a person reviews the promoted JSON into the static prose you read here:
+One scenario file and one file of ground costs drive both models in a single promotion. The feasibility case is a second scenario file, published beside them. A person reviews the promoted JSON into the static prose you read here:
 
 ![Data Center Model Flow: Scenarios to Space and Ground Outputs](charts/dc_pipeline.svg)
 
@@ -40,7 +40,7 @@ Neutron is the enabler: the Rocket Lab vehicle that can carry this node to orbit
 | **Solar** | ~4% | Off a production line, `$3,000` a kilowatt |
 | **Radiator** | ~1% | Off a production line, `$1,000` a kilowatt |
 
-Any operator, on any rocket, still has to lift the same mass, so a launch-price war is not where orbital compute is won or lost. The real leverage sits in how much compute each launch carries and in the unpriced levers [the structural case](structural_case.md) inventories.
+Launch is 18 percent of a 2036 node's cost, so a rival with a free launch could cut its price by 18 percent and earn the same margin. Rocket Lab could match that price and still keep about 29 percent. The bigger leverage sits in how much compute each launch carries and in the unpriced levers [the structural case](structural_case.md) inventories.
 
 ## Worth Knowing
 

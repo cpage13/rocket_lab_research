@@ -16,14 +16,11 @@ from typing import Final
 
 from common.provenance import FieldPath, ProvenanceCell, as_float, cell
 from data_center.config import PriceBasis, ValuationConfig
-from data_center.fleet import r_at_year
+from data_center.fleet import SERVICE_LIFE_PATH, r_at_year
 from data_center.ground_config import GROUND_INPUT_SPECS, ground_cost_lines
 
 GROUND_SETTINGS_PATH: Final[FieldPath] = "inputs.config.price.ground"
 """Public path of the ground's settings the price reads."""
-
-SERVICE_LIFE_PATH: Final[FieldPath] = "inputs.config.fleet.service_life_years"
-"""Public path of the service life both sides are spread over."""
 
 
 @dataclass(frozen=True)

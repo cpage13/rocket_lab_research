@@ -55,8 +55,9 @@ under a ceiling. The anchors are scenario values (`NTR-010`), not Rocket Lab
 guidance. The ceiling is a parameter of the ten-year window, not a cap on the
 system (the charter's rule on caps): a longer horizon must re-set it. Launch
 cost is the cadence-indexed internal estimate (`NTR-009`), with the data
-center's own cost at 100 a year (`HIGH_CADENCE_LAUNCH_COST_MUSD`,
-`RLDC-LAUNCH-COST-2036`) and a flat one in the Iridium scenario.
+center's own cost at 100 a year (its launch block, `DataCenterLaunchCostDials`,
+changes that one default: `RLDC-LAUNCH-COST-2036`) and a flat one in the
+Iridium scenario.
 
 **Size.** Every module under the line check's first line.
 
@@ -117,9 +118,9 @@ center's own cost at 100 a year (`HIGH_CADENCE_LAUNCH_COST_MUSD`,
     convention catching the expected types alone.
 
 **Tests.** `code/tests/common/`: `test_cadence_move.py` (both configs hold
-these very classes, their defaults equal but for the data center's own launch
-cost, and the shared blocks refuse a YAML boolean or a quoted number in both
-models), `test_cohort.py`, `test_file_io.py` (the loader, the writer and its
+these classes, the data center's launch block a subclass with its own cost at
+100 a year, every other default equal, and the shared blocks refuse a YAML
+boolean or a quoted number in both models), `test_cohort.py`, `test_file_io.py` (the loader, the writer and its
 rollback, the anchoring), `test_input_manifest_move.py`, `test_meta_move.py`
 and `test_provenance_move.py`; that `common` imports no other package under
 `code/src/` is `code/tests/test_package_boundaries.py`'s to hold. The

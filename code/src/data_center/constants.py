@@ -275,7 +275,7 @@ practical-envelope estimate (research/node_design/node_mass_model.md
 Section 7)."""
 
 # ============================================================
-# R-band defaults (scenario revenue-to-cost trajectories)
+# R-band defaults (scenario trajectories of the revenue multiple)
 # ============================================================
 
 R_BAND_CENTRAL_ANCHORS_DEFAULT: Final[tuple[tuple[int, float], ...]] = (
@@ -288,9 +288,9 @@ R_BAND_CENTRAL_ANCHORS_DEFAULT: Final[tuple[tuple[int, float], ...]] = (
 )
 """ESTIMATE/SCENARIO (REV-008). Central R trajectory anchors (6
 anchors). Engine linearly interpolates between adjacent anchors. Flat at
-R=1.50 with no taper: each cohort launches fresh and earns a constant 33.3%
-gross margin across its five-year life. Kept as six anchors so any year can
-be re-shaped per scenario (see scenarios/default.yaml)."""
+R=1.50 with no taper: each cohort launches fresh and keeps its launch year's
+price for life. Kept as six anchors so any year can be re-shaped per scenario
+(see scenarios/default.yaml)."""
 
 R_BAND_LOW_ANCHORS_DEFAULT: Final[tuple[tuple[int, float], ...]] = (
     (2026, 1.20),

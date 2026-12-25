@@ -6,8 +6,9 @@
 # artifact uses the anchor-year (2036) deployed-year cohort from the promoted
 # space model, then applies research-backed ground-side assumptions over that
 # cohort's service life (five years for the default). The comparison period is
-# derived from the space run, not set here. Source statuses are attached in code
-# from research/SOURCE_INDEX.md.
+# derived from the space run, not set here. The default's price reads this file
+# too (price.ground in default.yaml), so a value moved here moves its revenue.
+# Source statuses are attached in code from research/SOURCE_INDEX.md.
 # =============================================================================
 
 scenario_name: "Default ground reference scenario"
