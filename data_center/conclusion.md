@@ -48,7 +48,7 @@ Keeping **30% to 40%** of the price on top of that takes about **1.5x to 1.7x**,
 - **Base** charges `1.5x` what the ground pays, the low end of the range. At that price a ground operator keeps 33%, before overhead.
 - **Up** charges `1.7x`, the high end. The launches and the costs are the base case's. Only the price moves (`RLDC-PRICE-UP-CASE-1_7X`).
 
-| The 2036 Fleet, 268 Nodes | Price, Times The Ground's Cost | Built And Launched | Everything Counted |
+| The 2036 Living Fleet, A Year (268 Nodes) | Price, Times The Ground's Cost | Built And Launched | Everything Counted |
 |---|---:|---:|---:|
 | Bear, at July's own price | 1.97 | $7.42B at 33.3% | $6.64B at 22.8% |
 | Bear, at the ground's price | 1.5 | $5.65B at 12.5% | $5.06B at -1.4% |

@@ -13,7 +13,7 @@ Two Neutron-launched orbital businesses are modeled here: **Communications** (Ir
 | Application | Vehicle | FY2036 Headline (Published Model) | Conclusion |
 |---|---|---|---|
 | **Communications (Iridium L-band)** | Neutron | $10.10B/yr revenue, $8.55B/yr profit (84.6% margin) | [communications/conclusion.md](communications/conclusion.md) |
-| **Orbital AI-inference data center** | Neutron | $5.03B/yr revenue, $1.99B/yr profit (39.6% margin) built and launched, $4.50B at 28.7% with flying the fleet and lost hours counted too; 0.88x the ground's cost, or about 1.03x with those counted | [data_center/conclusion.md](data_center/conclusion.md) |
+| **Orbital AI-inference data center** | Neutron | 268-node living fleet: $5.03B/yr revenue, $1.99B/yr profit (39.6% margin) built and launched, $4.50B at 28.7% with flying and lost hours counted; a 2036 launch is 0.88x the ground's cost, or about 1.03x with those counted | [data_center/conclusion.md](data_center/conclusion.md) |
 
 ![Rocket Lab Research: Two Orbital Applications at FY2036](charts/rklb_applications_fy2036.svg)
 
