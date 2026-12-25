@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #0f172a; }
+  .title { font-size: 19px; font-weight: 700; }
+  .sub { font-size: 12.5px; fill: #475569; }
+  .tick { font-size: 11px; fill: #64748b; }
+  .yr { font-size: 12px; font-weight: 700; fill: #1e293b; }
+  .subyr { font-size: 10.5px; fill: #64748b; }
+  .val { font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+  .val17 { font-size: 10.5px; font-weight: 700; fill: #047857; }
+  .note { font-size: 11px; fill: #334155; }
+  .badge { font-size: 11px; font-weight: 700; fill: #1e40af; }
+</style>
+<rect width="1040" height="560" fill="#ffffff"/>
+<text x="78" y="34" class="title">How Orbital AI Revenue Stacks Like Enterprise Subscriptions (2031 to 2040)</text>
+<text x="78" y="54" class="sub">Base case, everything counted (flying and lost hours included, 2036 estimate extended to 2040). Each launch cohort earns for 5 years.</text>
+<text x="78" y="72" class="sub">Bars = 1.5x ground cost (low end of investor range). Green diamonds = 1.7x ground cost (high end). 2037 to 2040 ramps to 300 launches/yr.</text>
+<rect x="630.0" y="92" width="368.0" height="350" fill="#f8fafc"/>
+<line x1="630.0" y1="92" x2="630.0" y2="442" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="622.0" y="108" text-anchor="end" class="tick">Promoted 10-year ramp (to 90/yr)</text>
+<text x="638.0" y="108" class="badge">Scale-out past 2036 (to 300/yr)</text>
+<line x1="78" y1="442.0" x2="998" y2="442.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="446.0" text-anchor="end" class="tick">$0B</text>
+<line x1="78" y1="372.0" x2="998" y2="372.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="376.0" text-anchor="end" class="tick">$4B</text>
+<line x1="78" y1="302.0" x2="998" y2="302.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="306.0" text-anchor="end" class="tick">$8B</text>
+<line x1="78" y1="232.0" x2="998" y2="232.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="236.0" text-anchor="end" class="tick">$12B</text>
+<line x1="78" y1="162.0" x2="998" y2="162.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="166.0" text-anchor="end" class="tick">$16B</text>
+<line x1="78" y1="92.0" x2="998" y2="92.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="96.0" text-anchor="end" class="tick">$20B</text>
+<rect x="95.5" y="441.5" width="57.0" height="0.5" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="95.5" y="440.7" width="57.0" height="0.8" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="95.5" y="439.4" width="57.0" height="1.3" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="95.5" y="437.0" width="57.0" height="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="95.5" y="433.2" width="57.0" height="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<text x="124.0" y="427.2" text-anchor="middle" class="val">$0.5B</text>
+<text x="124.0" y="460" text-anchor="middle" class="yr">2031</text>
+<text x="124.0" y="475" text-anchor="middle" class="subyr">14/yr</text>
+<rect x="187.5" y="441.2" width="57.0" height="0.8" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="187.5" y="439.9" width="57.0" height="1.3" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="187.5" y="437.5" width="57.0" height="2.4" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="187.5" y="433.7" width="57.0" height="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="187.5" y="427.5" width="57.0" height="6.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<text x="216.0" y="421.5" text-anchor="middle" class="val">$0.8B</text>
+<text x="216.0" y="460" text-anchor="middle" class="yr">2032</text>
+<text x="216.0" y="475" text-anchor="middle" class="subyr">22/yr</text>
+<rect x="279.5" y="440.7" width="57.0" height="1.3" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="279.5" y="438.3" width="57.0" height="2.4" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="279.5" y="434.5" width="57.0" height="3.8" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="279.5" y="428.3" width="57.0" height="6.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="279.5" y="418.5" width="57.0" height="9.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<text x="308.0" y="412.5" text-anchor="middle" class="val">$1.3B</text>
+<text x="308.0" y="460" text-anchor="middle" class="yr">2033</text>
+<text x="308.0" y="475" text-anchor="middle" class="subyr">35/yr</text>
+<rect x="371.5" y="439.6" width="57.0" height="2.4" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="371.5" y="435.8" width="57.0" height="3.8" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="371.5" y="429.6" width="57.0" height="6.2" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="371.5" y="419.8" width="57.0" height="9.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="371.5" y="405.0" width="57.0" height="14.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<line x1="400.0" y1="405.0" x2="400.0" y2="400.0" stroke="#059669" stroke-width="1.6"/>
+<polygon points="400.0,395.0 405.0,400.0 400.0,405.0 395.0,400.0" fill="#059669"/>
+<text x="400.0" y="391.0" text-anchor="middle" class="val">$2.1B</text>
+<text x="400.0" y="460" text-anchor="middle" class="yr">2034</text>
+<text x="400.0" y="475" text-anchor="middle" class="subyr">51/yr</text>
+<rect x="463.5" y="438.2" width="57.0" height="3.8" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="463.5" y="432.0" width="57.0" height="6.2" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="463.5" y="422.2" width="57.0" height="9.8" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="463.5" y="407.3" width="57.0" height="14.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="463.5" y="386.4" width="57.0" height="20.9" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<line x1="492.0" y1="386.4" x2="492.0" y2="379.0" stroke="#059669" stroke-width="1.6"/>
+<polygon points="492.0,374.0 497.0,379.0 492.0,384.0 487.0,379.0" fill="#059669"/>
+<text x="492.0" y="402.4" text-anchor="middle" class="val" style="fill:#ffffff">$3.2B</text>
+<text x="492.0" y="460" text-anchor="middle" class="yr">2035</text>
+<text x="492.0" y="475" text-anchor="middle" class="subyr">70/yr</text>
+<rect x="555.5" y="435.8" width="57.0" height="6.2" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="555.5" y="426.0" width="57.0" height="9.8" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="555.5" y="411.2" width="57.0" height="14.8" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="555.5" y="390.2" width="57.0" height="20.9" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="555.5" y="363.3" width="57.0" height="26.9" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<line x1="584.0" y1="363.3" x2="584.0" y2="352.8" stroke="#059669" stroke-width="1.6"/>
+<polygon points="584.0,347.8 589.0,352.8 584.0,357.8 579.0,352.8" fill="#059669"/>
+<text x="584.0" y="343.8" text-anchor="middle" class="val17">$5.1B</text>
+<text x="584.0" y="379.3" text-anchor="middle" class="val" style="fill:#ffffff">$4.5B</text>
+<text x="584.0" y="460" text-anchor="middle" class="yr">2036</text>
+<text x="584.0" y="475" text-anchor="middle" class="subyr">90/yr</text>
+<rect x="647.5" y="432.2" width="57.0" height="9.8" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="647.5" y="417.4" width="57.0" height="14.8" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="647.5" y="396.4" width="57.0" height="20.9" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="647.5" y="369.5" width="57.0" height="26.9" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="647.5" y="331.8" width="57.0" height="37.7" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<line x1="676.0" y1="331.8" x2="676.0" y2="317.1" stroke="#059669" stroke-width="1.6"/>
+<polygon points="676.0,312.1 681.0,317.1 676.0,322.1 671.0,317.1" fill="#059669"/>
+<text x="676.0" y="347.8" text-anchor="middle" class="val" style="fill:#ffffff">$6.3B</text>
+<text x="676.0" y="460" text-anchor="middle" class="yr">2037</text>
+<text x="676.0" y="475" text-anchor="middle" class="subyr">122/yr</text>
+<rect x="739.5" y="427.2" width="57.0" height="14.8" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="739.5" y="406.2" width="57.0" height="20.9" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="739.5" y="379.3" width="57.0" height="26.9" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="739.5" y="341.6" width="57.0" height="37.7" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="739.5" y="290.0" width="57.0" height="51.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<line x1="768.0" y1="290.0" x2="768.0" y2="269.7" stroke="#059669" stroke-width="1.6"/>
+<polygon points="768.0,264.7 773.0,269.7 768.0,274.7 763.0,269.7" fill="#059669"/>
+<text x="768.0" y="260.7" text-anchor="middle" class="val17">$9.8B</text>
+<text x="768.0" y="306.0" text-anchor="middle" class="val" style="fill:#ffffff">$8.7B</text>
+<text x="768.0" y="460" text-anchor="middle" class="yr">2038</text>
+<text x="768.0" y="475" text-anchor="middle" class="subyr">164/yr</text>
+<rect x="831.5" y="421.1" width="57.0" height="20.9" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="831.5" y="394.1" width="57.0" height="26.9" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="831.5" y="356.4" width="57.0" height="37.7" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="831.5" y="304.8" width="57.0" height="51.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="831.5" y="234.9" width="57.0" height="69.9" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<line x1="860.0" y1="234.9" x2="860.0" y2="207.3" stroke="#059669" stroke-width="1.6"/>
+<polygon points="860.0,202.3 865.0,207.3 860.0,212.3 855.0,207.3" fill="#059669"/>
+<text x="860.0" y="250.9" text-anchor="middle" class="val" style="fill:#ffffff">$11.8B</text>
+<text x="860.0" y="460" text-anchor="middle" class="yr">2039</text>
+<text x="860.0" y="475" text-anchor="middle" class="subyr">222/yr</text>
+<rect x="923.5" y="415.1" width="57.0" height="26.9" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="923.5" y="377.4" width="57.0" height="37.7" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="923.5" y="325.7" width="57.0" height="51.6" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="923.5" y="255.8" width="57.0" height="69.9" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<rect x="923.5" y="158.3" width="57.0" height="97.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+<line x1="952.0" y1="158.3" x2="952.0" y2="120.5" stroke="#059669" stroke-width="1.6"/>
+<polygon points="952.0,115.5 957.0,120.5 952.0,125.5 947.0,120.5" fill="#059669"/>
+<text x="952.0" y="111.5" text-anchor="middle" class="val17">$18.4B</text>
+<text x="952.0" y="174.3" text-anchor="middle" class="val" style="fill:#ffffff">$16.2B</text>
+<text x="952.0" y="460" text-anchor="middle" class="yr">2040</text>
+<text x="952.0" y="475" text-anchor="middle" class="subyr">300/yr</text>
+<rect x="88" y="126" width="445" height="72" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="100" y="146" class="badge">Why 2036 ($4.5B) is only the inflection:</text>
+<text x="100" y="164" class="note">Only 268 nodes are flying (60% of a full 5-yr pipe at 90/yr).</text>
+<text x="100" y="182" class="note">Hold 90/yr flat for 5 yrs: $7.7B/yr. Ramp to 300/yr: $16.2B ($18.4B at 1.7x).</text>
+<rect x="78" y="490" width="920" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="92" y="495" width="12" height="12" rx="2" fill="#1d4ed8"/>
+<text x="110" y="505" class="note">Launched that year (Year 1 of 5)</text>
+<rect x="397" y="495" width="12" height="12" rx="2" fill="#2563eb"/>
+<text x="415" y="505" class="note">1 year old cohort (Year 2 of 5)</text>
+<rect x="702" y="495" width="12" height="12" rx="2" fill="#3b82f6"/>
+<text x="720" y="505" class="note">2 years old cohort (Year 3 of 5)</text>
+<rect x="92" y="515" width="12" height="12" rx="2" fill="#60a5fa"/>
+<text x="110" y="525" class="note">3 years old cohort (Year 4 of 5)</text>
+<rect x="397" y="515" width="12" height="12" rx="2" fill="#93c5fd"/>
+<text x="415" y="525" class="note">4 years old cohort (Year 5 of 5)</text>
+<polygon points="708,517 713,522 708,527 703,522" fill="#059669"/>
+<text x="720" y="525" class="note">1.7x ground cost (up case, high end of range)</text>
+</svg>

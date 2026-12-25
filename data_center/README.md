@@ -1,14 +1,14 @@
 # Data Center
 
-Can Rocket Lab build an orbital AI-inference data center around Neutron, manufacturing the bus, solar, radiators, thermal stack, integration, and launch under one roof? This folder models that business end to end, setting a bottom-up space model beside an equivalent ground data center.
+Can Rocket Lab, an advanced assembly-line manufacturing company that makes rockets, build an orbital AI-inference data center around Neutron by manufacturing the bus, solar, radiators, thermal stack, integration, and launch under one roof? This folder models that business end to end, setting a bottom-up space model beside an equivalent ground data center.
 
-- **2036 deployed scale (the baseline headline):** **90 Neutron launches and 90 new orbital nodes a year** (about **65 MW** of newly deployed compute), at about **0.88x** the five-year cost of the same GPUs and power on the ground, built and launched, and about level with it (1.03x) once flying the fleet and lost hours are counted (read more in **[conclusion.md](conclusion.md)**).
-- **2036 living fleet (separate from the cohort above):** **268 living nodes** (~191 MW) generating **$5.03B a year of revenue** and **$1.99B of annual profit**, a **39.6% margin**, selling at the ground's price. The more cautious feasibility (bear) case reads **1.28x** the ground.
-- **Why Rocket Lab specifically:** Read **[structural_case.md](structural_case.md)** for the pitch (the engine, the vertical-integration margin Rocket Lab pays itself, what the numbers refuse to count, and the runway) and **[ai1_comparison.md](ai1_comparison.md)** for SpaceX's June 2026 design run through this same model.
+- **2036 deployed scale (the baseline headline):** **90 Neutron launches and 90 new orbital nodes a year** (about **65 MW** of newly deployed compute), at about **0.88x** the five-year cost of the same GPU modules and power on the ground, built and launched, and about level with it (**1.03x**) once flying the fleet and lost hours are counted (read more in **[conclusion.md](conclusion.md)**).
+- **2036 living fleet (separate from the cohort above):** **268 living nodes** (~191 MW) generating **$5.03B a year** of revenue and **$1.99B** of profit (**39.6% margin**) built and launched at `1.5x` ground cost (the low end of the investor's range), or **$5.70B** and **$2.66B** (**46.7%**) at `1.7x` (the high end). Counting flying and lost hours too (`RLDC-ORBIT-UNCOUNTED-2036`), that same fleet earns **$4.50B** (**28.7%**) at `1.5x` and **$5.10B** (**37.0%**) at `1.7x`. The more cautious July 2026 feasibility (bear) case stays beside it at **1.28x** the ground.
+- **Why Rocket Lab specifically:** Read **[structural_case.md](structural_case.md)** for the pitch (turning construction into an assembly line, moving from provider to requirer, what the numbers refuse to count, and the 2040 runway) and **[ai1_comparison.md](ai1_comparison.md)** for SpaceX's June 2026 design run through this same model.
 
 ### Quick Links
 
-- **The verdict and charts:** [conclusion.md](conclusion.md)
+- **The verdict and charts:** [conclusion.md](conclusion.md) (including the [2031 to 2040 recurring-revenue cohort chart](charts/dc_recurring_cohort_stack.svg))
 - **The structural pitch:** [structural_case.md](structural_case.md)
 - **SpaceX AI-1 comparison:** [ai1_comparison.md](ai1_comparison.md)
 - **Assumptions and promoted JSON:** [assumptions.md](assumptions.md), [space promoted JSON](models/space/default.json), [feasibility case JSON](models/space/feasibility.json), and [ground promoted JSON](models/ground/default.json)
@@ -24,9 +24,9 @@ One scenario file and one file of ground costs drive both models in a single pro
 
 ## Operating Picture
 
-The unit is a **node**, sized in GPU packages. GPUs and networking are integrated and tested on the ground, packaged into an orbital node, attached to a Rocket Lab bus with solar, radiators, thermal, and laser communications, launched on Neutron, and operated as laser-linked orbital compute for AI inference.
+The unit is a **node**, one Neutron launch's worth of compute sized in GPU modules (called `gpu_packages` in the model JSON). Dense silicon-and-memory GPU modules and networking are integrated and tested on the ground, built directly into custom Rocket Lab flight buses with solar, radiators, thermal, and laser communications (flown as one node or modular satellites per launch), launched on Neutron, and operated as laser-linked orbital compute for AI inference.
 
-Each fiscal year, the model picks a frontier GPU generation, fits as many GPU packages as Neutron's mass envelope allows, computes per-node economics, and rolls the fleet up year by year. Rocket Lab is its own customer for the bus, solar, radiator and thermal, integration, launch, operations, and possibly communications, while GPUs and some networking are the main outside purchases.
+Each fiscal year, the model picks a frontier GPU generation, fits as many GPU modules as Neutron's mass envelope allows, computes per-node economics, and rolls the fleet up year by year. Rocket Lab is its own customer for the bus, solar, radiator and thermal, integration, launch, operations, and possibly communications, while GPU modules and some networking are the main outside purchases.
 
 ## Why Neutron (And Why Launch Is Not The Bottleneck)
 
@@ -34,17 +34,17 @@ Neutron is the enabler: the Rocket Lab vehicle that can carry this node to orbit
 
 | 2036 node subsystem | Approx. share | What it means |
 |---|---:|---|
-| **Compute** | ~62% | The same GPUs the ground buys |
+| **Compute (GPU modules)** | ~62% | The same silicon-and-memory compute the ground buys |
 | **Launch** | ~20% | Halving it moves the cost against the ground from ~0.88x to ~0.79x |
-| **Bus** | ~12% | The biggest hardware line left, at our estimate of an outsider's rate |
+| **Flight bus** | ~12% | The biggest hardware line left, at our estimate of an outsider's rate |
 | **Solar** | ~4% | Off a production line, `$3,000` a kilowatt |
 | **Radiator** | ~1% | Off a production line, `$1,000` a kilowatt |
 
-Launch is 20 percent of a 2036 node's cost, so a rival with a free launch could cut its price by 20 percent and earn the same margin. Rocket Lab could match that price and still keep about 27 percent. The bigger leverage sits in how much compute each launch carries and in the unpriced levers [the structural case](structural_case.md) inventories.
+Launch is 20 percent of a 2036 node's cost, while GPU modules are 62 percent. Hand a rival a free launch: if it passes only its `$11.4M` launch saving to customers, Rocket Lab matches the price and keeps about **34 percent** (built and launched); if the rival cuts price further until its own margin returns to 42 percent, Rocket Lab matches and still keeps about **27 percent**. The bigger leverage sits in how much compute each launch carries and in the unpriced levers [the structural case](structural_case.md) inventories.
 
 ## Worth Knowing
 
-None of this stack has flown. The model translates ground hardware assumptions into orbit, weighs a GPU package as built to fly (`RLDC-GPU-PACKAGE-MASS`), and makes two stated investor-set bets (the run-hot radiator and production-line prices for solar, the radiator and the launch). The case before that second bet, 1.28x the ground, stays published as the feasibility (bear) case, in the conclusion's hedge section.
+None of this stack has flown. The model translates ground hardware assumptions into orbit, weighs each GPU module as built to fly (`RLDC-GPU-PACKAGE-MASS`), and makes two stated investor-set bets (the run-hot radiator and production-line prices for solar, the radiator, and the launch). The case before that second bet, 1.28x the ground, stays published as the feasibility (bear) case, in the conclusion's hedge section.
 
 The [conclusion](conclusion.md) holds the numbers, charts, and single hedge section. [The structural case](structural_case.md) holds the counted-versus-uncounted inventory (the margin Rocket Lab pays itself on buy-priced lines, learning on the bus, weight, the premium lanes) and the runway.
 
@@ -52,7 +52,7 @@ The [conclusion](conclusion.md) holds the numbers, charts, and single hedge sect
 
 | Path | What it is |
 |---|---|
-| [conclusion.md](conclusion.md) | Verdict, charts, and headline numbers. Start here. |
+| [conclusion.md](conclusion.md) | Verdict, charts, recurring-revenue cohort curve, and headline numbers. Start here. |
 | [structural_case.md](structural_case.md) | Structural pitch: engine, uncounted levers, runway. |
 | [ai1_comparison.md](ai1_comparison.md) | SpaceX's June 2026 AI-1 design: where our proportions come from, and the design run through this model. |
 | [assumptions.md](assumptions.md) | Default-assumption ledger and source-status taxonomy. |
