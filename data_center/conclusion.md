@@ -4,7 +4,7 @@ Space wins here because it turns construction into an assembly line. On the grou
 
 By 2036, with Neutron flying 90 times a year, that fleet brings in **$5.7B a year** and keeps **$2.3B** of it, a **41% margin**. It charges what a ground operator would charge for the same GPUs and power, and it costs **13% less** to build and launch.
 
-The reason is simple. Both sides buy the same GPUs, and in orbit the GPUs are two thirds of the bill. What is left on the ground is a building, racks, a power bill and cooling. What is left in orbit is a satellite bus, solar panels, a radiator and a launch. Put those on a production line, fly them at your own cadence, and they cost less than the building does.
+The reason is simple. Both sides buy the same GPUs, and in orbit the GPUs are two thirds of the bill. What is left on the ground is a building, racks, a power bill and cooling. What is left in orbit is a satellite bus, solar panels, a radiator and a launch. Put those on a production line, fly them at your own cadence, and together they cost less than what they replace.
 
 This is the base case: what is reasonable once the hardware comes off a line. The more cautious [feasibility case](#the-one-hedge-the-feasibility-bear-case), with solar and the radiator still at $20,000 a kilowatt each, stays beside it at **1.28x** the ground.
 
@@ -79,7 +79,7 @@ The same 2036 launches (**90 nodes, 5,940 GPU packages, 67.7 MW**, five years) i
 | **Launch** | $0.00B | $1.03B | **+$1.03B** |
 | **Total** | **$6.56B** | **$5.73B** | **-$0.83B (0.87x)** |
 
-*Source: `data_center/models/ground/default.json` (`comparison.component_deltas`); differences are taken before rounding. The ground side is a rough cost screen, not a quote for a site.*
+*Source: `data_center/models/ground/default.json` (`comparison.component_deltas`); differences are taken before rounding. The ground's side is a rough cost screen, not a quote for a site, and it carries about `$0.51B` of upkeep. Orbit's carries none: [the hedge](#the-one-hedge-the-feasibility-bear-case) prices that.*
 
 ![Orbit's Five-Year Cost Over The Ground's, By Case](charts/dc_ground_ratio_postures.svg)
 

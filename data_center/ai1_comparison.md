@@ -37,7 +37,7 @@ AI-1's sizes earn more early, because they lift more kilowatts a launch. By 2036
 | Living fleet (268 nodes): revenue / yr | $5.70B | $5.41B |
 | Living fleet: margin | 40.5% | 45.9% |
 
-The AI-1 sizes read lower because the same launch and the same bus are spread over 902 kW instead of 753. That is what weight does: the less the satellite weighs, the more GPUs ride on each launch.
+The AI-1 sizes read lower for two reasons, about half each. The same launch is spread over 902 kW instead of 753: that is what weight does, since the less the satellite weighs, the more GPUs ride on each launch. And today's GPUs cost less a megawatt than 2036's, so what is saved around them counts for more.
 
 How the model got here, each step one it tracks:
 
