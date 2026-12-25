@@ -51,6 +51,7 @@ evidence.
 | `RLDC-GPU-PACKAGE-MASS` | A GPU package is weighed as built to fly: 7.0 kg for Rubin, 8.5 kg for Rubin Ultra and 10 kg for Feynman, then 7.5 percent more a generation, 13.4 kg in 2036. | `scenario` | Model input, investor-set 2026-12-25, binding sensitivity | `inputs.config.generations[2].kg_per_pkg`; `inputs.config.generation_slopes.kg_growth_per_gen`; [What A GPU Package Costs And Weighs](#what-a-gpu-package-costs-and-weighs) | More power, more to carry. The feasibility case keeps the older table, where a package gets 10 percent lighter each generation while its power climbs; those weights would lift 66 packages a launch in 2036, not 63. |
 | `RLDC-REVENUE-MULTIPLE-1_5X` | The central price is flat at 1.5 times an annual cost, with no taper; the range around it is 1.2 to 1.8. | `scenario` | Model input, public doc claim | `inputs.config.revenue.central`; `business.years."2036".margin_central_pct` | In the base case the cost it multiplies is the ground's (the next row), so the margin is a result: 39.6 percent in 2036, and 24.5 to 49.6 percent across the range. In the feasibility case it is the node's own cost, a flat 33.3 percent. Consistent with comparable cloud and GPU-operator margins (see research/economics/operating_margins_and_revenue_multiple_2026.md), not market-validated: an assumption, not an observed price. |
 | `RLDC-PRICE-GROUND-BASIS` | A node's compute sells at 1.5 times what the ground pays a year for the same GPUs and power, so a cheaper node earns a wider margin. | `scenario` | Model input, investor-set 2026-12-24, public doc claim | `inputs.config.price.basis`; `inputs.config.price.ground` (`code/scenarios/ground_default.yaml`); `physical.years."2036".ground_cost_annual_per_node_musd` | Until 2026-12-24 the price was 1.5 times the node's own cost. The ground pays for its racks and networking by the megawatt since 2026-12-25. By the GPU package, as before, the small packages of the early years paid a big one's share, and orbit seemed to pass the ground in 2030; it passes it in 2032. |
+| `RLDC-PRICE-UP-CASE-1_7X` | The up case sells the base case's fleet at 1.7 times what the ground pays: about $5.70B and a 46.7 percent margin in 2036, built and launched, and about $5.10B and 37.0 percent with flying the fleet and lost hours counted. | `scenario` | Investor-set 2026-12-25, public doc claim | `(1.7 / 1.5) x business.years."2036".revenue_annual_fleet_musd_central`, the cost unchanged | The investor's price range is 1.5 to 1.7. The launches and the costs are the base case's: only the price moves. It is arithmetic on the published file, whose own range stays 1.2 to 1.8. A new 2036 launch earns 48.5 percent, or 39.1 with everything counted (`RLDC-ORBIT-UNCOUNTED-2036`); in 2040, at 300 launches a year, the fleet reads about $20.53B at 48.7 percent, or $18.37B at 39.5 (`RLDC-FORWARD-WINDOW-2040`). |
 | `RLDC-MARKET-100GW-2036` | The rough mid-2030s AI data-center market reference is order-of-100 GW. | `projection` | Public scale sanity check | `research/economics/ai_datacenter_tam.md`; McKinsey 2030 AI-related capacity projection | This is context for scale, not a market-share thesis. |
 | `RLDC-GROUND-COST-BASIS` | The ground comparison asks whether a five-year equivalent ground data-center cohort is in the same order of magnitude as the orbital cohort. | `derived_estimate` | Ground reference boundary, public doc claim | `data_center/models/ground/default.json`; `research/SOURCE_INDEX.md`; `research/economics/ground_infrastructure_electricity_costs_2036.md` | Current ground output labels the comparison `same_order_of_magnitude`. It supports a cost comparison, not proof or market validation. The ground pays for its whole building and cooling plant in the five years compared ([Ground Reference Boundary](#ground-reference-boundary)). |
 | `RLDC-SOLAR-RADIATOR-COST` | Solar costs $3,000 a kilowatt of node power and the radiator $1,000: hardware off a production line that fills 90 launches a year, in AI-1's proportions. | `scenario` | Model input, investor-set 2026-12-24, project build-up | `inputs.config.physical.solar_cost_musd_per_kw`; `inputs.config.physical.radiator_cost_musd_per_kw`; [What A Square Meter Costs](#what-a-square-meter-costs); `research/SOURCE_INDEX.md` `THR-013`, `THR-016` and `THR-021` | An estimate from materials, parts and hours, not a quote. Ranges: $1,500 to $7,500 and $500 to $3,000. The July 2026 research reads higher: $15,000 to $25,000 for solar and $3,000 to $9,000 for the radiator (`research/node_design/solar_radiator_cost_refresh_2026_07.md`). In the middle of those, $20,000 and $5,400, orbit reads about 1.1x the ground. The same price holds in every year, so the first few nodes are flattered. The feasibility case keeps $20,000 each. |
@@ -90,7 +91,7 @@ $1,020 a kilowatt. The model carries $3,000 and $1,000.
 
 ## What A GPU Package Costs And Weighs
 
-A GPU package is the whole unit as sold: its silicon, its memory and its share
+A GPU package (a GPU module on the pages) is the whole unit as sold: its silicon, its memory and its share
 of the rack around it. Nobody has announced a 2036 one, so this one is counted
 up from today's Rubin rack, piece by piece. A project estimate (2026-12-25,
 `derived_estimate`). Rows are rounded.
@@ -145,16 +146,22 @@ lost hours counted, on project estimates, orbit is about level with the ground
 (`RLDC-ORBIT-UNCOUNTED-2036`). The ground's building and cooling plant, $22M a
 megawatt, are charged whole to these five years, though a building lasts longer:
 charged for five years of fifteen, the ground reads about $4.78B and orbit about
-1.05 times it, or about 1.24 with flying and lost hours counted too. It is a cost
-comparison, not proof and not market validation; future work should refine facility shell and fit-out, racked power
-and networking, electricity price, PUE, utilization, cooling, operations,
-maintenance, and comparison-period scope.
+1.05 times it, or about 1.24 with flying and lost hours counted too. The ground may
+also pay for part of its racks twice, by the megawatt and again inside the GPU
+package, whose price is its whole rack's: at Epoch's $4.925M a megawatt for the
+network alone the 2036 margin reads about 38 percent, and with the line at zero
+about 34. It is a cost comparison, not proof and not market validation; future
+work should refine facility shell and fit-out, racked power and networking,
+electricity price, PUE, utilization, cooling, operations, maintenance, and
+comparison-period scope.
 
 ## Price And Sensitivity Boundary
 
 For public wording: the base case charges the ground's price, 1.5 times what
 the ground pays, and earns the difference its lower cost leaves. No secure or
-sovereign premium is in it. The range, 1.2 to 1.8 times, is shown beside it.
+sovereign premium is in it. The model's range, 1.2 to 1.8 times, is shown beside it,
+and so is the up case, 1.7, the high end of the investor's own
+(`RLDC-PRICE-UP-CASE-1_7X`).
 
 The feasibility (bear) case reads 1.28x at $20,000 a kilowatt for solar and the
 radiator each and prices on its own cost. Sold at the ground's price instead, it

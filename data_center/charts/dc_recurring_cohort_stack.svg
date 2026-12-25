@@ -13,12 +13,12 @@
 </style>
 <rect width="1040" height="560" fill="#ffffff"/>
 <text x="78" y="34" class="title">How Orbital AI Revenue Stacks Like Enterprise Subscriptions (2031 to 2040)</text>
-<text x="78" y="54" class="sub">Base case, everything counted (flying and lost hours included, 2036 estimate extended to 2040). Each launch cohort earns for 5 years.</text>
-<text x="78" y="72" class="sub">Bars = 1.5x ground cost (low end of investor range). Green diamonds = 1.7x ground cost (high end). 2037 to 2040 ramps to 300 launches/yr.</text>
+<text x="78" y="54" class="sub">Revenue a year, everything counted (lost hours taken out; the 2036 estimate carried on to 2040). Each launch year earns for five years.</text>
+<text x="78" y="72" class="sub">Bars: a price of 1.5x what the ground pays, the low end of the investor's range. Green diamonds: 1.7x, the high end.</text>
 <rect x="630.0" y="92" width="368.0" height="350" fill="#f8fafc"/>
 <line x1="630.0" y1="92" x2="630.0" y2="442" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
-<text x="622.0" y="108" text-anchor="end" class="tick">Promoted 10-year ramp (to 90/yr)</text>
-<text x="638.0" y="108" class="badge">Scale-out past 2036 (to 300/yr)</text>
+<text x="622.0" y="108" text-anchor="end" class="tick">The ten years modeled (to 90 a year)</text>
+<text x="638.0" y="108" class="badge">Past 2036 (to 300 a year)</text>
 <line x1="78" y1="442.0" x2="998" y2="442.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="68" y="446.0" text-anchor="end" class="tick">$0B</text>
 <line x1="78" y1="372.0" x2="998" y2="372.0" stroke="#e2e8f0" stroke-width="1"/>
@@ -129,20 +129,20 @@
 <text x="952.0" y="460" text-anchor="middle" class="yr">2040</text>
 <text x="952.0" y="475" text-anchor="middle" class="subyr">300/yr</text>
 <rect x="88" y="126" width="445" height="72" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
-<text x="100" y="146" class="badge">Why 2036 ($4.5B) is only the inflection:</text>
-<text x="100" y="164" class="note">Only 268 nodes are flying (60% of a full 5-yr pipe at 90/yr).</text>
-<text x="100" y="182" class="note">Hold 90/yr flat for 5 yrs: $7.7B/yr. Ramp to 300/yr: $16.2B ($18.4B at 1.7x).</text>
+<text x="100" y="146" class="badge">Why 2036 ($4.5B) is only the inflection year:</text>
+<text x="100" y="164" class="note">268 nodes are flying. Five full years at 90 a year is 450.</text>
+<text x="100" y="182" class="note">Hold at 90 a year: $7.7B a year. Climb to 300: $16.2B ($18.4B at 1.7x).</text>
 <rect x="78" y="490" width="920" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
 <rect x="92" y="495" width="12" height="12" rx="2" fill="#1d4ed8"/>
-<text x="110" y="505" class="note">Launched that year (Year 1 of 5)</text>
+<text x="110" y="505" class="note">Launched that year (its year 1 of 5)</text>
 <rect x="397" y="495" width="12" height="12" rx="2" fill="#2563eb"/>
-<text x="415" y="505" class="note">1 year old cohort (Year 2 of 5)</text>
+<text x="415" y="505" class="note">Launched 1 year before (year 2 of 5)</text>
 <rect x="702" y="495" width="12" height="12" rx="2" fill="#3b82f6"/>
-<text x="720" y="505" class="note">2 years old cohort (Year 3 of 5)</text>
+<text x="720" y="505" class="note">Launched 2 years before (year 3 of 5)</text>
 <rect x="92" y="515" width="12" height="12" rx="2" fill="#60a5fa"/>
-<text x="110" y="525" class="note">3 years old cohort (Year 4 of 5)</text>
+<text x="110" y="525" class="note">Launched 3 years before (year 4 of 5)</text>
 <rect x="397" y="515" width="12" height="12" rx="2" fill="#93c5fd"/>
-<text x="415" y="525" class="note">4 years old cohort (Year 5 of 5)</text>
+<text x="415" y="525" class="note">Launched 4 years before (year 5 of 5)</text>
 <polygon points="708,517 713,522 708,527 703,522" fill="#059669"/>
 <text x="720" y="525" class="note">1.7x ground cost (up case, high end of range)</text>
 </svg>

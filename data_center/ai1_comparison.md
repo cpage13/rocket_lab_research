@@ -32,7 +32,7 @@ AI-1's sizes earn more in every year, because they lift more kilowatts a launch.
 
 | FY2036 | Base Case | AI-1 Sizes, Today's GPUs |
 |---|---:|---:|
-| Compute a launch | 719 kW (63 GPU packages) | 902 kW (440 smaller GPU packages) |
+| Compute a launch | 719 kW (63 GPU modules) | 902 kW (440 smaller GPU modules) |
 | Cost over the ground | 0.88x | 0.78x |
 | 2036 launches: revenue / yr | $1.72B | $1.82B |
 | 2036 launches: profit / yr | $0.72B | $0.87B |

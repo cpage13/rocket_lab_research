@@ -93,6 +93,10 @@ Quality bar; these add the claim boundaries:
   lost hours counted, an estimate (`RLDC-ORBIT-UNCOUNTED-2036`).
 - The feasibility (bear) case, 1.28x (`RLDC-FEASIBILITY-CASE-1_28X`), stays
   visible, labeled, and never leads.
+- The data center has three price cases: bear (July 2026's own rule), base (1.5
+  times what the ground pays) and up (1.7, `RLDC-PRICE-UP-CASE-1_7X`). Between
+  base and up only the price moves. Figures built and launched, and figures with
+  everything counted, sit in separate tables or are labeled, never mixed.
 - The same-margin token price, the solar and radiator cost sensitivity and the
   superseded thermal package-density sensitivity are separate claims.
 - Launch cost and cadence are scenario assumptions, not Rocket Lab guidance.

@@ -67,9 +67,14 @@ What the ground pays for the anchor year's deployed-year cohort (the same GPUs a
 the anchor year is the base year plus ten, or the window's last year. The price (R) multiplies the same sums.
 - **Avoid:** ground truth, parity
 
+### GPU module
+One whole GPU as sold: many pieces of silicon and memory in one box, with its share of the rack around it. The public
+pages' word; the model's files and the ledger say GPU package for the same thing.
+- **Avoid:** chip
+
 ### node
-The data-center unit: GPU packages (NVIDIA's as-sold unit) and their hardware on a bus, one per launch.
-- **Avoid:** rack (older research's unit; it would size a node in racks, not GPU packages)
+The data-center unit: GPU modules and their hardware on a bus, one per launch.
+- **Avoid:** rack (older research's unit; it would size a node in racks, not GPU modules)
 
 ### deployed-year cohort versus living fleet
 A cohort is one year's deployment; the living fleet is the cohorts still in service, each retiring

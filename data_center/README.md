@@ -24,7 +24,7 @@ One scenario file and one file of ground costs drive both models in a single pro
 
 ## Operating Picture
 
-The unit is a **node**, one Neutron launch's worth of compute sized in GPU modules (called `gpu_packages` in the model JSON). Dense silicon-and-memory GPU modules and networking are integrated and tested on the ground, built directly into custom Rocket Lab flight buses with solar, radiators, thermal, and laser communications (flown as one node or modular satellites per launch), launched on Neutron, and operated as laser-linked orbital compute for AI inference.
+The unit is a **node**, one Neutron launch's worth of compute sized in GPU modules (the model's files call one a GPU package). Dense silicon-and-memory GPU modules and networking are integrated and tested on the ground, built directly into custom Rocket Lab flight buses with solar, radiators, thermal, and laser communications (flown as one node or modular satellites per launch), launched on Neutron, and operated as laser-linked orbital compute for AI inference.
 
 Each fiscal year, the model picks a frontier GPU generation, fits as many GPU modules as Neutron's mass envelope allows, computes per-node economics, and rolls the fleet up year by year. Rocket Lab is its own customer for the bus, solar, radiator and thermal, integration, launch, operations, and possibly communications, while GPU modules and some networking are the main outside purchases.
 
