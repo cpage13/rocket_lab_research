@@ -19,7 +19,7 @@
 
 ## 0. The framework in one page
 
-The data-center model has a clean spine: start from the **space cost per node**, apply a **1.5x revenue multiple** for a ~33% regular margin, then compare **forward** against a fresh ground build, yielding the 1.92x orbit-to-ground ratio ([`data_center/conclusion.md`](../../data_center/conclusion.md)) [2026-12-24: at this writing; its price is now 1.5 times the ground's cost, and its ratio 0.87x]. The communications model is built in the same shape, with one structural twist the data-center track never faces: in served markets the ground competitor is not a fresh build but an **incumbent defending sunk plant at marginal cost**, so the "forward comparison" forks.
+The data-center model has a clean spine: start from the **space cost per node**, apply a **1.5x revenue multiple** for a ~33% regular margin, then compare **forward** against a fresh ground build, yielding the 1.92x orbit-to-ground ratio ([`data_center/conclusion.md`](../../data_center/conclusion.md)) [2026-12-24: at this writing; its price is now 1.5 times the ground's cost, and its ratio 0.88x]. The communications model is built in the same shape, with one structural twist the data-center track never faces: in served markets the ground competitor is not a fresh build but an **incumbent defending sunk plant at marginal cost**, so the "forward comparison" forks.
 
 The comms chain, stated once:
 

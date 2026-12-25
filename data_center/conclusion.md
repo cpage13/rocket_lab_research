@@ -231,7 +231,7 @@ This is the model as it was published until 2026-12-24, kept whole. The producti
 | Margin | 39.6% | 33.3% |
 | **Profit if both charge the ground's price** | **$1.99B** | **$0.70B** (a 12.5% margin) |
 
-*The feasibility case brings in more for two reasons. It charges more, to cover its own higher cost: 28% more than the ground would for a 2036 launch, 31% more across the fleet. And its GPU packages are dearer, which lifts the ground's price too (`RLDC-FEASIBILITY-CASE-1_28X`). If the hardware stays dear and the customer still pays the ground's price, the fleet keeps `$0.70B` a year, and about nothing once flying it and its lost hours are counted. Older settings read worse, still under 2x: about 1.69x with both at `$40,000` a kilowatt, and about 1.92x with the heavy radiator the model carried before July 2026 (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
+*The feasibility case brings in more for two reasons. It charges more, to cover its own higher cost: 28% more than the ground would for a 2036 launch, 31% more across the fleet. And its GPU packages are dearer and more to a launch, 66 and not 63, which lifts the ground's price too (`RLDC-FEASIBILITY-CASE-1_28X`). If the hardware stays dear and the customer still pays the ground's price, the fleet keeps `$0.70B` a year, and about nothing once flying it and its lost hours are counted. Older settings read worse, still under 2x: about 1.69x with both at `$40,000` a kilowatt, and about 1.92x with the heavy radiator the model carried before July 2026 (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
 
 Four things to hold against the 0.88x:
 

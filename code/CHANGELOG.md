@@ -32,6 +32,9 @@ where it read 0.8739. No launch or node moved.
   FY2036 does not move. Small early packages no longer pay a big one's share, so orbit passes the
   ground in FY2032, not FY2030, and the feasibility case's published ground cost
   (`ground_cost_annual_per_node_musd`) moves in FY2026 to FY2035.
+- **What the new values cite.** In the published inputs, Rubin's price and Rubin's and Rubin Ultra's
+  weights name their own claims (`price_claim_id` and `mass_claim_id` in the table's `source`
+  block); every other GPU value still cites its generation's one claim.
 - **The default warns on its own first years.** Its margin is 22 to 24 percent in FY2027 to FY2029,
   on the first ten nodes, under the 25 percent floor (`positive_margin_floor`, a warning).
 - **The other scenarios.** `feasibility.yaml`, `ambitious.yaml`, `conservative.yaml` and

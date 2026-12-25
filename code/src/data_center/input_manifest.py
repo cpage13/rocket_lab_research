@@ -395,6 +395,7 @@ def _generation_cell(
     unit: str | None,
     description: str,
     generation: GenerationSpec,
+    own_claim_id: str | None,
     derived_from: list[FieldPath] | None,
 ) -> InputCell:
     """Construct one generation input cell.
@@ -411,6 +412,8 @@ def _generation_cell(
         unit: Unit string, or ``None`` for text.
         description: Plain-language meaning of the field.
         generation: The generation the cell belongs to.
+        own_claim_id: The scenario claim a listed value rests on, or ``None``
+            where it rests on the generation's claim, by its sourcing tier.
         derived_from: ``None`` for a listed generation; for an extrapolated
             one, the input paths the value is derived from (empty for the
             generated name).
@@ -418,6 +421,18 @@ def _generation_cell(
     Returns:
         A frozen :class:`InputCell`.
     """
+    if derived_from is None and own_claim_id is not None:
+        return InputCell(
+            path=path,
+            label=label,
+            value=value,
+            unit=unit,
+            description=description,
+            assumption_role=AssumptionRole.DEFAULT,
+            source_status=SourceStatus.SCENARIO,
+            source_refs=[_source_index_ref(own_claim_id, "The claim this value rests on.")],
+            rationale="Set by the investor, in place of the hardware roadmap's value.",
+        )
     refs = _source_refs_for_generation(generation)
     if derived_from is None:
         return InputCell(
@@ -971,7 +986,9 @@ def _generation_tree(
     """
     extrapolated = index >= listed_count
 
-    def field_cell(field: GenerationField, label: str, unit: str) -> InputCell:
+    def field_cell(
+        field: GenerationField, label: str, unit: str, own_claim_id: str | None = None
+    ) -> InputCell:
         """Build the cell for one numeric field of this generation."""
         return _generation_cell(
             path=generation_path(index, field),
@@ -980,6 +997,7 @@ def _generation_tree(
             unit=unit,
             description=_field_description(GenerationSpec, field.value),
             generation=generation,
+            own_claim_id=own_claim_id,
             derived_from=extrapolation_sources(field, listed_count) if extrapolated else None,
         )
 
@@ -991,12 +1009,23 @@ def _generation_tree(
             unit=None,
             description=_field_description(GenerationSpec, "name"),
             generation=generation,
+            own_claim_id=None,
             derived_from=[] if extrapolated else None,
         ),
         year_available=field_cell(GenerationField.YEAR_AVAILABLE, "availability year", "year"),
-        usd_per_pkg=field_cell(GenerationField.USD_PER_PKG, "package cost", "USD/package"),
+        usd_per_pkg=field_cell(
+            GenerationField.USD_PER_PKG,
+            "package cost",
+            "USD/package",
+            generation.source.price_claim_id,
+        ),
         kw_per_pkg=field_cell(GenerationField.KW_PER_PKG, "package power", "kW/package"),
-        kg_per_pkg=field_cell(GenerationField.KG_PER_PKG, "package mass", "kg/package"),
+        kg_per_pkg=field_cell(
+            GenerationField.KG_PER_PKG,
+            "package mass",
+            "kg/package",
+            generation.source.mass_claim_id,
+        ),
         pf_per_pkg=field_cell(GenerationField.PF_PER_PKG, "package compute", "PFLOPS/package"),
         die_count=field_cell(GenerationField.DIE_COUNT, "die count", "dies/package"),
     )

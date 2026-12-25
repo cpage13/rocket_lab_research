@@ -94,8 +94,9 @@ class Source(BaseModel):
     """Structured reference for a sourced figure.
 
     Carries the path to the source wiki doc, an optional anchor/section,
-    an optional quoted figure as it appears in the source, and the
-    confidence tier. ``extra="forbid"``: a typo in a scenario's source
+    an optional quoted figure as it appears in the source, the confidence
+    tier, and, where the price or the weight does not come from that doc,
+    the claim it rests on. ``extra="forbid"``: a typo in a scenario's source
     block fails loudly.
     """
 
@@ -105,6 +106,14 @@ class Source(BaseModel):
     anchor: str | None = Field(None, description="Section / anchor in the doc.")
     quoted_figure: str | None = Field(None, description="The figure as quoted from the source.")
     sourcing: SourcingClass = Field(..., description="FACT / ESTIMATE / EXTRAPOLATION.")
+    price_claim_id: str | None = Field(
+        default=None,
+        description="The scenario claim the price rests on, where it is not the doc's.",
+    )
+    mass_claim_id: str | None = Field(
+        default=None,
+        description="The scenario claim the weight rests on, where it is not the doc's.",
+    )
 
 
 class GenerationSpec(BaseModel):
@@ -238,11 +247,10 @@ KNOWN_GENS: Final[list[GenerationSpec]] = [
         source=Source(
             doc_path=DEFAULT_GENERATIONS_DOC,
             anchor=None,
-            quoted_figure=(
-                "$7.8M for a rack of 72 (GPU-012); "
-                "about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
-            ),
+            quoted_figure=None,
             sourcing=SourcingClass.ESTIMATE,
+            price_claim_id="RLDC-GPU-PACKAGE-PRICE",
+            mass_claim_id="RLDC-GPU-PACKAGE-MASS",
         ),
     ),
     GenerationSpec(
@@ -256,8 +264,9 @@ KNOWN_GENS: Final[list[GenerationSpec]] = [
         source=Source(
             doc_path=DEFAULT_GENERATIONS_DOC,
             anchor=None,
-            quoted_figure="About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)",
+            quoted_figure=None,
             sourcing=SourcingClass.ESTIMATE,
+            mass_claim_id="RLDC-GPU-PACKAGE-MASS",
         ),
     ),
     GenerationSpec(

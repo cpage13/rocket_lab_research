@@ -133,7 +133,8 @@ rest under the first.
 - The ground-to-orbit link architecture is undecided
   (`data_center/CURRENT_STATE.md`).
 - Low-priority follow-ups from the 09-24 review: per-field citations for the
-  GPU generation inputs; the version history in the emitted schema note
+  GPU generation inputs (only a price or a weight can name its own claim, as
+  Rubin's and Rubin Ultra's do); the version history in the emitted schema note
   (`code/src/data_center/json_output.py`); an absurd release-cadence input.
 - **What new code here needs first**, by what it changes. The work items (R)
   and the investor's decisions (Q) are the assessment's, in full in

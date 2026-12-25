@@ -81,13 +81,14 @@ line (pending the investor's OK, as the charter's lines are):
 **Guardrails for public claims.** Presentation follows the charter's
 Quality bar; these add the claim boundaries:
 - The data-center product is orbital AI inference, not frontier training.
-- The default translates ground hardware into orbit, with two stated bets
-  (the run-hot radiator; a production line's solar, radiator and launch
-  prices); it is not an engineered space-optimized design. Engineering upside
+- The default translates ground hardware into orbit, weighs a GPU package as
+  built to fly (`RLDC-GPU-PACKAGE-MASS`), and makes two stated bets (the
+  run-hot radiator; a production line's solar, radiator and launch prices); it
+  is not an engineered space-optimized design. Engineering upside
   (thermal path, derating, packaging, learning on the bus) is a future design
   argument, never a hidden input to the default.
 - The ground comparison is a cost comparison, never proof or market
-  validation. Say both numbers together: 0.87x the ground, built and launched
+  validation. Say both numbers together: 0.88x the ground, built and launched
   (`RLDC-GROUND-ORBIT-RATIO-2036`), and about 1.03x with flying the fleet and
   lost hours counted, an estimate (`RLDC-ORBIT-UNCOUNTED-2036`).
 - The feasibility (bear) case, 1.28x (`RLDC-FEASIBILITY-CASE-1_28X`), stays

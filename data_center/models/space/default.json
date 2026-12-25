@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-25T16:37:11.734644+00:00",
+    "generated_at": "2026-12-25T16:50:34.137456+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_default",
@@ -1911,7 +1911,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           },
           "year_available": {
             "path": "inputs.config.generations[2].year_available",
@@ -1936,7 +1936,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           },
           "usd_per_pkg": {
             "path": "inputs.config.generations[2].usd_per_pkg",
@@ -1945,23 +1945,17 @@
             "unit": "USD/package",
             "description": "Real per-package price in $.",
             "assumption_role": "default",
-            "source_status": "sourced_estimate",
+            "source_status": "scenario",
             "source_refs": [
               {
                 "ref_type": "source_index",
-                "ref": "research/SOURCE_INDEX.md#GPU-012",
-                "claim_id": "GPU-012",
-                "note": "Source-status support for this hardware generation."
-              },
-              {
-                "ref_type": "research_doc",
-                "ref": "research/ai_hardware/gpu_generational_roadmap.md",
-                "claim_id": "GPU-012",
-                "note": "Durable research note for generation values."
+                "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-PRICE",
+                "claim_id": "RLDC-GPU-PACKAGE-PRICE",
+                "note": "The claim this value rests on."
               }
             ],
-            "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+            "rationale": "Set by the investor, in place of the hardware roadmap's value.",
+            "notes": null
           },
           "kw_per_pkg": {
             "path": "inputs.config.generations[2].kw_per_pkg",
@@ -1986,7 +1980,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           },
           "kg_per_pkg": {
             "path": "inputs.config.generations[2].kg_per_pkg",
@@ -1995,23 +1989,17 @@
             "unit": "kg/package",
             "description": "All-in package mass kg (incl. NVLink fabric, sled, cold plates).",
             "assumption_role": "default",
-            "source_status": "sourced_estimate",
+            "source_status": "scenario",
             "source_refs": [
               {
                 "ref_type": "source_index",
-                "ref": "research/SOURCE_INDEX.md#GPU-012",
-                "claim_id": "GPU-012",
-                "note": "Source-status support for this hardware generation."
-              },
-              {
-                "ref_type": "research_doc",
-                "ref": "research/ai_hardware/gpu_generational_roadmap.md",
-                "claim_id": "GPU-012",
-                "note": "Durable research note for generation values."
+                "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-MASS",
+                "claim_id": "RLDC-GPU-PACKAGE-MASS",
+                "note": "The claim this value rests on."
               }
             ],
-            "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+            "rationale": "Set by the investor, in place of the hardware roadmap's value.",
+            "notes": null
           },
           "pf_per_pkg": {
             "path": "inputs.config.generations[2].pf_per_pkg",
@@ -2036,7 +2024,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           },
           "die_count": {
             "path": "inputs.config.generations[2].die_count",
@@ -2061,7 +2049,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           }
         },
         {
@@ -2088,7 +2076,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           },
           "year_available": {
             "path": "inputs.config.generations[3].year_available",
@@ -2113,7 +2101,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           },
           "usd_per_pkg": {
             "path": "inputs.config.generations[3].usd_per_pkg",
@@ -2138,7 +2126,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           },
           "kw_per_pkg": {
             "path": "inputs.config.generations[3].kw_per_pkg",
@@ -2163,7 +2151,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           },
           "kg_per_pkg": {
             "path": "inputs.config.generations[3].kg_per_pkg",
@@ -2172,23 +2160,17 @@
             "unit": "kg/package",
             "description": "All-in package mass kg (incl. NVLink fabric, sled, cold plates).",
             "assumption_role": "default",
-            "source_status": "sourced_estimate",
+            "source_status": "scenario",
             "source_refs": [
               {
                 "ref_type": "source_index",
-                "ref": "research/SOURCE_INDEX.md#GPU-012",
-                "claim_id": "GPU-012",
-                "note": "Source-status support for this hardware generation."
-              },
-              {
-                "ref_type": "research_doc",
-                "ref": "research/ai_hardware/gpu_generational_roadmap.md",
-                "claim_id": "GPU-012",
-                "note": "Durable research note for generation values."
+                "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-MASS",
+                "claim_id": "RLDC-GPU-PACKAGE-MASS",
+                "note": "The claim this value rests on."
               }
             ],
-            "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+            "rationale": "Set by the investor, in place of the hardware roadmap's value.",
+            "notes": null
           },
           "pf_per_pkg": {
             "path": "inputs.config.generations[3].pf_per_pkg",
@@ -2213,7 +2195,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           },
           "die_count": {
             "path": "inputs.config.generations[3].die_count",
@@ -2238,7 +2220,7 @@
               }
             ],
             "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-            "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+            "notes": null
           }
         },
         {
@@ -5515,7 +5497,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[2].year_available": {
         "path": "inputs.config.generations[2].year_available",
@@ -5540,7 +5522,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[2].usd_per_pkg": {
         "path": "inputs.config.generations[2].usd_per_pkg",
@@ -5549,23 +5531,17 @@
         "unit": "USD/package",
         "description": "Real per-package price in $.",
         "assumption_role": "default",
-        "source_status": "sourced_estimate",
+        "source_status": "scenario",
         "source_refs": [
           {
             "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#GPU-012",
-            "claim_id": "GPU-012",
-            "note": "Source-status support for this hardware generation."
-          },
-          {
-            "ref_type": "research_doc",
-            "ref": "research/ai_hardware/gpu_generational_roadmap.md",
-            "claim_id": "GPU-012",
-            "note": "Durable research note for generation values."
+            "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-PRICE",
+            "claim_id": "RLDC-GPU-PACKAGE-PRICE",
+            "note": "The claim this value rests on."
           }
         ],
-        "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+        "rationale": "Set by the investor, in place of the hardware roadmap's value.",
+        "notes": null
       },
       "inputs.config.generations[2].kw_per_pkg": {
         "path": "inputs.config.generations[2].kw_per_pkg",
@@ -5590,7 +5566,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[2].kg_per_pkg": {
         "path": "inputs.config.generations[2].kg_per_pkg",
@@ -5599,23 +5575,17 @@
         "unit": "kg/package",
         "description": "All-in package mass kg (incl. NVLink fabric, sled, cold plates).",
         "assumption_role": "default",
-        "source_status": "sourced_estimate",
+        "source_status": "scenario",
         "source_refs": [
           {
             "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#GPU-012",
-            "claim_id": "GPU-012",
-            "note": "Source-status support for this hardware generation."
-          },
-          {
-            "ref_type": "research_doc",
-            "ref": "research/ai_hardware/gpu_generational_roadmap.md",
-            "claim_id": "GPU-012",
-            "note": "Durable research note for generation values."
+            "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-MASS",
+            "claim_id": "RLDC-GPU-PACKAGE-MASS",
+            "note": "The claim this value rests on."
           }
         ],
-        "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+        "rationale": "Set by the investor, in place of the hardware roadmap's value.",
+        "notes": null
       },
       "inputs.config.generations[2].pf_per_pkg": {
         "path": "inputs.config.generations[2].pf_per_pkg",
@@ -5640,7 +5610,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[2].die_count": {
         "path": "inputs.config.generations[2].die_count",
@@ -5665,7 +5635,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[3].name": {
         "path": "inputs.config.generations[3].name",
@@ -5690,7 +5660,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[3].year_available": {
         "path": "inputs.config.generations[3].year_available",
@@ -5715,7 +5685,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[3].usd_per_pkg": {
         "path": "inputs.config.generations[3].usd_per_pkg",
@@ -5740,7 +5710,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[3].kw_per_pkg": {
         "path": "inputs.config.generations[3].kw_per_pkg",
@@ -5765,7 +5735,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[3].kg_per_pkg": {
         "path": "inputs.config.generations[3].kg_per_pkg",
@@ -5774,23 +5744,17 @@
         "unit": "kg/package",
         "description": "All-in package mass kg (incl. NVLink fabric, sled, cold plates).",
         "assumption_role": "default",
-        "source_status": "sourced_estimate",
+        "source_status": "scenario",
         "source_refs": [
           {
             "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#GPU-012",
-            "claim_id": "GPU-012",
-            "note": "Source-status support for this hardware generation."
-          },
-          {
-            "ref_type": "research_doc",
-            "ref": "research/ai_hardware/gpu_generational_roadmap.md",
-            "claim_id": "GPU-012",
-            "note": "Durable research note for generation values."
+            "ref": "research/SOURCE_INDEX.md#RLDC-GPU-PACKAGE-MASS",
+            "claim_id": "RLDC-GPU-PACKAGE-MASS",
+            "note": "The claim this value rests on."
           }
         ],
-        "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+        "rationale": "Set by the investor, in place of the hardware roadmap's value.",
+        "notes": null
       },
       "inputs.config.generations[3].pf_per_pkg": {
         "path": "inputs.config.generations[3].pf_per_pkg",
@@ -5815,7 +5779,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[3].die_count": {
         "path": "inputs.config.generations[3].die_count",
@@ -5840,7 +5804,7 @@
           }
         ],
         "rationale": "Listed generation from the run's hardware roadmap (the bundled list or the scenario's own).",
-        "notes": "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+        "notes": null
       },
       "inputs.config.generations[4].name": {
         "path": "inputs.config.generations[4].name",
@@ -19122,11 +19086,11 @@
     ],
     "source_status_summary": {
       "certified": 15,
-      "sourced_estimate": 18,
+      "sourced_estimate": 15,
       "derived_estimate": 2,
       "projection": 1,
       "extrapolation": 44,
-      "scenario": 48,
+      "scenario": 51,
       "placeholder": 0,
       "stale": 0
     },

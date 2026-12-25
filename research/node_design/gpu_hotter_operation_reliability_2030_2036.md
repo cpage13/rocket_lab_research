@@ -460,7 +460,7 @@ project's current simplified radiator assumptions (`epsilon = 0.85`,
 | `80 deg C` | `8.91 kg/kW` | `27.7%` lower | `50.9%` lower |
 | `90 deg C` | `7.69 kg/kW` | `37.6%` lower | `57.7%` lower |
 
-For the `421.98 kW` 2036 node, the default until 2026-07-14 (now about `753 kW`,
+For the `421.98 kW` 2036 node, the default until 2026-07-14 (now about `719 kW`,
 its radiator at `0.00165 t/kW`):
 
 | Radiator surface | Mass per node | Physical interpretation |

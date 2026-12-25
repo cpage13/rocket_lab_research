@@ -33,8 +33,10 @@ generations:
   source:
     doc_path: research/ai_hardware/gpu_generational_roadmap.md
     anchor: null
-    quoted_figure: "$7.8M for a rack of 72 (GPU-012); about 500 kg for a space rack of 72 (RLDC-GPU-PACKAGE-MASS)"
+    quoted_figure: null
     sourcing: estimate
+    price_claim_id: RLDC-GPU-PACKAGE-PRICE
+    mass_claim_id: RLDC-GPU-PACKAGE-MASS
 - name: Rubin Ultra
   year_available: 2027.5
   usd_per_pkg: 180000
@@ -45,8 +47,9 @@ generations:
   source:
     doc_path: research/ai_hardware/gpu_generational_roadmap.md
     anchor: null
-    quoted_figure: "About 2 kg a kilowatt built to fly (RLDC-GPU-PACKAGE-MASS)"
+    quoted_figure: null
     sourcing: estimate
+    mass_claim_id: RLDC-GPU-PACKAGE-MASS
 - name: Feynman
   year_available: 2029.0
   usd_per_pkg: 225000
