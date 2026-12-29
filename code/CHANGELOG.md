@@ -15,8 +15,8 @@ number of the feasibility (bear) case moved; its two weights now read as its own
 What a reader of the old files must know: in FY2036 a launch carries 78 GPU packages, not 63, and
 890 kW, not 719. The living fleet's revenue goes from $5.03B to $6.22B, its profit from $1.99B to
 $2.72B and its margin from 39.6 to 43.7 percent. Building and launching reads 0.8202 times the
-ground's cost, where it read 0.8753, and orbit passes the ground in FY2030, not FY2032. No launch,
-node, price rule or schema moved.
+ground's cost, where it read 0.8753, and orbit passes the ground in FY2030, not FY2032. The
+launches, the number of nodes, the price rule and the schema did not move.
 
 ### Changed
 

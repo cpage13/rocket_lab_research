@@ -1,10 +1,12 @@
 # =============================================================================
 # rklb-value: AI1-EQUIVALENT scenario (SpaceX AI1 mass/thermal specs)
 # =============================================================================
-# Replaces the default's possibility-only mass/thermal dials with SpaceX AI1's
-# confirmed/derived specs (unveiled 8 Jun 2026): ~0.0143 t/kW whole-satellite
-# (70 kW/ton), light V3-derived bus, light purpose-built solar, small hot 110 m2
-# radiator, on AI1's stated silicon (one GB300 NVL72 = B300 GPUs).
+# Replaces the default's mass/thermal dials with a split of SpaceX AI1's published
+# whole-satellite ratio (unveiled 8 Jun 2026), ~0.0143 t/kW (70 kW/ton): a light
+# V3-derived bus, light purpose-built solar and a small hot 110 m2 radiator, on
+# AI1's stated silicon (one GB300 NVL72 = B300 GPUs). SpaceX publishes no weight
+# by part: the split is the project's, older than the default's own weights
+# (RLDC-SOLAR-RADIATOR-MASS), and only its sum moves the result.
 #
 # UNCHANGED from default: mass_envelope_t (12.5 t SSO), launch_cost, cadence,
 # fleet.service_life_years (5 y), r_band (central 1.50x), the ground's costs.
@@ -15,9 +17,9 @@
 # bus on top) and set light solar + small hot radiator. Emergent whole-system
 # intensity = 0.01383 t/kW (72.3 kW/t) ~= AI1's 70 kW/t.
 #
-# CAVEAT: AI1's figures are optimistic, unflown, IPO-timed vendor claims, flagged
-# ~2-6x more aggressive than our conservative central dials. This is the
-# AGGRESSIVE UPPER BRACKET, not a replacement for the default. Running it fails
+# CAVEAT: AI1's figures are optimistic, unflown, IPO-timed vendor claims. This is
+# a labeled comparison, not a replacement for the default, whose own 2036 launch
+# carries nearly the same power (890 kW, against 902 here). Running it fails
 # exactly one validation check, the INTENDED bracket pf_per_kw_in_band: the
 # pinned B300/GB300 silicon reads about 7.3 PF/kW at FY2036, below the 20-80
 # band, the model labeling its own AI1 bet. The co-mounted radiator-floor
@@ -69,12 +71,12 @@ launch_cost:        # UNCHANGED from default
 
 gospel:
   mass_envelope_t: 12.5            # UNCHANGED: Neutron block-upgrade SSO baseline
-  node_mass_fixed_t: 0.10          # AI1-EQUIV: light V3-derived bus folded into 70 kW/t (was 2.5)
+  node_mass_fixed_t: 0.10          # AI1-EQUIV: light V3-derived bus folded into 70 kW/t (the default: 2.5)
   node_volume_fixed_m3: 5.0
   tjmax_lift_year: 5               # inert here (pre == post radiator dial)
-  radiator_t_per_kw_pre: 0.0015    # AI1-EQUIV: small hot 110 m2 radiator (was 0.013)
-  radiator_t_per_kw_post: 0.0015   # AI1-EQUIV: held flat, AI1 claims hot radiator now (was 0.012)
-  solar_mass_t_per_kw: 0.003       # AI1-EQUIV: light purpose-built array (was 0.011)
+  radiator_t_per_kw_pre: 0.0015    # AI1-EQUIV: small hot 110 m2 radiator (the default: 0.005)
+  radiator_t_per_kw_post: 0.0015   # AI1-EQUIV: held flat, AI1 claims hot radiator now (the default: 0.005)
+  solar_mass_t_per_kw: 0.003       # AI1-EQUIV: light purpose-built array (the default: 0.005)
   bus_base_musd: 8.0               # cost dial UNCHANGED (scenario scopes mass/thermal, not cost)
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03

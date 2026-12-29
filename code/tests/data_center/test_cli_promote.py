@@ -19,10 +19,10 @@ These tests are the promotion contract:
    ``default`` in any spelling, and the default scenario only as ``default``
    (usage errors, ``EXIT_USAGE``); a mistyped scenario path is reported as a
    missing file;
-3. a failing validation check refuses the promotion and writes nothing, and
-   a default whose anchor-year cohort is empty (no ground reference can be
-   built), or whose price reads other ground costs than the ground reference,
-   is one clean error, not a traceback;
+3. a failing validation check refuses the promotion and writes nothing, while
+   a warning is published and stops nothing; a default whose anchor-year cohort
+   is empty (no ground reference can be built), or whose price reads other
+   ground costs than the ground reference, is one clean error, not a traceback;
 4. a write failure (a read-only ground directory, a failed second rename, a
    locked ground file) leaves both promoted artifacts exactly as they were,
    with no staged or backup file left behind, and the error line says so;
@@ -254,6 +254,37 @@ def test_promote_refuses_a_scenario_with_a_failing_validation_check(
     assert "refusing to promote" in errors[0]
     assert "volume_fits_horizon" in errors[0]
     assert not models_dir.exists()
+
+
+def test_a_scenario_that_only_warns_is_promoted_with_its_warning(tmp_path: Path) -> None:
+    """Objective: a thin margin warns, and never stops a promotion.
+
+    Sample: the default's dials on the feasibility case's weights (solar at 11 kg a kilowatt,
+    the radiator at 1.65), which leave the first three launch years under the 25 percent
+    margin floor. Expected: exit 0, and the one published verdict that does not pass is the
+    floor's, a warning that names those years.
+    """
+    models_dir = tmp_path / "models"
+    scenario = tmp_path / "heavy_solar.yaml"
+    scenario.write_text(
+        'scenario_name: "Heavy solar"\n'
+        "gospel:\n"
+        "  solar_mass_t_per_kw: 0.011\n"
+        "  radiator_t_per_kw_pre: 0.00165\n"
+        "  radiator_t_per_kw_post: 0.00165\n",
+        encoding="utf-8",
+    )
+
+    assert _promote(models_dir, str(scenario), "--output-name", "heavy_solar") == EXIT_OK
+
+    published = SpaceModelOutput.model_validate(
+        json.loads((models_dir / "space" / "heavy_solar.json").read_text(encoding="utf-8"))
+    )
+    assert [
+        (r.validation_id, r.severity, r.observed_result)
+        for r in published.meta.validation_results
+        if r.severity != "pass"
+    ] == [("positive_margin_floor", "warn", "failed years: ['2027', '2028', '2029']")]
 
 
 def test_an_empty_anchor_cohort_fails_promotion_with_one_clean_error(

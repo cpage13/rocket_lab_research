@@ -134,10 +134,10 @@ MASS_UTIL_FIT_SLACK_PCT: Final[float] = (
 USD_PER_PKG_MAX: Final[int] = 5_000_000
 
 # V3: active-fleet margin floor, a warning. On the ground's price the margin
-# falls with every dearer cost line and every lower multiple, and the default
-# itself is under it on its first ten nodes (2027 to 2029), when a launch costs
-# most. V8 is the rule that stops a year from selling below its cost. The
-# artifact carries margin as a PERCENT (0-100).
+# falls with every dearer cost line and every lower multiple. The default comes
+# closest to it on its first nodes, when a launch costs most: 29% in 2027. V8 is
+# the rule that stops a year from selling below its cost. The artifact carries
+# margin as a PERCENT (0-100).
 # No-fleet years are ignored because revenue is zero.
 MARGIN_PCT_MIN: Final[float] = 25.0
 
@@ -160,10 +160,9 @@ PF_PER_KW_MAX: Final[float] = 80.0
 # V9: per-node TOTAL build + launch cost sanity band, $M, read on the
 # life-independent node total (physical.years[].cost_breakdown.node_total) so a
 # service-life dial cannot move the verdict (the annualized cost is the total
-# divided by the life). The floor is $40M: at the 2026-12-24 prices the cheapest
-# year's node, 2027's, is $47M, so a total under $40M means the GPUs, the bus or
-# the launch went missing. Solar and the radiator, $1.9M that year, are too small
-# for the band to catch.
+# divided by the life). The floor is $40M: the default's cheapest node, 2026's, is
+# $53M, and it falls under $40M when the GPUs or the launch go missing. The bus,
+# solar and the radiator are too small for the band to catch.
 NODE_TOTAL_MIN_MUSD: Final[float] = 40.0
 NODE_TOTAL_MAX_MUSD: Final[float] = 200.0
 
@@ -1250,7 +1249,7 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
             passed=(
                 DEFAULT_DEPLOYED_KW_LOWER_BOUND <= deployed_kw <= DEFAULT_DEPLOYED_KW_UPPER_BOUND
             ),
-            what_tested=f"Default {anchor} newly deployed capacity is around 70 MW/year.",
+            what_tested=f"Default {anchor} newly deployed capacity is around 80 MW/year.",
             expected_condition=(
                 f"{DEFAULT_DEPLOYED_KW_LOWER_BOUND:g} <= kw_deployed_this_year <= "
                 f"{DEFAULT_DEPLOYED_KW_UPPER_BOUND:g}"

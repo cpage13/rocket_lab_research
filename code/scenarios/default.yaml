@@ -108,13 +108,13 @@ gospel:
   # kilowatt each, every part of both wings counted at AI-1's areas
   # (RLDC-SOLAR-RADIATOR-MASS); until then they were 11 and 1.65, which the
   # feasibility case keeps. The two cost dials moved to 0.02 $M/kW each on
-  # 2026-07-14 and to
-  # production-line costs on 2026-12-24: $3,000 a kilowatt for solar and $1,000
-  # for the radiator, built up from materials and hours in AI-1's proportion
-  # (RLDC-SOLAR-RADIATOR-COST). The MASS dials carry the architecture, the COST
-  # dials the production line, never double-counted. Other notes: r_revenue_cost,
-  # launch_y0/y10_musd, service_life_years, base_year, horizon_years live in
-  # their own blocks in v8; node_mass_fixed_t stays 2.5 (cycle-1 value).
+  # 2026-07-14 and to production-line costs on 2026-12-24: $3,000 a kilowatt for
+  # solar and $1,000 for the radiator, built up from materials and hours in
+  # AI-1's proportion (RLDC-SOLAR-RADIATOR-COST). The MASS dials carry what each
+  # wing weighs, the COST dials what it costs, never the same gain twice. Other
+  # notes: r_revenue_cost, launch_y0/y10_musd, service_life_years, base_year,
+  # horizon_years live in their own blocks in v8; node_mass_fixed_t stays 2.5
+  # (cycle-1 value).
   # Block-upgraded reusable SSO scenario (SOURCE_INDEX NTR-007), not an
   # official Rocket Lab SSO payload figure.
   mass_envelope_t: 12.5            # block-upgrade SSO baseline (ALWAYS the baseline; 12.5 t to SSO, RLDC-PAYLOAD-SSO-UPGRADE / NTR-007)

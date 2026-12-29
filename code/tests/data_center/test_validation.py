@@ -2,8 +2,7 @@
 
 Two test families per rule:
 
-1. **Passing case**: the default-scenario engine output trips no rule but V3,
-   which warns on its thin first years.
+1. **Passing case**: the default-scenario engine output trips no rule.
 2. **Tripping case**: a copy-mutated space artifact triggers the rule.
 
 Also locks the aggregator contract: :func:`compute_validation` returns
