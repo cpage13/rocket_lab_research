@@ -156,9 +156,9 @@ class RadiatorArchitecture(StrEnum):
       investor decision 2026-07-14 superseding the D16 lock for the default:
       the model semi-copies the AI-1 architecture because a radiator backed
       by the solar array loses a radiating face and absorbs array heat).
-      V17's co-mounted floor does not apply; the light dial (about 0.00165
-      t/kW, within 10 percent of AI-1's implied 0.0015) is the matching
-      mass posture.
+      V17's co-mounted floor does not apply; the default's 0.005 t/kW, the
+      whole wing with its coolant, pumps and boom, is the matching mass
+      posture.
 
     No ``MIXED`` member: one architecture per run.
     """
@@ -347,8 +347,9 @@ class GospelInputs(BaseModel):
         description=(
             "Radiator mass per kW of flown power before the Tjmax lift (model "
             "years before 'tjmax_lift_year'), t/kW. The investor-set default "
-            "(2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed "
-            "double-sided radiator run hot, about 0.00165 t/kW, equal to the "
+            "(2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed "
+            "double-sided radiator run hot, 0.005 t/kW with its coolant, "
+            "pumps and boom counted, equal to the "
             "post-lift dial so the Tjmax step is inert. The single-face "
             "co-mounted 0.012 to 0.013 t/kW posture is an older, "
             "heavier setting."
@@ -360,8 +361,9 @@ class GospelInputs(BaseModel):
         description=(
             "Radiator mass per kW of flown power from the Tjmax lift on "
             "('tjmax_lift_year' and later), t/kW. The investor-set default "
-            "(2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed "
-            "double-sided radiator run hot, about 0.00165 t/kW; the "
+            "(2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed "
+            "double-sided radiator run hot, 0.005 t/kW with its coolant, "
+            "pumps and boom counted; the "
             "temperature and architecture win is booked here in mass, never "
             "in the cost dials. The single-face co-mounted 0.012 to 0.013 "
             "t/kW posture is an older, heavier setting."

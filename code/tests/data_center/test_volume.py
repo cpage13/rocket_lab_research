@@ -169,17 +169,17 @@ def test_volume_sanity_600kw_node_stows_about_22_m3() -> None:
     assert as_float(util) == pytest.approx(27.74, abs=0.01)
 
 
-def test_default_fy2036_node_stows_about_25_6_m3(default_output: SpaceModelOutput) -> None:
+def test_default_fy2036_node_stows_about_30_5_m3(default_output: SpaceModelOutput) -> None:
     """Objective: the default FY2036 node volume follows the stowed-stack physics.
 
-    63 packages x 41.9 m2 x 6 mm = 15.8 m3 of array, x 1.3 mounting overhead
-    + 5 m3 bus = 25.6 m3, about 32% of the 80 m3 fairing. Expected: FY2036
-    volume per node 25.6 m3, utilization 32.0%, and the node mass-bound.
+    78 packages x 41.9 m2 x 6 mm = 19.6 m3 of array, x 1.3 mounting overhead
+    + 5 m3 bus = 30.5 m3, about 38% of the 80 m3 fairing. Expected: FY2036
+    volume per node 30.5 m3, utilization 38.1%, and the node mass-bound.
     """
     py = default_output.physical.years["2036"]
-    assert as_float(py.gpus_per_node) == 63
-    assert as_float(py.volume_per_node_m3) == pytest.approx(25.59, abs=0.01)
-    assert as_float(py.volume_utilization_pct) == pytest.approx(31.99, abs=0.01)
+    assert as_float(py.gpus_per_node) == 78
+    assert as_float(py.volume_per_node_m3) == pytest.approx(30.49, abs=0.01)
+    assert as_float(py.volume_utilization_pct) == pytest.approx(38.11, abs=0.01)
     assert py.binding_constraint.value == "mass"
 
 

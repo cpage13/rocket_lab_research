@@ -37,7 +37,7 @@ SPACE_MODEL_PATH = "data_center/models/space/default.json"
 # The 2036 cohort's recorded five-year totals, the ground's and orbit's, $M, and
 # orbit over the ground.
 RECORDED_COMPARISON: dict[str, tuple[float, float, float]] = {
-    "default": (5731.661798855999, 5017.196401578055, 0.8753476003380822),
+    "default": (7096.343179535999, 5820.357571578055, 0.8201911074935675),
     "feasibility": (6558.841654991999, 8396.644819805533, 1.2802023987596596),
 }
 REQUIRED_GROUND_INPUTS = {
@@ -206,7 +206,7 @@ def _ground_for(
 def test_the_ground_comparison_reproduces_the_record(
     scenario: str, scenarios_dir: Path, default_ground_config: GroundReferenceConfig
 ) -> None:
-    """The default reads 0.88 times the ground and the feasibility case 1.28, over five years."""
+    """The default reads 0.82 times the ground and the feasibility case 1.28, over five years."""
     ground_total, orbital_total, orbit_to_ground = RECORDED_COMPARISON[scenario]
     space = run_valuation(load_config(scenarios_dir / f"{scenario}.yaml"))
     reference = _ground_for(space, default_ground_config)

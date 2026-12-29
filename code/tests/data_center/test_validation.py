@@ -191,12 +191,11 @@ def test_compute_validation_returns_exactly_seventeen_checks(
     assert len(compute_validation(default_output)) == 17
 
 
-def test_compute_validation_default_scenario_warns_only_on_its_first_margins(
+def test_compute_validation_default_scenario_passes_every_rule(
     default_output: SpaceModelOutput,
 ) -> None:
-    """Every wired rule passes on the default scenario but the margin floor, a warning."""
-    failing = [c for c in compute_validation(default_output) if not c.pass_check]
-    assert [(c.name, c.severity) for c in failing] == [("positive_margin_floor", Severity.MINOR)]
+    """Every wired rule passes on the default scenario."""
+    assert [c.name for c in compute_validation(default_output) if not c.pass_check] == []
 
 
 def test_compute_validation_preserves_declaration_order(
@@ -374,17 +373,21 @@ def test_v2_usd_per_pkg_max_constant() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_v3_warns_on_the_defaults_thin_first_years(default_output: SpaceModelOutput) -> None:
-    """The default's margin is under the 25% floor on its first ten nodes, and over it after."""
+def test_v3_default_scenario_passes(default_output: SpaceModelOutput) -> None:
+    """The default's margin is over the 25% floor in every launch year, the thin first ones too."""
     check = check_positive_margin_floor(default_output)
-    assert check.computed == "failed years: ['2027', '2028', '2029']"
+    assert check.pass_check
     assert check.severity == Severity.MINOR
 
 
-def test_v3_trips_when_margin_negative(default_output: SpaceModelOutput) -> None:
-    """An active year below the margin floor trips V3."""
+def test_v3_names_the_year_whose_margin_is_under_the_floor(
+    default_output: SpaceModelOutput,
+) -> None:
+    """An active year below the margin floor trips V3, by name."""
     mutated = _mutate_business(default_output, "2030", "margin_central_pct", 24.0)
-    assert not check_positive_margin_floor(mutated).pass_check
+    check = check_positive_margin_floor(mutated)
+    assert not check.pass_check
+    assert check.computed == "failed years: ['2030']"
 
 
 # ---------------------------------------------------------------------------
@@ -862,8 +865,8 @@ def test_v17_trips_when_only_the_pre_lift_dial_is_below_floor() -> None:
     """Objective: a co-mounted run that sets only the post dial is caught.
 
     The engine flies ``radiator_t_per_kw_pre`` before ``tjmax_lift_year``, so
-    a co-mounted scenario that sets post = 0.012 but inherits the light
-    0.00165 default pre dial packs too many packages in the early years.
+    a co-mounted scenario that sets post = 0.012 but inherits the lighter
+    0.005 default pre dial packs too many packages in the early years.
     Expected: V17 fails and names the pre dial.
     """
     cfg = config_from_dict(
@@ -878,7 +881,7 @@ def test_v17_trips_when_only_the_pre_lift_dial_is_below_floor() -> None:
     )
     check = check_radiator_dial_arch_consistency(run_valuation(cfg))
     assert not check.pass_check
-    assert "radiator_t_per_kw_pre=0.00165" in check.computed
+    assert "radiator_t_per_kw_pre=0.005" in check.computed
 
 
 # ---------------------------------------------------------------------------

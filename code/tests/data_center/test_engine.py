@@ -86,9 +86,10 @@ def test_default_config_matches_plan_section_zero_anchors() -> None:
     assert g.radiator_cost_musd_per_kw == pytest.approx(0.001)
     assert cfg.launch_cost.high_cadence_cost_musd == pytest.approx(10.9)
     assert cfg.price.basis is PriceBasis.GROUND_COST
-    assert g.solar_mass_t_per_kw == pytest.approx(0.011)
-    assert g.radiator_t_per_kw_pre == pytest.approx(0.00165)
-    assert g.radiator_t_per_kw_post == pytest.approx(0.00165)
+    # The investor's weights of both wings, every part counted (2026-12-29).
+    assert g.solar_mass_t_per_kw == pytest.approx(0.005)
+    assert g.radiator_t_per_kw_pre == pytest.approx(0.005)
+    assert g.radiator_t_per_kw_post == pytest.approx(0.005)
     assert g.release_cadence_yr == pytest.approx(1.5)
     # base_year / horizon_years moved to metadata; service_life to fleet.
     assert cfg.metadata.base_year == 2026
@@ -137,7 +138,7 @@ def test_radiator_t_per_kw_flat_on_default_and_steps_when_dials_differ() -> None
     co-mounted, older and heavier setting)."""
     cfg = ValuationConfig()
     for y in range(11):
-        assert radiator_t_per_kw_for_year(y, cfg.gospel) == pytest.approx(0.00165)
+        assert radiator_t_per_kw_for_year(y, cfg.gospel) == pytest.approx(0.005)
     stepped = cfg.gospel.model_copy(
         update={"radiator_t_per_kw_pre": 0.013, "radiator_t_per_kw_post": 0.012}
     )
@@ -260,7 +261,7 @@ def test_default_package_counts_are_unchanged_by_the_fit_tolerance(
     """
     out = default_output
     counts = [as_int(py.gpus_per_node) for py in out.physical.years.values()]
-    assert counts == [223, 250, 163, 125, 125, 106, 89, 89, 75, 63, 63]
+    assert counts == [253, 303, 199, 153, 153, 130, 110, 110, 93, 78, 78]
 
 
 def test_compute_kw_per_node_is_n_times_kw_per_pkg() -> None:
@@ -353,20 +354,20 @@ def test_compute_node_total_cost_sums_the_breakdown() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_compute_year_zero_picks_b300_and_yields_223_packages() -> None:
-    """FY2026 picks B300/GB300 and packs 223 packages (light-radiator rebase)."""
+def test_compute_year_zero_picks_b300_and_yields_253_packages() -> None:
+    """FY2026 picks B300/GB300 and packs 253 packages (the weights of 2026-12-29)."""
     yc = compute_year(0, ValuationConfig(), _default_gens())
     assert isinstance(yc, YearComputation)
     assert yc.fy == 2026
     assert yc.frontier.name == "B300/GB300"
-    assert yc.n_packages == 223
+    assert yc.n_packages == 253
 
 
-def test_compute_year_ten_yields_63_packages() -> None:
-    """FY2036 packs 63 packages (the GPU table of 2026-12-25; 66 before it)."""
+def test_compute_year_ten_yields_78_packages() -> None:
+    """FY2036 packs 78 packages (the weights of 2026-12-29; 63 before them)."""
     yc = compute_year(10, ValuationConfig(), _default_gens())
     assert yc.fy == 2036
-    assert yc.n_packages == 63
+    assert yc.n_packages == 78
 
 
 def test_compute_year_produces_a_full_physical_year() -> None:
@@ -635,12 +636,11 @@ def test_run_valuation_emits_horizon_plus_one_years(default_output: SpaceModelOu
 def test_run_valuation_validation_populated_with_seventeen_checks(
     default_output: SpaceModelOutput,
 ) -> None:
-    """run_valuation runs the 17 wired V-rules; only the margin floor warns on the default."""
+    """run_valuation runs the 17 wired V-rules, and the default passes every one."""
     out = default_output
     rules = out.meta.validation.rules
     assert len(rules) == 17
-    failed = [r.name for r in rules if not r.pass_check]
-    assert failed == ["positive_margin_floor"]
+    assert [r.name for r in rules if not r.pass_check] == []
 
 
 def test_run_valuation_data_dictionary_is_introspected(default_output: SpaceModelOutput) -> None:
@@ -657,16 +657,16 @@ def test_run_valuation_data_dictionary_is_introspected(default_output: SpaceMode
         assert path in dd, f"data_dictionary missing {path}"
 
 
-def test_run_valuation_year_zero_n_is_223(default_output: SpaceModelOutput) -> None:
-    """Year 0 (FY2026) packs 223 packages (light-radiator rebase)."""
+def test_run_valuation_year_zero_n_is_253(default_output: SpaceModelOutput) -> None:
+    """Year 0 (FY2026) packs 253 packages (the weights of 2026-12-29)."""
     out = default_output
-    assert as_int(out.physical.years["2026"].gpus_per_node) == 223
+    assert as_int(out.physical.years["2026"].gpus_per_node) == 253
 
 
-def test_run_valuation_year_ten_n_is_63(default_output: SpaceModelOutput) -> None:
-    """Year 10 (FY2036) packs 63 packages (the GPU table of 2026-12-25)."""
+def test_run_valuation_year_ten_n_is_78(default_output: SpaceModelOutput) -> None:
+    """Year 10 (FY2036) packs 78 packages (the weights of 2026-12-29)."""
     out = default_output
-    assert as_int(out.physical.years["2036"].gpus_per_node) == 63
+    assert as_int(out.physical.years["2036"].gpus_per_node) == 78
 
 
 def test_run_valuation_uses_integer_launch_counts_for_business_math(

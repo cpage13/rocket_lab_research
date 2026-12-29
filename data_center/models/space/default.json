@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-25T16:50:34.137456+00:00",
+    "generated_at": "2026-12-29T17:20:44.809822+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_default",
@@ -466,9 +466,9 @@
         "radiator_t_per_kw_pre": {
           "path": "inputs.config.physical.radiator_t_per_kw_pre",
           "label": "Radiator mass before the Tjmax lift",
-          "value": 0.00165,
+          "value": 0.005,
           "unit": "t/kW",
-          "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
+          "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed double-sided radiator run hot, 0.005 t/kW with its coolant, pumps and boom counted, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
           "assumption_role": "default",
           "source_status": "scenario",
           "source_refs": [
@@ -476,7 +476,7 @@
               "ref_type": "source_index",
               "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
               "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-              "note": "Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."
+              "note": "Investor-set deployed double-sided run-hot radiator mass (2026-12-29)."
             },
             {
               "ref_type": "research_doc",
@@ -485,15 +485,15 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot is asserted from day one, so the pre-lift dial equals the post-lift dial (about 1.65 kg/kW, within 10 percent of AI-1's implied 1.5 kg/kW) and the Tjmax step is inert.",
+          "rationale": "Investor-set (2026-12-29): a deployed double-sided radiator run hot is asserted from day one, so the pre-lift dial equals the post-lift dial (5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and boom, at AI-1's area) and the Tjmax step is inert.",
           "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
         },
         "radiator_t_per_kw_post": {
           "path": "inputs.config.physical.radiator_t_per_kw_post",
           "label": "Radiator mass after the Tjmax lift",
-          "value": 0.00165,
+          "value": 0.005,
           "unit": "t/kW",
-          "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
+          "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed double-sided radiator run hot, 0.005 t/kW with its coolant, pumps and boom counted; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
           "assumption_role": "default",
           "source_status": "scenario",
           "source_refs": [
@@ -501,7 +501,7 @@
               "ref_type": "source_index",
               "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
               "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-              "note": "Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."
+              "note": "Investor-set deployed double-sided run-hot radiator mass (2026-12-29)."
             },
             {
               "ref_type": "research_doc",
@@ -510,13 +510,13 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot, about 1.65 kg/kW. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
+          "rationale": "Investor-set (2026-12-29): a deployed double-sided radiator run hot, 5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and boom, at AI-1's area. Two project parts lists read 3.0 and 4.7, both with cooling water hotter than GPUs take today. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
           "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
         },
         "solar_mass_t_per_kw": {
           "path": "inputs.config.physical.solar_mass_t_per_kw",
           "label": "Solar mass per kW",
-          "value": 0.011,
+          "value": 0.005,
           "unit": "t/kW",
           "description": "Solar-array mass per kilowatt of flown power, t/kW.",
           "assumption_role": "default",
@@ -530,9 +530,9 @@
             },
             {
               "ref_type": "source_index",
-              "ref": "research/SOURCE_INDEX.md#THR-006",
-              "claim_id": "THR-006",
-              "note": "Supports the deployable solar-array specific-mass range."
+              "ref": "research/SOURCE_INDEX.md#THR-021",
+              "claim_id": "THR-021",
+              "note": "Supports the wing's area, AI-1's proportion; not its weight."
             },
             {
               "ref_type": "research_doc",
@@ -541,7 +541,7 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "A planning dial inside the deployable-array mass range, not a Rocket Lab array specification. Solar mass is apportioned per package through node power; beside the light radiator it is most of the node's dead-weight support mass, so this dial is a binding feasibility lever.",
+          "rationale": "Investor-set (2026-12-29): the whole solar wing off a production line, 5 kg/kW: silicon cells, glass, film, frames, booms and wires, for a five-year life, at AI-1's area. Two project parts lists read 4.6 and 7.0; not a quote, and not a Rocket Lab array specification. Solar mass is apportioned per package through node power, so with the radiator's it sets how many packages a launch carries.",
           "notes": null
         },
         "bus_base_musd": {
@@ -4073,9 +4073,9 @@
       "inputs.config.physical.radiator_t_per_kw_pre": {
         "path": "inputs.config.physical.radiator_t_per_kw_pre",
         "label": "Radiator mass before the Tjmax lift",
-        "value": 0.00165,
+        "value": 0.005,
         "unit": "t/kW",
-        "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
+        "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed double-sided radiator run hot, 0.005 t/kW with its coolant, pumps and boom counted, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4083,7 +4083,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
             "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-            "note": "Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."
+            "note": "Investor-set deployed double-sided run-hot radiator mass (2026-12-29)."
           },
           {
             "ref_type": "research_doc",
@@ -4092,15 +4092,15 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot is asserted from day one, so the pre-lift dial equals the post-lift dial (about 1.65 kg/kW, within 10 percent of AI-1's implied 1.5 kg/kW) and the Tjmax step is inert.",
+        "rationale": "Investor-set (2026-12-29): a deployed double-sided radiator run hot is asserted from day one, so the pre-lift dial equals the post-lift dial (5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and boom, at AI-1's area) and the Tjmax step is inert.",
         "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
       },
       "inputs.config.physical.radiator_t_per_kw_post": {
         "path": "inputs.config.physical.radiator_t_per_kw_post",
         "label": "Radiator mass after the Tjmax lift",
-        "value": 0.00165,
+        "value": 0.005,
         "unit": "t/kW",
-        "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
+        "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed double-sided radiator run hot, 0.005 t/kW with its coolant, pumps and boom counted; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -4108,7 +4108,7 @@
             "ref_type": "source_index",
             "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
             "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-            "note": "Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."
+            "note": "Investor-set deployed double-sided run-hot radiator mass (2026-12-29)."
           },
           {
             "ref_type": "research_doc",
@@ -4117,13 +4117,13 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot, about 1.65 kg/kW. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
+        "rationale": "Investor-set (2026-12-29): a deployed double-sided radiator run hot, 5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and boom, at AI-1's area. Two project parts lists read 3.0 and 4.7, both with cooling water hotter than GPUs take today. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
         "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
       },
       "inputs.config.physical.solar_mass_t_per_kw": {
         "path": "inputs.config.physical.solar_mass_t_per_kw",
         "label": "Solar mass per kW",
-        "value": 0.011,
+        "value": 0.005,
         "unit": "t/kW",
         "description": "Solar-array mass per kilowatt of flown power, t/kW.",
         "assumption_role": "default",
@@ -4137,9 +4137,9 @@
           },
           {
             "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#THR-006",
-            "claim_id": "THR-006",
-            "note": "Supports the deployable solar-array specific-mass range."
+            "ref": "research/SOURCE_INDEX.md#THR-021",
+            "claim_id": "THR-021",
+            "note": "Supports the wing's area, AI-1's proportion; not its weight."
           },
           {
             "ref_type": "research_doc",
@@ -4148,7 +4148,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "A planning dial inside the deployable-array mass range, not a Rocket Lab array specification. Solar mass is apportioned per package through node power; beside the light radiator it is most of the node's dead-weight support mass, so this dial is a binding feasibility lever.",
+        "rationale": "Investor-set (2026-12-29): the whole solar wing off a production line, 5 kg/kW: silicon cells, glass, film, frames, booms and wires, for a five-year life, at AI-1's area. Two project parts lists read 4.6 and 7.0; not a quote, and not a Rocket Lab array specification. Solar mass is apportioned per package through node power, so with the radiator's it sets how many packages a launch carries.",
         "notes": null
       },
       "inputs.config.physical.bus_base_musd": {
@@ -7229,7 +7229,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 223,
+          "value": 253,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -7252,7 +7252,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 457.15,
+          "value": 518.65,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -7270,7 +7270,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.4976475,
+          "value": 12.4682,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -7327,7 +7327,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 18.09981631153564,
+          "value": 19.862123438648055,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -7346,7 +7346,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.98118,
+          "value": 99.7456,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -7362,7 +7362,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 22.624770389419552,
+          "value": 24.82765429831007,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -7398,7 +7398,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 3345.0,
+          "value": 3795.0,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -7432,7 +7432,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 15.61,
+            "value": 17.71,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -7467,7 +7467,7 @@
             "notes": null
           },
           "solar": {
-            "value": 1.37145,
+            "value": 1.55595,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -7484,7 +7484,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.45715,
+            "value": 0.5186499999999999,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -7517,7 +7517,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 50.438599999999994,
+            "value": 52.7846,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -7537,7 +7537,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 10.08772,
+          "value": 10.55692,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -7554,7 +7554,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 6.822234958125,
+          "value": 7.740024414374998,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -7579,7 +7579,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 10.233352437187499,
+          "value": 11.610036621562497,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -7596,7 +7596,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 8.18668194975,
+          "value": 9.288029297249997,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -7613,7 +7613,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 12.280022924625,
+          "value": 13.932043945874998,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -7630,7 +7630,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 0.14563243718749952,
+          "value": 1.0531166215624967,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -7647,7 +7647,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": -1.9010380502499995,
+          "value": -1.268890702750003,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -7664,7 +7664,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 2.1923029246250003,
+          "value": 3.375123945874998,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -7701,7 +7701,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 250,
+          "value": 303,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -7724,7 +7724,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 650.0,
+          "value": 787.8000000000001,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -7742,7 +7742,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.4725,
+          "value": 12.499,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -7799,7 +7799,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 23.626010286554006,
+          "value": 27.574724467303454,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -7818,7 +7818,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.78,
+          "value": 99.992,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -7834,7 +7834,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 29.532512858192504,
+          "value": 34.46840558412932,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -7870,7 +7870,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 8500.0,
+          "value": 10302.0,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -7904,7 +7904,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 27.0,
+            "value": 32.724,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -7939,7 +7939,7 @@
             "notes": null
           },
           "solar": {
-            "value": 1.95,
+            "value": 2.3634000000000004,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -7956,7 +7956,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.65,
+            "value": 0.7878000000000001,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -7989,7 +7989,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 62.36,
+            "value": 68.6352,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -8009,7 +8009,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 12.472,
+          "value": 13.727039999999999,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -8026,7 +8026,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 10.661189375000001,
+          "value": 12.921361522500002,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -8051,7 +8051,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 15.991784062500003,
+          "value": 19.382042283750003,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -8068,7 +8068,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 12.79342725,
+          "value": 15.505633827,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -8085,7 +8085,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 19.190140875,
+          "value": 23.258450740500002,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -8102,7 +8102,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 3.519784062500003,
+          "value": 5.6550022837500045,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8119,7 +8119,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 0.32142725000000105,
+          "value": 1.7785938270000017,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8136,7 +8136,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 6.718140875000001,
+          "value": 9.531410740500004,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8173,7 +8173,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 163,
+          "value": 199,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -8196,7 +8196,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 679.71,
+          "value": 829.83,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -8214,7 +8214,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.483831499999999,
+          "value": 12.4898,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -8271,7 +8271,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 24.477362233651732,
+          "value": 28.77911094783248,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -8290,7 +8290,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.87065199999999,
+          "value": 99.9184,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -8306,7 +8306,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 30.59670279206467,
+          "value": 35.9738886847906,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -8342,7 +8342,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 8476.0,
+          "value": 10348.0,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -8376,7 +8376,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 29.34,
+            "value": 35.82,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -8411,7 +8411,7 @@
             "notes": null
           },
           "solar": {
-            "value": 2.03913,
+            "value": 2.48949,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -8428,7 +8428,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.67971,
+            "value": 0.8298300000000001,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -8461,7 +8461,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 64.58604,
+            "value": 71.66652,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -8481,7 +8481,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 12.917207999999999,
+          "value": 14.333304000000002,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -8498,7 +8498,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 11.369666200125,
+          "value": 13.880758121624998,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -8523,7 +8523,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 17.0544993001875,
+          "value": 20.821137182437496,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -8540,7 +8540,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 13.64359944015,
+          "value": 16.656909745949996,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -8557,7 +8557,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 20.465399160225,
+          "value": 24.985364618924997,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -8574,7 +8574,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 4.137291300187503,
+          "value": 6.487833182437495,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8591,7 +8591,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 0.7263914401500013,
+          "value": 2.323605745949994,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8608,7 +8608,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 7.548191160225002,
+          "value": 10.652060618924995,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -8645,7 +8645,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 125,
+          "value": 153,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -8668,7 +8668,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 687.5,
+          "value": 841.5,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -8686,7 +8686,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.446874999999999,
+          "value": 12.445,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -8743,7 +8743,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 24.70058780308597,
+          "value": 29.113519470977224,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -8762,7 +8762,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.57499999999999,
+          "value": 99.56,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -8778,7 +8778,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 30.875734753857465,
+          "value": 36.39189933872153,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -8814,7 +8814,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 12500.0,
+          "value": 15300.0,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -8848,7 +8848,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 28.125,
+            "value": 34.425,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -8883,7 +8883,7 @@
             "notes": null
           },
           "solar": {
-            "value": 2.0625,
+            "value": 2.5245,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -8900,7 +8900,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.6875,
+            "value": 0.8415,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -8933,7 +8933,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 63.176384,
+            "value": 70.09238400000001,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -8953,7 +8953,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 12.6352768,
+          "value": 14.018476800000002,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -8970,7 +8970,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 11.18971953125,
+          "value": 13.696216706249999,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -8995,7 +8995,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 16.784579296875002,
+          "value": 20.544325059374998,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -9012,7 +9012,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 13.4276634375,
+          "value": 16.435460047499998,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -9029,7 +9029,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 20.141495156250002,
+          "value": 24.65319007125,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -9046,7 +9046,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 4.149302496875002,
+          "value": 6.525848259374996,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9063,7 +9063,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 0.7923866374999999,
+          "value": 2.4169832474999957,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9080,7 +9080,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 7.506218356250002,
+          "value": 10.634713271249996,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9117,7 +9117,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 125,
+          "value": 153,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -9140,7 +9140,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 687.5,
+          "value": 841.5,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -9158,7 +9158,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.446874999999999,
+          "value": 12.445,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -9215,7 +9215,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 24.70058780308597,
+          "value": 29.113519470977224,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -9234,7 +9234,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.57499999999999,
+          "value": 99.56,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -9250,7 +9250,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 30.875734753857465,
+          "value": 36.39189933872153,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -9286,7 +9286,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 12500.0,
+          "value": 15300.0,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -9320,7 +9320,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 28.125,
+            "value": 34.425,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -9355,7 +9355,7 @@
             "notes": null
           },
           "solar": {
-            "value": 2.0625,
+            "value": 2.5245,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -9372,7 +9372,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.6875,
+            "value": 0.8415,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -9405,7 +9405,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 60.190809553048005,
+            "value": 67.10680955304801,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -9425,7 +9425,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 12.0381619106096,
+          "value": 13.421361910609601,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -9442,7 +9442,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 11.18971953125,
+          "value": 13.696216706249999,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -9467,7 +9467,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 16.784579296875002,
+          "value": 20.544325059374998,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -9484,7 +9484,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 13.4276634375,
+          "value": 16.435460047499998,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -9501,7 +9501,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 20.141495156250002,
+          "value": 24.65319007125,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -9518,7 +9518,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 4.746417386265401,
+          "value": 7.122963148765397,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9535,7 +9535,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 1.389501526890399,
+          "value": 3.0140981368903965,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9552,7 +9552,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 8.103333245640401,
+          "value": 11.231828160640397,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -9589,7 +9589,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 106,
+          "value": 130,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -9616,7 +9616,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 699.5999999999999,
+          "value": 858.0,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -9636,7 +9636,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.489439999999998,
+          "value": 12.4775,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -9699,7 +9699,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 25.04731814842028,
+          "value": 29.58633357825129,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -9718,7 +9718,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.91551999999999,
+          "value": 99.82,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -9734,7 +9734,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 31.309147685525353,
+          "value": 36.98291697281411,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -9770,7 +9770,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 17225.0,
+          "value": 21125.0,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -9789,7 +9789,7 @@
           "notes": null
         },
         "pf_per_kw": {
-          "value": 24.621212121212125,
+          "value": 24.62121212121212,
           "unit": "PFLOPS/kW",
           "formula": "pf_per_node / kw_per_node",
           "formula_name": "pf_per_kw_from_node_pf_and_kw",
@@ -9806,7 +9806,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 29.8125,
+            "value": 36.5625,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -9843,7 +9843,7 @@
             "notes": null
           },
           "solar": {
-            "value": 2.0987999999999998,
+            "value": 2.574,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -9860,7 +9860,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.6995999999999999,
+            "value": 0.858,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -9893,7 +9893,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 59.63466699439188,
+            "value": 67.01826699439188,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -9913,7 +9913,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 11.926933398878376,
+          "value": 13.403653398878376,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -9930,7 +9930,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 11.625158594999998,
+          "value": 14.257269975,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -9955,7 +9955,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 17.437737892499996,
+          "value": 21.3859049625,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -9972,7 +9972,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 13.950190313999999,
+          "value": 17.10872397,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -9989,7 +9989,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 20.925285471,
+          "value": 25.663085955,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -10006,7 +10006,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 5.51080449362162,
+          "value": 7.982251563621624,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10023,7 +10023,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 2.023256915121623,
+          "value": 3.705070571121624,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10040,7 +10040,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 8.998352072121623,
+          "value": 12.259432556121624,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10077,7 +10077,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 89,
+          "value": 110,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -10104,7 +10104,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 704.8799999999999,
+          "value": 871.1999999999999,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -10124,7 +10124,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.44523825,
+          "value": 12.4831875,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -10187,7 +10187,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 25.198618662747975,
+          "value": 29.964584864070535,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -10206,7 +10206,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.561906,
+          "value": 99.8655,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -10222,7 +10222,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 31.498273328434966,
+          "value": 37.455731080088164,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -10258,7 +10258,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 23501.5625,
+          "value": 29046.875,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -10277,7 +10277,7 @@
           "notes": null
         },
         "pf_per_kw": {
-          "value": 33.341224747474755,
+          "value": 33.34122474747475,
           "unit": "PFLOPS/kW",
           "formula": "pf_per_node / kw_per_node",
           "formula_name": "pf_per_kw_from_node_pf_and_kw",
@@ -10294,7 +10294,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 31.289018,
+            "value": 38.67182,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -10331,7 +10331,7 @@
             "notes": null
           },
           "solar": {
-            "value": 2.1146399999999996,
+            "value": 2.6136,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -10348,7 +10348,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.70488,
+            "value": 0.8712,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -10381,7 +10381,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 59.00494858773392,
+            "value": 67.05303058773391,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -10401,7 +10401,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 11.800989717546784,
+          "value": 13.410606117546783,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -10418,7 +10418,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 11.963199240999998,
+          "value": 14.78597659,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -10443,7 +10443,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 17.944798861499997,
+          "value": 22.178964885,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -10460,7 +10460,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 14.355839089199998,
+          "value": 17.743171908,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -10477,7 +10477,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 21.533758633799998,
+          "value": 26.614757862,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -10494,7 +10494,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 6.143809143953213,
+          "value": 8.768358767453217,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10511,7 +10511,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 2.554849371653214,
+          "value": 4.332565790453218,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10528,7 +10528,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 9.732768916253214,
+          "value": 13.204151744453219,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10565,7 +10565,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 89,
+          "value": 110,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -10592,7 +10592,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 704.8799999999999,
+          "value": 871.1999999999999,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -10612,7 +10612,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.44523825,
+          "value": 12.4831875,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -10675,7 +10675,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 25.198618662747975,
+          "value": 29.964584864070535,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -10694,7 +10694,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.561906,
+          "value": 99.8655,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -10710,7 +10710,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 31.498273328434966,
+          "value": 37.455731080088164,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -10746,7 +10746,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 23501.5625,
+          "value": 29046.875,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -10765,7 +10765,7 @@
           "notes": null
         },
         "pf_per_kw": {
-          "value": 33.341224747474755,
+          "value": 33.34122474747475,
           "unit": "PFLOPS/kW",
           "formula": "pf_per_node / kw_per_node",
           "formula_name": "pf_per_kw_from_node_pf_and_kw",
@@ -10782,7 +10782,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 31.289018,
+            "value": 38.67182,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -10819,7 +10819,7 @@
             "notes": null
           },
           "solar": {
-            "value": 2.1146399999999996,
+            "value": 2.6136,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -10836,7 +10836,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.70488,
+            "value": 0.8712,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -10869,7 +10869,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 56.8196034110497,
+            "value": 64.86768541104969,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -10889,7 +10889,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 11.36392068220994,
+          "value": 12.973537082209939,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -10906,7 +10906,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 11.963199240999998,
+          "value": 14.78597659,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -10931,7 +10931,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 17.944798861499997,
+          "value": 22.178964885,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -10948,7 +10948,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 14.355839089199998,
+          "value": 17.743171908,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -10965,7 +10965,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 21.533758633799998,
+          "value": 26.614757862,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -10982,7 +10982,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 6.580878179290057,
+          "value": 9.20542780279006,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -10999,7 +10999,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 2.9919184069900577,
+          "value": 4.769634825790062,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11016,7 +11016,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 10.169837951590058,
+          "value": 13.641220779790062,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11053,7 +11053,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 75,
+          "value": 93,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -11080,7 +11080,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 712.7999999999998,
+          "value": 883.8719999999998,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -11100,7 +11100,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.448642656249998,
+          "value": 12.494056093749998,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -11163,7 +11163,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 25.425569434239527,
+          "value": 30.327706098457014,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -11182,7 +11182,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.58914124999998,
+          "value": 99.95244874999999,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -11198,7 +11198,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 31.781961792799407,
+          "value": 37.90963262307127,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -11234,7 +11234,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 32182.6171875,
+          "value": 39906.4453125,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -11270,7 +11270,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 32.9589,
+            "value": 40.869036,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -11307,7 +11307,7 @@
             "notes": null
           },
           "solar": {
-            "value": 2.1383999999999994,
+            "value": 2.6516159999999998,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -11324,7 +11324,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.7127999999999999,
+            "value": 0.8838719999999999,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -11357,7 +11357,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 56.74920007179903,
+            "value": 65.34362407179903,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -11377,7 +11377,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 11.349840014359806,
+          "value": 13.068724814359806,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -11394,7 +11394,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 12.361281209999998,
+          "value": 15.327988700399999,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -11419,7 +11419,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 18.541921814999995,
+          "value": 22.9919830506,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -11436,7 +11436,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 14.833537451999996,
+          "value": 18.393586440479996,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -11453,7 +11453,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 22.250306177999995,
+          "value": 27.59037966072,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -11470,7 +11470,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 7.192081800640189,
+          "value": 9.923258236240192,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11487,7 +11487,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.48369743764019,
+          "value": 5.324861626120191,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11504,7 +11504,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 10.90046616364019,
+          "value": 14.521654846360194,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11541,7 +11541,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 63,
+          "value": 78,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -11568,7 +11568,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 718.5023999999997,
+          "value": 889.5743999999997,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -11588,7 +11588,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.430400918593747,
+          "value": 12.437409929687497,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -11651,7 +11651,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 25.58897398971344,
+          "value": 30.491110653930928,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -11670,7 +11670,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.44320734874998,
+          "value": 99.49927943749998,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -11686,7 +11686,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 31.9862174871418,
+          "value": 38.11388831741366,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -11722,7 +11722,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 43929.2724609375,
+          "value": 54388.623046875,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -11758,7 +11758,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 34.606845,
+            "value": 42.84657,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -11795,7 +11795,7 @@
             "notes": null
           },
           "solar": {
-            "value": 2.1555071999999993,
+            "value": 2.668723199999999,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -11812,7 +11812,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.7185023999999998,
+            "value": 0.8895743999999998,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -11845,7 +11845,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 56.92948720549709,
+            "value": 65.8535002054971,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -11865,7 +11865,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 11.385897441099418,
+          "value": 13.170700041099419,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -11882,7 +11882,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 12.737026219679997,
+          "value": 15.769651510080001,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -11907,7 +11907,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 19.105539329519996,
+          "value": 23.65447726512,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -11924,7 +11924,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 15.284431463615995,
+          "value": 18.923581812096,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -11941,7 +11941,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 22.926647195423996,
+          "value": 28.385372718144,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -11958,7 +11958,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 7.719641888420577,
+          "value": 10.483777224020582,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11975,7 +11975,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 3.8985340225165768,
+          "value": 5.752881770996581,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -11992,7 +11992,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 11.540749754324578,
+          "value": 15.214672677044582,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -12029,7 +12029,7 @@
           "notes": null
         },
         "gpus_per_node": {
-          "value": 63,
+          "value": 78,
           "unit": "count",
           "formula": "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t + PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) = radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post",
           "formula_name": "n_packages_from_mass_envelope",
@@ -12056,7 +12056,7 @@
           "notes": null
         },
         "kw_per_node": {
-          "value": 718.5023999999997,
+          "value": 889.5743999999997,
           "unit": "kW",
           "formula": "N x kw_per_pkg",
           "formula_name": "kw_per_node_from_n_and_kw_per_pkg",
@@ -12076,7 +12076,7 @@
           "notes": null
         },
         "mass_per_node_t": {
-          "value": 12.430400918593747,
+          "value": 12.437409929687497,
           "unit": "t",
           "formula": "N x mass_per_pkg_t + node_mass_fixed_t (mass_per_pkg_t as in n_packages_from_mass_envelope)",
           "formula_name": "mass_per_node_from_n_and_mass_per_pkg",
@@ -12139,7 +12139,7 @@
           "notes": null
         },
         "volume_per_node_m3": {
-          "value": 25.58897398971344,
+          "value": 30.491110653930928,
           "unit": "m3",
           "formula": "N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
           "formula_name": "volume_per_node_from_n_and_vol_per_pkg",
@@ -12158,7 +12158,7 @@
           "notes": null
         },
         "mass_utilization_pct": {
-          "value": 99.44320734874998,
+          "value": 99.49927943749998,
           "unit": "percent",
           "formula": "mass_per_node_t / mass_envelope_t x 100",
           "formula_name": "mass_utilization",
@@ -12174,7 +12174,7 @@
           "notes": null
         },
         "volume_utilization_pct": {
-          "value": 31.9862174871418,
+          "value": 38.11388831741366,
           "unit": "percent",
           "formula": "volume_per_node_m3 / neutron_fairing_usable_volume_m3 x 100",
           "formula_name": "volume_utilization",
@@ -12210,7 +12210,7 @@
           "notes": null
         },
         "pf_per_node": {
-          "value": 43929.2724609375,
+          "value": 54388.623046875,
           "unit": "PFLOPS",
           "formula": "N x pf_per_pkg",
           "formula_name": "pf_per_node_from_n_and_pf_per_pkg",
@@ -12246,7 +12246,7 @@
         },
         "cost_breakdown": {
           "compute": {
-            "value": 34.606845,
+            "value": 42.84657,
             "unit": "MUSD",
             "formula": "N x usd_per_pkg / 1_000_000",
             "formula_name": "compute_cost_from_n_and_usd_per_pkg",
@@ -12283,7 +12283,7 @@
             "notes": null
           },
           "solar": {
-            "value": 2.1555071999999993,
+            "value": 2.668723199999999,
             "unit": "MUSD",
             "formula": "solar_cost_musd_per_kw x kw_per_node",
             "formula_name": "solar_cost_from_kw_and_dial",
@@ -12300,7 +12300,7 @@
             "notes": null
           },
           "radiator": {
-            "value": 0.7185023999999998,
+            "value": 0.8895743999999998,
             "unit": "MUSD",
             "formula": "radiator_cost_musd_per_kw x kw_per_node",
             "formula_name": "radiator_cost_from_kw_and_dial",
@@ -12333,7 +12333,7 @@
             "notes": null
           },
           "node_total": {
-            "value": 55.746626684200606,
+            "value": 64.67063968420061,
             "unit": "MUSD",
             "formula": "compute + bus + solar + radiator + launch",
             "formula_name": "node_total_cost_from_breakdown",
@@ -12353,7 +12353,7 @@
           }
         },
         "cost_annual_per_node_musd": {
-          "value": 11.149325336840121,
+          "value": 12.934127936840122,
           "unit": "MUSD",
           "formula": "(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
           "formula_name": "cost_annual_per_node_from_breakdown",
@@ -12370,7 +12370,7 @@
           "notes": null
         },
         "ground_cost_annual_per_node_musd": {
-          "value": 12.737026219679997,
+          "value": 15.769651510080001,
           "unit": "MUSD",
           "formula": "(compute x gpu_package_cost_multiplier + MW x (facility_shell_fitout + racked_power_network + cooling)) / service_life_years + MW x (operations_maintenance + energy a year at pue, utilization and price)",
           "formula_name": "ground_cost_annual_per_node",
@@ -12395,7 +12395,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_central": {
-          "value": 19.105539329519996,
+          "value": 23.65447726512,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -12412,7 +12412,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_low": {
-          "value": 15.284431463615995,
+          "value": 18.923581812096,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -12429,7 +12429,7 @@
           "notes": null
         },
         "revenue_annual_per_node_musd_high": {
-          "value": 22.926647195423996,
+          "value": 28.385372718144,
           "unit": "MUSD",
           "formula": "ground_cost_annual_per_node x R(year, band)",
           "formula_name": "revenue_annual_per_node_from_ground_cost_and_r",
@@ -12446,7 +12446,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_central": {
-          "value": 7.956213992679874,
+          "value": 10.720349328279879,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -12463,7 +12463,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_low": {
-          "value": 4.135106126775874,
+          "value": 5.989453875255878,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -12480,7 +12480,7 @@
           "notes": null
         },
         "gross_profit_annual_per_node_musd_high": {
-          "value": 11.777321858583875,
+          "value": 15.45124478130388,
           "unit": "MUSD",
           "formula": "revenue_annual - cost_annual",
           "formula_name": "gross_profit_annual_per_node_from_rev_and_cost",
@@ -12909,7 +12909,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 1300.0,
+          "value": 1575.6000000000001,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -12925,7 +12925,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 1300.0,
+          "value": 1575.6000000000001,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -12944,7 +12944,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 17000.0,
+          "value": 20604.0,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -12960,7 +12960,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 17000.0,
+          "value": 20604.0,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -13000,7 +13000,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 24.944,
+          "value": 27.454079999999998,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -13019,7 +13019,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 31.983568125000005,
+          "value": 38.76408456750001,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13039,7 +13039,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 25.5868545,
+          "value": 31.011267654,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13059,7 +13059,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 38.38028175,
+          "value": 46.516901481000005,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13079,7 +13079,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 31.983568125000005,
+          "value": 38.76408456750001,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13095,7 +13095,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 25.5868545,
+          "value": 31.011267654,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13111,7 +13111,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 38.38028175,
+          "value": 46.516901481000005,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13127,7 +13127,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 7.039568125000006,
+          "value": 11.310004567500009,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13143,7 +13143,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 0.6428545000000021,
+          "value": 3.5571876540000034,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13159,7 +13159,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 13.436281750000003,
+          "value": 19.062821481000007,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13175,7 +13175,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 22.009952415213853,
+          "value": 29.17650369843216,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13191,7 +13191,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 2.5124405190173027,
+          "value": 11.470629623040187,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13207,7 +13207,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 35.008293679344874,
+          "value": 40.980419748693464,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13279,7 +13279,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 2039.13,
+          "value": 2489.4900000000002,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -13295,7 +13295,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 3339.13,
+          "value": 4065.09,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -13316,7 +13316,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 25428.0,
+          "value": 31044.0,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -13332,7 +13332,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 42428.0,
+          "value": 51648.0,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -13374,7 +13374,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 63.695623999999995,
+          "value": 70.453992,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -13395,7 +13395,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 83.14706602556251,
+          "value": 101.2274961148125,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13417,7 +13417,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 66.51765282045,
+          "value": 80.98199689184999,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13439,7 +13439,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 99.776479230675,
+          "value": 121.472995337775,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13461,7 +13461,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 115.13063415056251,
+          "value": 139.9915806823125,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13477,7 +13477,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 92.10450732045,
+          "value": 111.99326454585,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13493,7 +13493,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 138.156760980675,
+          "value": 167.989896818775,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13509,7 +13509,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 19.451442025562514,
+          "value": 30.773504114812496,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13525,7 +13525,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 2.822028820450001,
+          "value": 10.528004891849989,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13541,7 +13541,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 36.080855230675,
+          "value": 51.019003337775004,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13557,7 +13557,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 23.394020926225366,
+          "value": 30.400341108812086,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13573,7 +13573,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 4.24252615778169,
+          "value": 13.000426386015093,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13589,7 +13589,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 36.16168410518779,
+          "value": 42.00028425734341,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13662,7 +13662,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 3437.5,
+          "value": 4207.5,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -13678,7 +13678,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 6776.63,
+          "value": 8272.59,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -13701,7 +13701,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 62500.0,
+          "value": 76500.0,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -13717,7 +13717,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 104928.0,
+          "value": 128148.0,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -13761,7 +13761,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 126.872008,
+          "value": 140.546376,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -13784,7 +13784,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 167.0699625099375,
+          "value": 203.94912141168749,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13808,7 +13808,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 133.65597000795,
+          "value": 163.15929712934997,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13832,7 +13832,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 200.48395501192502,
+          "value": 244.738945694025,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -13856,7 +13856,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 282.2005966605,
+          "value": 343.940702094,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13872,7 +13872,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 225.7604773284,
+          "value": 275.1525616752,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13888,7 +13888,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 338.6407159926,
+          "value": 412.72884251280004,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -13904,7 +13904,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 40.19795450993752,
+          "value": 63.40274541168748,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13920,7 +13920,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 6.783962007950009,
+          "value": 22.612921129349957,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13936,7 +13936,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 73.61194701192503,
+          "value": 104.192569694025,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -13952,7 +13952,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 24.06055158332037,
+          "value": 31.087530543318202,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13968,7 +13968,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 5.075689479150458,
+          "value": 13.859413179147746,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -13984,7 +13984,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 36.71712631943364,
+          "value": 42.57294211943184,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14058,7 +14058,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 6187.5,
+          "value": 7573.5,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -14074,7 +14074,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 12964.130000000001,
+          "value": 15846.09,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -14099,7 +14099,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 112500.0,
+          "value": 137700.0,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -14115,7 +14115,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 217428.0,
+          "value": 265848.0,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -14161,7 +14161,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 235.2154651954864,
+          "value": 261.3386331954864,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -14186,7 +14186,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 318.1311761818125,
+          "value": 388.8480469460625,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14212,7 +14212,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 254.50494094545,
+          "value": 311.07843755684996,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14238,7 +14238,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 381.757411418175,
+          "value": 466.617656335275,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14264,7 +14264,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 600.3317728423126,
+          "value": 732.7887490400625,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14280,7 +14280,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 480.26541827384995,
+          "value": 586.23099923205,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14296,7 +14296,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 720.398127410775,
+          "value": 879.346498848075,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14312,7 +14312,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 82.91571098632613,
+          "value": 127.50941375057607,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14328,7 +14328,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 19.2894757499636,
+          "value": 49.739804361363554,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14344,7 +14344,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 146.54194622268864,
+          "value": 205.2790231397886,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14360,7 +14360,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 26.06337171398117,
+          "value": 32.79157880617131,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14376,7 +14376,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 7.579214642476455,
+          "value": 15.989473507714125,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14392,7 +14392,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 38.38614309498431,
+          "value": 43.99298233847609,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14466,7 +14466,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 9794.399999999998,
+          "value": 12012.0,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -14482,7 +14482,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 22758.53,
+          "value": 27858.09,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -14507,7 +14507,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 241150.0,
+          "value": 295750.0,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -14523,7 +14523,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 458578.0,
+          "value": 561598.0,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -14569,7 +14569,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 402.1925327797837,
+          "value": 448.9897807797837,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -14594,7 +14594,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 562.2595066768124,
+          "value": 688.2507164210624,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14620,7 +14620,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 449.80760534144997,
+          "value": 550.6005731368499,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14646,7 +14646,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 674.7114080121751,
+          "value": 825.900859705275,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -14672,7 +14672,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 1162.591279519125,
+          "value": 1421.039465461125,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14688,7 +14688,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 930.0730236152999,
+          "value": 1136.8315723688997,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14704,7 +14704,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 1395.10953542295,
+          "value": 1705.24735855335,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -14720,7 +14720,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 160.06697389702873,
+          "value": 239.2609356412787,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14736,7 +14736,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 47.615072561666295,
+          "value": 101.6107923570662,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14752,7 +14752,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 272.5188752323914,
+          "value": 376.9110789254913,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -14768,7 +14768,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 28.468522452041967,
+          "value": 34.76363045220604,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14784,7 +14784,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 10.585653065052465,
+          "value": 18.45453806525755,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14800,7 +14800,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 40.39043537670165,
+          "value": 45.636358710171706,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -14874,7 +14874,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 15507.359999999997,
+          "value": 19166.399999999998,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -14890,7 +14890,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 36965.88999999999,
+          "value": 45448.89,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -14915,7 +14915,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 517034.375,
+          "value": 639031.25,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -14931,7 +14931,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 958612.375,
+          "value": 1180025.25,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -14977,7 +14977,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 636.8703065658129,
+          "value": 716.569035365813,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -15002,7 +15002,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 925.0615135048124,
+          "value": 1137.4238593235625,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15028,7 +15028,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 740.04921080385,
+          "value": 909.9390874588499,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15054,7 +15054,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 1110.073816205775,
+          "value": 1364.908631188275,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15080,7 +15080,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 2087.652793023937,
+          "value": 2558.4633247846878,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15096,7 +15096,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 1670.12223441915,
+          "value": 2046.7706598277496,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15112,7 +15112,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 2505.183351628725,
+          "value": 3070.155989741625,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15128,7 +15128,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 288.19120693899947,
+          "value": 420.85482395774955,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15144,7 +15144,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 103.17890423803703,
+          "value": 193.37005209303697,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15160,7 +15160,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 473.20350963996214,
+          "value": 648.339595822462,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15176,7 +15176,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 31.153734398388224,
+          "value": 37.00070299281714,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15192,7 +15192,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 13.942167997985285,
+          "value": 21.250878741021413,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15208,7 +15208,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 42.62811199865686,
+          "value": 47.50058582734761,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15282,7 +15282,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 24670.799999999996,
+          "value": 30491.999999999996,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -15298,7 +15298,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 59597.55999999999,
+          "value": 73451.4,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -15323,7 +15323,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 822554.6875,
+          "value": 1016640.625,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -15339,7 +15339,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 1755739.0625,
+          "value": 2165621.875,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -15385,7 +15385,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 995.8559064431608,
+          "value": 1127.6429212431608,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -15410,7 +15410,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 1501.96597575675,
+          "value": 1851.22421875125,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15436,7 +15436,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 1201.5727806053999,
+          "value": 1480.9793750009999,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15462,7 +15462,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 1802.3591709081,
+          "value": 2221.4690625015,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15488,7 +15488,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 3589.618768780687,
+          "value": 4409.687543535938,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15504,7 +15504,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 2871.69501502455,
+          "value": 3527.7500348287494,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15520,7 +15520,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 4307.542522536825,
+          "value": 5291.6250522431255,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15536,7 +15536,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 506.11006931358907,
+          "value": 723.5812975080892,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15552,7 +15552,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 205.71687416223904,
+          "value": 353.3364537578391,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15568,7 +15568,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 806.5032644649391,
+          "value": 1093.8261412583392,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15584,7 +15584,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 33.6965069437469,
+          "value": 39.08663738183933,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15600,7 +15600,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 17.120633679683618,
+          "value": 23.85829672729916,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15616,7 +15616,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 44.74708911978908,
+          "value": 49.23886448486611,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -15690,7 +15690,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 36352.79999999999,
+          "value": 45077.471999999994,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -15706,7 +15706,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 92512.85999999999,
+          "value": 114321.37199999999,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -15731,7 +15731,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 1641313.4765625,
+          "value": 2035228.7109375,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -15747,7 +15747,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 3334552.5390625,
+          "value": 4124350.5859375,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -15793,7 +15793,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 1511.521363175511,
+          "value": 1724.0555027755108,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -15818,7 +15818,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 2363.6810918373744,
+          "value": 2921.093729034975,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15844,7 +15844,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 1890.9448734698997,
+          "value": 2336.87498322798,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15870,7 +15870,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 2836.4173102048494,
+          "value": 3505.31247484197,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -15896,7 +15896,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 5953.299860618061,
+          "value": 7330.781272570913,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15912,7 +15912,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 4762.639888494449,
+          "value": 5864.6250180567295,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15928,7 +15928,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 7143.959832741675,
+          "value": 8796.937527085096,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -15944,7 +15944,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 852.1597286618635,
+          "value": 1197.038226259464,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15960,7 +15960,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 379.42351029438873,
+          "value": 612.8194804524692,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15976,7 +15976,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 1324.8959470293385,
+          "value": 1781.2569720664592,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -15992,7 +15992,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 36.0522293639642,
+          "value": 40.97911047362807,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16008,7 +16008,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 20.065286704955255,
+          "value": 26.223888092035086,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16024,7 +16024,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 46.71019113663684,
+          "value": 50.815925394690055,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16098,7 +16098,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 50295.16799999998,
+          "value": 62270.207999999984,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -16114,7 +16114,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 136620.52799999996,
+          "value": 169018.07999999996,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -16139,7 +16139,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 3075049.072265625,
+          "value": 3807203.61328125,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -16155,7 +16155,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 6297101.611328125,
+          "value": 7793854.19921875,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -16201,7 +16201,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 2200.190726856984,
+          "value": 2525.2122484569836,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -16226,7 +16226,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 3550.0076312318993,
+          "value": 4392.008212059,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -16252,7 +16252,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 2840.0061049855194,
+          "value": 3513.6065696472,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -16278,7 +16278,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 4260.009157478279,
+          "value": 5270.4098544708,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -16304,7 +16304,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 9503.30749184996,
+          "value": 11722.789484629913,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -16320,7 +16320,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 7602.645993479969,
+          "value": 9378.23158770393,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -16336,7 +16336,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 11403.968990219953,
+          "value": 14067.347381555897,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -16352,7 +16352,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 1349.8169043749153,
+          "value": 1866.795963602016,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -16368,7 +16368,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 639.8153781285355,
+          "value": 988.3943211902165,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -16384,7 +16384,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 2059.818430621295,
+          "value": 2745.1976060138168,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -16400,7 +16400,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 38.022929655126156,
+          "value": 42.5043823569458,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16416,7 +16416,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 22.528662068907693,
+          "value": 28.130477946182253,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16432,7 +16432,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 48.352441379271795,
+          "value": 52.08698529745484,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16506,7 +16506,7 @@
           "notes": null
         },
         "kw_deployed_this_year": {
-          "value": 64665.21599999998,
+          "value": 80061.69599999998,
           "unit": "kW",
           "formula": "nodes_deployed_this_year x kw_per_node",
           "formula_name": "kw_deployed_this_year_from_nodes",
@@ -16522,7 +16522,7 @@
           "notes": null
         },
         "kw_living_fleet": {
-          "value": 191491.34399999995,
+          "value": 237067.77599999995,
           "unit": "kW",
           "formula": "sum(cohort.nodes x cohort.kw_per_node) for living cohorts",
           "formula_name": "kw_on_orbit_from_living_fleet",
@@ -16547,7 +16547,7 @@
           "notes": null
         },
         "pf_deployed_this_year": {
-          "value": 3953634.521484375,
+          "value": 4894976.07421875,
           "unit": "PFLOPS",
           "formula": "nodes_deployed_this_year x pf_per_node",
           "formula_name": "pf_deployed_this_year_from_nodes",
@@ -16563,7 +16563,7 @@
           "notes": null
         },
         "pf_living_fleet": {
-          "value": 10009586.1328125,
+          "value": 12393080.2734375,
           "unit": "PFLOPS",
           "formula": "sum(cohort.nodes x cohort.pf_per_node) for living cohorts",
           "formula_name": "pf_on_orbit_from_living_fleet",
@@ -16609,7 +16609,7 @@
           "notes": null
         },
         "cost_annual_fleet_musd": {
-          "value": 3036.652939588297,
+          "value": 3501.6326151882977,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.cost_per_node) for living",
           "formula_name": "cost_annual_fleet_from_cohorts",
@@ -16634,7 +16634,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_central": {
-          "value": 5025.3778403936985,
+          "value": 6221.5084964448,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -16660,7 +16660,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_low": {
-          "value": 4020.302272314959,
+          "value": 4977.20679715584,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -16686,7 +16686,7 @@
           "notes": null
         },
         "revenue_annual_fleet_musd_high": {
-          "value": 6030.453408472439,
+          "value": 7465.81019573376,
           "unit": "MUSD",
           "formula": "sum(cohort.nodes x cohort.revenue_per_node_at_band) for living",
           "formula_name": "revenue_annual_fleet_from_cohorts",
@@ -16712,7 +16712,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_central": {
-          "value": 14528.685332243658,
+          "value": 17944.297981074713,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -16728,7 +16728,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_low": {
-          "value": 11622.948265794927,
+          "value": 14355.438384859768,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -16744,7 +16744,7 @@
           "notes": null
         },
         "revenue_cumulative_musd_high": {
-          "value": 17434.422398692393,
+          "value": 21533.157577289658,
           "unit": "MUSD",
           "formula": "revenue_cumulative(Y - 1) + revenue_annual(Y); revenue_cumulative(base_year - 1) = 0",
           "formula_name": "revenue_cumulative_fleet_from_annuals",
@@ -16760,7 +16760,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_central": {
-          "value": 1988.7249008054014,
+          "value": 2719.875881256502,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -16776,7 +16776,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_low": {
-          "value": 983.6493327266617,
+          "value": 1475.5741819675422,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -16792,7 +16792,7 @@
           "notes": null
         },
         "gross_profit_annual_fleet_musd_high": {
-          "value": 2993.800468884142,
+          "value": 3964.1775805454627,
           "unit": "MUSD",
           "formula": "revenue - cost at fleet level",
           "formula_name": "gross_profit_annual_fleet_from_rev_and_cost",
@@ -16808,7 +16808,7 @@
           "notes": null
         },
         "margin_central_pct": {
-          "value": 39.57363931563801,
+          "value": 43.71730558289424,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16824,7 +16824,7 @@
           "notes": null
         },
         "margin_low_pct": {
-          "value": 24.46704914454752,
+          "value": 29.646631978617805,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16840,7 +16840,7 @@
           "notes": null
         },
         "margin_high_pct": {
-          "value": 49.64469942969835,
+          "value": 53.09775465241188,
           "unit": "percent",
           "formula": "(revenue - cost) / revenue x 100",
           "formula_name": "margin_pct_from_rev_and_cost",
@@ -16865,7 +16865,7 @@
           "name": "mass_utilization_in_band",
           "what_it_tests": "every year's physical.mass_utilization_pct in [85.0, 100.0] (D2: mass is the only hard constraint, so node packs the envelope tight)",
           "expected": "all years in [85.0, 100.0]",
-          "computed": "all 11 years in [99.44%, 99.98%]",
+          "computed": "all 11 years in [99.50%, 99.99%]",
           "pass_check": true,
           "severity": "critical"
         },
@@ -16881,15 +16881,15 @@
           "name": "positive_margin_floor",
           "what_it_tests": "every active year's business.margin_central_pct >= 25.0 (the fleet's price is at least 4/3 of its cost)",
           "expected": "all active revenue years >= 25.0",
-          "computed": "failed years: ['2027', '2028', '2029']",
-          "pass_check": false,
+          "computed": "all 10 active years central margin in [29.18%, 43.72%]",
+          "pass_check": true,
           "severity": "minor"
         },
         {
           "name": "gpu_count_positive",
           "what_it_tests": "every year's physical.gpus_per_node >= 1 (at least one package fits on the mass envelope)",
           "expected": "all years >= 1",
-          "computed": "all 11 years N in [63, 250]",
+          "computed": "all 11 years N in [78, 303]",
           "pass_check": true,
           "severity": "critical"
         },
@@ -16921,7 +16921,7 @@
           "name": "revenue_above_cost_per_node",
           "what_it_tests": "every year's revenue_annual_per_node_musd_central > cost_annual_per_node_musd (no vintage sells below its cost)",
           "expected": "all years rev/node > cost/node",
-          "computed": "all 11 years rev/cost ratio in [1.014, 1.714]",
+          "computed": "all 11 years rev/cost ratio in [1.100, 1.829]",
           "pass_check": true,
           "severity": "critical"
         },
@@ -16929,7 +16929,7 @@
           "name": "node_total_in_band",
           "what_it_tests": "every year's cost_breakdown.node_total in [$40M, $200M] (sanity range for one Neutron SSO scenario node's build + launch cost)",
           "expected": "all years in [$40M, $200M]",
-          "computed": "all 11 years node_total in [$50.4M, $64.6M]",
+          "computed": "all 11 years node_total in [$52.8M, $71.7M]",
           "pass_check": true,
           "severity": "major"
         },
@@ -16969,7 +16969,7 @@
           "name": "volume_fits_horizon",
           "what_it_tests": "every year's physical.volume_utilization_pct <= 100 (the mass-bound node fits the usable fairing volume; D6: volume does not gate N)",
           "expected": "all years <= 100%",
-          "computed": "all 11 years volume utilization in [22.62%, 31.99%]",
+          "computed": "all 11 years volume utilization in [24.83%, 38.11%]",
           "pass_check": true,
           "severity": "major"
         },
@@ -18628,7 +18628,7 @@
         "severity": "pass",
         "what_tested": "every year's physical.mass_utilization_pct in [85.0, 100.0] (D2: mass is the only hard constraint, so node packs the envelope tight)",
         "expected_condition": "all years in [85.0, 100.0]",
-        "observed_result": "all 11 years in [99.44%, 99.98%]",
+        "observed_result": "all 11 years in [99.50%, 99.99%]",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -18643,19 +18643,19 @@
       },
       {
         "validation_id": "positive_margin_floor",
-        "severity": "warn",
+        "severity": "pass",
         "what_tested": "every active year's business.margin_central_pct >= 25.0 (the fleet's price is at least 4/3 of its cost)",
         "expected_condition": "all active revenue years >= 25.0",
-        "observed_result": "failed years: ['2027', '2028', '2029']",
+        "observed_result": "all 10 active years central margin in [29.18%, 43.72%]",
         "related_json_paths": [],
-        "remediation_hint": "Review model inputs and formulas."
+        "remediation_hint": null
       },
       {
         "validation_id": "gpu_count_positive",
         "severity": "pass",
         "what_tested": "every year's physical.gpus_per_node >= 1 (at least one package fits on the mass envelope)",
         "expected_condition": "all years >= 1",
-        "observed_result": "all 11 years N in [63, 250]",
+        "observed_result": "all 11 years N in [78, 303]",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -18691,7 +18691,7 @@
         "severity": "pass",
         "what_tested": "every year's revenue_annual_per_node_musd_central > cost_annual_per_node_musd (no vintage sells below its cost)",
         "expected_condition": "all years rev/node > cost/node",
-        "observed_result": "all 11 years rev/cost ratio in [1.014, 1.714]",
+        "observed_result": "all 11 years rev/cost ratio in [1.100, 1.829]",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -18700,7 +18700,7 @@
         "severity": "pass",
         "what_tested": "every year's cost_breakdown.node_total in [$40M, $200M] (sanity range for one Neutron SSO scenario node's build + launch cost)",
         "expected_condition": "all years in [$40M, $200M]",
-        "observed_result": "all 11 years node_total in [$50.4M, $64.6M]",
+        "observed_result": "all 11 years node_total in [$52.8M, $71.7M]",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -18745,7 +18745,7 @@
         "severity": "pass",
         "what_tested": "every year's physical.volume_utilization_pct <= 100 (the mass-bound node fits the usable fairing volume; D6: volume does not gate N)",
         "expected_condition": "all years <= 100%",
-        "observed_result": "all 11 years volume utilization in [22.62%, 31.99%]",
+        "observed_result": "all 11 years volume utilization in [24.83%, 38.11%]",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -18793,7 +18793,7 @@
         "severity": "pass",
         "what_tested": "Living fleet capacity is distinct from same-year deployment.",
         "expected_condition": "kw_living_fleet > kw_deployed_this_year",
-        "observed_result": "191491 kW living vs 64665.2 kW deployed in FY2036",
+        "observed_result": "237068 kW living vs 80061.7 kW deployed in FY2036",
         "related_json_paths": [
           "business.years.\"2036\".kw_living_fleet",
           "business.years.\"2036\".kw_deployed_this_year"
@@ -18813,11 +18813,11 @@
         "remediation_hint": null
       },
       {
-        "validation_id": "default_2036_deployed_capacity_around_70mw",
+        "validation_id": "default_2036_deployed_capacity_around_80mw",
         "severity": "pass",
         "what_tested": "Default 2036 newly deployed capacity is around 70 MW/year.",
-        "expected_condition": "60000 <= kw_deployed_this_year <= 75000",
-        "observed_result": "64665.2 kW/year",
+        "expected_condition": "75000 <= kw_deployed_this_year <= 90000",
+        "observed_result": "80061.7 kW/year",
         "related_json_paths": [
           "business.years.\"2036\".kw_deployed_this_year"
         ],

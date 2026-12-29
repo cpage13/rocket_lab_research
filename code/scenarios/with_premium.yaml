@@ -62,14 +62,14 @@ launch_cost:
   high_cadence_launches: 100.0
 
 gospel:
-  # The default gospel, including the 2026-07-14 investor-set rebase.
+  # The default gospel, including the investor-set weights of 2026-12-29.
   mass_envelope_t: 12.5
   node_mass_fixed_t: 2.5
   node_volume_fixed_m3: 5.0
   tjmax_lift_year: 5               # inert: pre == post below
-  radiator_t_per_kw_pre: 0.00165   # the default's AI-1-class light radiator (investor-set 2026-07-14)
-  radiator_t_per_kw_post: 0.00165  # held flat, as in the default
-  solar_mass_t_per_kw: 0.011
+  radiator_t_per_kw_pre: 0.005     # the default (investor-set 2026-12-29)
+  radiator_t_per_kw_post: 0.005    # held flat, as in the default
+  solar_mass_t_per_kw: 0.005       # the default (investor-set 2026-12-29)
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03

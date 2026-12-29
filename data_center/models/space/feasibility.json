@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-25T16:50:34.787522+00:00",
+    "generated_at": "2026-12-29T17:20:45.552253+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_named",
@@ -462,16 +462,10 @@
           "label": "Radiator mass before the Tjmax lift",
           "value": 0.00165,
           "unit": "t/kW",
-          "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
-          "assumption_role": "default",
+          "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed double-sided radiator run hot, 0.005 t/kW with its coolant, pumps and boom counted, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
+          "assumption_role": "scenario_override",
           "source_status": "scenario",
           "source_refs": [
-            {
-              "ref_type": "source_index",
-              "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
-              "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-              "note": "Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."
-            },
             {
               "ref_type": "research_doc",
               "ref": "code/scenarios/feasibility.yaml",
@@ -479,7 +473,7 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot is asserted from day one, so the pre-lift dial equals the post-lift dial (about 1.65 kg/kW, within 10 percent of AI-1's implied 1.5 kg/kW) and the Tjmax step is inert.",
+          "rationale": "Scenario override: this run sets 0.00165 (the default is 0.005). The default's source claim and rationale do not cover the overridden value; the scenario YAML is its only source.",
           "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
         },
         "radiator_t_per_kw_post": {
@@ -487,16 +481,10 @@
           "label": "Radiator mass after the Tjmax lift",
           "value": 0.00165,
           "unit": "t/kW",
-          "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
-          "assumption_role": "default",
+          "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed double-sided radiator run hot, 0.005 t/kW with its coolant, pumps and boom counted; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
+          "assumption_role": "scenario_override",
           "source_status": "scenario",
           "source_refs": [
-            {
-              "ref_type": "source_index",
-              "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
-              "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-              "note": "Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."
-            },
             {
               "ref_type": "research_doc",
               "ref": "code/scenarios/feasibility.yaml",
@@ -504,7 +492,7 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot, about 1.65 kg/kW. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
+          "rationale": "Scenario override: this run sets 0.00165 (the default is 0.005). The default's source claim and rationale do not cover the overridden value; the scenario YAML is its only source.",
           "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
         },
         "solar_mass_t_per_kw": {
@@ -513,21 +501,9 @@
           "value": 0.011,
           "unit": "t/kW",
           "description": "Solar-array mass per kilowatt of flown power, t/kW.",
-          "assumption_role": "default",
+          "assumption_role": "scenario_override",
           "source_status": "scenario",
           "source_refs": [
-            {
-              "ref_type": "source_index",
-              "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
-              "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-              "note": "Public claim for the solar-array mass dial (the row covers the radiator and solar mass dials together)."
-            },
-            {
-              "ref_type": "source_index",
-              "ref": "research/SOURCE_INDEX.md#THR-006",
-              "claim_id": "THR-006",
-              "note": "Supports the deployable solar-array specific-mass range."
-            },
             {
               "ref_type": "research_doc",
               "ref": "code/scenarios/feasibility.yaml",
@@ -535,7 +511,7 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "A planning dial inside the deployable-array mass range, not a Rocket Lab array specification. Solar mass is apportioned per package through node power; beside the light radiator it is most of the node's dead-weight support mass, so this dial is a binding feasibility lever.",
+          "rationale": "Scenario override: this run sets 0.011 (the default is 0.005). The default's source claim and rationale do not cover the overridden value; the scenario YAML is its only source.",
           "notes": null
         },
         "bus_base_musd": {
@@ -4051,16 +4027,10 @@
         "label": "Radiator mass before the Tjmax lift",
         "value": 0.00165,
         "unit": "t/kW",
-        "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
-        "assumption_role": "default",
+        "description": "Radiator mass per kW of flown power before the Tjmax lift (model years before 'tjmax_lift_year'), t/kW. The investor-set default (2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed double-sided radiator run hot, 0.005 t/kW with its coolant, pumps and boom counted, equal to the post-lift dial so the Tjmax step is inert. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
+        "assumption_role": "scenario_override",
         "source_status": "scenario",
         "source_refs": [
-          {
-            "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
-            "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-            "note": "Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."
-          },
           {
             "ref_type": "research_doc",
             "ref": "code/scenarios/feasibility.yaml",
@@ -4068,7 +4038,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot is asserted from day one, so the pre-lift dial equals the post-lift dial (about 1.65 kg/kW, within 10 percent of AI-1's implied 1.5 kg/kW) and the Tjmax step is inert.",
+        "rationale": "Scenario override: this run sets 0.00165 (the default is 0.005). The default's source claim and rationale do not cover the overridden value; the scenario YAML is its only source.",
         "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
       },
       "inputs.config.physical.radiator_t_per_kw_post": {
@@ -4076,16 +4046,10 @@
         "label": "Radiator mass after the Tjmax lift",
         "value": 0.00165,
         "unit": "t/kW",
-        "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-07-14, RLDC-SOLAR-RADIATOR-MASS) is the AI-1-class deployed double-sided radiator run hot, about 0.00165 t/kW; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
-        "assumption_role": "default",
+        "description": "Radiator mass per kW of flown power from the Tjmax lift on ('tjmax_lift_year' and later), t/kW. The investor-set default (2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed double-sided radiator run hot, 0.005 t/kW with its coolant, pumps and boom counted; the temperature and architecture win is booked here in mass, never in the cost dials. The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting.",
+        "assumption_role": "scenario_override",
         "source_status": "scenario",
         "source_refs": [
-          {
-            "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
-            "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-            "note": "Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."
-          },
           {
             "ref_type": "research_doc",
             "ref": "code/scenarios/feasibility.yaml",
@@ -4093,7 +4057,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator run hot, about 1.65 kg/kW. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
+        "rationale": "Scenario override: this run sets 0.00165 (the default is 0.005). The default's source claim and rationale do not cover the overridden value; the scenario YAML is its only source.",
         "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
       },
       "inputs.config.physical.solar_mass_t_per_kw": {
@@ -4102,21 +4066,9 @@
         "value": 0.011,
         "unit": "t/kW",
         "description": "Solar-array mass per kilowatt of flown power, t/kW.",
-        "assumption_role": "default",
+        "assumption_role": "scenario_override",
         "source_status": "scenario",
         "source_refs": [
-          {
-            "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS",
-            "claim_id": "RLDC-SOLAR-RADIATOR-MASS",
-            "note": "Public claim for the solar-array mass dial (the row covers the radiator and solar mass dials together)."
-          },
-          {
-            "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#THR-006",
-            "claim_id": "THR-006",
-            "note": "Supports the deployable solar-array specific-mass range."
-          },
           {
             "ref_type": "research_doc",
             "ref": "code/scenarios/feasibility.yaml",
@@ -4124,7 +4076,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "A planning dial inside the deployable-array mass range, not a Rocket Lab array specification. Solar mass is apportioned per package through node power; beside the light radiator it is most of the node's dead-weight support mass, so this dial is a binding feasibility lever.",
+        "rationale": "Scenario override: this run sets 0.011 (the default is 0.005). The default's source claim and rationale do not cover the overridden value; the scenario YAML is its only source.",
         "notes": null
       },
       "inputs.config.physical.bus_base_musd": {

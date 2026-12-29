@@ -590,7 +590,7 @@ def test_engine_output_roundtrips_via_model_validate(default_output: SpaceModelO
     rebuilt = SpaceModelOutput.model_validate(json.loads(out.model_dump_json()))
     assert rebuilt.metadata.schema_version == "v11"
     assert len(rebuilt.physical.years) == 11
-    assert rebuilt.physical.years["2026"].gpus_per_node.value == 223
+    assert rebuilt.physical.years["2026"].gpus_per_node.value == 253
 
 
 # ---------------------------------------------------------------------------

@@ -102,10 +102,13 @@ launch_cost:
 
 gospel:
   # v8 gospel, rebased 2026-07-14 (investor decision): the radiator moves to
-  # the AI-1-class deployed double-sided run-hot architecture at 0.00165 t/kW
-  # (within 10 percent of AI-1's implied 0.0015; supersedes the D16/D17
-  # co-mounted posture, which stays available as an older, heavier
-  # setting). The two cost dials moved to 0.02 $M/kW each that day and to
+  # the AI-1-class deployed double-sided run-hot architecture (supersedes the
+  # D16/D17 co-mounted posture, which stays available as an older, heavier
+  # setting). On 2026-12-29 the investor set solar and the radiator at 5 kg a
+  # kilowatt each, every part of both wings counted at AI-1's areas
+  # (RLDC-SOLAR-RADIATOR-MASS); until then they were 11 and 1.65, which the
+  # feasibility case keeps. The two cost dials moved to 0.02 $M/kW each on
+  # 2026-07-14 and to
   # production-line costs on 2026-12-24: $3,000 a kilowatt for solar and $1,000
   # for the radiator, built up from materials and hours in AI-1's proportion
   # (RLDC-SOLAR-RADIATOR-COST). The MASS dials carry the architecture, the COST
@@ -118,9 +121,9 @@ gospel:
   node_mass_fixed_t: 2.5
   node_volume_fixed_m3: 5.0
   tjmax_lift_year: 5               # inert: pre == post below (the hot radiator is asserted now, AI-1 style)
-  radiator_t_per_kw_pre: 0.00165   # AI-1-class light radiator, investor-set 2026-07-14 (was 0.013)
-  radiator_t_per_kw_post: 0.00165  # held flat; the old 0.012 co-mounted dial is an older, heavier setting
-  solar_mass_t_per_kw: 0.011
+  radiator_t_per_kw_pre: 0.005     # investor-set 2026-12-29 (was 0.00165): the coolant, pumps, pipes and boom counted
+  radiator_t_per_kw_post: 0.005    # held flat; the old 0.012 co-mounted dial is an older, heavier setting
+  solar_mass_t_per_kw: 0.005       # investor-set 2026-12-29 (was 0.011): silicon off a production line, five-year life
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03

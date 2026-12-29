@@ -627,12 +627,12 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         role=AssumptionRole.DEFAULT,
         source_status=SourceStatus.SCENARIO,
         claim_id="RLDC-SOLAR-RADIATOR-MASS",
-        source_note=("Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."),
+        source_note=("Investor-set deployed double-sided run-hot radiator mass (2026-12-29)."),
         rationale=(
-            "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator "
-            "run hot is asserted from day one, so the pre-lift dial equals the "
-            "post-lift dial (about 1.65 kg/kW, within 10 percent of AI-1's implied "
-            "1.5 kg/kW) and the Tjmax step is inert."
+            "Investor-set (2026-12-29): a deployed double-sided radiator run hot is "
+            "asserted from day one, so the pre-lift dial equals the post-lift dial "
+            "(5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and "
+            "boom, at AI-1's area) and the Tjmax step is inert."
         ),
         notes=(
             "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, "
@@ -646,11 +646,13 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         role=AssumptionRole.DEFAULT,
         source_status=SourceStatus.SCENARIO,
         claim_id="RLDC-SOLAR-RADIATOR-MASS",
-        source_note=("Investor-set deployed double-sided run-hot radiator mass (2026-07-14)."),
+        source_note=("Investor-set deployed double-sided run-hot radiator mass (2026-12-29)."),
         rationale=(
-            "Investor-set (2026-07-14): the AI-1-class deployed double-sided radiator "
-            "run hot, about 1.65 kg/kW. The temperature and architecture win is "
-            "booked in this mass dial, never in the cost dials."
+            "Investor-set (2026-12-29): a deployed double-sided radiator run hot, "
+            "5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and "
+            "boom, at AI-1's area. Two project parts lists read 3.0 and 4.7, both "
+            "with cooling water hotter than GPUs take today. The temperature and "
+            "architecture win is booked in this mass dial, never in the cost dials."
         ),
         notes=(
             "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, "
@@ -669,15 +671,17 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
             "and solar mass dials together)."
         ),
         rationale=(
-            "A planning dial inside the deployable-array mass range, not a Rocket Lab "
-            "array specification. Solar mass is apportioned per package through node "
-            "power; beside the light radiator it is most of the node's dead-weight "
-            "support mass, so this dial is a binding feasibility lever."
+            "Investor-set (2026-12-29): the whole solar wing off a production line, "
+            "5 kg/kW: silicon cells, glass, film, frames, booms and wires, for a "
+            "five-year life, at AI-1's area. Two project parts lists read 4.6 and "
+            "7.0; not a quote, and not a Rocket Lab array specification. Solar mass "
+            "is apportioned per package through node power, so with the radiator's "
+            "it sets how many packages a launch carries."
         ),
         supporting_claims=(
             SupportingClaim(
-                claim_id="THR-006",
-                note="Supports the deployable solar-array specific-mass range.",
+                claim_id="THR-021",
+                note="Supports the wing's area, AI-1's proportion; not its weight.",
             ),
         ),
     ),

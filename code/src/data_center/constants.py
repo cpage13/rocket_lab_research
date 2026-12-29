@@ -182,28 +182,30 @@ at $11.4M: $4.7M of Neutron and $6.7M of its second stage
 which communications inherits, does not move."""
 
 # ============================================================
-# Solar + radiator MASS dials (R1 sourced + corrected)
+# Solar + radiator MASS dials (each whole wing, at AI-1's areas)
 # ============================================================
 
-SOLAR_MASS_T_PER_KW: Final[float] = 0.011
-"""SOURCED/ESTIMATE (RLDC-SOLAR-RADIATOR-MASS, ledger status scenario;
-supporting THR-006, THR-007). Solar specific mass planning dial, not a
-Rocket Lab array specification. Range 0.010-0.012 t/kW; central 0.011.
-Cycle-1 field name `solar_mass_t_per_kw`."""
+SOLAR_MASS_T_PER_KW: Final[float] = 0.005
+"""INVESTOR_SET (2026-12-29; was 0.011, now the feasibility case).
+RLDC-SOLAR-RADIATOR-MASS. The whole solar wing: silicon cells, glass, film,
+frames, booms and wires off a production line, built for a five-year life,
+at AI-1's area (THR-021). Two project parts lists read 0.0046 and 0.0070;
+not a quote, and not a Rocket Lab array specification."""
 
-RADIATOR_T_PER_KW_PRE: Final[float] = 0.00165
-"""INVESTOR_SET (2026-07-14). Radiator specific mass, held flat with the
-post dial: the AI-1-class deployed double-sided run-hot radiator is
-asserted from day one, so the Tjmax step is inert. Within 10 percent of
-AI-1's implied 0.0015 t/kW (110 m2 double-sided at 120 kW, and the
-whole-satellite 70 kW/t budget independently forcing the ~1.5 kg/kW
-class). Pairs with RadiatorArchitecture.DEPLOYED_DOUBLE_SIDED; the old
-co-mounted 0.013/0.012 posture (R1 band 0.010-0.014, D16/D17) stays an
-older, heavier setting, and V17 still enforces its floor whenever
-the co-mounted architecture is selected."""
+RADIATOR_T_PER_KW_PRE: Final[float] = 0.005
+"""INVESTOR_SET (2026-12-29; was 0.00165, now the feasibility case).
+RLDC-SOLAR-RADIATOR-MASS. The whole radiator: a separate double-sided wing
+run hot, at AI-1's area (THR-021), with the coolant, pumps, pipes, valves,
+shields and boom counted. Two project parts lists read 0.0030 and 0.0047,
+both with water hotter than GPUs take today. Held flat with the post dial,
+so the Tjmax step is inert. Pairs with
+RadiatorArchitecture.DEPLOYED_DOUBLE_SIDED; the old co-mounted 0.013/0.012
+posture (R1 band 0.010-0.014, D16/D17) stays an older, heavier setting, and
+V17 still enforces its floor whenever the co-mounted architecture is
+selected."""
 
-RADIATOR_T_PER_KW_POST: Final[float] = 0.00165
-"""INVESTOR_SET (2026-07-14). Radiator specific mass post-Tjmax, equal to
+RADIATOR_T_PER_KW_POST: Final[float] = 0.005
+"""INVESTOR_SET (2026-12-29). Radiator specific mass post-Tjmax, equal to
 the pre dial (see RADIATOR_T_PER_KW_PRE: the hot radiator is asserted now,
 AI-1 style, not deferred to a year-5 step). The temperature/architecture
 win is booked HERE in mass, never in the cost dials (the decomposition

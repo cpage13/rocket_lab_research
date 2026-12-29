@@ -108,7 +108,7 @@ def test_radiator_dials_describe_the_investor_set_deployed_radiator(
         assert _claims(cell) == {"RLDC-SOLAR-RADIATOR-MASS"}
         assert cell.source_status == "scenario"
         assert "deployed double-sided" in cell.rationale
-        assert "Investor-set (2026-07-14)" in cell.rationale
+        assert "Investor-set (2026-12-29)" in cell.rationale
         assert "lifts this to 0.012" not in cell.description
         assert "co-mounted radiator dial" not in cell.rationale
     assert "inert" in physical.tjmax_lift_year.rationale
@@ -139,9 +139,9 @@ def test_fairing_volume_and_solar_mass_dials_cite_their_rldc_claims(
     and ``RLDC-SOLAR-RADIATOR-MASS`` (both ``scenario``) describe the two
     dials. Expected: each cell cites its RLDC claim first with status
     ``scenario``; the fairing cell drops NTR-004 and cites the research note
-    behind its envelope estimate; the solar cell keeps THR-006 as a
-    supporting SOURCE_INDEX reference; the scenario YAML stays the last
-    reference of both.
+    behind its envelope estimate; the solar cell cites THR-021, whose areas
+    its weight is counted on, and no longer THR-006, whose array it does not
+    fly; the scenario YAML stays the last reference of both.
     """
     config = run_scenario("default").inputs.config
     fairing = config.volume.neutron_fairing_usable_volume_m3
@@ -156,7 +156,7 @@ def test_fairing_volume_and_solar_mass_dials_cite_their_rldc_claims(
     assert "NTR-004" not in _claims(fairing)
     assert [(ref.ref_type, ref.claim_id) for ref in solar.source_refs] == [
         (SourceRefType.SOURCE_INDEX, "RLDC-SOLAR-RADIATOR-MASS"),
-        (SourceRefType.SOURCE_INDEX, "THR-006"),
+        (SourceRefType.SOURCE_INDEX, "THR-021"),
         (SourceRefType.RESEARCH_DOC, None),
     ]
 

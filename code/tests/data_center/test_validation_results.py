@@ -33,7 +33,7 @@ _JQ: str | None = shutil.which("jq")
 
 # The default guards, emitted only for the canonical default scenario.
 _DEFAULT_GUARD_IDS = {
-    "default_2036_deployed_capacity_around_70mw",
+    "default_2036_deployed_capacity_around_80mw",
     "default_revenue_multiple_is_1_5x",
     "default_service_life_is_five_years",
 }
@@ -44,7 +44,7 @@ _EXPECTED_FAILURES: dict[str, set[str]] = {
     "ambitious": set(),
     "conservative": set(),
     "feasibility": set(),
-    "upside_7yr": {"positive_margin_floor"},
+    "upside_7yr": set(),
     "with_premium": set(),
     "volume_stress": {"volume_fits_horizon"},
     "ai1_equivalent": {"pf_per_kw_in_band"},
@@ -83,8 +83,7 @@ def test_default_scenario_fails_no_check_including_the_default_guards(
 
     Expected: 17 mirrored V-rules, the three model invariants (year-10
     cadence, living fleet distinct from the deployed cohort, no placeholder
-    or stale input), and the three default guards, every one ``pass`` but the
-    margin floor, which warns on the thin first years.
+    or stale input), and the three default guards, every one ``pass``.
     """
     output = run_scenario("default")
     assert output.inputs.scenario.path == DEFAULT_SCENARIO_PATH
@@ -96,8 +95,7 @@ def test_default_scenario_fails_no_check_including_the_default_guards(
         "living_fleet_distinct_from_deployed_year_cohort",
         "release_critical_inputs_have_no_placeholder_or_stale_status",
     } <= set(ids)
-    assert _not_passing(output) == {"positive_margin_floor"}
-    assert not [r for r in output.meta.validation_results if r.severity == "fail"]
+    assert _not_passing(output) == set()
 
 
 @pytest.mark.parametrize("name", sorted(_EXPECTED_FAILURES))
@@ -110,7 +108,7 @@ def test_shipped_scenarios_carry_no_default_pinned_check(
     year-10 cadence invariant passes against the scenario's own dial, and
     the only non-passing checks are the documented real ones (volume_stress
     overfills the fairing; ai1_equivalent's pinned silicon sits below the
-    PF/kW band; upside_7yr warns on its first year's margin).
+    PF/kW band).
     """
     output = run_scenario(name)
     ids = {r.validation_id for r in output.meta.validation_results}

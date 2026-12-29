@@ -194,11 +194,11 @@ CADENCE_CEILING_EPSILON: Final[float] = 1e-6
 RADIATOR_T_PER_KW_CO_MOUNTED_MIN: Final[float] = 0.010
 
 # Default guard: the promoted default's anchor-year deployed-year cohort sits
-# in this band, kW (the published claim is about 65 MW a year; the band
+# in this band, kW (the published claim is about 80 MW a year; the band
 # brackets it so a units slip or a stray default change fails loudly). Read
 # only for the canonical default scenario.
-DEFAULT_DEPLOYED_KW_LOWER_BOUND: Final[float] = 60_000.0
-DEFAULT_DEPLOYED_KW_UPPER_BOUND: Final[float] = 75_000.0
+DEFAULT_DEPLOYED_KW_LOWER_BOUND: Final[float] = 75_000.0
+DEFAULT_DEPLOYED_KW_UPPER_BOUND: Final[float] = 90_000.0
 
 # Default guard: the central R the default band starts at, taken from the
 # code default so the guard and the default cannot drift apart.
@@ -1246,7 +1246,7 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
     service_life = as_int(output.inputs.config.fleet.service_life_years)
     return [
         _result(
-            validation_id=f"default_{anchor}_deployed_capacity_around_70mw",
+            validation_id=f"default_{anchor}_deployed_capacity_around_80mw",
             passed=(
                 DEFAULT_DEPLOYED_KW_LOWER_BOUND <= deployed_kw <= DEFAULT_DEPLOYED_KW_UPPER_BOUND
             ),
