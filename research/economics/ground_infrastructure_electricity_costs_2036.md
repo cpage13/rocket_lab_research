@@ -419,9 +419,8 @@ What cannot be claimed publicly yet:
 - Do not say the ground total is a certified 2036 fact. It is a
   source-backed scenario/derived estimate.
 - Do not say orbital is cheaper than ground: at this read the default said the
-  opposite. Since 2026-12-29, say both numbers together: `0.82x` built and
-  launched, about `0.97x` with flying the fleet and lost hours counted
-  (`RLDC-ORBIT-UNCOUNTED-2036`).
+  opposite. Since 2026-12-29 a 2036 launch costs about what the ground pays,
+  `1.01x`, and earlier ones cost more (`RLDC-GROUND-ORBIT-RATIO-2036`).
 - Do not say the project has proven a `1.9x` production token price can clear
   the market. The ratio is a cost requirement under comparable-margin framing,
   not demand evidence.
@@ -434,6 +433,9 @@ What cannot be claimed publicly yet:
   maintenance/support.
 - Do not treat `facility_shell_fitout_musd_per_mw = 18.0` as fully loaded AI
   fit-out while also adding separate cooling and racked-power/network costs.
+  [2026-12-29: the model did, and no longer does. Cooling and power to the racks
+  are in the site alone, and the network is Epoch's `$4.925M` a megawatt
+  (`RLDC-GROUND-FACILITY-FITOUT-18M-MW`, `RLDC-GROUND-NETWORK-4_9M-MW`).]
 
 ## Implemented Source-Status Baseline
 

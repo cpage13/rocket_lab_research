@@ -89,9 +89,9 @@ Quality bar; these add the claim boundaries:
   (thermal path, derating, packaging, learning on the bus) is a future design
   argument, never a hidden input to the default.
 - The ground comparison is a cost comparison, never proof or market
-  validation. Say both numbers together: 0.82x the ground, built and launched
-  (`RLDC-GROUND-ORBIT-RATIO-2036`), and about 0.97x with flying the fleet and
-  lost hours counted, an estimate (`RLDC-ORBIT-UNCOUNTED-2036`).
+  validation. There is one count, with everything in it: a 2036 launch costs
+  about what the ground pays, 1.01x (`RLDC-GROUND-ORBIT-RATIO-2036`). Say with it
+  that every launch before 2036 costs more, and sells for more.
 - The feasibility (bear) case, 1.28x (`RLDC-FEASIBILITY-CASE-1_28X`), stays
   visible, labeled, and never leads.
 - The data center's story answers first why Rocket Lab would build nodes and not
@@ -102,10 +102,10 @@ Quality bar; these add the claim boundaries:
   assumption.
 - The flat point is what solar and the radiator cost, never what they weigh:
   their weight still sets how many GPU modules a launch carries.
-- The data center has three price cases: bear (July 2026's own rule), base (1.5
-  times what the ground pays) and up (1.7, `RLDC-PRICE-UP-CASE-1_7X`). Between
-  base and up only the price moves. Figures built and launched, and figures with
-  everything counted, sit in separate tables or are labeled, never mixed.
+- The data center has three price cases: bear (July 2026's own rule and count),
+  base (1.5 times whichever costs more, the ground or the node) and up (1.7,
+  `RLDC-PRICE-UP-CASE-1_7X`). Between base and up only the price moves. No price
+  under 1.5 is shown for a launch: nobody sells one to keep less than a third.
 - The same-margin token price, the solar and radiator cost sensitivity and the
   superseded thermal package-density sensitivity are separate claims.
 - Launch cost and cadence are scenario assumptions, not Rocket Lab guidance.
