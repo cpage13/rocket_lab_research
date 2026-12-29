@@ -213,7 +213,7 @@ These extend, they do not overwrite, the existing rows `THR-013`, `THR-014`, `TH
 - Does Rocket Lab build, partner, or acquire a large deployable pumped-loop radiator, and what supplier margin is internalized?
 - What is a real vendor quote or firmed internal BOM for a `500-750 kW`-class deployable double-sided pumped-loop radiator?
 - How much does the space-integration gap (`~50-100x` the terrestrial silicon floor) actually compress under a five-year LEO life and in-house volume?
-- If AI-1's real thermal-system mass runs near `9.6 kg/kW`, does the productized RKLB radiator mass dial of `1.65 kg/kW` hold, and if not, how much does the BOM cost rise?
+- If AI-1's real thermal-system mass runs near `9.6 kg/kW`, does the productized RKLB radiator mass dial of `1.65 kg/kW` hold, and if not, how much does the BOM cost rise? [2026-12-29: it did not hold as a whole radiator: `1.65` is about the bare panel. The default now carries `5 kg/kW` with the coolant, pumps, pipes and boom counted (`RLDC-SOLAR-RADIATOR-MASS`).]
 
 ---
 

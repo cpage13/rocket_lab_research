@@ -41,7 +41,8 @@ model is linked to area, mass, or manufacturing complexity rather than to kW.
 
 The promoted model used, at this writing [2026-12-24: the cost dial moved to
 `$20k/kW` on 2026-07-14, now the feasibility case's, and to `$1,000/kW` on
-2026-12-24; the mass dial to `0.00165 t/kW` on 2026-07-14]:
+2026-12-24; the mass dial to `0.00165 t/kW` on 2026-07-14 and to
+`0.005 t/kW` on 2026-12-29]:
 
 | Quantity | Value | Formula or interpretation |
 |---|---:|---|
