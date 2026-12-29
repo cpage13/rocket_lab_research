@@ -28,7 +28,7 @@ output-anchor sections of both assumptions ledgers.
 
 | File | What it is |
 |---|---|
-| `data_center/conclusion.md` * | the data-center verdict and headline numbers: the base case, with the feasibility (bear) case in its one hedge |
+| `data_center/conclusion.md` * | the data-center verdict: why build nodes and not just sell the launches, and the base case's headline numbers, with the feasibility (bear) case in its one hedge |
 | `data_center/structural_case.md` * | the pitch: the engine, what the numbers refuse to count, the runway |
 | `data_center/ai1_comparison.md` * | SpaceX's AI-1 design run through the same model |
 | `communications/conclusion.md` * | the communications verdict: the engineering case and the product case side by side, never added |
@@ -95,8 +95,13 @@ Quality bar; these add the claim boundaries:
 - The feasibility (bear) case, 1.28x (`RLDC-FEASIBILITY-CASE-1_28X`), stays
   visible, labeled, and never leads.
 - The data center's story answers first why Rocket Lab would build nodes and not
-  just sell the launches. Say with it what the nodes cost up front, and the
-  launch price at which selling wins (`RLDC-LAUNCH-SALE-MARGIN`).
+  just sell the launches. Say with it what the nodes cost up front, that their
+  compute has to sell too, and the launch price at which selling wins, before
+  any interest (`RLDC-LAUNCH-SALE-MARGIN`). A launch's cost is not its price:
+  reuse has not lowered Falcon 9's list price, so the lower price of 2036 is an
+  assumption.
+- The flat point is what solar and the radiator cost, never what they weigh:
+  their weight still sets how many GPU modules a launch carries.
 - The data center has three price cases: bear (July 2026's own rule), base (1.5
   times what the ground pays) and up (1.7, `RLDC-PRICE-UP-CASE-1_7X`). Between
   base and up only the price moves. Figures built and launched, and figures with

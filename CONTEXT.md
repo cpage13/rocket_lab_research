@@ -84,6 +84,15 @@ at once when its life ends (the cohort cliff).
 The data-center price rule: yearly revenue is R times a yearly cost (`price.basis`), the ground's for the same GPUs
 and power (base case: a cheaper node earns a wider margin) or the node's own (feasibility case: R sets the margin).
 
+### built and launched, everything counted
+The data center's two counts. Built and launched: the GPU modules, the spacecraft and the launch, as the promoted
+JSON has it. Everything counted: that plus flying the fleet and the hours a node loses to shadow and fading panels,
+two project estimates (`RLDC-ORBIT-UNCOUNTED-2036`). A figure says which, and one table never mixes them unlabeled.
+
+### flat point
+Where cheaper solar and radiators stop moving the data center's cost against the ground. It is about what they cost:
+their weight still sets how many GPU modules a launch carries.
+
 ### margin
 The percentage of revenue left after the full build and launch cost spread over the service life (in
 communications, against the year's whole living fleet's annualized cost: each class's own revenue in the

@@ -40,7 +40,7 @@ Neutron is the enabler: the Rocket Lab vehicle that can carry this node to orbit
 | **Solar** | ~4% | Off a production line, `$3,000` a kilowatt |
 | **Radiator** | ~1% | Off a production line, `$1,000` a kilowatt |
 
-Launch is 18 percent of a 2036 node's cost, while GPU modules are 66 percent. Hand a rival a free launch and, on a 2036 launch built and launched, its margin at the same price is 55 percent against Rocket Lab's 45. If it passes its `$11.4M` launch saving on to customers, Rocket Lab matches the price and keeps about **39 percent**. If it cuts further, until its own margin is back at 45 percent, Rocket Lab matches and still keeps about **34 percent**. The bigger leverage sits in how much compute each launch carries and in the unpriced levers [the structural case](structural_case.md) inventories.
+Launch is 18 percent of a 2036 node's cost, while GPU modules are 66 percent. Hand a rival a free launch, let it cut its price until it keeps only Rocket Lab's own 45 percent, and Rocket Lab can match it and still keep about **34 percent**, built and launched ([the conclusion](conclusion.md#why-rocket-lab) does the sum). The bigger leverage sits in how much compute each launch carries and in the unpriced levers [the structural case](structural_case.md) inventories.
 
 ## Worth Knowing
 

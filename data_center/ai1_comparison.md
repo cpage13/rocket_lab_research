@@ -2,7 +2,7 @@
 
 *Companion to the [conclusion](conclusion.md) (the numbers) and the [structural case](structural_case.md) (the why), source-linked through the [assumptions](assumptions.md). On June 8, 2026, SpaceX revealed AI-1, its orbital AI data-center satellite. AI-1 is an unflown design revealed three days before SpaceX's IPO; the AI-1 figures here are SpaceX's, the press's or our arithmetic on them ([sources](../research/competitors/starship_addendum.md)), and this page takes the design as real. Said once, not repeated.*
 
-**The short version: AI-1 gives us the proportions.** It is the best public look at an orbital data center designed by a company that already builds satellites by the thousand. We use it for proportion, not as a blueprint: how much solar and how much radiator a kilowatt of compute needs. On those proportions, solar and a radiator off a production line come to about $3,000 and $1,000 a kilowatt and weigh about 5 kg a kilowatt each, and that is most of what took the model from 1.28x the ground to **0.82x**. Scale a Neutron node to AI-1's published 70 kW a tonne, with today's GPUs, and the same model reads **0.78x**. Both count building and launching. With flying the fleet and lost hours counted too, they read about 0.97x and 0.94x (`RLDC-ORBIT-UNCOUNTED-2036`).
+**The short version: AI-1 gives us the proportions.** It is the best public look at an orbital data center designed by a company that already builds satellites by the thousand. We use it for proportion, not as a blueprint: how much solar and how much radiator a kilowatt of compute needs. On those proportions, solar and a radiator off a production line come to about $3,000 and $1,000 a kilowatt. By our own parts lists, not SpaceX's, they weigh about 5 kg a kilowatt each. That is most of what took the model from 1.28x the ground to **0.82x**. Scale a Neutron node to AI-1's published 70 kW a tonne, with today's GPUs, and the same model reads **0.78x**. Both count building and launching. With flying the fleet and lost hours counted too, they read about 0.97x and 0.94x (`RLDC-ORBIT-UNCOUNTED-2036`).
 
 ## What AI-1 Says About Size
 
@@ -13,7 +13,7 @@
 
 In June SpaceX gave no areas: the 600 m2 is our arithmetic, 150 kW at its 250 W/m2, and the 110 m2 is the press's. AI-1 averages 120 kW of compute. The model counts installed power. For sizing we assume the same 85 percent average load the ground's side uses, not a simulated day in orbit, so each installed kilowatt needs 85 percent of that area. What a square meter [costs](assumptions.md#what-a-square-meter-costs) and [weighs](assumptions.md#what-a-square-meter-weighs), part by part, is in the assumptions ledger.
 
-The design is already moving, and the proportions are holding. [SpaceX's page](https://www.spacex.com/spacexsi/starmind) (read 2026-12-24) now shows a bigger AI-1: 175 kW average and 250 kW peak, a 210 kW array at 250 W/m2 (840 m2), 160 m2 of radiator and 75 kW a ton. That is 4.8 square meters of solar and 0.91 of radiator an average kilowatt, against June's 5.0 and 0.92. The rest of this page uses June's.
+The design is already moving, and the proportions are holding. [SpaceX's page](https://www.spacex.com/spacexsi/starmind) (read 2026-12-24) now shows a bigger AI-1: 175 kW average and 250 kW peak, a 210 kW array at 250 W/m2 (840 m2), 160 m2 of radiator and 75 kW a ton. That is 4.8 square meters of solar and 0.91 of radiator an average kilowatt, against June's 5.0 and 0.92. The rest of this page uses June's, except where it says December.
 
 The GPUs will change every couple of years and the satellite with them, so nobody will fly this exact design in 2036. The proportions are what carry over.
 
@@ -28,7 +28,7 @@ Put a pair of weights on AI-1's own areas, add NVIDIA's rack for space at about 
 | Today's 5 and 5 | 231 | 818 |
 | The older 11 and 1.65 | -143 | 320 |
 
-The older pair does not fit June's AI-1 at all. The new pair leaves something, and we do not know if it is enough. This reads SpaceX's kilowatts as peak power. If they are average, AI-1 is lighter than either of our parts lists.
+The older pair does not fit June's AI-1 at all. The new pair leaves something, and we do not know if it is enough. This reads SpaceX's kilowatts as peak power, and December's "ton" as a metric one. If the kilowatts are average, AI-1 is lighter than either of our parts lists.
 
 ## The Numbers
 
@@ -41,7 +41,7 @@ Same model, same 12.5 t, same hardware and launch prices, the ground charged the
 | 2032 | 22 | $488M | $444M |
 | 2036 | 90 | $2.13B | $1.82B |
 
-The two lift nearly the same power, so they start level. The base case pulls ahead, to 17 percent more in 2036, because its GPUs move on and AI-1's do not.
+The two start level. The base case then pulls ahead, to 17 percent more in 2036, because its GPUs move on and AI-1's do not.
 
 | FY2036 | Base Case | AI-1 Sizes, Today's GPUs |
 |---|---:|---:|
