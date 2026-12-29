@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-29T17:20:44.809822+00:00",
+    "generated_at": "2026-12-29T18:05:03.503319+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_default",
@@ -510,7 +510,7 @@
               "note": "Scenario YAML value used for this model run."
             }
           ],
-          "rationale": "Investor-set (2026-12-29): a deployed double-sided radiator run hot, 5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and boom, at AI-1's area. Two project parts lists read 3.0 and 4.7, both with cooling water hotter than GPUs take today. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
+          "rationale": "Investor-set (2026-12-29): a deployed double-sided radiator run hot, 5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and boom, at AI-1's area. Two project parts lists read 4.7 and 3.0 (4.6 and 7.0 for solar), both with cooling water hotter than GPUs take today. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
           "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
         },
         "solar_mass_t_per_kw": {
@@ -4117,7 +4117,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Investor-set (2026-12-29): a deployed double-sided radiator run hot, 5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and boom, at AI-1's area. Two project parts lists read 3.0 and 4.7, both with cooling water hotter than GPUs take today. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
+        "rationale": "Investor-set (2026-12-29): a deployed double-sided radiator run hot, 5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and boom, at AI-1's area. Two project parts lists read 4.7 and 3.0 (4.6 and 7.0 for solar), both with cooling water hotter than GPUs take today. The temperature and architecture win is booked in this mass dial, never in the cost dials.",
         "notes": "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, heavier setting; V17 enforces its floor when that architecture is selected."
       },
       "inputs.config.physical.solar_mass_t_per_kw": {
@@ -18815,7 +18815,7 @@
       {
         "validation_id": "default_2036_deployed_capacity_around_80mw",
         "severity": "pass",
-        "what_tested": "Default 2036 newly deployed capacity is around 70 MW/year.",
+        "what_tested": "Default 2036 newly deployed capacity is around 80 MW/year.",
         "expected_condition": "75000 <= kw_deployed_this_year <= 90000",
         "observed_result": "80061.7 kW/year",
         "related_json_paths": [

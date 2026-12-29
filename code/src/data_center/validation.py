@@ -193,9 +193,10 @@ CADENCE_CEILING_EPSILON: Final[float] = 1e-6
 RADIATOR_T_PER_KW_CO_MOUNTED_MIN: Final[float] = 0.010
 
 # Default guard: the promoted default's anchor-year deployed-year cohort sits
-# in this band, kW (the published claim is about 80 MW a year; the band
-# brackets it so a units slip or a stray default change fails loudly). Read
-# only for the canonical default scenario.
+# in this band, kW, which brackets the published claim, MW, so a units slip or a
+# stray default change fails loudly. The claim names the check and its text.
+# Read only for the canonical default scenario.
+DEFAULT_DEPLOYED_MW_CLAIM: Final[int] = 80
 DEFAULT_DEPLOYED_KW_LOWER_BOUND: Final[float] = 75_000.0
 DEFAULT_DEPLOYED_KW_UPPER_BOUND: Final[float] = 90_000.0
 
@@ -1245,11 +1246,16 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
     service_life = as_int(output.inputs.config.fleet.service_life_years)
     return [
         _result(
-            validation_id=f"default_{anchor}_deployed_capacity_around_80mw",
+            validation_id=(
+                f"default_{anchor}_deployed_capacity_around_{DEFAULT_DEPLOYED_MW_CLAIM}mw"
+            ),
             passed=(
                 DEFAULT_DEPLOYED_KW_LOWER_BOUND <= deployed_kw <= DEFAULT_DEPLOYED_KW_UPPER_BOUND
             ),
-            what_tested=f"Default {anchor} newly deployed capacity is around 80 MW/year.",
+            what_tested=(
+                f"Default {anchor} newly deployed capacity is around "
+                f"{DEFAULT_DEPLOYED_MW_CLAIM} MW/year."
+            ),
             expected_condition=(
                 f"{DEFAULT_DEPLOYED_KW_LOWER_BOUND:g} <= kw_deployed_this_year <= "
                 f"{DEFAULT_DEPLOYED_KW_UPPER_BOUND:g}"
@@ -1360,6 +1366,7 @@ __all__ = [
     "DEFAULT_CENTRAL_R_AT_BASE_YEAR",
     "DEFAULT_DEPLOYED_KW_LOWER_BOUND",
     "DEFAULT_DEPLOYED_KW_UPPER_BOUND",
+    "DEFAULT_DEPLOYED_MW_CLAIM",
     "MARGIN_PCT_MIN",
     "MASS_UTIL_FIT_SLACK_FACTOR",
     "MASS_UTIL_FIT_SLACK_PCT",

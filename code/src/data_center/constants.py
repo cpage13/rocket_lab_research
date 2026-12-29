@@ -196,7 +196,7 @@ RADIATOR_T_PER_KW_PRE: Final[float] = 0.005
 """INVESTOR_SET (2026-12-29; was 0.00165, now the feasibility case).
 RLDC-SOLAR-RADIATOR-MASS. The whole radiator: a separate double-sided wing
 run hot, at AI-1's area (THR-021), with the coolant, pumps, pipes, valves,
-shields and boom counted. Two project parts lists read 0.0030 and 0.0047,
+shields and boom counted. The same two parts lists read 0.0047 and 0.0030,
 both with water hotter than GPUs take today. Held flat with the post dial,
 so the Tjmax step is inert. Pairs with
 RadiatorArchitecture.DEPLOYED_DOUBLE_SIDED; the old co-mounted 0.013/0.012

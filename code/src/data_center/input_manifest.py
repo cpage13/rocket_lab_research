@@ -650,9 +650,10 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         rationale=(
             "Investor-set (2026-12-29): a deployed double-sided radiator run hot, "
             "5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and "
-            "boom, at AI-1's area. Two project parts lists read 3.0 and 4.7, both "
-            "with cooling water hotter than GPUs take today. The temperature and "
-            "architecture win is booked in this mass dial, never in the cost dials."
+            "boom, at AI-1's area. Two project parts lists read 4.7 and 3.0 (4.6 and "
+            "7.0 for solar), both with cooling water hotter than GPUs take today. The "
+            "temperature and architecture win is booked in this mass dial, never in "
+            "the cost dials."
         ),
         notes=(
             "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, "
