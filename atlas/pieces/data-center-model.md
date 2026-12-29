@@ -127,10 +127,10 @@ rest under the first.
   experiment's research B, confirmed by its validation D
   (`.agent/other/flatellite_dimensions_09_29/RESEARCH_TRACKER.md` (local));
   the investor has not yet taken it up as a data-center item.
-- The load-bearing uncertainties: launch cost, the payload upgrade, solar and
-  radiator cost, the GPU generation extrapolation. Ground refinements
-  (facility, energy, cooling, operations, utilization, package cost) would
-  move the ground reference and, through the price, the revenue.
+- The load-bearing uncertainties: launch cost, the payload upgrade, what solar
+  and the radiator weigh and cost, the GPU generation extrapolation. Ground
+  refinements (facility, energy, cooling, operations, utilization, package
+  cost) would move the ground reference and, through the price, the revenue.
 - The ground-to-orbit link architecture is undecided
   (`data_center/CURRENT_STATE.md`).
 - Low-priority follow-ups from the 09-24 review: per-field citations for the

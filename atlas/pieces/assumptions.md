@@ -129,7 +129,8 @@ source-status taxonomy (`CONTEXT.md`, Ambiguities).
    communications tests on config defaults as well.
 3. Check the default guards (the data-center page, `validation.py`):
    promotion refuses while one fails; move a guard only on purpose, and
-   rename a check ID that names the old value.
+   rename a check ID that names the old value, with the text it publishes
+   (`what_tested`).
 4. Re-record the years that moved (`code/tests/data_center/test_parity.py`)
    and the ground totals (`code/tests/data_center/test_ground_reference.py`)
    deliberately, with the reason; update every test that pins the moved
@@ -139,7 +140,10 @@ source-status taxonomy (`CONTEXT.md`, Ambiguities).
 5. Re-promote (the promotion page): `uv run rklb-value --promote` from `code/`,
    and the feasibility case when a ground value or the code moved.
 6. Review every document that quotes a moved number (the list on the
-   conclusions page); a `git grep` for the old values is the quick check.
+   conclusions page), every comment that states the default's, and the
+   research notes that state today's default (the source ledger's Claims To
+   Repair section, the catalog's rows, the notes dated in brackets); a search
+   for the old values, each in every form it is written, is the quick check.
 
 *Iridium.*
 1. Update the dial's row in `communications/assumptions.md`, and the source
