@@ -135,14 +135,14 @@ Profit here is revenue less the launch cost alone, and the margin is that profit
 
 ## 7. FY2036 Orbital AI Data Center Cross-Check (90 Launches, 1 Node / Launch)
 
-| Launch Cost Per Node | Launch Share Of Node | Orbit / Ground (5 Years) | Margin At The Ground's Price (`$23.65M`/yr/node) |
+| Launch Cost Per Node | Launch Share Of Node | Orbit / Ground (5 Years) | Margin At The Base Case's Price (1.5 Times The Higher Cost) |
 |---|---:|---:|---:|
-| Low corner (`$5.64M` to `$5.98M`) | 9.6% to 10.1% | 0.75x | 50.2% to 49.9% |
-| **This study (`$11.10M` to `$11.60M`)** | **17.2% to 17.9%** | **0.82x** | **45.6% to 45.1%** |
-| Promoted model (`$11.396M`) | 17.6% | 0.82x | 45.3% |
-| High corner (`$19.43M` to `$20.10M`) | 26.7% to 27.4% | 0.92x to 0.93x | 38.5% to 38.0% |
+| Low corner (`$5.64M` to `$5.98M`) | 9.5% to 10.0% | 0.92x | 38.9% to 38.5% |
+| **This study (`$11.10M` to `$11.60M`)** | **17.1% to 17.7%** | **1.00x to 1.01x** | **33.3%** |
+| Promoted model (`$11.396M`) | 17.5% | 1.01x | 33.3% |
+| High corner (`$19.43M` to `$20.10M`) | 26.5% to 27.2% | 1.13x to 1.14x | 33.3% |
 
-At `$0` launch cost, a 2036 node would read `0.68x` the ground, and its margin 55.0%. The table reads the data center's promoted files of 2026-12-29: a node is `$53.27M` before its launch, and the ground pays `$78.85M` over five years for the same GPUs and power.
+At `$0` launch cost, a 2036 node would read `0.83x` the ground, and its margin 44.7%. The two sides are level at a launch of `$11.03M`. The table reads the data center's promoted files of 2026-12-29: a node costs `$53.82M` to build and to fly for five years before its launch, and the ground pays `$64.85M` over five years for the same work.
 
 ## 8. FY2036 Communications Cross-Check (4,288 Living Satellites, 16 / Launch)
 

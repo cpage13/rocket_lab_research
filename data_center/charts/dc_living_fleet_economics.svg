@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 395" width="820" height="395" role="img" aria-label="Living Fleet Annual Revenue and Profit (2030, 2033, 2036)">
   <title>Living Fleet Annual Revenue and Profit (2030, 2033, 2036)</title>
-  <desc>Base case. 2030: 19 nodes, $0.39B of revenue, $0.13B of profit, a 32.8% margin. 2033: 85 nodes, $1.85B of revenue, $0.72B of profit, a 39.1% margin. 2036: 268 nodes, $6.22B of revenue, $2.72B of profit, a 43.7% margin.</desc>
+  <desc>Base case. 2030: 19 nodes, $0.40B of revenue, $0.13B of profit, a 33.3% margin. 2033: 85 nodes, $1.72B of revenue, $0.57B of profit, a 33.3% margin. 2036: 268 nodes, $5.31B of revenue, $1.77B of profit, a 33.3% margin.</desc>
   <rect x="1" y="1" width="818" height="393" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Living Fleet Annual Revenue and Profit (2030, 2033, 2036)</text>
-  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Base case: every node still working in orbit that year. The margin widens as launches get cheaper.</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Base case: every node still working in orbit that year. A price of 1.5 times the cost keeps a third of every dollar.</text>
   <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
   <rect x="28" y="78" width="14" height="12" rx="3" fill="#1d4ed8"/>
   <text x="48" y="88" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Revenue a Year</text>
@@ -11,7 +11,7 @@
   <circle cx="178" cy="84" r="4" fill="#ea580c"/>
   <text x="194" y="88" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Profit a Year</text>
   <text x="20" y="211" font-size="11.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" transform="rotate(-90 20 211)">USD Billions / Year</text>
-  <line x1="78" y1="310" x2="786" y2="310" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="none"/>
+  <line x1="78" y1="310" x2="786" y2="310" stroke="#e2e8f0" stroke-width="1"/>
   <text x="68" y="314" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$0B</text>
   <line x1="78" y1="244" x2="786" y2="244" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
   <text x="68" y="248" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$2B</text>
@@ -19,29 +19,30 @@
   <text x="68" y="182" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$4B</text>
   <line x1="78" y1="112" x2="786" y2="112" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
   <text x="68" y="116" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$6B</text>
-  <rect x="158" y="297.17" width="76" height="12.83" rx="5" fill="#1d4ed8" fill-opacity="0.88"/>
-  <text x="196" y="289.17" font-size="14" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.39B</text>
+  <rect x="158" y="296.79" width="76" height="13.21" rx="5" fill="#1d4ed8" fill-opacity="0.88"/>
+  <rect x="166" y="275.79" width="60" height="16" rx="0" fill="#ffffff"/>
+  <text x="196" y="288.79" font-size="14" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.40B</text>
   <text x="196" y="330" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2030 (19 nodes)</text>
-  <text x="196" y="351" font-size="15" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">32.8% margin</text>
-  <rect x="394" y="248.91" width="76" height="61.09" rx="5" fill="#1d4ed8" fill-opacity="0.88"/>
-  <rect x="402" y="227.91" width="60" height="16" fill="#ffffff"/>
-  <text x="432" y="240.91" font-size="14" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.85B</text>
+  <text x="196" y="351" font-size="15" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">33.3% margin</text>
+  <rect x="394" y="253.25" width="76" height="56.75" rx="5" fill="#1d4ed8" fill-opacity="0.88"/>
+  <rect x="402" y="232.25" width="60" height="16" rx="0" fill="#ffffff"/>
+  <text x="432" y="245.25" font-size="14" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.72B</text>
   <text x="432" y="330" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2033 (85 nodes)</text>
-  <text x="432" y="351" font-size="15" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">39.1% margin</text>
-  <rect x="630" y="104.69" width="76" height="205.31" rx="5" fill="#1d4ed8" fill-opacity="0.88"/>
-  <rect x="638" y="83.69" width="60" height="16" fill="#ffffff"/>
-  <text x="668" y="96.69" font-size="14" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$6.22B</text>
+  <text x="432" y="351" font-size="15" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">33.3% margin</text>
+  <rect x="630" y="134.87" width="76" height="175.13" rx="5" fill="#1d4ed8" fill-opacity="0.88"/>
+  <rect x="638" y="113.87" width="60" height="16" rx="0" fill="#ffffff"/>
+  <text x="668" y="126.87" font-size="14" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$5.31B</text>
   <text x="668" y="330" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2036 (268 nodes)</text>
-  <text x="668" y="351" font-size="15" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">43.7% margin</text>
-  <polyline points="196,305.79 432,286.12 668,220.24" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="196" cy="305.79" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
-  <rect x="239" y="277" width="58" height="19" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1"/>
-  <text x="268" y="291" font-size="13" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.13B</text>
-  <circle cx="432" cy="286.12" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
-  <rect x="403" y="258.12" width="58" height="19" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1"/>
-  <text x="432" y="272.12" font-size="13" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.72B</text>
-  <circle cx="668" cy="220.24" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
-  <rect x="639" y="192.24" width="58" height="19" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1"/>
-  <text x="668" y="206.24" font-size="13" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$2.72B</text>
-  <text x="28" y="381" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">2036 margin if the price is 1.2, 1.5 or 1.8 times what the ground pays: 29.6%, 43.7% or 53.1%. Source: space/default.json</text>
+  <text x="668" y="351" font-size="15" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">33.3% margin</text>
+  <polyline points="196,305.60 432,291.08 668,251.62" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="196" cy="305.6" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <rect x="239" y="274.6" width="58" height="19" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="268" y="288.6" font-size="13" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.13B</text>
+  <circle cx="432" cy="291.08" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <rect x="403" y="263.08" width="58" height="19" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="432" y="277.08" font-size="13" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.57B</text>
+  <circle cx="668" cy="251.62" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+  <rect x="639" y="223.62" width="58" height="19" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="668" y="237.62" font-size="13" font-weight="700" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.77B</text>
+  <text x="28" y="381" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">At 1.7 times the cost, the up case, the 2036 fleet sells $6.01B and keeps $2.48B, a 41.2% margin. Source: space/default.json</text>
 </svg>

@@ -36,15 +36,29 @@ def test_a_look_alike_is_told_apart() -> None:
     ("home", "said"),
     [
         ("fleet2036.nothing", "no number at base:"),
-        ("nobody:fleet2036.living_fleet", "no run is called 'nobody'"),
+        ("nobody:fleet2036.living_fleet", "no published file is called 'nobody'"),
         ("claim:ELE-064", "does not say"),
         ("claim:NO-SUCH-ROW", "does not say"),
         ("__import__('os')", "a home is sums over addresses"),
+        ("node2036.margin_per_node_pct_central", "is not told in percent"),
     ],
 )
 def test_a_home_that_does_not_hold_the_figure_stops_the_run(home: str, said: str) -> None:
     with pytest.raises(PageFigureError, match=said):
         from_its_home(Row("p", "$5.57B", home))
+
+
+@pytest.mark.parametrize(
+    ("figure", "home", "said"),
+    [
+        ("3.8%", "claim:RLDC-AI1-EQUIVALENT", "does not say 3.8%"),
+        ("65.2%", "node2036.cost_breakdown.node_total", "is not told in MUSD"),
+    ],
+)
+def test_a_figure_is_whole_and_in_its_own_unit(figure: str, home: str, said: str) -> None:
+    """3.8% is not said by a row that says 33.8%, and a cost is not a percent."""
+    with pytest.raises(PageFigureError, match=said):
+        from_its_home(Row("p", figure, home))
 
 
 def test_every_form_is_written_as_the_page_shows_it() -> None:

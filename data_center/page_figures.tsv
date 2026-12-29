@@ -1,0 +1,408 @@
+page	figure	home
+data_center/conclusion.md	90 new nodes	fleet2036.nodes_deployed_this_year
+data_center/conclusion.md	74 MW	fleet2036.kw_deployed_this_year / 1000
+data_center/conclusion.md	1 percent	100 * node2036.cost_over_ground - 100
+data_center/conclusion.md	1.01x	node2036.cost_over_ground
+data_center/conclusion.md	268 nodes	fleet2036.living_fleet
+data_center/conclusion.md	$5.31B	fleet2036.revenue_annual_fleet_musd_central
+data_center/conclusion.md	$1.77B	fleet2036.gross_profit_annual_fleet_musd_central
+data_center/conclusion.md	33.3%	fleet2036.margin_central_pct
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	1.7x	set.revenue.high.2036
+data_center/conclusion.md	$6.01B	fleet2036.revenue_annual_fleet_musd_high
+data_center/conclusion.md	41.2%	fleet2036.margin_high_pct
+data_center/conclusion.md	1.28x	july:node2036.cost_over_ground
+data_center/conclusion.md	$70M	claim:ELE-064
+data_center/conclusion.md	$67M	page:research/rocket_lab/electron/scale/market/04_rideshare_competition_and_demand.md
+data_center/conclusion.md	$74M	page:research/rocket_lab/electron/scale/market/04_rideshare_competition_and_demand.md
+data_center/conclusion.md	$11.4M	node2036.cost_breakdown.launch
+data_center/conclusion.md	45%	claim:RLDC-LAUNCH-SALE-MARGIN
+data_center/conclusion.md	50%	claim:RLDC-LAUNCH-SALE-MARGIN
+data_center/conclusion.md	$21M	node2036.cost_breakdown.launch / 0.55
+data_center/conclusion.md	$23M	node2036.cost_breakdown.launch / 0.5
+data_center/conclusion.md	$11.4M	node2036.cost_breakdown.launch
+data_center/conclusion.md	$17.00M	page:neutron/conclusion.md
+data_center/conclusion.md	$18.80M	page:neutron/conclusion.md
+data_center/conclusion.md	219 MW	fleet2036.kw_living_fleet / 1000
+data_center/conclusion.md	0.22%	fleet2036.kw_living_fleet / 1000000
+data_center/conclusion.md	45%	claim:RLDC-LAUNCH-SALE-MARGIN
+data_center/conclusion.md	50%	claim:RLDC-LAUNCH-SALE-MARGIN
+data_center/conclusion.md	$1.03B	90 * node2036.cost_breakdown.launch
+data_center/conclusion.md	$1.86B	90 * node2036.cost_breakdown.launch / 0.55
+data_center/conclusion.md	$2.05B	90 * node2036.cost_breakdown.launch / 0.5
+data_center/conclusion.md	$0.84B	90 * node2036.cost_breakdown.launch * 0.45 / 0.55
+data_center/conclusion.md	$1.03B	90 * node2036.cost_breakdown.launch
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	$5.54B	90 * node2036.cost_breakdown.build_and_launch
+data_center/conclusion.md	$8.80B	450 * node2036.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$2.93B	450 * node2036.gross_profit_annual_per_node_musd_central
+data_center/conclusion.md	$0.33B	90 * node2036.cost_breakdown.flying
+data_center/conclusion.md	$3.05B	0.5 * ground:ground.total_service_life_cost
+data_center/conclusion.md	$3.56B	90 * node2036.cost_breakdown.compute
+data_center/conclusion.md	$40B	claim:RLDC-GPU-LENDING
+data_center/conclusion.md	70%	claim:RLDC-GPU-LENDING
+data_center/conclusion.md	80%	claim:RLDC-GPU-LENDING
+data_center/conclusion.md	$44M	5 * node2036.gross_profit_annual_per_node_musd_central + node2036.cost_breakdown.launch
+data_center/conclusion.md	74%	500 * node2036.gross_profit_annual_per_node_musd_central / (5 * node2036.gross_profit_annual_per_node_musd_central + node2036.cost_breakdown.launch)
+data_center/conclusion.md	$4.5B	90 * node2036.cost_breakdown.build_and_launch - 90 * node2036.cost_breakdown.launch
+data_center/conclusion.md	$70M	claim:ELE-064
+data_center/conclusion.md	1.2x	node2036.cost_over_ground * (1 + node2036.cost_breakdown.launch / node2036.cost_breakdown.node_total)
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	85%	page:communications/conclusion.md
+data_center/conclusion.md	74 MW	fleet2036.kw_deployed_this_year / 1000
+data_center/conclusion.md	90 new nodes	fleet2036.nodes_deployed_this_year
+data_center/conclusion.md	6,480 GPU modules	90 * node2036.gpus_per_node
+data_center/conclusion.md	$1.76B	90 * node2036.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$5.31B	fleet2036.revenue_annual_fleet_musd_central
+data_center/conclusion.md	268 nodes	fleet2036.living_fleet
+data_center/conclusion.md	219 MW	fleet2036.kw_living_fleet / 1000
+data_center/conclusion.md	$602M	page:research/rocket_lab/overview.md
+data_center/conclusion.md	$1.77B	fleet2036.gross_profit_annual_fleet_musd_central
+data_center/conclusion.md	33.3%	fleet2036.margin_central_pct
+data_center/conclusion.md	1.01x	node2036.cost_over_ground
+data_center/conclusion.md	$6.13B	ground:orbital_reference.total_service_life_cost
+data_center/conclusion.md	$6.10B	ground:ground.total_service_life_cost
+data_center/conclusion.md	$18.8B	claim:RLDC-FORWARD-WINDOW-2040
+data_center/conclusion.md	$6.3B	claim:RLDC-FORWARD-WINDOW-2040
+data_center/conclusion.md	898 nodes	claim:RLDC-FORWARD-WINDOW-2040
+data_center/conclusion.md	753 MW	claim:RLDC-FORWARD-WINDOW-2040
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	1.7x	set.revenue.high.2036
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	1.5x	july:set.revenue.central.2036
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	1.7x	set.revenue.high.2036
+data_center/conclusion.md	1.92x	july:node2036.cost_over_ground * july:set.revenue.central.2036
+data_center/conclusion.md	$7.42B	july:fleet2036.revenue_annual_fleet_musd_central
+data_center/conclusion.md	$2.47B	july:fleet2036.gross_profit_annual_fleet_musd_central
+data_center/conclusion.md	33.3%	july:fleet2036.margin_central_pct
+data_center/conclusion.md	1.51x	node2036.cost_over_ground * set.revenue.central.2036
+data_center/conclusion.md	$5.31B	fleet2036.revenue_annual_fleet_musd_central
+data_center/conclusion.md	$1.77B	fleet2036.gross_profit_annual_fleet_musd_central
+data_center/conclusion.md	33.3%	fleet2036.margin_central_pct
+data_center/conclusion.md	1.71x	node2036.cost_over_ground * set.revenue.high.2036
+data_center/conclusion.md	$6.01B	fleet2036.revenue_annual_fleet_musd_high
+data_center/conclusion.md	$2.48B	fleet2036.gross_profit_annual_fleet_musd_high
+data_center/conclusion.md	41.2%	fleet2036.margin_high_pct
+data_center/conclusion.md	$7	page:research/economics/gpu_hour_rental_rates.md
+data_center/conclusion.md	$10	page:research/economics/gpu_hour_rental_rates.md
+data_center/conclusion.md	64%	page:research/economics/gpu_hour_rental_rates.md
+data_center/conclusion.md	33%	page:research/economics/operating_margins_and_revenue_multiple_2026.md
+data_center/conclusion.md	45%	page:research/economics/operating_margins_and_revenue_multiple_2026.md
+data_center/conclusion.md	$65.2M	node2036.cost_breakdown.node_total
+data_center/conclusion.md	$39.6M	node2036.cost_breakdown.compute
+data_center/conclusion.md	$3.56B	90 * node2036.cost_breakdown.compute
+data_center/conclusion.md	60.6%	100 * node2036.cost_breakdown.compute / node2036.cost_breakdown.node_total
+data_center/conclusion.md	$11.4M	node2036.cost_breakdown.launch
+data_center/conclusion.md	$1.03B	90 * node2036.cost_breakdown.launch
+data_center/conclusion.md	17.5%	100 * node2036.cost_breakdown.launch / node2036.cost_breakdown.node_total
+data_center/conclusion.md	$6.9M	node2036.cost_breakdown.bus
+data_center/conclusion.md	$0.62B	90 * node2036.cost_breakdown.bus
+data_center/conclusion.md	10.5%	100 * node2036.cost_breakdown.bus / node2036.cost_breakdown.node_total
+data_center/conclusion.md	$3.7M	node2036.cost_breakdown.flying
+data_center/conclusion.md	$0.33B	90 * node2036.cost_breakdown.flying
+data_center/conclusion.md	5.7%	100 * node2036.cost_breakdown.flying / node2036.cost_breakdown.node_total
+data_center/conclusion.md	$2.9M	node2036.cost_breakdown.solar
+data_center/conclusion.md	$0.26B	90 * node2036.cost_breakdown.solar
+data_center/conclusion.md	4.4%	100 * node2036.cost_breakdown.solar / node2036.cost_breakdown.node_total
+data_center/conclusion.md	$0.8M	node2036.cost_breakdown.radiator
+data_center/conclusion.md	$0.07B	90 * node2036.cost_breakdown.radiator
+data_center/conclusion.md	1.3%	100 * node2036.cost_breakdown.radiator / node2036.cost_breakdown.node_total
+data_center/conclusion.md	$65.2M	node2036.cost_breakdown.node_total
+data_center/conclusion.md	$5.87B	90 * node2036.cost_breakdown.node_total
+data_center/conclusion.md	100.0%	100 * node2036.cost_breakdown.node_total / node2036.cost_breakdown.node_total
+data_center/conclusion.md	1.01x	node2036.cost_over_ground
+data_center/conclusion.md	0.98x	node2036.cost_over_ground * (1 - 0.5 * (node2036.cost_breakdown.solar + node2036.cost_breakdown.radiator) / node2036.cost_breakdown.node_total)
+data_center/conclusion.md	$108K	node2027.cost_breakdown.compute / node2027.gpus_per_node
+data_center/conclusion.md	$549K	node2036.cost_breakdown.compute / node2036.gpus_per_node
+data_center/conclusion.md	8%	100 * node2036.mass_breakdown.compute / node2036.mass_per_node_t
+data_center/conclusion.md	72 GPU modules	node2036.gpus_per_node
+data_center/conclusion.md	39%	100 * node2036.mass_breakdown.solar / node2036.mass_per_node_t
+data_center/conclusion.md	33%	100 * node2036.mass_breakdown.radiator / node2036.mass_per_node_t
+data_center/conclusion.md	20%	100 * node2036.mass_breakdown.bus / node2036.mass_per_node_t
+data_center/conclusion.md	27%	500 * set.spacecraft.solar_fade_per_year
+data_center/conclusion.md	17%	100 * node2036.solar_area_per_pkg_m2 / node2036.kw_per_node * node2036.gpus_per_node / set.spacecraft.solar_set_at_m2_per_kw - 100
+data_center/conclusion.md	72 GPU modules	node2036.gpus_per_node
+data_center/conclusion.md	6,480 GPU modules	90 * node2036.gpus_per_node
+data_center/conclusion.md	$3.56B	ground:comparison.component_deltas.compute.ground_cost
+data_center/conclusion.md	$3.56B	ground:comparison.component_deltas.compute.orbital_reference_cost
+data_center/conclusion.md	$1.69B	ground:comparison.component_deltas.platform_vs_facility.ground_cost
+data_center/conclusion.md	$0.62B	ground:comparison.component_deltas.platform_vs_facility.orbital_reference_cost
+data_center/conclusion.md	$0.85B	ground:comparison.component_deltas.power_thermal_operations.ground_cost
+data_center/conclusion.md	$0.67B	ground:comparison.component_deltas.power_thermal_operations.orbital_reference_cost
+data_center/conclusion.md	$1.03B	ground:comparison.component_deltas.launch.orbital_reference_cost
+data_center/conclusion.md	$0.27B	ground:comparison.component_deltas.lost_hours.orbital_reference_cost
+data_center/conclusion.md	$6.10B	ground:ground.total_service_life_cost
+data_center/conclusion.md	$6.13B	ground:orbital_reference.total_service_life_cost
+data_center/conclusion.md	1.01x	node2036.cost_over_ground
+data_center/conclusion.md	$6.9M	node2036.cost_breakdown.bus
+data_center/conclusion.md	17.5%	100 * node2036.cost_breakdown.launch / node2036.cost_breakdown.node_total
+data_center/conclusion.md	60.6%	100 * node2036.cost_breakdown.compute / node2036.cost_breakdown.node_total
+data_center/conclusion.md	45%	100 - 100 * (node2036.cost_breakdown.node_total - node2036.cost_breakdown.launch) / (5 * node2036.revenue_annual_per_node_musd_central)
+data_center/conclusion.md	33%	node2036.margin_per_node_pct_central
+data_center/conclusion.md	12%	100 * node2036.cost_breakdown.launch / (5 * node2036.revenue_annual_per_node_musd_central)
+data_center/conclusion.md	$1.76B	90 * node2036.revenue_annual_per_node_musd_central
+data_center/conclusion.md	60%	100 * fleet2036.living_fleet / (5 * fleet2036.launches)
+data_center/conclusion.md	268 nodes	fleet2036.living_fleet
+data_center/conclusion.md	$8.8B	450 * node2036.revenue_annual_per_node_musd_central
+data_center/conclusion.md	898 nodes	claim:RLDC-FORWARD-WINDOW-2040
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	$18.8B	claim:RLDC-FORWARD-WINDOW-2040
+data_center/conclusion.md	33.7%	claim:RLDC-FORWARD-WINDOW-2040
+data_center/conclusion.md	1.7x	set.revenue.high.2036
+data_center/conclusion.md	$21.3B	claim:RLDC-FORWARD-WINDOW-2040
+data_center/conclusion.md	1.31x	node2027.cost_over_ground
+data_center/conclusion.md	$42M	fleet2027.nodes_deployed_this_year * node2027.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$42M	fleet2027.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.27x	node2028.cost_over_ground
+data_center/conclusion.md	$66M	fleet2028.nodes_deployed_this_year * node2028.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$108M	fleet2028.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.26x	node2029.cost_over_ground
+data_center/conclusion.md	$107M	fleet2029.nodes_deployed_this_year * node2029.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$215M	fleet2029.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.21x	node2030.cost_over_ground
+data_center/conclusion.md	$185M	fleet2030.nodes_deployed_this_year * node2030.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$400M	fleet2030.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.16x	node2031.cost_over_ground
+data_center/conclusion.md	$287M	fleet2031.nodes_deployed_this_year * node2031.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$687M	fleet2031.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.12x	node2032.cost_over_ground
+data_center/conclusion.md	$449M	fleet2032.nodes_deployed_this_year * node2032.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$1.09B	fleet2032.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.08x	node2033.cost_over_ground
+data_center/conclusion.md	$691M	fleet2033.nodes_deployed_this_year * node2033.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$1.72B	fleet2033.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.05x	node2034.cost_over_ground
+data_center/conclusion.md	$1.01B	fleet2034.nodes_deployed_this_year * node2034.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$2.62B	fleet2034.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.02x	node2035.cost_over_ground
+data_center/conclusion.md	$1.39B	fleet2035.nodes_deployed_this_year * node2035.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$3.83B	fleet2035.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.01x	node2036.cost_over_ground
+data_center/conclusion.md	$1.76B	fleet2036.nodes_deployed_this_year * node2036.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$5.31B	fleet2036.revenue_annual_fleet_musd_central
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	$25M	fleet2029.launch_cost_this_year_musd
+data_center/conclusion.md	16%	100 * node2031.cost_over_ground - 100
+data_center/conclusion.md	2%	100 * node2035.cost_over_ground - 100
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	$13.04M	node2036.cost_annual_per_node_musd
+data_center/conclusion.md	$12.97M	node2036.ground_cost_annual_per_node_musd * node2036.hours_worked_pct / 100
+data_center/conclusion.md	$19.56M	node2036.revenue_annual_per_node_musd_central
+data_center/conclusion.md	$2.87B	claim:RLDC-SERVICE-LIFE-5Y
+data_center/conclusion.md	$2.93B	450 * node2036.gross_profit_annual_per_node_musd_central
+data_center/conclusion.md	$20,000	july:set.spacecraft.solar_usd_per_kw
+data_center/conclusion.md	28%	100 * july:node2036.cost_over_ground - 100
+data_center/conclusion.md	1.28x	july:node2036.cost_over_ground
+data_center/conclusion.md	$2.47B	july:fleet2036.gross_profit_annual_fleet_musd_central
+data_center/conclusion.md	33.3%	july:fleet2036.margin_central_pct
+data_center/conclusion.md	$20,000	july:set.spacecraft.solar_usd_per_kw
+data_center/conclusion.md	$3,000	set.spacecraft.solar_usd_per_kw
+data_center/conclusion.md	$1,000	set.spacecraft.radiator_usd_per_kw
+data_center/conclusion.md	$20,000	july:set.spacecraft.solar_usd_per_kw
+data_center/conclusion.md	$3,000	set.spacecraft.solar_usd_per_kw
+data_center/conclusion.md	$20,000	july:set.spacecraft.radiator_usd_per_kw
+data_center/conclusion.md	$1,000	set.spacecraft.radiator_usd_per_kw
+data_center/conclusion.md	1.5x	july:set.revenue.central.2036
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	$13.9M	july:node2036.cost_breakdown.launch
+data_center/conclusion.md	$11.4M	node2036.cost_breakdown.launch
+data_center/conclusion.md	$643K	july:node2036.cost_breakdown.compute / july:node2036.gpus_per_node
+data_center/conclusion.md	$549K	node2036.cost_breakdown.compute / node2036.gpus_per_node
+data_center/conclusion.md	0.82x	claim:RLDC-ORBIT-UNCOUNTED-2036
+data_center/conclusion.md	0.97x	claim:RLDC-ORBIT-UNCOUNTED-2036
+data_center/conclusion.md	66 GPU modules	claim:RLDC-RADIATOR-SIZE
+data_center/conclusion.md	1.03x	claim:RLDC-RADIATOR-SIZE
+data_center/conclusion.md	1.04x	node2036.cost_over_ground * (node2036.cost_breakdown.build_and_launch + node2036.cost_breakdown.flying * ground:inputs.config.operations_maintenance_musd_per_mw_year / set.spacecraft.flying_musd_per_mw_year) / node2036.cost_breakdown.node_total
+data_center/conclusion.md	1.13x	node2036.cost_over_ground * ground:ground.total_service_life_cost / (ground:ground.total_service_life_cost - 0.5 * ground:ground.component_costs.facility_shell_fitout.cost)
+data_center/conclusion.md	$7,500	claim:RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY
+data_center/conclusion.md	$3,000	claim:RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY
+data_center/conclusion.md	1.10x	node2036.cost_over_ground * (node2036.cost_breakdown.node_total + node2036.cost_breakdown.solar * (7500 / set.spacecraft.solar_usd_per_kw - 1) + node2036.cost_breakdown.radiator * (3000 / set.spacecraft.radiator_usd_per_kw - 1)) / node2036.cost_breakdown.node_total
+data_center/conclusion.md	$20,000	page:research/node_design/solar_radiator_cost_refresh_2026_07.md
+data_center/conclusion.md	$5,400	page:research/node_design/solar_radiator_cost_refresh_2026_07.md
+data_center/conclusion.md	1.31x	node2036.cost_over_ground * (node2036.cost_breakdown.node_total + node2036.cost_breakdown.solar * (20000 / set.spacecraft.solar_usd_per_kw - 1) + node2036.cost_breakdown.radiator * (5400 / set.spacecraft.radiator_usd_per_kw - 1)) / node2036.cost_breakdown.node_total
+data_center/conclusion.md	49 GPU modules	claim:RLDC-SOLAR-RADIATOR-MASS
+data_center/conclusion.md	51 GPU modules	claim:RLDC-SOLAR-RADIATOR-MASS
+data_center/conclusion.md	$32	1000000 * node2036.revenue_annual_per_node_musd_central / node2036.gpus_per_node / (87.60 * node2036.hours_worked_pct)
+data_center/conclusion.md	$21	1000000 * node2036.ground_cost_annual_per_node_musd / node2036.gpus_per_node / 8760
+data_center/conclusion.md	$8	page:research/economics/gpu_hour_rental_rates.md
+data_center/conclusion.md	$20	page:research/economics/gpu_hour_rental_rates.md
+data_center/conclusion.md	52 GPU modules	claim:RLDC-PAYLOAD-SSO-UPGRADE
+data_center/conclusion.md	1.11x	claim:RLDC-PAYLOAD-SSO-UPGRADE
+data_center/conclusion.md	25%	100 * set.generation_slopes.usd_growth_per_gen
+data_center/conclusion.md	7.5%	100 * set.generation_slopes.kg_growth_per_gen
+data_center/conclusion.md	$3,000	set.spacecraft.solar_usd_per_kw
+data_center/conclusion.md	$1,000	set.spacecraft.radiator_usd_per_kw
+data_center/conclusion.md	4.3%	100 * set.spacecraft.shadow_fraction
+data_center/conclusion.md	$11.4M	node2036.cost_breakdown.launch
+data_center/conclusion.md	1.5x	set.revenue.central.2036
+data_center/conclusion.md	1.7x	set.revenue.high.2036
+data_center/structural_case.md	1 percent	100 * node2036.cost_over_ground - 100
+data_center/structural_case.md	1.01x	node2036.cost_over_ground
+data_center/structural_case.md	1.5x	set.revenue.central.2036
+data_center/structural_case.md	1.7x	set.revenue.high.2036
+data_center/structural_case.md	$20,000	july:set.spacecraft.solar_usd_per_kw
+data_center/structural_case.md	1.28x	july:node2036.cost_over_ground
+data_center/structural_case.md	$3,000	set.spacecraft.solar_usd_per_kw
+data_center/structural_case.md	$1,000	set.spacecraft.radiator_usd_per_kw
+data_center/structural_case.md	17 percent	100 * node2036.cost_breakdown.launch / node2036.cost_breakdown.node_total
+data_center/structural_case.md	61 percent	100 * node2036.cost_breakdown.compute / node2036.cost_breakdown.node_total
+data_center/structural_case.md	45 percent	100 - 100 * (node2036.cost_breakdown.node_total - node2036.cost_breakdown.launch) / (5 * node2036.revenue_annual_per_node_musd_central)
+data_center/structural_case.md	33 percent	node2036.margin_per_node_pct_central
+data_center/structural_case.md	$11.4M	node2036.cost_breakdown.launch
+data_center/structural_case.md	12 percent	100 * node2036.cost_breakdown.launch / (5 * node2036.revenue_annual_per_node_musd_central)
+data_center/structural_case.md	1.01x	node2036.cost_over_ground
+data_center/structural_case.md	$6.9M	node2036.cost_breakdown.bus
+data_center/structural_case.md	55 nodes	fleet2027.nodes_deployed_this_year + fleet2028.nodes_deployed_this_year + fleet2029.nodes_deployed_this_year + fleet2030.nodes_deployed_this_year + fleet2031.nodes_deployed_this_year + fleet2032.nodes_deployed_this_year
+data_center/structural_case.md	25%	claim:RLDC-WRIGHTS-LAW-BAND
+data_center/structural_case.md	$11.4M	node2036.cost_breakdown.launch
+data_center/structural_case.md	$8.06M	page:neutron/conclusion.md
+data_center/structural_case.md	$8.21M	page:neutron/conclusion.md
+data_center/structural_case.md	17 percent	100 * node2036.solar_area_per_pkg_m2 / node2036.kw_per_node * node2036.gpus_per_node / set.spacecraft.solar_set_at_m2_per_kw - 100
+data_center/structural_case.md	1.5x	set.revenue.central.2036
+data_center/structural_case.md	1.7x	set.revenue.high.2036
+data_center/structural_case.md	$0.9M	set.spacecraft.flying_musd_per_mw_year
+data_center/structural_case.md	60 percent	100 * fleet2036.living_fleet / (5 * fleet2036.launches)
+data_center/structural_case.md	898 nodes	claim:RLDC-FORWARD-WINDOW-2040
+data_center/structural_case.md	753 MW	claim:RLDC-FORWARD-WINDOW-2040
+data_center/structural_case.md	1.5x	set.revenue.central.2036
+data_center/structural_case.md	$18.8B	claim:RLDC-FORWARD-WINDOW-2040
+data_center/structural_case.md	33.7 percent	claim:RLDC-FORWARD-WINDOW-2040
+data_center/structural_case.md	1.7x	set.revenue.high.2036
+data_center/structural_case.md	219 MW	fleet2036.kw_living_fleet / 1000
+data_center/structural_case.md	$5.3B	fleet2036.revenue_annual_fleet_musd_central
+data_center/structural_case.md	$602M	page:research/rocket_lab/overview.md
+data_center/structural_case.md	1.01x	node2036.cost_over_ground
+data_center/ai1_comparison.md	$3,000	set.spacecraft.solar_usd_per_kw
+data_center/ai1_comparison.md	$1,000	set.spacecraft.radiator_usd_per_kw
+data_center/ai1_comparison.md	1.28x	july:node2036.cost_over_ground
+data_center/ai1_comparison.md	1.01x	node2036.cost_over_ground
+data_center/ai1_comparison.md	0.98x	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	85 percent	100 * ground:inputs.config.utilization
+data_center/ai1_comparison.md	$2,790	page:data_center/assumptions.md
+data_center/ai1_comparison.md	$1,020	page:data_center/assumptions.md
+data_center/ai1_comparison.md	$3,000	set.spacecraft.solar_usd_per_kw
+data_center/ai1_comparison.md	$1,000	set.spacecraft.radiator_usd_per_kw
+data_center/ai1_comparison.md	17 percent	100 * node2036.solar_area_per_pkg_m2 / node2036.kw_per_node * node2036.gpus_per_node / set.spacecraft.solar_set_at_m2_per_kw - 100
+data_center/ai1_comparison.md	27 percent	500 * set.spacecraft.solar_fade_per_year
+data_center/ai1_comparison.md	$3,511	1000000 * node2036.cost_breakdown.solar / node2036.kw_per_node
+data_center/ai1_comparison.md	$42M	fleet2027.nodes_deployed_this_year * node2027.revenue_annual_per_node_musd_central
+data_center/ai1_comparison.md	$42M	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	$107M	fleet2029.nodes_deployed_this_year * node2029.revenue_annual_per_node_musd_central
+data_center/ai1_comparison.md	$105M	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	$449M	fleet2032.nodes_deployed_this_year * node2032.revenue_annual_per_node_musd_central
+data_center/ai1_comparison.md	$412M	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	$1.76B	fleet2036.nodes_deployed_this_year * node2036.revenue_annual_per_node_musd_central
+data_center/ai1_comparison.md	$1.54B	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	14 percent	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	72 GPU modules	node2036.gpus_per_node
+data_center/ai1_comparison.md	1.01x	node2036.cost_over_ground
+data_center/ai1_comparison.md	0.98x	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	$1.76B	90 * node2036.revenue_annual_per_node_musd_central
+data_center/ai1_comparison.md	$1.54B	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	$0.59B	90 * node2036.gross_profit_annual_per_node_musd_central
+data_center/ai1_comparison.md	$0.54B	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	268 nodes	fleet2036.living_fleet
+data_center/ai1_comparison.md	$5.31B	fleet2036.revenue_annual_fleet_musd_central
+data_center/ai1_comparison.md	$4.68B	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	33.3%	fleet2036.margin_central_pct
+data_center/ai1_comparison.md	33.8%	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	1.92x	claim:RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY
+data_center/ai1_comparison.md	1.69x	claim:RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY
+data_center/ai1_comparison.md	$20,000	july:set.spacecraft.solar_usd_per_kw
+data_center/ai1_comparison.md	1.28x	july:node2036.cost_over_ground
+data_center/ai1_comparison.md	$11.4M	node2036.cost_breakdown.launch
+data_center/ai1_comparison.md	0.82x	claim:RLDC-ORBIT-UNCOUNTED-2036
+data_center/ai1_comparison.md	1.01x	node2036.cost_over_ground
+data_center/ai1_comparison.md	0.98x	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	1.7x	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	0.4x	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	0.2x	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	0.1x	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	1.7x	claim:RLDC-AI1-EQUIVALENT
+data_center/ai1_comparison.md	0.9 MW	claim:RLDC-AI1-EQUIVALENT
+data_center/README.md	90 new nodes	fleet2036.nodes_deployed_this_year
+data_center/README.md	74 MW	fleet2036.kw_deployed_this_year / 1000
+data_center/README.md	1.01x	node2036.cost_over_ground
+data_center/README.md	268 living nodes	fleet2036.living_fleet
+data_center/README.md	219 MW	fleet2036.kw_living_fleet / 1000
+data_center/README.md	$5.31B	fleet2036.revenue_annual_fleet_musd_central
+data_center/README.md	$1.77B	fleet2036.gross_profit_annual_fleet_musd_central
+data_center/README.md	33.3%	fleet2036.margin_central_pct
+data_center/README.md	1.5x	set.revenue.central.2036
+data_center/README.md	$6.01B	fleet2036.revenue_annual_fleet_musd_high
+data_center/README.md	$2.48B	fleet2036.gross_profit_annual_fleet_musd_high
+data_center/README.md	41.2%	fleet2036.margin_high_pct
+data_center/README.md	1.7x	set.revenue.high.2036
+data_center/README.md	1.28x	july:node2036.cost_over_ground
+data_center/README.md	61%	100 * node2036.cost_breakdown.compute / node2036.cost_breakdown.node_total
+data_center/README.md	17%	100 * node2036.cost_breakdown.launch / node2036.cost_breakdown.node_total
+data_center/README.md	1.01x	node2036.cost_over_ground
+data_center/README.md	0.92x	node2036.cost_over_ground * (1 - 0.5 * node2036.cost_breakdown.launch / node2036.cost_breakdown.node_total)
+data_center/README.md	11%	100 * node2036.cost_breakdown.bus / node2036.cost_breakdown.node_total
+data_center/README.md	6%	100 * node2036.cost_breakdown.flying / node2036.cost_breakdown.node_total
+data_center/README.md	4%	100 * node2036.cost_breakdown.solar / node2036.cost_breakdown.node_total
+data_center/README.md	1%	100 * node2036.cost_breakdown.radiator / node2036.cost_breakdown.node_total
+data_center/README.md	17 percent	100 * node2036.cost_breakdown.launch / node2036.cost_breakdown.node_total
+data_center/README.md	61 percent	100 * node2036.cost_breakdown.compute / node2036.cost_breakdown.node_total
+data_center/README.md	12 percent	100 * node2036.cost_breakdown.launch / (5 * node2036.revenue_annual_per_node_musd_central)
+data_center/README.md	1.28x	july:node2036.cost_over_ground
+data_center/CURRENT_STATE.md	72 GPU modules	node2036.gpus_per_node
+data_center/CURRENT_STATE.md	268 living nodes	fleet2036.living_fleet
+data_center/CURRENT_STATE.md	$5.31B	fleet2036.revenue_annual_fleet_musd_central
+data_center/CURRENT_STATE.md	33.3 percent	fleet2036.margin_central_pct
+data_center/CURRENT_STATE.md	$6.01B	fleet2036.revenue_annual_fleet_musd_high
+data_center/CURRENT_STATE.md	41.2 percent	fleet2036.margin_high_pct
+data_center/CURRENT_STATE.md	1.01x	node2036.cost_over_ground
+data_center/CURRENT_STATE.md	1.16x	node2031.cost_over_ground
+data_center/CURRENT_STATE.md	$3,000	set.spacecraft.solar_usd_per_kw
+data_center/CURRENT_STATE.md	$1,000	set.spacecraft.radiator_usd_per_kw
+data_center/CURRENT_STATE.md	$11.4M	node2036.cost_breakdown.launch
+data_center/CURRENT_STATE.md	1.7 times	set.revenue.high.2036
+data_center/CURRENT_STATE.md	1.5 times	set.revenue.central.2036
+data_center/CURRENT_STATE.md	1.28x	july:node2036.cost_over_ground
+data_center/CURRENT_STATE.md	$7.42B	july:fleet2036.revenue_annual_fleet_musd_central
+data_center/CURRENT_STATE.md	33.3 percent	july:fleet2036.margin_central_pct
+data_center/CURRENT_STATE.md	1.01x	node2036.cost_over_ground
+data_center/CURRENT_STATE.md	66 GPU modules	claim:RLDC-RADIATOR-SIZE
+README.md	$5.31B	fleet2036.revenue_annual_fleet_musd_central
+README.md	$1.77B	fleet2036.gross_profit_annual_fleet_musd_central
+README.md	33.3%	fleet2036.margin_central_pct
+README.md	268 living nodes	fleet2036.living_fleet
+README.md	1.01x	node2036.cost_over_ground
+README.md	60.6%	100 * node2036.cost_breakdown.compute / node2036.cost_breakdown.node_total
+README.md	17.5%	100 * node2036.cost_breakdown.launch / node2036.cost_breakdown.node_total
+README.md	1 percent	100 * node2036.cost_over_ground - 100
+README.md	1.5x	set.revenue.central.2036
+README.md	268 nodes	fleet2036.living_fleet
+README.md	60%	100 * fleet2036.living_fleet / (5 * fleet2036.launches)
+README.md	898 nodes	claim:RLDC-FORWARD-WINDOW-2040
+README.md	753 MW	claim:RLDC-FORWARD-WINDOW-2040
+README.md	1.5x	set.revenue.central.2036
+README.md	$18.8B	claim:RLDC-FORWARD-WINDOW-2040
+README.md	1.7x	set.revenue.high.2036
+README.md	$21.3B	claim:RLDC-FORWARD-WINDOW-2040
+README.md	74 MW	fleet2036.kw_deployed_this_year / 1000
+README.md	90 new nodes	fleet2036.nodes_deployed_this_year
+README.md	6,480 GPU modules	90 * node2036.gpus_per_node
+README.md	$5.31B	fleet2036.revenue_annual_fleet_musd_central
+README.md	268 nodes	fleet2036.living_fleet
+README.md	219 MW	fleet2036.kw_living_fleet / 1000
+README.md	1.5x	set.revenue.central.2036
+README.md	$6.01B	fleet2036.revenue_annual_fleet_musd_high
+README.md	1.7x	set.revenue.high.2036
+README.md	$1.77B	fleet2036.gross_profit_annual_fleet_musd_central
+README.md	33.3%	fleet2036.margin_central_pct
+README.md	$2.48B	fleet2036.gross_profit_annual_fleet_musd_high
+README.md	41.2%	fleet2036.margin_high_pct
+README.md	1.7x	set.revenue.high.2036
+README.md	1.01x	node2036.cost_over_ground
+README.md	$6.13B	ground:orbital_reference.total_service_life_cost
+README.md	$6.10B	ground:ground.total_service_life_cost
+README.md	1.28x	july:node2036.cost_over_ground
+README.md	$20,000	july:set.spacecraft.solar_usd_per_kw
+README.md	$7.42B	july:fleet2036.revenue_annual_fleet_musd_central
+README.md	33.3%	july:fleet2036.margin_central_pct
+README.md	$3,000	set.spacecraft.solar_usd_per_kw
+README.md	$1,000	set.spacecraft.radiator_usd_per_kw
+README.md	$11.4M	node2036.cost_breakdown.launch

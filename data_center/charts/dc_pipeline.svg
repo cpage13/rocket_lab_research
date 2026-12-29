@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 294" width="820" height="294" role="img" aria-label="Data Center Model Flow: Scenarios to Space and Ground Outputs">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 308" width="820" height="308" role="img" aria-label="Data Center Model Flow: Scenarios to Space and Ground Outputs">
   <title>Data Center Model Flow: Scenarios to Space and Ground Outputs</title>
-  <desc>Two scenario files, default.yaml and feasibility.yaml, run the space model, which publishes space/default.json and space/feasibility.json. ground_default.yaml, what the ground pays, sets the default's price and feeds the ground reference, which prices the same 2036 launches on Earth in ground/default.json. People review both into the public pages.</desc>
-  <rect x="1" y="1" width="818" height="292" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <desc>Two scenario files, default.yaml and feasibility.yaml, run the space model, which publishes space/default.json and space/feasibility.json. ground_default.yaml, what the ground pays, is held against the node's own cost to set the default's price, and feeds the ground reference, which prices the same 2036 launches on Earth in ground/default.json. feasibility_ground.yaml keeps July's bill for the feasibility case. People review both into the public pages.</desc>
+  <rect x="1" y="1" width="818" height="306" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Data Center Model Flow: Scenarios to Space and Ground Outputs</text>
   <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">The default's space and ground files are promoted together. Prose is updated deliberately after review.</text>
   <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
@@ -10,10 +10,11 @@
   <text x="133" y="122" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">code/scenarios/default.yaml</text>
   <text x="133" y="138" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">code/scenarios/feasibility.yaml</text>
   <text x="133" y="154" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Costs, price and launch ramp</text>
-  <rect x="28" y="198" width="210" height="68" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+  <rect x="28" y="198" width="210" height="84" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
   <text x="133" y="220" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">What the Ground Pays</text>
   <text x="133" y="236" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">code/scenarios/ground_default.yaml</text>
-  <text x="133" y="252" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Sets the default's price</text>
+  <text x="133" y="252" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">code/scenarios/feasibility_ground.yaml</text>
+  <text x="133" y="268" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Held against the node's own cost</text>
   <rect x="290" y="84" width="226" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
   <text x="403" y="106" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Space Model JSON</text>
   <text x="403" y="122" font-size="11.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">models/space/default.json</text>

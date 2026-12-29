@@ -14,9 +14,11 @@ reviewed conclusion.
   `data_center/models/space/default.json`; the feasibility (bear) case, the
   default until 2026-12-24, is `data_center/models/space/feasibility.json`.
 - The promoted ground reference is `data_center/models/ground/default.json`.
-- The assumptions live in `code/scenarios/default.yaml`,
-  `code/scenarios/feasibility.yaml` and `code/scenarios/ground_default.yaml`
-  (the ground, which both the price and the ground reference read).
+- The assumptions live in `code/scenarios/default.yaml` and
+  `code/scenarios/feasibility.yaml`, each with a ground bill of its own beside it
+  (`ground_default.yaml`, `feasibility_ground.yaml`), which both the price and the
+  comparison read.
+- Where every figure on the pages comes from is `data_center/page_figures.tsv`.
 - The active model code lives in `code/src/data_center/`, with the shared
   pieces in `code/src/common/`: the cadence spine both applications fly, the
   command-line and file I/O conventions, and the contract helpers. The
@@ -32,23 +34,25 @@ node at the modeled scale. The current issue is whether the economics close
 under realistic launch cadence, customer pricing, service life, and hardware
 mass assumptions.
 
-The base case in 2036 is mass-bound: 78 GPU modules and about 890 kW a node, 90
-launches in the year, 268 living nodes, about $6.22B of annual living-fleet
-revenue and a 43.7 percent margin, at about 0.82x the ground's five-year cost of
-the same GPUs and power. The investor set this posture on 2026-12-24: solar at
-$3,000 a kilowatt and the radiator at $1,000, built up from parts in AI-1's
-proportions; a Neutron launch at $11.4M; and a price of 1.5 times what the
-ground pays, not 1.5 times the node's own cost. On 2026-12-25 the GPU table
-followed: a package is weighed as built to fly, and each generation after Feynman
-costs 25 percent more and weighs 7.5 percent more. The same day the investor set
-the price range, 1.5 to 1.7: at 1.7, the up case, the fleet reads $7.05B at 50.3
-percent (`RLDC-PRICE-UP-CASE-1_7X`). On 2026-12-29 the weights followed: solar and
-the radiator at 5 kg a kilowatt each, not 11 and 1.65, on two parts lists
-(`RLDC-SOLAR-RADIATOR-MASS`). The feasibility (bear) case
-keeps the posture before all three: 1.28x, $7.42B, a flat 33.3 percent. Both count
-building and launching; with flying the fleet and lost hours counted, on project
-estimates, the base case is about level with the ground. Treat these as
-traceable model outputs, not a final recommendation.
+The base case in 2036 is mass-bound: 72 GPU modules and about 821 kW a node, 90
+launches in the year, 268 living nodes, about $5.31B of annual living-fleet
+revenue and a 33.3 percent margin ($6.01B and 41.2 percent at the high end of
+the investor's price). A 2036 launch costs 1.01x what the ground pays for the same
+work over five years. Launches before 2036 cost more (1.16x in 2031), launches
+after it a little less. There is one count: the GPU modules, the satellite, the
+launch, flying it, and the hours in Earth's shadow.
+
+What the investor has set, and when: solar at $3,000 a kilowatt, the radiator at
+$1,000, and a Neutron launch at $11.4M (2026-12-24); the GPU table, and the
+price range of 1.5 to 1.7 times (2026-12-25); solar and the radiator at 5 kg a
+kilowatt each, enough solar to run every GPU module to its last day, the shadow
+taken with no battery for it, and no launch sold under 1.5 times its own cost
+(2026-12-29). The same day the ground's bill was put right: its cooling, and the
+power to its racks, had each been in it twice.
+
+The feasibility (bear) case keeps the posture before all of these, July's count
+and July's ground bill among them: 1.28x, $7.42B, a flat 33.3 percent.
+Treat these as traceable model outputs, not a final recommendation.
 
 The ground reference is an order-of-magnitude check for the same 2036
 deployed-year cohort. Its conclusion label is `same_order_of_magnitude` after
@@ -70,14 +74,14 @@ static conclusion are the current data-center output.
 
 - Keep `conclusion.md` tied to the promoted default JSON through deliberate
   review, not automatic promotion output.
-- Say both numbers together: about 0.82x the ground, built and launched, and
-  about level with it, 0.97x, once flying the fleet and lost hours are counted
-  (`RLDC-ORBIT-UNCOUNTED-2036`). The feasibility case stays beside them, labeled.
-- The weights of solar and the radiator, 5 and 5 (the investor, 2026-12-29), set
-  how many GPUs ride on each launch; the bus stays July 2026's 2.5 t. AI-1 gives
-  the areas and a check, not the weights. Two things would firm them up: a
-  maker's weight for either wing, and how hot GPU makers will let the cooling
-  water run. At 55 C going in, a launch carries 68 to 76 GPU modules, not 78.
+- Say one number for the comparison, 1.01x for a 2036 launch, and say with it that
+  every launch before 2036 costs more than the ground and sells for more
+  (`RLDC-GROUND-ORBIT-RATIO-2036`). The feasibility case stays beside it, labeled.
+- The weights of solar and the radiator set how many GPU modules ride on each
+  launch; the bus stays July 2026's 2.5 t. AI-1 gives the areas and a check, not
+  the weights. Three things would firm the satellite up: a maker's weight for
+  either wing, how fast cheap silicon fades in this orbit, and how hot GPU makers
+  will let the cooling water run. With the radiator at 55 C a launch carries 66 GPU modules.
 - Keep model JSON under `models/` and conclusions at the application level.
 - Keep public launch and deployed-node counts as integers. The model may use a
   smooth curve to shape cadence, but raw fractional rates must never appear as

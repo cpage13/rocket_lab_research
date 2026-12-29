@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Orbit's Cost Over The Ground's, By Launch Year">
+  <title>Orbit's Cost Over The Ground's, By Launch Year</title>
+  <desc>Orbit's cost divided by the ground's for the same work over five years, by launch year. Base case: 1.31x in 2027, 1.27x in 2028, 1.26x in 2029, 1.21x in 2030, 1.16x in 2031, 1.12x in 2032, 1.08x in 2033, 1.05x in 2034, 1.02x in 2035, 1.01x in 2036. Carried on, 2037 to 2040 run a little under 1.00x. The feasibility (bear) case, on its own count, is 1.28x in 2036.</desc>
+  <rect x="1" y="1" width="818" height="378" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Orbit's Cost Over The Ground's, By Launch Year</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Base case: the same work for five years. Early launches cost more than the ground, and by 2036 the two are level.</text>
+  <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="20" y="195" font-size="11.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" transform="rotate(-90 20 195)">Orbit's Cost / Ground's Cost</text>
+  <rect x="78" y="230" width="708" height="70" rx="0" fill="#f0fdf4"/>
+  <line x1="78" y1="300" x2="786" y2="300" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="304" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">0.8x</text>
+  <line x1="78" y1="265" x2="786" y2="265" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="269" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">0.9x</text>
+  <line x1="78" y1="230" x2="786" y2="230" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="234" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">1.0x</text>
+  <line x1="78" y1="195" x2="786" y2="195" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="199" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">1.1x</text>
+  <line x1="78" y1="160" x2="786" y2="160" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="164" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">1.2x</text>
+  <line x1="78" y1="125" x2="786" y2="125" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="129" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">1.3x</text>
+  <line x1="78" y1="90" x2="786" y2="90" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="68" y="94" font-size="11.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">1.4x</text>
+  <line x1="78" y1="230" x2="786" y2="230" stroke="#334155" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="84" y="248" font-size="11.5" font-weight="600" fill="#15803d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Below the line, orbit costs less than the ground</text>
+  <polyline points="104,121.91 154,136.04 204,137.92 254,156.36 304,173.96 354,188.89 404,201.46 454,213.07 504,221.66 554,228.05" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="554,228.05 604,231.87 654,231.73 704,231.73 754,232.32" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="3,5" stroke-linecap="round"/>
+  <circle cx="104" cy="121.91" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="104" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2027</text>
+  <circle cx="154" cy="136.04" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="154" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2028</text>
+  <circle cx="204" cy="137.92" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="204" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2029</text>
+  <circle cx="254" cy="156.36" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="254" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2030</text>
+  <circle cx="304" cy="173.96" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="304" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2031</text>
+  <circle cx="354" cy="188.89" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="354" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2032</text>
+  <circle cx="404" cy="201.46" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="404" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2033</text>
+  <circle cx="454" cy="213.07" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="454" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2034</text>
+  <circle cx="504" cy="221.66" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="504" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2035</text>
+  <circle cx="554" cy="228.05" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="554" y="322" font-size="12" font-weight="700" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2036</text>
+  <circle cx="604" cy="231.87" r="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="604" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2037</text>
+  <circle cx="654" cy="231.73" r="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="654" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2038</text>
+  <circle cx="704" cy="231.73" r="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="704" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2039</text>
+  <circle cx="754" cy="232.32" r="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="754" y="322" font-size="12" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2040</text>
+  <text x="104" y="108.91" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.31x</text>
+  <text x="154" y="123.04" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.27x</text>
+  <text x="204" y="124.92" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.26x</text>
+  <text x="254" y="143.36" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.21x</text>
+  <text x="304" y="160.96" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.16x</text>
+  <text x="354" y="175.89" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.12x</text>
+  <text x="404" y="188.46" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.08x</text>
+  <text x="454" y="200.07" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.05x</text>
+  <text x="504" y="208.66" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.02x</text>
+  <text x="554" y="214.05" font-size="16" font-weight="700" fill="#1d4ed8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">1.01x</text>
+  <polygon points="554,125.93 560,131.93 554,137.93 548,131.93" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+  <text x="567" y="135.93" font-size="12.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">1.28x, the bear case</text>
+  <text x="679" y="255.73" font-size="11.5" font-weight="600" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">the same, carried on</text>
+  <text x="28" y="352" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Building, launching, flying and the hours in shadow, against the ground's whole bill. The bear case is July's own count, on July's ground bill.</text>
+  <text x="28" y="367" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Sources: space/default.json, space/feasibility.json (cost_over_ground); 2037 to 2040 from the forward window, RLDC-FORWARD-WINDOW-2040.</text>
+</svg>

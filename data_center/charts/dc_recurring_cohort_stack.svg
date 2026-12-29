@@ -1,148 +1,137 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560">
-<style>
-  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #0f172a; }
-  .title { font-size: 19px; font-weight: 700; }
-  .sub { font-size: 12.5px; fill: #475569; }
-  .tick { font-size: 11px; fill: #64748b; }
-  .yr { font-size: 12px; font-weight: 700; fill: #1e293b; }
-  .subyr { font-size: 10.5px; fill: #64748b; }
-  .val { font-size: 11.5px; font-weight: 700; fill: #0f172a; }
-  .val17 { font-size: 10.5px; font-weight: 700; fill: #047857; }
-  .note { font-size: 11px; fill: #334155; }
-  .badge { font-size: 11px; font-weight: 700; fill: #1e40af; }
-</style>
-<rect width="1040" height="560" fill="#ffffff"/>
-<text x="78" y="34" class="title">How Orbital AI Revenue Stacks Like Enterprise Subscriptions (2031 to 2040)</text>
-<text x="78" y="54" class="sub">Revenue a year, everything counted: lost hours (2036's estimate, carried on) are out, and every working hour sells. Each launch year earns for five years.</text>
-<text x="78" y="72" class="sub">Bars: a price of 1.5x what the ground pays, the low end of the investor's range. Green diamonds: 1.7x, the high end.</text>
-<rect x="630.0" y="92" width="368.0" height="350" fill="#f8fafc"/>
-<line x1="630.0" y1="92" x2="630.0" y2="442" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
-<text x="622.0" y="108" text-anchor="end" class="tick">The ten years modeled (to 90 a year)</text>
-<text x="638.0" y="108" class="badge">Past 2036 (to 300 a year)</text>
-<line x1="78" y1="442.0" x2="998" y2="442.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="68" y="446.0" text-anchor="end" class="tick">$0B</text>
-<line x1="78" y1="372.0" x2="998" y2="372.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="68" y="376.0" text-anchor="end" class="tick">$5B</text>
-<line x1="78" y1="302.0" x2="998" y2="302.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="68" y="306.0" text-anchor="end" class="tick">$10B</text>
-<line x1="78" y1="232.0" x2="998" y2="232.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="68" y="236.0" text-anchor="end" class="tick">$15B</text>
-<line x1="78" y1="162.0" x2="998" y2="162.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="68" y="166.0" text-anchor="end" class="tick">$20B</text>
-<line x1="78" y1="92.0" x2="998" y2="92.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="68" y="96.0" text-anchor="end" class="tick">$25B</text>
-<rect x="95.5" y="441.5" width="57.0" height="0.5" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="95.5" y="440.7" width="57.0" height="0.8" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="95.5" y="439.4" width="57.0" height="1.3" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="95.5" y="437.1" width="57.0" height="2.3" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="95.5" y="433.4" width="57.0" height="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<text x="124.0" y="427.4" text-anchor="middle" class="val">$0.6B</text>
-<text x="124.0" y="460" text-anchor="middle" class="yr">2031</text>
-<text x="124.0" y="475" text-anchor="middle" class="subyr">14/yr</text>
-<rect x="187.5" y="441.2" width="57.0" height="0.8" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="187.5" y="439.9" width="57.0" height="1.3" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="187.5" y="437.6" width="57.0" height="2.3" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="187.5" y="433.9" width="57.0" height="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="187.5" y="427.7" width="57.0" height="6.1" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<text x="216.0" y="421.7" text-anchor="middle" class="val">$1.0B</text>
-<text x="216.0" y="460" text-anchor="middle" class="yr">2032</text>
-<text x="216.0" y="475" text-anchor="middle" class="subyr">22/yr</text>
-<rect x="279.5" y="440.7" width="57.0" height="1.3" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="279.5" y="438.4" width="57.0" height="2.3" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="279.5" y="434.6" width="57.0" height="3.8" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="279.5" y="428.5" width="57.0" height="6.1" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="279.5" y="418.8" width="57.0" height="9.7" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<text x="308.0" y="412.8" text-anchor="middle" class="val">$1.7B</text>
-<text x="308.0" y="460" text-anchor="middle" class="yr">2033</text>
-<text x="308.0" y="475" text-anchor="middle" class="subyr">35/yr</text>
-<rect x="371.5" y="439.7" width="57.0" height="2.3" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="371.5" y="435.9" width="57.0" height="3.8" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="371.5" y="429.8" width="57.0" height="6.1" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="371.5" y="420.1" width="57.0" height="9.7" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="371.5" y="405.4" width="57.0" height="14.7" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<line x1="400.0" y1="405.4" x2="400.0" y2="400.5" stroke="#059669" stroke-width="1.6"/>
-<polygon points="400.0,395.5 405.0,400.5 400.0,405.5 395.0,400.5" fill="#059669"/>
-<text x="400.0" y="391.5" text-anchor="middle" class="val">$2.6B</text>
-<text x="400.0" y="460" text-anchor="middle" class="yr">2034</text>
-<text x="400.0" y="475" text-anchor="middle" class="subyr">51/yr</text>
-<rect x="463.5" y="438.2" width="57.0" height="3.8" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="463.5" y="432.1" width="57.0" height="6.1" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="463.5" y="422.4" width="57.0" height="9.7" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="463.5" y="407.7" width="57.0" height="14.7" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="463.5" y="387.0" width="57.0" height="20.7" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<line x1="492.0" y1="387.0" x2="492.0" y2="379.6" stroke="#059669" stroke-width="1.6"/>
-<polygon points="492.0,374.6 497.0,379.6 492.0,384.6 487.0,379.6" fill="#059669"/>
-<text x="492.0" y="403.0" text-anchor="middle" class="val" style="fill:#ffffff">$3.9B</text>
-<text x="492.0" y="460" text-anchor="middle" class="yr">2035</text>
-<text x="492.0" y="475" text-anchor="middle" class="subyr">70/yr</text>
-<rect x="555.5" y="435.9" width="57.0" height="6.1" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="555.5" y="426.2" width="57.0" height="9.7" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="555.5" y="411.5" width="57.0" height="14.7" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="555.5" y="390.7" width="57.0" height="20.7" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="555.5" y="364.0" width="57.0" height="26.7" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<line x1="584.0" y1="364.0" x2="584.0" y2="353.7" stroke="#059669" stroke-width="1.6"/>
-<polygon points="584.0,348.7 589.0,353.7 584.0,358.7 579.0,353.7" fill="#059669"/>
-<text x="584.0" y="344.7" text-anchor="middle" class="val17">$6.3B</text>
-<text x="584.0" y="380.0" text-anchor="middle" class="val" style="fill:#ffffff">$5.6B</text>
-<text x="584.0" y="460" text-anchor="middle" class="yr">2036</text>
-<text x="584.0" y="475" text-anchor="middle" class="subyr">90/yr</text>
-<rect x="647.5" y="432.3" width="57.0" height="9.7" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="647.5" y="417.6" width="57.0" height="14.7" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="647.5" y="396.8" width="57.0" height="20.7" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="647.5" y="370.2" width="57.0" height="26.7" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="647.5" y="332.6" width="57.0" height="37.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<line x1="676.0" y1="332.6" x2="676.0" y2="318.0" stroke="#059669" stroke-width="1.6"/>
-<polygon points="676.0,313.0 681.0,318.0 676.0,323.0 671.0,318.0" fill="#059669"/>
-<text x="676.0" y="348.6" text-anchor="middle" class="val" style="fill:#ffffff">$7.8B</text>
-<text x="676.0" y="460" text-anchor="middle" class="yr">2037</text>
-<text x="676.0" y="475" text-anchor="middle" class="subyr">122/yr</text>
-<rect x="739.5" y="427.3" width="57.0" height="14.7" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="739.5" y="406.6" width="57.0" height="20.7" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="739.5" y="379.9" width="57.0" height="26.7" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="739.5" y="342.3" width="57.0" height="37.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="739.5" y="290.7" width="57.0" height="51.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<line x1="768.0" y1="290.7" x2="768.0" y2="270.5" stroke="#059669" stroke-width="1.6"/>
-<polygon points="768.0,265.5 773.0,270.5 768.0,275.5 763.0,270.5" fill="#059669"/>
-<text x="768.0" y="261.5" text-anchor="middle" class="val17">$12.2B</text>
-<text x="768.0" y="306.7" text-anchor="middle" class="val" style="fill:#ffffff">$10.8B</text>
-<text x="768.0" y="460" text-anchor="middle" class="yr">2038</text>
-<text x="768.0" y="475" text-anchor="middle" class="subyr">164/yr</text>
-<rect x="831.5" y="421.3" width="57.0" height="20.7" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="831.5" y="394.6" width="57.0" height="26.7" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="831.5" y="357.0" width="57.0" height="37.5" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="831.5" y="305.4" width="57.0" height="51.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="831.5" y="235.5" width="57.0" height="69.9" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<line x1="860.0" y1="235.5" x2="860.0" y2="208.0" stroke="#059669" stroke-width="1.6"/>
-<polygon points="860.0,203.0 865.0,208.0 860.0,213.0 855.0,208.0" fill="#059669"/>
-<text x="860.0" y="251.5" text-anchor="middle" class="val" style="fill:#ffffff">$14.8B</text>
-<text x="860.0" y="460" text-anchor="middle" class="yr">2039</text>
-<text x="860.0" y="475" text-anchor="middle" class="subyr">222/yr</text>
-<rect x="923.5" y="415.3" width="57.0" height="26.7" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="923.5" y="377.8" width="57.0" height="37.5" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="923.5" y="326.1" width="57.0" height="51.6" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="923.5" y="256.2" width="57.0" height="69.9" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
-<rect x="923.5" y="159.2" width="57.0" height="97.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
-<line x1="952.0" y1="159.2" x2="952.0" y2="121.5" stroke="#059669" stroke-width="1.6"/>
-<polygon points="952.0,116.5 957.0,121.5 952.0,126.5 947.0,121.5" fill="#059669"/>
-<text x="952.0" y="112.5" text-anchor="middle" class="val17">$22.9B</text>
-<text x="952.0" y="175.2" text-anchor="middle" class="val" style="fill:#ffffff">$20.2B</text>
-<text x="952.0" y="460" text-anchor="middle" class="yr">2040</text>
-<text x="952.0" y="475" text-anchor="middle" class="subyr">300/yr</text>
-<rect x="88" y="126" width="445" height="72" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
-<text x="100" y="146" class="badge">2036 ($5.6B) is the inflection year, not the peak:</text>
-<text x="100" y="164" class="note">268 nodes are flying. Five full years at 90 a year is 450.</text>
-<text x="100" y="182" class="note">Hold at 90 a year: $9.5B a year. Climb to 300: $20.2B ($22.9B at 1.7x).</text>
-<rect x="78" y="490" width="920" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-<rect x="92" y="495" width="12" height="12" rx="2" fill="#1d4ed8"/>
-<text x="110" y="505" class="note">Launched that year (its year 1 of 5)</text>
-<rect x="397" y="495" width="12" height="12" rx="2" fill="#2563eb"/>
-<text x="415" y="505" class="note">Launched 1 year before (year 2 of 5)</text>
-<rect x="702" y="495" width="12" height="12" rx="2" fill="#3b82f6"/>
-<text x="720" y="505" class="note">Launched 2 years before (year 3 of 5)</text>
-<rect x="92" y="515" width="12" height="12" rx="2" fill="#60a5fa"/>
-<text x="110" y="525" class="note">Launched 3 years before (year 4 of 5)</text>
-<rect x="397" y="515" width="12" height="12" rx="2" fill="#93c5fd"/>
-<text x="415" y="525" class="note">Launched 4 years before (year 5 of 5)</text>
-<polygon points="708,517 713,522 708,527 703,522" fill="#059669"/>
-<text x="720" y="525" class="note">At 1.7x, the high end (the up case)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" role="img" aria-label="How Orbital AI Revenue Stacks Like Enterprise Subscriptions (2031 to 2040)">
+  <title>How Orbital AI Revenue Stacks Like Enterprise Subscriptions (2031 to 2040)</title>
+  <desc>Base case fleet revenue a year at 1.5 times the cost: $0.7B in 2031, $1.1B in 2032, $1.7B in 2033, $2.6B in 2034, $3.8B in 2035, $5.3B in 2036, $7.3B in 2037, $10.1B in 2038, $13.7B in 2039, $18.8B in 2040. At 1.7 times, $6.0B in 2036 and $21.3B in 2040.</desc>
+  <rect x="0" y="0" width="1040" height="560" rx="0" fill="#ffffff"/>
+  <text x="78" y="34" font-size="19" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">How Orbital AI Revenue Stacks Like Enterprise Subscriptions (2031 to 2040)</text>
+  <text x="78" y="54" font-size="12.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Revenue a year, everything counted, and every working hour sold. Each launch year keeps its first price and earns for five years.</text>
+  <text x="78" y="72" font-size="12.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Bars: a price of 1.5 times the cost, the base case. Green diamonds: 1.7 times, the up case.</text>
+  <rect x="630" y="92" width="368" height="350" rx="0" fill="#f8fafc"/>
+  <line x1="630" y1="92" x2="630" y2="442" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="622" y="108" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">The ten years modeled (to 90 a year)</text>
+  <text x="638" y="108" font-size="11" font-weight="700" fill="#1e40af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Past 2036 (to 300 a year)</text>
+  <line x1="78" y1="442" x2="998" y2="442" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="446" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$0B</text>
+  <line x1="78" y1="372" x2="998" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="376" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$5B</text>
+  <line x1="78" y1="302" x2="998" y2="302" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="306" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$10B</text>
+  <line x1="78" y1="232" x2="998" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="236" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$15B</text>
+  <line x1="78" y1="162" x2="998" y2="162" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="166" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$20B</text>
+  <line x1="78" y1="92" x2="998" y2="92" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="96" font-size="11" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="end">$25B</text>
+  <rect x="95.5" y="441.4" width="57" height="0.6" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="95.5" y="440.5" width="57" height="0.9" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="95.5" y="439" width="57" height="1.5" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="95.5" y="436.4" width="57" height="2.6" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="95.5" y="432.4" width="57" height="4" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <text x="124" y="426.4" font-size="11.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$0.7B</text>
+  <text x="124" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2031</text>
+  <text x="124" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">14/yr</text>
+  <rect x="187.5" y="441.1" width="57" height="0.9" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="187.5" y="439.6" width="57" height="1.5" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="187.5" y="437" width="57" height="2.6" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="187.5" y="433" width="57" height="4" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="187.5" y="426.7" width="57" height="6.3" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <text x="216" y="420.7" font-size="11.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.1B</text>
+  <text x="216" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2032</text>
+  <text x="216" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">22/yr</text>
+  <rect x="279.5" y="440.5" width="57" height="1.5" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="279.5" y="437.9" width="57" height="2.6" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="279.5" y="433.9" width="57" height="4" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="279.5" y="427.6" width="57" height="6.3" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="279.5" y="417.9" width="57" height="9.7" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <text x="308" y="411.9" font-size="11.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.7B</text>
+  <text x="308" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2033</text>
+  <text x="308" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">35/yr</text>
+  <rect x="371.5" y="439.4" width="57" height="2.6" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="371.5" y="435.4" width="57" height="4" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="371.5" y="429.1" width="57" height="6.3" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="371.5" y="419.4" width="57" height="9.7" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="371.5" y="405.3" width="57" height="14.2" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <text x="400" y="399.3" font-size="11.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$2.6B</text>
+  <text x="400" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2034</text>
+  <text x="400" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">51/yr</text>
+  <rect x="463.5" y="438" width="57" height="4" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="463.5" y="431.7" width="57" height="6.3" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="463.5" y="422" width="57" height="9.7" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="463.5" y="407.9" width="57" height="14.2" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="463.5" y="388.3" width="57" height="19.5" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <line x1="492" y1="388.3" x2="492" y2="381.2" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="492.0,376.2 497.0,381.2 492.0,386.2 487.0,381.2" fill="#059669"/>
+  <text x="492" y="404.3" font-size="11.5" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$3.8B</text>
+  <text x="492" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2035</text>
+  <text x="492" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">70/yr</text>
+  <rect x="555.5" y="435.7" width="57" height="6.3" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="555.5" y="426" width="57" height="9.7" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="555.5" y="411.9" width="57" height="14.2" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="555.5" y="392.4" width="57" height="19.5" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="555.5" y="367.7" width="57" height="24.7" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <line x1="584" y1="367.7" x2="584" y2="357.8" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="584.0,352.8 589.0,357.8 584.0,362.8 579.0,357.8" fill="#059669"/>
+  <text x="584" y="348.8" font-size="10.5" font-weight="700" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$6.0B</text>
+  <text x="584" y="383.7" font-size="11.5" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$5.3B</text>
+  <text x="584" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2036</text>
+  <text x="584" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">90/yr</text>
+  <rect x="647.5" y="432.3" width="57" height="9.7" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="647.5" y="418.2" width="57" height="14.2" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="647.5" y="398.6" width="57" height="19.5" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="647.5" y="374" width="57" height="24.7" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="647.5" y="339.4" width="57" height="34.6" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <line x1="676" y1="339.4" x2="676" y2="325.7" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="676.0,320.7 681.0,325.7 676.0,330.7 671.0,325.7" fill="#059669"/>
+  <text x="676" y="355.4" font-size="11.5" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$7.3B</text>
+  <text x="676" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2037</text>
+  <text x="676" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">122/yr</text>
+  <rect x="739.5" y="427.8" width="57" height="14.2" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="739.5" y="408.3" width="57" height="19.5" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="739.5" y="383.7" width="57" height="24.7" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="739.5" y="349.1" width="57" height="34.6" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="739.5" y="301.2" width="57" height="47.8" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <line x1="768" y1="301.2" x2="768" y2="282.5" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="768.0,277.5 773.0,282.5 768.0,287.5 763.0,282.5" fill="#059669"/>
+  <text x="768" y="273.5" font-size="10.5" font-weight="700" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$11.4B</text>
+  <text x="768" y="317.2" font-size="11.5" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$10.1B</text>
+  <text x="768" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2038</text>
+  <text x="768" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">164/yr</text>
+  <rect x="831.5" y="422.5" width="57" height="19.5" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="831.5" y="397.8" width="57" height="24.7" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="831.5" y="363.2" width="57" height="34.6" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="831.5" y="315.4" width="57" height="47.8" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="831.5" y="250.7" width="57" height="64.7" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <line x1="860" y1="250.7" x2="860" y2="225.1" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="860.0,220.1 865.0,225.1 860.0,230.1 855.0,225.1" fill="#059669"/>
+  <text x="860" y="266.7" font-size="11.5" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$13.7B</text>
+  <text x="860" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2039</text>
+  <text x="860" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">222/yr</text>
+  <rect x="923.5" y="417.3" width="57" height="24.7" rx="0" fill="#93c5fd" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="923.5" y="382.7" width="57" height="34.6" rx="0" fill="#60a5fa" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="923.5" y="334.9" width="57" height="47.8" rx="0" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="923.5" y="270.2" width="57" height="64.7" rx="0" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+  <rect x="923.5" y="179.4" width="57" height="90.7" rx="0" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <line x1="952" y1="179.4" x2="952" y2="144.4" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="952.0,139.4 957.0,144.4 952.0,149.4 947.0,144.4" fill="#059669"/>
+  <text x="952" y="135.4" font-size="10.5" font-weight="700" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$21.3B</text>
+  <text x="952" y="195.4" font-size="11.5" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$18.8B</text>
+  <text x="952" y="460" font-size="12" font-weight="700" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2040</text>
+  <text x="952" y="475" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">300/yr</text>
+  <rect x="88" y="126" width="445" height="72" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="100" y="146" font-size="11" font-weight="700" fill="#1e40af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">2036 ($5.3B) is the inflection year, not the peak:</text>
+  <text x="100" y="164" font-size="11" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">268 nodes are flying. Five full years at 90 a year is 450.</text>
+  <text x="100" y="182" font-size="11" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Hold at 90 a year: $8.8B a year. Climb to 300: $18.8B ($21.3B at 1.7 times).</text>
+  <rect x="78" y="490" width="920" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="92" y="495" width="12" height="12" rx="2" fill="#1d4ed8"/>
+  <text x="110" y="505" font-size="11" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Launched that year (its year 1 of 5)</text>
+  <rect x="397" y="495" width="12" height="12" rx="2" fill="#2563eb"/>
+  <text x="415" y="505" font-size="11" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Launched 1 year before (year 2 of 5)</text>
+  <rect x="702" y="495" width="12" height="12" rx="2" fill="#3b82f6"/>
+  <text x="720" y="505" font-size="11" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Launched 2 years before (year 3 of 5)</text>
+  <rect x="92" y="515" width="12" height="12" rx="2" fill="#60a5fa"/>
+  <text x="110" y="525" font-size="11" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Launched 3 years before (year 4 of 5)</text>
+  <rect x="397" y="515" width="12" height="12" rx="2" fill="#93c5fd"/>
+  <text x="415" y="525" font-size="11" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Launched 4 years before (year 5 of 5)</text>
+  <polygon points="708,517 713,522 708,527 703,522" fill="#059669"/>
+  <text x="720" y="525" font-size="11" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">At 1.7 times the cost (the up case)</text>
+  <text x="78" y="554" font-size="10.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Sources: space/default.json to 2036; 2037 to 2040 from the same run carried on, RLDC-FORWARD-WINDOW-2040.</text>
 </svg>

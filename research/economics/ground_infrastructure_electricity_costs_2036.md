@@ -12,12 +12,14 @@ promoted ground JSON points to those entries.
 names, and the comparison window is now the anchor cohort's service life (the
 `comparison_period_years` dial was removed); the values remain this pass's
 2026-05-28 read of the pre-rebase default, not current output (since 2026-12-29
-the promoted reference reads about `$7.10B` ground, `$5.82B` orbital, `0.82x`;
+the promoted reference, ground-v4, reads about `$6.10B` ground, `$6.13B` orbital, `1.01x`;
 `1.28x`, the default until 2026-12-24, is now the feasibility case).
 **Unit note (2026-12-25):** the model now charges racked power and networking by
 the megawatt, `racked_power_network_musd_per_mw` at `$7.015M` (ground-v3). It is
 what the `$0.08M` a package below comes to on the `11.4048 kW` package it was
-sized on, and the unit of its source.
+sized on, and the unit of its source. Since 2026-12-29 (ground-v4) that line is the
+network alone, `network_musd_per_mw` at `$4.925M`, since the site has the power to
+its racks in it (`RLDC-GROUND-NETWORK-4_9M-MW`).
 
 ## Central Finding
 

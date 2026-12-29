@@ -60,6 +60,12 @@ output-anchor sections of both assumptions ledgers.
   `electron/measurements/`, `electron/tables.md` and
   `electron/conclusion.md`. A chart goes stale with the document that shows
   it: nothing regenerates one, so a number that moves means redrawing it.
+- **Every figure has a home.** On the data center's pages each dollar, ratio,
+  percent and count is named in `data_center/page_figures.tsv`: a published
+  number, a claim's row or another page. After a promotion
+  `uv run python -m data_center.page_figures` writes them again, and a person
+  reads the sentences around them. A figure no published file gives stands on
+  its claim's row, which is typed by hand from the recorded run.
 - **Source rules.** A model output cites its promoted JSON path and, in
   public prose, its claim ID. A scenario or source assumption cites its
   claim ID and the source ledger or research path. A derived
@@ -154,9 +160,12 @@ Electron tables page's table lines are its script's rows, in its order, and
 that every launch-rate row of the Electron conclusion's tables and of the
 README's Electron section is one of them;
 `code/tests/data_center/test_cli_promote.py` checks that promotion leaves
-`data_center/conclusion.md` untouched. Missed: no test checks the numbers,
-links or claim IDs the prose cites, or the numbers a chart plots, and the
-em-dash guard reads the charts in `electron/` alone.
+`data_center/conclusion.md` untouched, and
+`code/tests/data_center/test_pages.py` that every figure on the data center's
+pages is what its home says. Missed: no test checks the numbers on the other
+applications' pages, the links or claim IDs the prose cites, a number written
+in words or in a unit the page tool does not read, or the numbers a chart
+plots, and the em-dash guard reads the charts in `electron/` alone.
 
 **If this changes, update here.** A document or a folder of charts added or
 retired; a rule; a guardrail.
