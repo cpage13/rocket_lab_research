@@ -79,7 +79,7 @@ The base case takes solar and the radiator off a production line (`$3,000` and `
 
 The full data-center case, with every number traced to a source:
 
-- [data_center/conclusion.md](data_center/conclusion.md): the verdict, the three price cases, how revenue stacks year on year, and the headline numbers.
+- [data_center/conclusion.md](data_center/conclusion.md): the verdict, why build nodes instead of selling the launches, the three price cases, how revenue stacks year on year, and the headline numbers.
 - [data_center/structural_case.md](data_center/structural_case.md): the structural case, the pitch: the engine, what the numbers refuse to count, and the runway.
 - [data_center/ai1_comparison.md](data_center/ai1_comparison.md): SpaceX's June 2026 satellite design: where our proportions come from, and the design run through this same model.
 - [data_center/README.md](data_center/README.md): how the application works and how to run the model.

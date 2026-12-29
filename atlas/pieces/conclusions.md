@@ -94,6 +94,9 @@ Quality bar; these add the claim boundaries:
   lost hours counted, an estimate (`RLDC-ORBIT-UNCOUNTED-2036`).
 - The feasibility (bear) case, 1.28x (`RLDC-FEASIBILITY-CASE-1_28X`), stays
   visible, labeled, and never leads.
+- The data center's story answers first why Rocket Lab would build nodes and not
+  just sell the launches. Say with it what the nodes cost up front, and the
+  launch price at which selling wins (`RLDC-LAUNCH-SALE-MARGIN`).
 - The data center has three price cases: bear (July 2026's own rule), base (1.5
   times what the ground pays) and up (1.7, `RLDC-PRICE-UP-CASE-1_7X`). Between
   base and up only the price moves. Figures built and launched, and figures with
