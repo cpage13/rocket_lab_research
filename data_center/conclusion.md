@@ -141,7 +141,7 @@ Both sides buy the same GPU modules. What is left on Earth is a building, racks,
 
 ![Orbit's Five-Year Cost Over The Ground's, By Case](charts/dc_ground_ratio_postures.svg)
 
-*[Open full-size chart](charts/dc_ground_ratio_postures.svg)*
+*[Open full-size chart](charts/dc_ground_ratio_postures.svg). The two bars on the right are older, dearer settings (`RLDC-SOLAR-RADIATOR-COSTDOWN-SENSITIVITY`).*
 
 ---
 
