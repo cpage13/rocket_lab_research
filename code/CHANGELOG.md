@@ -7,6 +7,28 @@ space v11 and ground reference ground-v3; the communications application: the
 saturation curve saturation-v2, the Iridium model iridium-v7 and the product
 case product-case-v1).
 
+## Data center, space schema v11 and ground schema ground-v3 (2026-12-29), solar and the radiator by weight
+
+The investor set the default's solar and radiator at 5 kg a kilowatt each. They were 11 and 1.65. No
+number of the feasibility (bear) case moved; its two weights now read as its own, not as the default's.
+
+What a reader of the old files must know: in FY2036 a launch carries 78 GPU packages, not 63, and
+890 kW, not 719. The living fleet's revenue goes from $5.03B to $6.22B, its profit from $1.99B to
+$2.72B and its margin from 39.6 to 43.7 percent. Building and launching reads 0.8202 times the
+ground's cost, where it read 0.8753, and orbit passes the ground in FY2030, not FY2032. No launch,
+node, price rule or schema moved.
+
+### Changed
+
+- **The two weights** (investor-set, RLDC-SOLAR-RADIATOR-MASS): `solar_mass_t_per_kw` and both
+  radiator dials at 0.005 t/kW in `default.yaml`, `with_premium.yaml`, `upside_7yr.yaml` and the code
+  defaults. The solar input no longer cites THR-006, whose array it does not fly; it cites THR-021,
+  for the areas.
+- **The capacity check** (`validation.py`) reads 75 to 90 MW a year, not 60 to 75, and its ID says so:
+  `default_2036_deployed_capacity_around_80mw`.
+- **The default no longer warns on its first years.** Its margin starts at 29 percent in FY2027, over
+  the 25 percent floor (`positive_margin_floor`).
+
 ## Data center, space schema v11 and ground schema ground-v3 (2026-12-25), the GPU table
 
 The investor moved the default's GPU table, and the ground now pays for its racks by the megawatt.

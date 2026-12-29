@@ -1,8 +1,9 @@
 # Data-center model
 
 **Maturity.** Stable: two recorded ten-year runs lock the base case (the
-default) and the feasibility case, each with its own GPU table. Checked against
-the working tree of 2026-12-25.
+default) and the feasibility case, each with its own GPU table and its own
+weights for solar and the radiator. Checked against the working tree of
+2026-12-29.
 
 **Health.** By module; the piece's own Health is open, since its other
 modules were never assessed:

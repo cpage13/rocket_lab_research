@@ -1,7 +1,7 @@
 # Assumptions
 
 **Maturity.** Stable. Checked against `main` at 5449106, 2026-10-14; its
-data-center lines against the working tree of 2026-12-25 (the GPU table).
+data-center lines against the working tree of 2026-12-29 (the two weights).
 
 **Role.** Where every assumption lives, in three forms. The machine form:
 the scenario files in `code/scenarios/` and the defaults behind them in
