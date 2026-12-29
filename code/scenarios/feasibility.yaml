@@ -35,7 +35,6 @@ scenario_name: "Feasibility (bear) case: 1.28 times the ground's cost"
 metadata:
   workload_type: inference                       # D14 (investor-locked)
   operator_model: b2b_dedicated_optical_rf       # D15 (investor-locked)
-  radiator_architecture: deployed_double_sided   # investor decision 2026-07-14: semi-copy the AI-1 architecture (supersedes the D16 co-mounted lock)
   deployment_philosophy: ground_validated_before_launch
   base_year: 2026
   horizon_years: 10

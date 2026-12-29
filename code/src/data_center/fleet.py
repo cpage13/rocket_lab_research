@@ -170,7 +170,7 @@ def compute_fleet_year(
     Living cohorts are those with launch_year in
     ``[year - (service_life_years - 1), year]`` under the service-life hard
     cliff (D1). Per-cohort kW / PFLOPS / cost /
-    revenue are summed over the living set; gross profit and margin
+    revenue are summed over the living set; profit and margin
     follow; cumulative revenue extends the prior-year running total.
 
     Provenance: every living-fleet cell cites the vintage cells it sums
@@ -433,7 +433,7 @@ def compute_fleet_year(
                 f"{year_path}.gross_profit_annual_fleet_musd_central",
                 f"{year_path}.revenue_annual_fleet_musd_central",
             ],
-            sources=["fleet gross profit over fleet revenue (central R)"],
+            sources=["fleet profit over fleet revenue (central R)"],
             description=f"The whole fleet's margin at the end of {year}, central R.",
         ),
         margin_low_pct=cell(
@@ -444,7 +444,7 @@ def compute_fleet_year(
                 f"{year_path}.gross_profit_annual_fleet_musd_low",
                 f"{year_path}.revenue_annual_fleet_musd_low",
             ],
-            sources=["fleet gross profit over fleet revenue (low R)"],
+            sources=["fleet profit over fleet revenue (low R)"],
             description=f"The whole fleet's margin at the end of {year}, low R.",
         ),
         margin_high_pct=cell(
@@ -455,7 +455,7 @@ def compute_fleet_year(
                 f"{year_path}.gross_profit_annual_fleet_musd_high",
                 f"{year_path}.revenue_annual_fleet_musd_high",
             ],
-            sources=["fleet gross profit over fleet revenue (high R)"],
+            sources=["fleet profit over fleet revenue (high R)"],
             description=f"The whole fleet's margin at the end of {year}, high R.",
         ),
     )

@@ -74,6 +74,7 @@ from typing import Final
 from pydantic import BaseModel
 
 from common.cohort import cohort_is_alive_at
+from common.input_manifest import AssumptionRole
 from common.meta import Severity, ValidationCheck, ValidationResult, ValidationSeverity
 from common.provenance import (
     FORMULAS,
@@ -281,15 +282,15 @@ def check_no_trillion_dollar_pkg(output: SpaceModelOutput) -> ValidationCheck:
 
 
 def check_a_node_keeps_a_third(output: SpaceModelOutput) -> ValidationCheck:
-    """No node, in any launch year and at any band, keeps less than a third of its price.
+    """No node, in any launch year, keeps less than a third of its price.
 
     The investor's rule: nothing sells for less than
-    :data:`~data_center.constants.LOWEST_PRICE_OVER_COST` times its own cost. It
-    binds a scenario priced on the higher of the two costs, the default's basis.
-    A scenario priced on its own cost chose its own multiple and passes here.
+    :data:`~data_center.constants.LOWEST_PRICE_OVER_COST` times its own cost. The
+    central price is held to it in every scenario. The low and high bands are too
+    where the price is the higher of the two costs, the default's basis. July's
+    case, priced on its own cost, keeps the bands it had around its central price.
     """
-    basis = output.inputs.config.price.basis.value
-    applies = basis == PriceBasis.HIGHER_COST
+    every_band = output.inputs.config.price.basis.value == PriceBasis.HIGHER_COST
     margins = {
         f"FY{fy} {band}": as_float(kept)
         for fy, py in output.physical.years.items()
@@ -298,23 +299,23 @@ def check_a_node_keeps_a_third(output: SpaceModelOutput) -> ValidationCheck:
             ("low", py.margin_per_node_pct_low),
             ("high", py.margin_per_node_pct_high),
         )
+        if every_band or band == "central"
     }
     failing = {
         where: kept
         for where, kept in margins.items()
-        if applies and kept < MARGIN_PCT_MIN - MARGIN_PCT_ROUNDING
+        if kept < MARGIN_PCT_MIN - MARGIN_PCT_ROUNDING
     }
     if failing:
         computed = "too little: " + ", ".join(f"{w} {k:.1f}%" for w, k in sorted(failing.items()))
-    elif applies:
-        computed = f"every node keeps {min(margins.values()):.1f}% or more"
     else:
-        computed = f"price basis {basis}: priced on its own cost at its own multiple"
+        computed = f"every node keeps {min(margins.values()):.1f}% or more"
     return ValidationCheck(
         name="a_node_keeps_a_third",
         what_it_tests=(
             "every launch year's node sells for at least "
-            f"{LOWEST_PRICE_OVER_COST:g} times its own cost, at every band"
+            f"{LOWEST_PRICE_OVER_COST:g} times its own cost, at "
+            + ("every band" if every_band else "its central price (its other bands are not held)")
         ),
         expected=f"margin per node >= {MARGIN_PCT_MIN:.1f}%",
         computed=computed,
@@ -561,7 +562,7 @@ def check_node_total_in_band(output: SpaceModelOutput) -> ValidationCheck:
         what_it_tests=(
             f"every year's cost_breakdown.node_total in "
             f"[${NODE_TOTAL_MIN_MUSD:.0f}M, ${NODE_TOTAL_MAX_MUSD:.0f}M] "
-            f"(sanity range for one Neutron SSO scenario node's build + launch cost)"
+            f"(sanity range for one Neutron SSO scenario node, built, launched and flown)"
         ),
         expected=(f"all years in [${NODE_TOTAL_MIN_MUSD:.0f}M, ${NODE_TOTAL_MAX_MUSD:.0f}M]"),
         computed=computed,
@@ -1180,15 +1181,16 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
     Each compares the promoted default with the code defaults in
     :mod:`data_center.constants` (which ``code/scenarios/default.yaml``
     mirrors): the anchor-year deployed capacity band, the central R at the
-    base year and the cost it multiplies, and the service life. They
-    are never emitted for another
-    scenario, which differs from the default by design.
+    base year and the cost it multiplies, the service life, and then every
+    setting there is, the ground's among them: a value typed over in a file, with
+    no claim behind it, stops here. They are never emitted for another scenario,
+    which differs from the default by design.
 
     Args:
         output: The assembled output of the canonical default scenario.
 
     Returns:
-        The three default-guard results.
+        The four default-guard results.
     """
     md = output.metadata
     anchor = anchor_year(md.base_year, md.horizon_years)
@@ -1197,6 +1199,12 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
     first_central_r = as_float(output.inputs.config.revenue.central[0])
     basis = output.inputs.config.price.basis.value
     service_life = as_int(output.inputs.config.fleet.service_life_years)
+    settings = output.inputs.assumption_index
+    moved = sorted(
+        path
+        for path, setting in settings.items()
+        if setting.assumption_role is AssumptionRole.SCENARIO_OVERRIDE
+    )
     return [
         _result(
             validation_id=(
@@ -1243,6 +1251,20 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
             observed_result=str(service_life),
             related_json_paths=["inputs.config.fleet.service_life_years"],
             remediation_hint="Check default scenario fleet block.",
+        ),
+        _result(
+            validation_id="default_inputs_are_the_code_defaults",
+            passed=not moved,
+            what_tested=(
+                "Every setting of the default, its ground's among them, is the code's own, "
+                "the value its claim stands behind."
+            ),
+            expected_condition="0 settings overridden",
+            observed_result=(
+                f"overridden: {', '.join(moved)}" if moved else f"0 of {len(settings)} overridden"
+            ),
+            related_json_paths=["inputs.assumption_index"],
+            remediation_hint="Move the code default and its ledger row with the scenario.",
         ),
     ]
 

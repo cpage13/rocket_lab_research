@@ -19,10 +19,9 @@
 # year, and the fairing is full) and V15 FAILS. That failure is the designed
 # behaviour this fixture demonstrates; it is not a model regression.
 #
-# Every other value is an ordinary dial: the 12.5 t default mass envelope
-# and the co-mounted conservative posture (single_face_co_mounted, a 12 kg
-# radiator, $40,000 a kilowatt of solar and of radiator). None of it
-# is needed to trip V15.
+# Every other value is an ordinary dial: the 12.5 t default mass envelope and an
+# older, heavier satellite (a 12 kg radiator, $40,000 a kilowatt of solar and of
+# radiator). None of it is needed to trip V15.
 #
 # To run:   uv run rklb-value scenarios/volume_stress.yaml
 # =============================================================================
@@ -32,7 +31,6 @@ scenario_name: "Volume stress (V15-trigger test fixture)"
 metadata:
   workload_type: inference                       # D14 (investor-locked)
   operator_model: b2b_dedicated_optical_rf       # D15 (investor-locked)
-  radiator_architecture: single_face_co_mounted  # an older, heavier setting (the D16 lock, superseded 2026-07-14)
   deployment_philosophy: ground_validated_before_launch
   base_year: 2026
   horizon_years: 10
@@ -73,13 +71,9 @@ volume:
 
 r_band:
   # The three R trajectories: scenario assumptions tied to SOURCE_INDEX REV-008.
-  central:
+  central:                         # held at 1.50, so the fairing is the only thing wrong
     - { fy: 2026, r: 1.50 }
-    - { fy: 2028, r: 1.48 }
-    - { fy: 2030, r: 1.46 }
-    - { fy: 2032, r: 1.44 }
-    - { fy: 2034, r: 1.42 }
-    - { fy: 2036, r: 1.40 }
+    - { fy: 2036, r: 1.50 }
   low:
     - { fy: 2026, r: 1.20 }
     - { fy: 2028, r: 1.20 }

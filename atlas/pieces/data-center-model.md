@@ -107,10 +107,9 @@ versus living fleet, revenue multiple (R), feasibility case, margin (see
   (`solar_set_at_m2_per_kw`, `radiator_set_at_m2_per_kw`), so it follows the size
   the node flies. The load both sides run at has one home, the ground file's
   `utilization`.
-- The default flies the deployed double-sided radiator
-  (`metadata.radiator_architecture: deployed_double_sided`). The co-mounted
-  posture (12 kg a kilowatt) survives as an older, heavier setting in the older
-  sensitivities and the volume fixture (the assumptions page).
+- Every scenario flies one radiator: its own wing, edge-on to the Sun, shedding
+  heat from both faces. The older sensitivities and the volume fixture weigh and
+  price it at the older, heavier values (12 kg a kilowatt; the assumptions page).
 - The mass envelope is a block-upgrade scenario value
   (`gospel.mass_envelope_t`, claim `RLDC-PAYLOAD-SSO-UPGRADE`, supported by
   `NTR-007`).

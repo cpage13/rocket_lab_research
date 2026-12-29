@@ -1,11 +1,11 @@
 """The satellite around the GPU packages: one solar panel and one radiator, each sized once.
 
 The panel still meets the node's draw on its last day in service. The radiator
-sheds all of that power as heat. Every weight, cost, folded room and hour in the
-model is read off those two areas, so a part cannot have two sizes. The bus keeps
-its own settings (``gospel``). The GPU packages draw the same share of their
-rating as on the ground (``price.ground.utilization``), so the two sides are
-compared at one load.
+sheds all of that power as heat. Every weight, cost and folded room in the model
+is read off those two areas, so a part cannot have two sizes. The bus keeps its
+own settings (``gospel``). The GPU packages draw the same share of their rating
+as on the ground (``price.ground.utilization``), so the two sides are compared at
+one load.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from common.input_manifest import (
     SupportingClaim,
 )
 from common.provenance import FieldPath
-from data_center.constants import KG_PER_T, USD_PER_MUSD, W_PER_KW
+from data_center.constants import KG_PER_T, KW_PER_MW, USD_PER_MUSD, W_PER_KW
 
 DEFAULT_PUE: Final[float] = 1.068
 """What the whole node draws for each kilowatt its GPU packages draw: the wiring,
@@ -62,11 +62,19 @@ DEFAULT_FLYING_MUSD_PER_MW_YEAR: Final[float] = 0.9
 RADIATOR_FACES: Final[int] = 2
 RADIATOR_EMISSIVITY: Final[float] = 0.90
 RADIATOR_ABSORBED_W_PER_M2: Final[float] = 250.0
-"""What the Sun and Earth put into a square meter of radiator flown edge-on to the Sun (THR-005)."""
+"""What the Sun and Earth put into a square meter of radiator flown edge-on to the Sun, both
+faces. A project estimate, the one at which AI-1's radiator comes out at 70 C: it is a sky at
+222 K, the cold end of the project's range (RLDC-RADIATOR-SIZE says what a warmer one asks for)."""
 
 STEFAN_BOLTZMANN_W_PER_M2_K4: Final[float] = 5.670374419e-8
 CELSIUS_TO_KELVIN: Final[float] = 273.15
-KW_PER_MW: Final[float] = 1000.0
+
+
+def radiator_sheds_w_per_m2(surface_c: float) -> float:
+    """What a square meter of radiator sheds at this temperature, less what it takes in."""
+    kelvin = surface_c + CELSIUS_TO_KELVIN
+    given_off = RADIATOR_FACES * RADIATOR_EMISSIVITY * STEFAN_BOLTZMANN_W_PER_M2_K4 * kelvin**4
+    return given_off - RADIATOR_ABSORBED_W_PER_M2
 
 
 class SpacecraftConfig(BaseModel):
@@ -193,16 +201,10 @@ class Spacecraft:
         return self.draw_kw_per_kw * W_PER_KW / last_day_w_per_m2
 
     @property
-    def radiator_w_per_m2(self) -> float:
-        """What a square meter of radiator sheds, both faces, less what it takes in."""
-        kelvin = self.config.radiator_surface_c + CELSIUS_TO_KELVIN
-        given_off = RADIATOR_FACES * RADIATOR_EMISSIVITY * STEFAN_BOLTZMANN_W_PER_M2_K4 * kelvin**4
-        return given_off - RADIATOR_ABSORBED_W_PER_M2
-
-    @property
     def radiator_m2_per_kw(self) -> float:
         """The radiator that sheds everything the panel feeds in: all of it ends as heat."""
-        return self.draw_kw_per_kw * W_PER_KW / self.radiator_w_per_m2
+        sheds = radiator_sheds_w_per_m2(self.config.radiator_surface_c)
+        return self.draw_kw_per_kw * W_PER_KW / sheds
 
     @property
     def _solar_scale(self) -> float:

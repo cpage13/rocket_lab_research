@@ -36,13 +36,14 @@ _DEFAULT_GUARD_IDS = {
     "default_2036_deployed_capacity_around_74mw",
     "default_revenue_multiple_is_1_5x",
     "default_service_life_is_five_years",
+    "default_inputs_are_the_code_defaults",
 }
 
 # Every shipped non-default scenario, with the checks it is expected to fail
 # for a real model reason (never for differing from the default).
 _EXPECTED_FAILURES: dict[str, set[str]] = {
     "ambitious": set(),
-    "conservative": set(),
+    "conservative": {"a_node_keeps_a_third"},
     "feasibility": set(),
     "upside_7yr": set(),
     "with_premium": set(),
@@ -79,16 +80,16 @@ def _not_passing(output: SpaceModelOutput) -> set[str]:
 def test_default_scenario_fails_no_check_including_the_default_guards(
     run_scenario: RunScenario,
 ) -> None:
-    """Objective: the canonical default publishes 23 checks and fails none.
+    """Objective: the canonical default publishes 24 checks and fails none.
 
     Expected: 17 mirrored V-rules, the three model invariants (year-10
     cadence, living fleet distinct from the deployed cohort, no placeholder
-    or stale input), and the three default guards, every one ``pass``.
+    or stale input), and the four default guards, every one ``pass``.
     """
     output = run_scenario("default")
     assert output.inputs.scenario.path == DEFAULT_SCENARIO_PATH
     ids = [r.validation_id for r in output.meta.validation_results]
-    assert len(ids) == 23
+    assert len(ids) == 24
     assert set(ids) >= _DEFAULT_GUARD_IDS
     assert {
         "anchor_year_launches_match_year_10_dial",
@@ -108,7 +109,7 @@ def test_shipped_scenarios_carry_no_default_pinned_check(
     year-10 cadence invariant passes against the scenario's own dial, and
     the only non-passing checks are the documented real ones (volume_stress
     overfills the fairing; ai1_equivalent's pinned silicon sits below the
-    PF/kW band).
+    PF/kW band; conservative sells at 1.34 times its own cost).
     """
     output = run_scenario(name)
     ids = {r.validation_id for r in output.meta.validation_results}

@@ -14,18 +14,18 @@
 #
 # AI1's 0.0143 t/kW is a WHOLE-SATELLITE ratio (its own light bus included), so
 # we REDUCE node_mass_fixed_t to 0.10 t (do not stack our heavy 2.5 t dedicated
-# bus on top) and set light solar + small hot radiator. Emergent whole-system
-# intensity = 0.01383 t/kW (72.3 kW/t) ~= AI1's 70 kW/t.
+# bus on top) and set light solar + small hot radiator. The node flies the panel
+# the default's facts ask for, 17 percent bigger than AI1's, so its GPU packages
+# have power to their last day. Emergent whole-system intensity = 0.01435 t/kW
+# (69.7 kW/t) ~= AI1's 70 kW/t.
 #
 # CAVEAT: AI1's figures are optimistic, unflown, IPO-timed vendor claims. This is
 # a labeled comparison, not a replacement for the default, whose own 2036 launch
-# carries nearly the same power (890 kW, against 902 here). Running it fails
+# carries nearly the same power (821 kW, against 871 here). Running it fails
 # exactly one validation check, the INTENDED bracket pf_per_kw_in_band: the
 # pinned B300/GB300 silicon reads about 7.3 PF/kW at FY2036, below the 20-80
-# band, the model labeling its own AI1 bet. The co-mounted radiator-floor
-# check (V17) cannot fire, because this scenario selects
-# deployed_double_sided, and the default deployed-capacity guard is emitted
-# only for the canonical default scenario. See
+# band, the model labeling its own AI1 bet. The default's own guards are
+# emitted only for the canonical default scenario. See
 # data_center/ai1_comparison.md and the RLDC-AI1-EQUIVALENT ledger row.
 #
 # To run: uv run rklb-value scenarios/ai1_equivalent.yaml --json
@@ -37,7 +37,6 @@ scenario_name: "AI1-equivalent scenario (SpaceX AI1 mass/thermal specs, B300 sil
 metadata:
   workload_type: inference
   operator_model: b2b_dedicated_optical_rf
-  radiator_architecture: deployed_double_sided   # AI-1's own architecture (and, since 2026-07-14, the default's)
   deployment_philosophy: ground_validated_before_launch
   base_year: 2026
   horizon_years: 10
@@ -51,19 +50,9 @@ cadence:            # UNCHANGED from default
 fleet:
   service_life_years: 5            # UNCHANGED from default
 
-spacecraft:                        # AI1-EQUIV: the default's, but for the two weights
-  pue: 1.068
-  solar_w_per_m2: 250.0
-  solar_fade_per_year: 0.054
-  solar_kg_per_kw: 3.0             # AI1-EQUIV: light purpose-built array (the default: 5.0)
-  solar_usd_per_kw: 3000.0
-  solar_set_at_m2_per_kw: 4.25
-  radiator_surface_c: 70.0
-  radiator_kg_per_kw: 1.5          # AI1-EQUIV: small hot 110 m2 radiator (the default: 5.0)
-  radiator_usd_per_kw: 1000.0
-  radiator_set_at_m2_per_kw: 0.77917
-  shadow_fraction: 0.0432
-  flying_musd_per_mw_year: 0.9
+spacecraft:                        # AI1-EQUIV: two weights; the rest is the default's
+  solar_kg_per_kw: 3.0             # light purpose-built array, at AI-1's size (the default: 5.0)
+  radiator_kg_per_kw: 1.5          # small hot 110 m2 radiator (the default: 5.0)
 
 volume:             # UNCHANGED from default (note: model volume math never binds;
   stowed_pitch_mm: 6.0

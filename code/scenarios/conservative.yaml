@@ -19,7 +19,6 @@ scenario_name: "Conservative: 11t SSO, 3yr life, low R band, slow cadence"
 metadata:
   workload_type: inference
   operator_model: b2b_dedicated_optical_rf
-  radiator_architecture: single_face_co_mounted
   deployment_philosophy: ground_validated_before_launch
   base_year: 2026
   horizon_years: 10
@@ -61,7 +60,9 @@ r_band:
   # B2B-premium floor, V12 / strategy § 5.1): a B2B dedicated-optical/RF
   # operator cannot price below ~neocloud + premium even in the hostile
   # read. Still strictly below the default central (1.50 -> 1.40) while
-  # staying above the 25% active-fleet gross-margin floor.
+  # staying above the 25% active-fleet margin floor. It sells under the 1.5
+  # times its own cost the investor holds every price to (2026-12-29), so it
+  # fails a_node_keeps_a_third and cannot be promoted.
   # low / high fall to the model defaults.
   central:
     - { fy: 2026, r: 1.40 }

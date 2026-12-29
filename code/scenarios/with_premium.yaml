@@ -4,14 +4,14 @@
 #
 # The default dial set (scenarios/default.yaml) with an elevated central R
 # band, encoding the orbital-premium uplift (sovereignty + schedule +
-# isolation premium) on top of the ground's price. The model has no
+# isolation premium) on top of the default's price. The model has no
 # separate premium dial; the premium folds into the R band.
 #
 # With-premium intent: central R band lifted above the default (premium
 # capture); everything else identical to the default scenario. Rebased
-# 2026-12-25 onto the current default dials (production-line costs, sold at
-# the ground's price). The central R band is the one change: 1.65 in 2026, the
-# default's price plus 10 percent, easing to the default's 1.50 by 2036.
+# 2026-12-25 onto the current default dials. The central R band is the one
+# change: 1.65 in 2026, the default's 1.50 plus 10 percent, easing to 1.50 by 2036.
+# A block left out here is the default's.
 #
 # To run:   uv run rklb-value scenarios/with_premium.yaml
 # =============================================================================
@@ -21,7 +21,6 @@ scenario_name: "With premium: v8 default dials, premium-uplifted central R band"
 metadata:
   workload_type: inference
   operator_model: b2b_dedicated_optical_rf
-  radiator_architecture: deployed_double_sided   # the default's architecture (investor decision 2026-07-14)
   deployment_philosophy: ground_validated_before_launch
   base_year: 2026
   horizon_years: 10
@@ -34,20 +33,6 @@ cadence:
 
 fleet:
   service_life_years: 5
-
-spacecraft:                        # the default's
-  pue: 1.068
-  solar_w_per_m2: 250.0
-  solar_fade_per_year: 0.054
-  solar_kg_per_kw: 5.0
-  solar_usd_per_kw: 3000.0
-  solar_set_at_m2_per_kw: 4.25
-  radiator_surface_c: 70.0
-  radiator_kg_per_kw: 5.0
-  radiator_usd_per_kw: 1000.0
-  radiator_set_at_m2_per_kw: 0.77917
-  shadow_fraction: 0.0432
-  flying_musd_per_mw_year: 0.9
 
 volume:
   stowed_pitch_mm: 6.0

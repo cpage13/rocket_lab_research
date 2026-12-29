@@ -363,10 +363,16 @@ def test_v3_names_the_launch_year_and_band_that_keep_too_little(
     assert check.computed == "too little: FY2036 low 13.4%"
 
 
-def test_v3_leaves_a_scenario_priced_on_its_own_cost_alone(scenarios_dir: Path) -> None:
-    """``conservative.yaml`` chose to sell at 1.34 times its own cost: its multiple is its own."""
-    output = run_valuation(load_config(scenarios_dir / "conservative.yaml"))
-    assert check_a_node_keeps_a_third(output).pass_check
+def test_v3_holds_every_scenario_s_central_price(scenarios_dir: Path) -> None:
+    """July's case sells at 1.5 times its own cost; its low band is its own and is said to be."""
+    july = check_a_node_keeps_a_third(
+        run_valuation(load_config(scenarios_dir / "feasibility.yaml"))
+    )
+    assert july.pass_check and "its other bands are not held" in july.what_it_tests
+    cheap = check_a_node_keeps_a_third(
+        run_valuation(load_config(scenarios_dir / "conservative.yaml"))
+    )
+    assert not cheap.pass_check and cheap.computed.startswith("too little: FY2026 central 28.6%")
 
 
 # ---------------------------------------------------------------------------

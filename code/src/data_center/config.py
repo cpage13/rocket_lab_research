@@ -28,7 +28,7 @@ fleet / volume / cadence / R-band blocks:
       center's own cost at high cadence).
 
 Cycle-2 categorical enums (:class:`WorkloadType`, :class:`OperatorModel`,
-:class:`RadiatorArchitecture`, :class:`BindingConstraint`) are defined
+:class:`BindingConstraint`) are defined
 here too.
 
 YAML loading: scenario files are YAML mappings whose top-level keys are
@@ -138,27 +138,6 @@ class OperatorModel(StrEnum):
     """
 
     B2B_DEDICATED_OPTICAL_RF = "b2b_dedicated_optical_rf"
-
-
-class RadiatorArchitecture(StrEnum):
-    """The radiator mounting architecture.
-
-    Two members, each a real flown-or-revealed architecture class:
-
-    * ``SINGLE_FACE_CO_MOUNTED``: solar on one side, radiator on the other
-      side of the same panel (the D16 lock, 2026-06; one radiating face,
-      cold operation, the conservative 0.010-0.014 t/kW band).
-    * ``DEPLOYED_DOUBLE_SIDED``: a dedicated deployed radiator wing, edge-on
-      to the sun, radiating from both faces and run hot (the AI-1 class;
-      investor decision 2026-07-14 superseding the D16 lock for the default:
-      the model semi-copies the AI-1 architecture because a radiator backed
-      by the solar array loses a radiating face and absorbs array heat).
-
-    No ``MIXED`` member: one architecture per run.
-    """
-
-    SINGLE_FACE_CO_MOUNTED = "single_face_co_mounted"
-    DEPLOYED_DOUBLE_SIDED = "deployed_double_sided"
 
 
 class BindingConstraint(StrEnum):
@@ -422,9 +401,7 @@ class MetadataConfig(BaseModel):
     """The run metadata block: the three enums + base year + horizon.
 
     Workload and operator are investor-locked (D14, D15) to their single
-    members. The radiator architecture (D16) has two members: deployed
-    double-sided is the default since 2026-07-14, and single-face
-    co-mounted remains selectable as an older, heavier setting.
+    members.
     ``base_year`` and ``horizon_years`` move here from the cycle-1 gospel
     block in the v8 schema. The window end plus the generation lookahead
     (:data:`~data_center.constants.GENERATION_EXTENSION_LOOKAHEAD_YEARS`)
@@ -437,7 +414,6 @@ class MetadataConfig(BaseModel):
 
     workload_type: WorkloadType = WorkloadType.INFERENCE
     operator_model: OperatorModel = OperatorModel.B2B_DEDICATED_OPTICAL_RF
-    radiator_architecture: RadiatorArchitecture = RadiatorArchitecture.DEPLOYED_DOUBLE_SIDED
     deployment_philosophy: str = "ground_validated_before_launch"
     base_year: int = Field(
         ge=MIN_FY,
@@ -796,7 +772,6 @@ __all__ = [
     "PriceBasis",
     "PriceDials",
     "RBand",
-    "RadiatorArchitecture",
     "ValuationConfig",
     "VolumeDials",
     "WorkloadType",

@@ -10,8 +10,7 @@ case product-case-v1).
 ## Data center, space schema v12 and ground schema ground-v4 (2026-12-29), one satellite, and the ground paid for once
 
 A node is one satellite now. Its solar panel is big enough to feed every GPU package to its last day
-in service, and its weight, cost, folded room and hours are read off that one size, as the
-radiator's are. The ground's bill pays for each thing once. A node sells at 1.5 times whichever costs
+in service, and its weight, cost and folded room are read off that one size, as the radiator's are. The ground's bill pays for each thing once. A node sells at 1.5 times whichever costs
 more, the ground or the node itself, so it never keeps less than a third. Flying the fleet and the
 hours in Earth's shadow are inside the model, so there is one count. None of the feasibility (bear)
 case's 517 yearly numbers moved.
@@ -28,19 +27,24 @@ nodes, the bus, the GPU table and the launch's cost did not move.
   radiator by the heat it sheds at 70 C, the shadow (`shadow_fraction`) and flying the fleet
   (`flying_musd_per_mw_year`). The investor's weights and costs a kilowatt carry the area they were
   set on, so a bigger panel weighs and costs more.
-- **What a file is refused for** (each critical, so `--promote` writes nothing): a GPU package short
-  of power, a panel or a radiator of two sizes, parts that do not add up, or hours the satellite does
-  not work (`one_satellite`, `spacecraft_checks.py`); a node that keeps less than a third
-  (`a_node_keeps_a_third`); a side that pays for a thing twice, not at all, or off its bill
-  (`each_thing_paid_for_once` in the ground reference, `bill.py`).
+- **What a file is refused for** (`--promote` then writes nothing): a panel that falls short of the
+  node's draw on its last day, a panel or a radiator of two sizes, a radiator too small for its heat,
+  parts that do not come to the weight, the cost or the year's cost, or hours the satellite does not
+  work (`one_satellite`, `spacecraft_checks.py`); a node that keeps less than a third at its central
+  price, or at any band on the default's price rule (`a_node_keeps_a_third`); a side that pays for a
+  thing twice, not at all, or off its bill (`each_thing_paid_for_once` in the default's ground
+  reference, `bill.py`); and, for the default, a setting typed over with no claim behind it
+  (`default_inputs_are_the_code_defaults`). `conservative.yaml`, which sells at 1.34 times its own
+  cost, can no longer be promoted.
 - **In the space file, each year:** `mass_breakdown`, `radiator_area_per_pkg_m2`,
   `power_over_draw_first_day` and `_last_day`, `hours_worked_pct`, `cost_over_ground`,
   `margin_per_node_pct_*`, and `cost_breakdown.build_and_launch` and `.flying` (`node_total` holds
   the flying).
 - **In the ground file:** `pays_for` on each line, and orbit's `flying` and `lost_hours`.
-- **`page_figures.py`** and `../data_center/page_figures.tsv`: where every dollar, ratio and percent on
-  the data center's pages comes from. `uv run python -m data_center.page_figures` writes them again
-  after a promotion, and `test_pages.py` refuses one that has no home.
+- **`page_figures.py`** and `../data_center/page_figures.tsv`: where every dollar, ratio, percent and
+  count on the data center's pages comes from, a published file, a claim's row or another page. `uv run
+  python -m data_center.page_figures` writes them again after a promotion, and `test_pages.py` refuses
+  one that has no home.
 
 ### Changed
 
@@ -61,6 +65,8 @@ nodes, the bus, the GPU table and the launch's cost did not move.
   `radiator_t_per_kw_pre`, `radiator_t_per_kw_post`, `radiator_cost_musd_per_kw`, `tjmax_lift_year`,
   `si_bol_efficiency`; the ground's `cooling_cost_musd_per_mw`; and two checks,
   `positive_margin_floor` and `radiator_dial_matches_architecture`.
+- **`metadata.radiator_architecture`** and its two choices. Nothing read it any more: every scenario
+  flies one radiator, its own wing shedding heat from both faces.
 
 ## Data center, space schema v11 and ground schema ground-v3 (2026-12-29), solar and the radiator by weight
 

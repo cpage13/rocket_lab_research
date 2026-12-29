@@ -103,7 +103,6 @@ def _render_header(output: SpaceModelOutput) -> list[str]:
         f"  horizon:         year 0 (FY{fy0}) .. year {md.horizon_years} (FY{fyh})",
         f"  workload:        {md.workload_type.value}",
         f"  operator model:  {md.operator_model.value}",
-        f"  radiator:        {md.radiator_architecture.value}",
         f"  generated at:    {md.generated_at}",
         _rule(),
         "",

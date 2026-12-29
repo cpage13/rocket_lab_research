@@ -12,13 +12,14 @@ living fleet up by cohort (service-life cliff) and prices revenue as an R band.
 
 The GPU-first per-node formulas (the heart of the model):
 
-    mass_per_pkg = kg/1000 + kW × (solar_t/kW + radiator_t/kW)
+    mass_per_pkg = kg/1000 + kW × (solar_t/kW + radiator_t/kW), each sized once (spacecraft.py)
             N    = floor((mass_envelope − node_mass_fixed) / mass_per_pkg)
        node_kW   = N × kW/pkg
    compute_cost  = N × $/pkg
-    node_total   = compute + bus + solar + radiator + launch_cost(cadence)
+    node_total   = compute + bus + solar + radiator + launch_cost(cadence) + flying
    cost_annual   = node_total / service_life
-    price base   = the ground's annual cost of the same GPUs and power (or cost_annual)
+    price base   = the higher of the ground's annual cost of the same work and cost_annual
+                   (or cost_annual alone, the feasibility case's rule)
     revenue_R    = price base × R(launch_year, band)
 
 The public surface:
@@ -28,9 +29,13 @@ The public surface:
   dial blocks).
 * :mod:`data_center.generations`: `KNOWN_GENS`, `extend_generations`, `frontier_at`.
 * :mod:`data_center.engine`: the GPU-first engine + `run_valuation`.
+* :mod:`data_center.spacecraft`: the one satellite, its panel and its radiator.
 * :mod:`data_center.price`: the year's price of a node, and its revenue and profit at each R.
 * :mod:`data_center.ground_config`: the ground's settings and the sums over them.
 * :mod:`data_center.ground`: the ground reference.
+* :mod:`data_center.bill`, :mod:`data_center.spacecraft_checks`: what stops a file whose
+  bill pays for a thing twice, or whose node is not one machine.
+* :mod:`data_center.page_figures`: where every figure on the public pages comes from.
 * :mod:`data_center.output`: the typed Pydantic models of the space artifact.
 * :mod:`data_center.json_output`: output assembly (serialized by
   :func:`common.file_io.render_artifact_json`), its data dictionary built by the shared

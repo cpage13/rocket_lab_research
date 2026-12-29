@@ -75,12 +75,20 @@ USD_PER_MUSD: Final[float] = 1_000_000.0
 W_PER_KW: Final[float] = 1000.0
 """SOURCED_FACT. Power conversion: 1 kW = 1000 W."""
 
+KW_PER_MW: Final[float] = 1000.0
+"""SOURCED_FACT. Power conversion: 1 MW = 1000 kW."""
+
 MM_PER_M: Final[float] = 1000.0
 """SOURCED_FACT. Length conversion: 1 m = 1000 mm."""
 
 # ============================================================
 # Numerical tolerances
 # ============================================================
+
+ROUNDING: Final[float] = 1e-6
+"""SOURCED_DECISION (numerical). Two figures for one thing may differ by this
+share of themselves, by rounding alone (:mod:`data_center.bill` and
+:mod:`data_center.spacecraft_checks`)."""
 
 PACKAGE_FIT_TOLERANCE: Final[float] = 1e-9
 """SOURCED_DECISION (numerical). Slack, in packages, added before flooring

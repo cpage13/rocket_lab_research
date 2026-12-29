@@ -33,7 +33,6 @@ scenario_name: "Default: production-line costs at the ground's price"
 metadata:
   workload_type: inference                       # D14 (investor-locked)
   operator_model: b2b_dedicated_optical_rf       # D15 (investor-locked)
-  radiator_architecture: deployed_double_sided   # investor decision 2026-07-14: semi-copy the AI-1 architecture (supersedes the D16 co-mounted lock)
   deployment_philosophy: ground_validated_before_launch
   base_year: 2026
   horizon_years: 10
@@ -56,9 +55,9 @@ fleet:
 
 spacecraft:
   # One satellite around the GPU packages. The model works out how much panel and
-  # radiator it needs, once, and reads their weight, cost, folded room and hours
-  # off those two sizes (code/src/data_center/spacecraft.py). The GPU packages
-  # draw the load ground_default.yaml sets, on both sides.
+  # radiator it needs, once, and reads their weight, cost and folded room off those
+  # two sizes (code/src/data_center/spacecraft.py). The GPU packages draw the load
+  # ground_default.yaml sets, on both sides.
   pue: 1.068                       # what the whole node draws for each kW its GPU packages draw
   solar_w_per_m2: 250.0            # a new panel, AI-1's own figure
   solar_fade_per_year: 0.054       # 27 percent over five years; the panel is sized for its last day

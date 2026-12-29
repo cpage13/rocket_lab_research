@@ -5,7 +5,8 @@
 # The default dial set (scenarios/default.yaml) with one change:
 # fleet.service_life_years raised to 7 (the upside end of the honest 3.5 to 7
 # year service-life band). The model sizes the solar panel for its last day in
-# service, so a seven-year node flies a bigger one and fewer GPU packages.
+# service, so a seven-year node flies a bigger one and fewer GPU packages. A block
+# left out here is the default's.
 #
 # Why this scenario: each node sells for two years longer. It tests what that is
 # worth once the panel lasts as long as the node does.
@@ -18,7 +19,6 @@ scenario_name: "Upside: v8 default dials with 7-year service life"
 metadata:
   workload_type: inference
   operator_model: b2b_dedicated_optical_rf
-  radiator_architecture: deployed_double_sided   # the default's architecture (investor decision 2026-07-14)
   deployment_philosophy: ground_validated_before_launch
   base_year: 2026
   horizon_years: 10
@@ -31,20 +31,6 @@ cadence:
 
 fleet:
   service_life_years: 7           # the one change from the default (the upside)
-
-spacecraft:                        # the default's
-  pue: 1.068
-  solar_w_per_m2: 250.0
-  solar_fade_per_year: 0.054
-  solar_kg_per_kw: 5.0
-  solar_usd_per_kw: 3000.0
-  solar_set_at_m2_per_kw: 4.25
-  radiator_surface_c: 70.0
-  radiator_kg_per_kw: 5.0
-  radiator_usd_per_kw: 1000.0
-  radiator_set_at_m2_per_kw: 0.77917
-  shadow_fraction: 0.0432
-  flying_musd_per_mw_year: 0.9
 
 volume:
   stowed_pitch_mm: 6.0

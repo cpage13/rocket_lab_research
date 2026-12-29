@@ -23,6 +23,7 @@ from common.input_manifest import (
     InputCell,
     SourceStatus,
 )
+from data_center.constants import KW_PER_MW
 
 GROUND_COST_RESEARCH_PATH: Final[str] = (
     "research/economics/ground_infrastructure_electricity_costs_2036.md"
@@ -92,7 +93,6 @@ GROUND_SOURCE_NOTE: Final[str] = "Per-input source ledger entry for the ground r
 ZERO_COST: Final[float] = 0.0
 """Zero-cost component value used for explicit exclusions and safe ratios."""
 
-KW_PER_MW: Final[float] = 1_000.0
 """Unit conversion from kW to MW."""
 
 KWH_PER_MWH: Final[float] = 1_000.0

@@ -189,9 +189,10 @@ cp scenarios/default.yaml scenarios/local_experiment.yaml
 uv run rklb-value scenarios/local_experiment.yaml --json | tee outputs/data_center/runs/local_experiment.json
 ```
 
-`price.basis` says what the revenue multiple R multiplies: `ground_cost` (the
-default), what the ground pays a year for the same GPUs and power, or
-`own_cost`, the node's own yearly cost. A scenario may name a file for the
+`price.basis` says what the revenue multiple R multiplies: `higher_cost` (the
+default), the higher of what the ground pays a year for the same work and what
+the node itself costs, or `own_cost`, the node's own yearly cost alone. A
+scenario may name a file for the
 ground's costs (`price.ground: <path>`) and one for its hardware roadmap
 (`generations: <path>`), or omit either for the bundled values. A relative
 path resolves beside the scenario file, never against the working directory, so

@@ -18,6 +18,7 @@ from data_center.engine import run_valuation
 from data_center.ground import GroundReferenceOutput, build_ground_reference_output
 from data_center.ground_config import load_ground_config
 from data_center.output import SpaceModelOutput
+from data_center.spacecraft_checks import problems
 
 CHECK = "each_thing_paid_for_once"
 
@@ -82,4 +83,63 @@ def test_a_ground_the_price_did_not_use_stops_the_file(scenarios_dir: Path) -> N
     severity, said = _verdict(_reference(july, scenarios_dir / "ground_default.yaml"))
     assert severity is ValidationSeverity.FAIL
     assert "the ground: the lines come to" in said
-    assert _verdict(_reference(july, scenarios_dir / "feasibility_ground.yaml"))[1] == "0 faults"
+
+
+def test_a_line_worth_nothing_pays_for_nothing(scenarios_dir: Path) -> None:
+    """July's own bill adds up, and leaves off what July left off: flying, and the shadow."""
+    july = run_valuation(load_config(scenarios_dir / "feasibility.yaml"))
+    assert _verdict(_reference(july, scenarios_dir / "feasibility_ground.yaml")) == (
+        ValidationSeverity.FAIL,
+        "flying it: orbit pays for it nowhere; its hours in shadow: orbit pays for it nowhere",
+    )
+
+
+def test_a_launch_left_out_of_the_year_s_cost_stops_both_files(
+    default_output: SpaceModelOutput, scenarios_dir: Path
+) -> None:
+    """The price is read off the year's cost, so a cost dropped on the way there is a fault."""
+    years = {}
+    for name, year in default_output.physical.years.items():
+        without = (
+            as_float(year.cost_annual_per_node_musd) - as_float(year.cost_breakdown.launch) / 5
+        )
+        share = without / as_float(year.cost_annual_per_node_musd)
+        years[name] = year.model_copy(
+            update={
+                "cost_annual_per_node_musd": year.cost_annual_per_node_musd.model_copy(
+                    update={"value": without}
+                ),
+                "cost_over_ground": year.cost_over_ground.model_copy(
+                    update={"value": as_float(year.cost_over_ground) * share}
+                ),
+            }
+        )
+    broken = default_output.model_copy(
+        update={"physical": default_output.physical.model_copy(update={"years": years})}
+    )
+    assert "$M a year" in "; ".join(problems(broken, broken.physical.years["2036"]))
+    severity, said = _verdict(_reference(broken, scenarios_dir / "ground_default.yaml"))
+    assert severity is ValidationSeverity.FAIL
+    assert "orbit, at the space model's own ratio" in said
+
+
+def test_a_ground_cost_typed_over_stops_the_default(scenarios_dir: Path, tmp_path: Path) -> None:
+    """July's cooling back in the site: every line still names one job, and the file is refused."""
+    ground = (scenarios_dir / "ground_default.yaml").read_text(encoding="utf-8")
+    moved = tmp_path / "ground_default.yaml"
+    line = "facility_shell_fitout_musd_per_mw: 18.0"
+    assert line in ground
+    moved.write_text(ground.replace(line, line.replace("18.0", "22.0")), encoding="utf-8")
+    config = load_config(scenarios_dir / "default.yaml")
+    price = config.price.model_copy(update={"ground": load_ground_config(moved)})
+    output = run_valuation(
+        config.model_copy(update={"price": price}),
+        source_scenario_path="code/scenarios/default.yaml",
+    )
+    guard = next(
+        r
+        for r in output.meta.validation_results
+        if r.validation_id == "default_inputs_are_the_code_defaults"
+    )
+    assert guard.severity is ValidationSeverity.FAIL
+    assert "facility_shell_fitout_musd_per_mw" in guard.observed_result

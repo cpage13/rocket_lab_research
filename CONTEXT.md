@@ -87,7 +87,7 @@ a third), or always the node's own (feasibility case: R sets the margin).
 
 ### one satellite
 The data center's solar panel and radiator, each sized once: the panel to feed every GPU module to its last day in
-service, the radiator to shed all of that as heat. Their weight, cost, room and hours are read off those two sizes.
+service, the radiator to shed all of that as heat. Their weight, cost and room are read off those two sizes.
 - **Avoid:** a weight or a cost a kilowatt without the area it was set on
 
 ### flat point

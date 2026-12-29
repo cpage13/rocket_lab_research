@@ -45,7 +45,7 @@ What it checks, on every line of every page:
   - in a span that is not a command, the names its shape holds, each as above: an import
     line's module and the names it imports (``from common.provenance import cell``), a call's
     callee (``run_iridium_model(config, curve)``) and a key before ``:`` (``iridium:``,
-    ``metadata.radiator_architecture: deployed_double_sided``).
+    ``price.basis: higher_cost``).
 
 What counts as success: no span fails, and every page and source the guard reads exists, so
 it cannot pass vacuously. On failure the message lists each ``page:line``, the span and why.
@@ -196,7 +196,7 @@ _CALL = re.compile(rf"({_DOTTED_NAME})\((.*)\)")
 
 _KEY = re.compile(rf"({_DOTTED_NAME}):(?:\s+(.*))?")
 """A span that is a key before ``:``, alone or with a value after white space: a YAML line
-(``iridium:``, ``metadata.radiator_architecture: deployed_double_sided``) or a line's prefix
+(``iridium:``, ``price.basis: higher_cost``) or a line's prefix
 (``ERROR:``)."""
 
 _IMPORT_LINE = re.compile(r"from\s+(\S+)\s+import\s+(.+)|import\s+(\S+)(?:\s+as\s+\S+)?")
@@ -677,7 +677,7 @@ def _shaped_names(span: str) -> list[str] | None:
     has none of these shapes: an import line's module, then each name it imports as a dotted
     name under it (``from common.provenance import cell``); a call's callee
     (``run_iridium_model(config, curve)``); a key before ``:`` (``iridium:``,
-    ``metadata.radiator_architecture: deployed_double_sided``). A call's arguments and a key's
+    ``price.basis: higher_cost``). A call's arguments and a key's
     value are no names here, and a callee or key that is a file name (``x.py(x)``, ``x.json:``)
     is none either: it is looked up as a path, as every path among the span's words or pieces
     is (:func:`_path_problems`)."""

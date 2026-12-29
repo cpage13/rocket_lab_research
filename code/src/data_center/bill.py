@@ -1,9 +1,11 @@
 """Who pays for what: each job on a side's bill is paid for once, and no cost is left off it.
 
 Each cost line of the ground reference names the jobs it pays for
-(``CostComponent.pays_for``). The check reads those names, so it cannot know
-that a number covers more than its line says: a reviewer holds the names
-against the sources.
+(``CostComponent.pays_for``), and a line worth nothing pays for nothing. The
+check reads those names, so it cannot know that a number covers more than its
+line says: a reviewer holds the names against the sources, and the default may
+not move a ground cost without moving the code's own
+(``default_inputs_are_the_code_defaults``).
 """
 
 from __future__ import annotations
@@ -12,8 +14,7 @@ from collections.abc import Mapping, Sequence
 from enum import StrEnum
 from typing import Final
 
-SAME: Final[float] = 1e-6
-"""Two sums of one bill may differ by rounding alone."""
+from .constants import ROUNDING
 
 
 class Job(StrEnum):
@@ -74,7 +75,7 @@ def not_paid_once(side: str, needs: Sequence[Job], lines: Mapping[str, Sequence[
 
 def not_all_there(side: str, lines_musd: float, spent_musd: float) -> list[str]:
     """What the model spends on this side and no line shows, in words."""
-    if abs(lines_musd - spent_musd) <= SAME * spent_musd:
+    if abs(lines_musd - spent_musd) <= ROUNDING * spent_musd:
         return []
     return [f"{side}: the lines come to ${lines_musd:.2f}M, the model spends ${spent_musd:.2f}M"]
 

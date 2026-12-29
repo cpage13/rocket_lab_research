@@ -8,31 +8,30 @@ or a price that looks right.
 
 from __future__ import annotations
 
-from typing import Final
-
 from common.provenance import as_float, as_int
 
-from .constants import KG_PER_T, MM_PER_M, PERCENT_PER_FRACTION, USD_PER_MUSD, W_PER_KW
+from .constants import (
+    KG_PER_T,
+    MM_PER_M,
+    PERCENT_PER_FRACTION,
+    ROUNDING,
+    USD_PER_MUSD,
+    W_PER_KW,
+)
 from .output import PhysicalYear, SpaceModelOutput
-
-SAME: Final[float] = 1e-6
-"""Two figures for one thing may differ by rounding alone."""
+from .spacecraft import radiator_sheds_w_per_m2
 
 
 def _apart(a: float, b: float) -> bool:
-    return abs(a - b) > SAME * max(abs(a), abs(b), SAME)
+    return abs(a - b) > ROUNDING * max(abs(a), abs(b), ROUNDING)
 
 
 def _short_of_power(year: PhysicalYear) -> list[str]:
-    """No GPU package may draw more than the panel gives, on any day in service."""
-    return [
-        f"{when} the panel gives {as_float(given):.0%} of what the node draws"
-        for when, given in (
-            ("new,", year.power_over_draw_first_day),
-            ("on its last day", year.power_over_draw_last_day),
-        )
-        if as_float(given) < 1.0 - SAME
-    ]
+    """The panel is weakest on its last day in service: it must still give what the node draws."""
+    given = as_float(year.power_over_draw_last_day)
+    if given >= 1.0 - ROUNDING:
+        return []
+    return [f"on its last day the panel gives {given:.0%} of what the node draws"]
 
 
 def _two_sizes(output: SpaceModelOutput, year: PhysicalYear) -> list[str]:
@@ -73,6 +72,9 @@ def _two_sizes(output: SpaceModelOutput, year: PhysicalYear) -> list[str]:
             * USD_PER_MUSD
             / radiator_usd_per_m2
             / kw,
+            "shedding the heat": draw
+            * W_PER_KW
+            / radiator_sheds_w_per_m2(as_float(craft.radiator_surface_c)),
         },
     }
     found = [
@@ -94,18 +96,27 @@ def _two_sizes(output: SpaceModelOutput, year: PhysicalYear) -> list[str]:
     return found
 
 
-def _parts_do_not_add_up(year: PhysicalYear) -> list[str]:
-    """The parts must come to what was lifted and what was paid: a light panel shows here."""
+def _parts_do_not_add_up(output: SpaceModelOutput, year: PhysicalYear) -> list[str]:
+    """The parts must come to what was lifted and paid, and what was paid to the yearly cost."""
     mass, cost = year.mass_breakdown, year.cost_breakdown
-    lines = (cost.compute, cost.bus, cost.solar, cost.radiator, cost.launch, cost.flying)
+    life = as_float(output.inputs.config.fleet.service_life_years)
+    built = (cost.compute, cost.bus, cost.solar, cost.radiator, cost.launch)
     sums = {
         "t": (
             sum(as_float(c) for c in (mass.compute, mass.bus, mass.solar, mass.radiator)),
             as_float(year.mass_per_node_t),
         ),
+        "$M to build and launch": (
+            sum(as_float(c) for c in built),
+            as_float(cost.build_and_launch),
+        ),
         "$M": (
-            sum(as_float(c) for c in lines),
+            sum(as_float(c) for c in (*built, cost.flying)),
             as_float(cost.node_total),
+        ),
+        "$M a year": (
+            as_float(cost.node_total) / life,
+            as_float(year.cost_annual_per_node_musd),
         ),
     }
     return [
@@ -129,7 +140,7 @@ def problems(output: SpaceModelOutput, year: PhysicalYear) -> list[str]:
     return [
         *_short_of_power(year),
         *_two_sizes(output, year),
-        *_parts_do_not_add_up(year),
+        *_parts_do_not_add_up(output, year),
         *_hours_are_not_its_own(output, year),
     ]
 

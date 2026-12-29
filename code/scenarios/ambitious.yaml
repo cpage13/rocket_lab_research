@@ -18,7 +18,6 @@ scenario_name: "Ambitious ('go for it'): 13t SSO, high R band, max cadence"
 metadata:
   workload_type: inference
   operator_model: b2b_dedicated_optical_rf
-  radiator_architecture: single_face_co_mounted
   deployment_philosophy: ground_validated_before_launch
   base_year: 2026
   horizon_years: 10

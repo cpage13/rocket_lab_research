@@ -185,7 +185,6 @@ def _make_minimal_output() -> SpaceModelOutput:
         horizon_years=10,
         workload_type="inference",  # type: ignore[arg-type]
         operator_model="b2b_dedicated_optical_rf",  # type: ignore[arg-type]
-        radiator_architecture="single_face_co_mounted",  # type: ignore[arg-type]
         deployment_philosophy="ground_validated_before_launch",
         generated_at="2026-05-20T12:00:00+00:00",
         model_package="rklb-value",
@@ -340,7 +339,7 @@ def test_run_metadata_carries_schema_version_and_generated_at() -> None:
     fields = set(RunMetadata.model_fields.keys())
     assert "schema_version" in fields
     assert "generated_at" in fields
-    for enum_lock in ("workload_type", "operator_model", "radiator_architecture"):
+    for enum_lock in ("workload_type", "operator_model"):
         assert enum_lock in fields
 
 

@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import logging
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from typing import Final
@@ -59,7 +60,7 @@ from common.meta import (
 from common.provenance import FieldPath, ProvenanceCell, as_float, as_int, cell
 from data_center.bill import GROUND_NEEDS, ORBIT_NEEDS, Job, not_all_there, not_paid_once
 from data_center.config import anchor_year
-from data_center.constants import PERCENT_PER_FRACTION
+from data_center.constants import KW_PER_MW, PERCENT_PER_FRACTION
 from data_center.ground_config import (
     GROUND_COST_RESEARCH_PATH,
     GROUND_ENERGY_PRICE_CLAIM_ID,
@@ -70,7 +71,6 @@ from data_center.ground_config import (
     GROUND_OPERATIONS_MAINTENANCE_CLAIM_ID,
     GROUND_PUE_CLAIM_ID,
     GROUND_UTILIZATION_CLAIM_ID,
-    KW_PER_MW,
     ZERO_COST,
     GroundAssumptionInputTree,
     GroundReferenceConfig,
@@ -107,11 +107,9 @@ which is the anchor cohort's service life (not a fixed five years):
 ``orbital_reference.cost_per_mw_service_life``,
 ``comparison.ground_total_service_life_cost``, and
 ``comparison.orbital_total_service_life_cost`` (each ``*_five_year*`` in
-``ground-v1``); removes ``orbital_reference.five_year_cost_view``, a duplicate
-of ``orbital_reference.total_service_life_cost`` (the cohort's build and
-launch cost covers its whole service life, so it is the orbital cost over the
-comparison period); and publishes the data dictionary's ``source_class`` in
-lowercase."""
+``ground-v1``); removes ``orbital_reference.five_year_cost_view``, which held
+the cohort's build and launch cost a second time; and publishes the data
+dictionary's ``source_class`` in lowercase."""
 
 DEFAULT_GROUND_SCENARIO_PATH: Final[str] = "code/scenarios/ground_default.yaml"
 """Repository-relative location of the default ground assumptions."""
@@ -1405,6 +1403,11 @@ def _anchor_validation_results(
     ]
 
 
+def _what_is_paid_for(lines: Sequence[CostComponent]) -> dict[str, Sequence[Job]]:
+    """The jobs each line with a cost pays for."""
+    return {line.name: line.pays_for for line in lines if as_float(line.cost) > 0.0}
+
+
 def _bill_validation_result(
     anchor: GroundComparisonAnchor,
     space_output: SpaceModelOutput,
@@ -1413,23 +1416,27 @@ def _bill_validation_result(
 ) -> ValidationResult:
     """Check that each side pays for each thing once, and that no cost is left off.
 
-    The lines are held against the space model's own numbers: the ground's
-    against the cost its price multiplies, orbit's against what a node costs.
+    A line worth nothing pays for nothing. The lines are held against the space
+    model's own numbers: the ground's against the cost its price multiplies,
+    orbit's against what a node costs, and one over the other against its ratio.
     """
     year = space_output.physical.years[str(anchor.year)]
     nodes, life = float(anchor.nodes), float(anchor.service_life_years)
     ground_spends = as_float(year.ground_cost_annual_per_node_musd) * life * nodes
     share = as_float(year.hours_worked_pct) / PERCENT_PER_FRACTION
     orbit_spends = as_float(year.cost_breakdown.node_total) * nodes / share
+    ground_total = as_float(ground.total_service_life_cost)
+    orbit_total = as_float(orbital_reference.total_service_life_cost)
     found = [
-        *not_paid_once(
-            "the ground", GROUND_NEEDS, {c.name: c.pays_for for c in ground.component_costs}
+        *not_paid_once("the ground", GROUND_NEEDS, _what_is_paid_for(ground.component_costs)),
+        *not_paid_once("orbit", ORBIT_NEEDS, _what_is_paid_for(orbital_reference.component_costs)),
+        *not_all_there("the ground", ground_total, ground_spends),
+        *not_all_there("orbit", orbit_total, orbit_spends),
+        *not_all_there(
+            "orbit, at the space model's own ratio",
+            orbit_total,
+            as_float(year.cost_over_ground) * ground_total,
         ),
-        *not_paid_once(
-            "orbit", ORBIT_NEEDS, {c.name: c.pays_for for c in orbital_reference.component_costs}
-        ),
-        *not_all_there("the ground", as_float(ground.total_service_life_cost), ground_spends),
-        *not_all_there("orbit", as_float(orbital_reference.total_service_life_cost), orbit_spends),
     ]
     return ValidationResult(
         validation_id="each_thing_paid_for_once",

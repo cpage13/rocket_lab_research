@@ -57,7 +57,6 @@ from common.meta import (
 from common.provenance import ProvenanceCell, YearString
 from data_center.config import (
     OperatorModel,
-    RadiatorArchitecture,
     WorkloadType,
 )
 from data_center.constants import MAX_FY, MAX_HORIZON_YEARS, MIN_FY, MIN_HORIZON_YEARS
@@ -171,10 +170,6 @@ class RunMetadata(BaseModel):
         ...,
         description="The commercial operating model (D15).",
     )
-    radiator_architecture: RadiatorArchitecture = Field(
-        ...,
-        description="The radiator mounting architecture (D16).",
-    )
     deployment_philosophy: str = Field(
         ...,
         description="The deployment philosophy (e.g. 'ground_validated_before_launch').",
@@ -271,7 +266,7 @@ class PhysicalYear(BaseModel):
     Every field is a :class:`ProvenanceCell` (value plus the formula,
     units, upstream paths, and sources that produced it) except
     ``mass_breakdown`` and ``cost_breakdown``, which are blocks of them.
-    The per-node revenue / gross-profit lines are split into explicit
+    The per-node revenue / profit lines are split into explicit
     ``_central`` / ``_low`` / ``_high`` fields (one per R-band trajectory).
     The cycle-1 ``annual_rev_per_node_musd`` field (which conflated
     revenue and profit) is gone (D25).
@@ -382,15 +377,15 @@ class PhysicalYear(BaseModel):
     )
     gross_profit_annual_per_node_musd_central: ProvenanceCell = Field(
         ...,
-        description="Annual gross profit per node at central R, $M/yr.",
+        description="Annual profit per node after every cost, at central R, $M/yr.",
     )
     gross_profit_annual_per_node_musd_low: ProvenanceCell = Field(
         ...,
-        description="Annual gross profit per node at low R, $M/yr.",
+        description="Annual profit per node after every cost, at low R, $M/yr.",
     )
     gross_profit_annual_per_node_musd_high: ProvenanceCell = Field(
         ...,
-        description="Annual gross profit per node at high R, $M/yr.",
+        description="Annual profit per node after every cost, at high R, $M/yr.",
     )
     margin_per_node_pct_central: ProvenanceCell = Field(
         ...,
@@ -485,27 +480,27 @@ class BusinessYear(BaseModel):
     )
     gross_profit_annual_fleet_musd_central: ProvenanceCell = Field(
         ...,
-        description="Fleet annual gross profit at central R, $M.",
+        description="Fleet annual profit after every cost, at central R, $M.",
     )
     gross_profit_annual_fleet_musd_low: ProvenanceCell = Field(
         ...,
-        description="Fleet annual gross profit at low R, $M.",
+        description="Fleet annual profit after every cost, at low R, $M.",
     )
     gross_profit_annual_fleet_musd_high: ProvenanceCell = Field(
         ...,
-        description="Fleet annual gross profit at high R, $M.",
+        description="Fleet annual profit after every cost, at high R, $M.",
     )
     margin_central_pct: ProvenanceCell = Field(
         ...,
-        description="Fleet gross margin at central R, percent.",
+        description="Fleet margin after every cost, at central R, percent.",
     )
     margin_low_pct: ProvenanceCell = Field(
         ...,
-        description="Fleet gross margin at low R, percent.",
+        description="Fleet margin after every cost, at low R, percent.",
     )
     margin_high_pct: ProvenanceCell = Field(
         ...,
-        description="Fleet gross margin at high R, percent.",
+        description="Fleet margin after every cost, at high R, percent.",
     )
 
 

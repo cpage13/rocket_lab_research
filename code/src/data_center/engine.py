@@ -35,7 +35,7 @@ computed once, in :func:`compute_year`, and carried on the
 The fleet rollup vintages each calendar year's launches into a
 :class:`data_center.fleet.Cohort` and sums the living set (the
 ``fleet.service_life_years`` hard cliff, D1). Revenue is an R band (low /
-central / high, D18), so every revenue / gross-profit / margin figure
+central / high, D18), so every revenue / profit / margin figure
 surfaces as a three-way split.
 
 The space artifact has five top-level keys (``metadata`` / ``inputs`` /

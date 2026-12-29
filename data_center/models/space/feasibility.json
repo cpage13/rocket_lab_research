@@ -6,9 +6,8 @@
     "horizon_years": 10,
     "workload_type": "inference",
     "operator_model": "b2b_dedicated_optical_rf",
-    "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-29T22:35:32.095759+00:00",
+    "generated_at": "2026-12-29T22:58:44.176171+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_named",
@@ -15755,7 +15754,7 @@
             "business.years.\"2026\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2026, central R.",
@@ -15771,7 +15770,7 @@
             "business.years.\"2026\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2026, low R.",
@@ -15787,7 +15786,7 @@
             "business.years.\"2026\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2026, high R.",
@@ -16124,7 +16123,7 @@
             "business.years.\"2027\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2027, central R.",
@@ -16140,7 +16139,7 @@
             "business.years.\"2027\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2027, low R.",
@@ -16156,7 +16155,7 @@
             "business.years.\"2027\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2027, high R.",
@@ -16506,7 +16505,7 @@
             "business.years.\"2028\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2028, central R.",
@@ -16522,7 +16521,7 @@
             "business.years.\"2028\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2028, low R.",
@@ -16538,7 +16537,7 @@
             "business.years.\"2028\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2028, high R.",
@@ -16901,7 +16900,7 @@
             "business.years.\"2029\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2029, central R.",
@@ -16917,7 +16916,7 @@
             "business.years.\"2029\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2029, low R.",
@@ -16933,7 +16932,7 @@
             "business.years.\"2029\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2029, high R.",
@@ -17309,7 +17308,7 @@
             "business.years.\"2030\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2030, central R.",
@@ -17325,7 +17324,7 @@
             "business.years.\"2030\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2030, low R.",
@@ -17341,7 +17340,7 @@
             "business.years.\"2030\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2030, high R.",
@@ -17717,7 +17716,7 @@
             "business.years.\"2031\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2031, central R.",
@@ -17733,7 +17732,7 @@
             "business.years.\"2031\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2031, low R.",
@@ -17749,7 +17748,7 @@
             "business.years.\"2031\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2031, high R.",
@@ -18125,7 +18124,7 @@
             "business.years.\"2032\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2032, central R.",
@@ -18141,7 +18140,7 @@
             "business.years.\"2032\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2032, low R.",
@@ -18157,7 +18156,7 @@
             "business.years.\"2032\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2032, high R.",
@@ -18533,7 +18532,7 @@
             "business.years.\"2033\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2033, central R.",
@@ -18549,7 +18548,7 @@
             "business.years.\"2033\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2033, low R.",
@@ -18565,7 +18564,7 @@
             "business.years.\"2033\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2033, high R.",
@@ -18941,7 +18940,7 @@
             "business.years.\"2034\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2034, central R.",
@@ -18957,7 +18956,7 @@
             "business.years.\"2034\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2034, low R.",
@@ -18973,7 +18972,7 @@
             "business.years.\"2034\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2034, high R.",
@@ -19349,7 +19348,7 @@
             "business.years.\"2035\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2035, central R.",
@@ -19365,7 +19364,7 @@
             "business.years.\"2035\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2035, low R.",
@@ -19381,7 +19380,7 @@
             "business.years.\"2035\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2035, high R.",
@@ -19757,7 +19756,7 @@
             "business.years.\"2036\".revenue_annual_fleet_musd_central"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (central R)"
+            "fleet profit over fleet revenue (central R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2036, central R.",
@@ -19773,7 +19772,7 @@
             "business.years.\"2036\".revenue_annual_fleet_musd_low"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (low R)"
+            "fleet profit over fleet revenue (low R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2036, low R.",
@@ -19789,7 +19788,7 @@
             "business.years.\"2036\".revenue_annual_fleet_musd_high"
           ],
           "sources": [
-            "fleet gross profit over fleet revenue (high R)"
+            "fleet profit over fleet revenue (high R)"
           ],
           "source_status": "derived_estimate",
           "description": "The whole fleet's margin at the end of 2036, high R.",
@@ -19819,9 +19818,9 @@
         },
         {
           "name": "a_node_keeps_a_third",
-          "what_it_tests": "every launch year's node sells for at least 1.5 times its own cost, at every band",
+          "what_it_tests": "every launch year's node sells for at least 1.5 times its own cost, at its central price (its other bands are not held)",
           "expected": "margin per node >= 33.3%",
-          "computed": "price basis own_cost: priced on its own cost at its own multiple",
+          "computed": "every node keeps 33.3% or more",
           "pass_check": true,
           "severity": "critical"
         },
@@ -19867,7 +19866,7 @@
         },
         {
           "name": "node_total_in_band",
-          "what_it_tests": "every year's cost_breakdown.node_total in [$40M, $200M] (sanity range for one Neutron SSO scenario node's build + launch cost)",
+          "what_it_tests": "every year's cost_breakdown.node_total in [$40M, $200M] (sanity range for one Neutron SSO scenario node, built, launched and flown)",
           "expected": "all years in [$40M, $200M]",
           "computed": "all 11 years node_total in [$63.7M, $94.3M]",
           "pass_check": true,
@@ -19877,7 +19876,7 @@
           "name": "data_dictionary_populated",
           "what_it_tests": "meta.data_dictionary has >= 30 entries (the artifact is self-describing)",
           "expected": ">= 30 entries",
-          "computed": "186 entries",
+          "computed": "185 entries",
           "pass_check": true,
           "severity": "major"
         },
@@ -19949,21 +19948,21 @@
       },
       {
         "path": "business.years[].gross_profit_annual_fleet_musd_central",
-        "description": "Fleet annual gross profit at central R, $M.",
+        "description": "Fleet annual profit after every cost, at central R, $M.",
         "unit": "MUSD",
         "type": "cell",
         "source_class": "derived"
       },
       {
         "path": "business.years[].gross_profit_annual_fleet_musd_high",
-        "description": "Fleet annual gross profit at high R, $M.",
+        "description": "Fleet annual profit after every cost, at high R, $M.",
         "unit": "MUSD",
         "type": "cell",
         "source_class": "derived"
       },
       {
         "path": "business.years[].gross_profit_annual_fleet_musd_low",
-        "description": "Fleet annual gross profit at low R, $M.",
+        "description": "Fleet annual profit after every cost, at low R, $M.",
         "unit": "MUSD",
         "type": "cell",
         "source_class": "derived"
@@ -20005,21 +20004,21 @@
       },
       {
         "path": "business.years[].margin_central_pct",
-        "description": "Fleet gross margin at central R, percent.",
+        "description": "Fleet margin after every cost, at central R, percent.",
         "unit": "percent",
         "type": "cell",
         "source_class": "derived"
       },
       {
         "path": "business.years[].margin_high_pct",
-        "description": "Fleet gross margin at high R, percent.",
+        "description": "Fleet margin after every cost, at high R, percent.",
         "unit": "percent",
         "type": "cell",
         "source_class": "derived"
       },
       {
         "path": "business.years[].margin_low_pct",
-        "description": "Fleet gross margin at low R, percent.",
+        "description": "Fleet margin after every cost, at low R, percent.",
         "unit": "percent",
         "type": "cell",
         "source_class": "derived"
@@ -20921,13 +20920,6 @@
         "source_class": "constant"
       },
       {
-        "path": "metadata.radiator_architecture",
-        "description": "The radiator mounting architecture (D16).",
-        "unit": "-",
-        "type": "string",
-        "source_class": "constant"
-      },
-      {
         "path": "metadata.scenario_name",
         "description": "Human-readable scenario label from the YAML config.",
         "unit": "",
@@ -21048,21 +21040,21 @@
       },
       {
         "path": "physical.years[].gross_profit_annual_per_node_musd_central",
-        "description": "Annual gross profit per node at central R, $M/yr.",
+        "description": "Annual profit per node after every cost, at central R, $M/yr.",
         "unit": "MUSD",
         "type": "cell",
         "source_class": "derived"
       },
       {
         "path": "physical.years[].gross_profit_annual_per_node_musd_high",
-        "description": "Annual gross profit per node at high R, $M/yr.",
+        "description": "Annual profit per node after every cost, at high R, $M/yr.",
         "unit": "MUSD",
         "type": "cell",
         "source_class": "derived"
       },
       {
         "path": "physical.years[].gross_profit_annual_per_node_musd_low",
-        "description": "Annual gross profit per node at low R, $M/yr.",
+        "description": "Annual profit per node after every cost, at low R, $M/yr.",
         "unit": "MUSD",
         "type": "cell",
         "source_class": "derived"
@@ -21652,7 +21644,7 @@
       {
         "formula_id": "radiator_area_per_pkg_from_heat",
         "formula_text": "kw_per_pkg x utilization x pue x 1000 / (2 x 0.90 x 5.670e-8 x (radiator_surface_c + 273.15)^4 - 250)",
-        "description": "Radiator per package that sheds, from both faces, all the panel feeds in.",
+        "description": "Radiator per package that sheds, from both faces, all the panel feeds in: emissivity 0.90, less 250 W a square meter taken in from the Sun and Earth, a project estimate.",
         "input_path_pattern": "See each ProvenanceCell.uses entry.",
         "output_path_pattern": "Search cells where formula_name equals this formula_id.",
         "unit_behavior": "Output units are carried by each ProvenanceCell.unit.",
@@ -21807,9 +21799,9 @@
       {
         "validation_id": "a_node_keeps_a_third",
         "severity": "pass",
-        "what_tested": "every launch year's node sells for at least 1.5 times its own cost, at every band",
+        "what_tested": "every launch year's node sells for at least 1.5 times its own cost, at its central price (its other bands are not held)",
         "expected_condition": "margin per node >= 33.3%",
-        "observed_result": "price basis own_cost: priced on its own cost at its own multiple",
+        "observed_result": "every node keeps 33.3% or more",
         "related_json_paths": [],
         "remediation_hint": null
       },
@@ -21861,7 +21853,7 @@
       {
         "validation_id": "node_total_in_band",
         "severity": "pass",
-        "what_tested": "every year's cost_breakdown.node_total in [$40M, $200M] (sanity range for one Neutron SSO scenario node's build + launch cost)",
+        "what_tested": "every year's cost_breakdown.node_total in [$40M, $200M] (sanity range for one Neutron SSO scenario node, built, launched and flown)",
         "expected_condition": "all years in [$40M, $200M]",
         "observed_result": "all 11 years node_total in [$63.7M, $94.3M]",
         "related_json_paths": [],
@@ -21872,7 +21864,7 @@
         "severity": "pass",
         "what_tested": "meta.data_dictionary has >= 30 entries (the artifact is self-describing)",
         "expected_condition": ">= 30 entries",
-        "observed_result": "186 entries",
+        "observed_result": "185 entries",
         "related_json_paths": [],
         "remediation_hint": null
       },

@@ -177,7 +177,10 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
             "kw_per_pkg x utilization x pue x 1000 / (2 x 0.90 x 5.670e-8 "
             "x (radiator_surface_c + 273.15)^4 - 250)"
         ),
-        description="Radiator per package that sheds, from both faces, all the panel feeds in.",
+        description=(
+            "Radiator per package that sheds, from both faces, all the panel feeds in: emissivity "
+            "0.90, less 250 W a square meter taken in from the Sun and Earth, a project estimate."
+        ),
     ),
     "power_over_draw_from_panel_and_fade": FormulaSpec(
         formula=(

@@ -32,9 +32,8 @@ from data_center.engine import run_valuation
 from data_center.input_manifest import collect_input_cells
 from data_center.output import SpaceModelOutput
 
-# Default cell count: 101 scalar and generation cells, the 18 R-band anchor
-# cells (three bands of six anchors), and the price's basis with its eight
-# ground costs.
+# Default cell count: ten generations of seven cells, the R band's three bands of
+# six anchors, and 45 dials, the satellite's twelve and the price's eight among them.
 _DEFAULT_INDEX_SIZE = 133
 
 

@@ -170,7 +170,6 @@ def build_output(
         horizon_years=md.horizon_years,
         workload_type=md.workload_type,
         operator_model=md.operator_model,
-        radiator_architecture=md.radiator_architecture,
         deployment_philosophy=md.deployment_philosophy,
         generated_at=generated_at,
         model_package=MODEL_PACKAGE_NAME,

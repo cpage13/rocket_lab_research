@@ -219,12 +219,24 @@ def _planted(node: PhysicalYear, fault: str) -> PhysicalYear:
         "a radiator that sheds half the heat it weighs for": {
             "radiator_area_per_pkg_m2": _scaled(node.radiator_area_per_pkg_m2, 0.5)
         },
+        "one radiator, too small for its heat": {
+            "radiator_area_per_pkg_m2": _scaled(node.radiator_area_per_pkg_m2, 1 / 1.068),
+            "mass_breakdown": mass.model_copy(
+                update={"radiator": _scaled(mass.radiator, 1 / 1.068)}
+            ),
+            "cost_breakdown": cost.model_copy(
+                update={"radiator": _scaled(cost.radiator, 1 / 1.068)}
+            ),
+        },
         "a radiator left out of the rocket": {
             "volume_per_node_m3": _scaled(node.volume_per_node_m3, 0.64)
         },
         "hours it does not work": {"hours_worked_pct": _scaled(node.hours_worked_pct, 1.03)},
         "a cost no line shows": {
             "cost_breakdown": cost.model_copy(update={"node_total": _scaled(cost.node_total, 1.02)})
+        },
+        "a year's cost without the launch": {
+            "cost_annual_per_node_musd": _scaled(node.cost_annual_per_node_musd, 0.825)
         },
     }
     return node.model_copy(update=faults[fault])
@@ -238,9 +250,11 @@ def _planted(node: PhysicalYear, fault: str) -> PhysicalYear:
         ("the same light panel, hidden in the node's own weight", "more than one panel"),
         ("a panel cheaper than the one weighed", "more than one panel"),
         ("a radiator that sheds half the heat it weighs for", "more than one radiator"),
+        ("one radiator, too small for its heat", "shedding the heat 0.78"),
         ("a radiator left out of the rocket", "the wings and bus fold to 57.7 m3"),
         ("hours it does not work", "this satellite works 95.7%"),
         ("a cost no line shows", "the parts come to 65.216 $M"),
+        ("a year's cost without the launch", "the parts come to 13.043 $M a year"),
     ],
 )
 def test_each_planted_fault_is_caught_and_stops_the_file(
