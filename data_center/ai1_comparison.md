@@ -48,7 +48,7 @@ The two start level. The base case then pulls ahead, to 17 percent more in 2036,
 | Compute a launch | 890 kW (78 GPU modules) | 902 kW (440 smaller GPU modules) |
 | Cost over the ground | 0.82x | 0.78x |
 | 2036 launches: revenue / yr | $2.13B | $1.82B |
-| 2036 launches: profit / yr | $0.97B | $0.87B |
+| 2036 launches: profit / yr | $0.96B | $0.87B |
 | Living fleet (268 nodes): revenue / yr | $6.22B | $5.41B |
 | Living fleet: margin | 43.7% | 45.9% |
 
