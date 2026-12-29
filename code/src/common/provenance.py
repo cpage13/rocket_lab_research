@@ -141,9 +141,9 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
     "n_packages_from_mass_envelope": FormulaSpec(
         formula=(
             "floor((mass_envelope_t - node_mass_fixed_t) / mass_per_pkg_t "
-            "+ PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 + kw_per_pkg "
-            "x (solar_mass_t_per_kw + radiator_t_per_kw(year)); radiator_t_per_kw(year) "
-            "= radiator_t_per_kw_pre before tjmax_lift_year, else radiator_t_per_kw_post"
+            "+ PACKAGE_FIT_TOLERANCE); mass_per_pkg_t = kg_per_pkg / 1000 "
+            "+ solar_area_per_pkg x solar_kg_per_kw / solar_set_at_m2_per_kw / 1000 "
+            "+ radiator_area_per_pkg x radiator_kg_per_kw / radiator_set_at_m2_per_kw / 1000"
         ),
         description=(
             "Packages per node, mass-bound under D6; the fit tolerance keeps an "
@@ -165,19 +165,40 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
         formula="mass_per_node_t / mass_envelope_t x 100",
         description="Percent of the mass envelope used.",
     ),
-    "solar_area_per_pkg_from_kw_and_eff": FormulaSpec(
-        formula="kw_per_pkg x 1000 / (SOLAR_CONSTANT_W_M2 x si_bol_efficiency)",
-        description="Solar collector area per package required to power it.",
+    "solar_area_per_pkg_from_last_day_draw": FormulaSpec(
+        formula=(
+            "kw_per_pkg x utilization x pue x 1000 "
+            "/ (solar_w_per_m2 x (1 - solar_fade_per_year x service_life_years))"
+        ),
+        description="Solar panel per package that still meets the draw on its last day.",
+    ),
+    "radiator_area_per_pkg_from_heat": FormulaSpec(
+        formula=(
+            "kw_per_pkg x utilization x pue x 1000 / (2 x 0.90 x 5.670e-8 "
+            "x (radiator_surface_c + 273.15)^4 - 250)"
+        ),
+        description="Radiator per package that sheds, from both faces, all the panel feeds in.",
+    ),
+    "power_over_draw_from_panel_and_fade": FormulaSpec(
+        formula=(
+            "solar_area_per_pkg x solar_w_per_m2 x (1 - solar_fade_per_year x age) "
+            "/ (kw_per_pkg x utilization x pue x 1000)"
+        ),
+        description="What the panel gives over what the node draws, at one age.",
+    ),
+    "hours_worked_from_shadow": FormulaSpec(
+        formula="(1 - shadow_fraction) x 100",
+        description="Share of the ground's hours a node works.",
     ),
     "volume_per_pkg_stowed": FormulaSpec(
-        formula="solar_area_m2_per_pkg x (stowed_pitch_mm / 1000)",
-        description=(
-            "Stowed array volume per package: deployed area x stowed panel pitch "
-            "(a stack of panels, each one pitch thick)."
+        formula=(
+            "solar_area_m2_per_pkg x stowed_pitch_mm / 1000 "
+            "+ radiator_area_m2_per_pkg x radiator_pitch_mm / 1000"
         ),
+        description="Folded volume per package: each wing's area x how thick it folds.",
     ),
     "volume_per_node_from_n_and_vol_per_pkg": FormulaSpec(
-        formula="N x volume_per_pkg + node_volume_fixed_m3 + mounting_overhead x array_volume",
+        formula="N x volume_per_pkg x (1 + mounting_overhead) + node_volume_fixed_m3",
         description="Total node stowed volume.",
     ),
     "volume_utilization": FormulaSpec(
@@ -201,21 +222,28 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
         description="Compute density in PFLOPS/kW.",
     ),
     "cost_annual_per_node_from_breakdown": FormulaSpec(
-        formula="(compute + bus + solar + radiator + launch_cost(year)) / service_life_years",
-        description="Annualized cost per node over service life (D1).",
+        formula="node_total / service_life_years",
+        description="Everything a node costs, a year of its service life (D1).",
     ),
     "ground_cost_annual_per_node": FormulaSpec(
         formula=(
             "(compute x gpu_package_cost_multiplier "
-            "+ MW x (facility_shell_fitout + racked_power_network + cooling)) "
+            "+ MW x (facility_shell_fitout + network)) "
             "/ service_life_years "
             "+ MW x (operations_maintenance + energy a year at pue, utilization and price)"
         ),
         description="What the ground pays a year for the same GPUs and power.",
     ),
-    "revenue_annual_per_node_from_ground_cost_and_r": FormulaSpec(
-        formula="ground_cost_annual_per_node x R(year, band)",
-        description="Annual revenue per node at the ground's price.",
+    "cost_over_ground_for_the_same_work": FormulaSpec(
+        formula="cost_annual_per_node / (ground_cost_annual_per_node x (1 - shadow_fraction))",
+        description="A node's cost over the ground's for the hours the node works.",
+    ),
+    "revenue_annual_per_node_from_higher_cost_and_r": FormulaSpec(
+        formula=(
+            "max(ground_cost_annual_per_node x (1 - shadow_fraction), cost_annual_per_node) "
+            "x R(year, band)"
+        ),
+        description="Annual revenue per node, priced on whichever costs more, the ground or it.",
     ),
     "revenue_annual_per_node_from_cost_and_r": FormulaSpec(
         formula="cost_annual_per_node x R(year, band)",
@@ -223,11 +251,11 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
     ),
     "gross_profit_annual_per_node_from_rev_and_cost": FormulaSpec(
         formula="revenue_annual - cost_annual",
-        description="Annual gross profit per node.",
+        description="Annual profit per node, after all its costs.",
     ),
     "margin_pct_from_rev_and_cost": FormulaSpec(
         formula="(revenue - cost) / revenue x 100",
-        description="Gross margin percentage.",
+        description="Margin after all costs, percent of the price.",
     ),
     "launches_per_year_from_logistic": FormulaSpec(
         formula=(
@@ -282,12 +310,11 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
     ),
     "gross_profit_annual_fleet_from_rev_and_cost": FormulaSpec(
         formula="revenue - cost at fleet level",
-        description="Fleet annual gross profit.",
+        description="Fleet annual profit, after all its costs.",
     ),
-    # ---- Per-node cost-breakdown lines (cycle-2 Phase 2; the five build
-    # lines the engine's CostBreakdown emits as individual cells). These
-    # extend plan section 0.8, added when first used, as the data center's
-    # catalog requires.
+    # ---- Per-node cost and mass lines the engine emits as individual cells.
+    # These extend plan section 0.8, added when first used, as the data
+    # center's catalog requires.
     "compute_cost_from_n_and_usd_per_pkg": FormulaSpec(
         formula="N x usd_per_pkg / 1_000_000",
         description="Per-node compute build cost (all packages), $M.",
@@ -296,17 +323,49 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
         formula="bus_base_musd x (1 + bus_growth_pre) ** min(year_idx, bus_flatten_after_yr)",
         description="Per-node bus build cost: declines then flattens (D12), $M.",
     ),
-    "solar_cost_from_kw_and_dial": FormulaSpec(
-        formula="solar_cost_musd_per_kw x kw_per_node",
+    "solar_cost_from_kw_and_area": FormulaSpec(
+        formula=(
+            "kw_per_node x solar_m2_per_kw x solar_usd_per_kw / solar_set_at_m2_per_kw / 1_000_000"
+        ),
         description="Per-node solar-array build cost, $M.",
     ),
-    "radiator_cost_from_kw_and_dial": FormulaSpec(
-        formula="radiator_cost_musd_per_kw x kw_per_node",
+    "radiator_cost_from_kw_and_area": FormulaSpec(
+        formula=(
+            "kw_per_node x radiator_m2_per_kw x radiator_usd_per_kw "
+            "/ radiator_set_at_m2_per_kw / 1_000_000"
+        ),
         description="Per-node radiator build cost, $M.",
     ),
-    "node_total_cost_from_breakdown": FormulaSpec(
+    "flying_cost_from_kw_and_life": FormulaSpec(
+        formula="kw_per_node / 1000 x flying_musd_per_mw_year x service_life_years",
+        description="Flying one node for its service life, $M.",
+    ),
+    "build_and_launch_cost_from_breakdown": FormulaSpec(
         formula="compute + bus + solar + radiator + launch",
-        description="Total per-node build + launch cost (sum of the five lines), $M.",
+        description="What one node costs up front, $M.",
+    ),
+    "node_total_cost_from_breakdown": FormulaSpec(
+        formula="build_and_launch + flying",
+        description="Everything one node costs over its service life, $M.",
+    ),
+    "compute_mass_from_n_and_kg_per_pkg": FormulaSpec(
+        formula="N x kg_per_pkg / 1000",
+        description="Per-node GPU package mass, t.",
+    ),
+    "bus_mass_from_dial": FormulaSpec(
+        formula="node_mass_fixed_t",
+        description="Per-node bus mass, t.",
+    ),
+    "solar_mass_from_kw_and_area": FormulaSpec(
+        formula="kw_per_node x solar_m2_per_kw x solar_kg_per_kw / solar_set_at_m2_per_kw / 1000",
+        description="Per-node solar panel mass, t.",
+    ),
+    "radiator_mass_from_kw_and_area": FormulaSpec(
+        formula=(
+            "kw_per_node x radiator_m2_per_kw x radiator_kg_per_kw "
+            "/ radiator_set_at_m2_per_kw / 1000"
+        ),
+        description="Per-node radiator mass, t.",
     ),
     # ---- Output-assembly formula names (cycle-2 Phase 4A). Added when
     # first used by the PhysicalYear cells, as the data center's catalog
@@ -328,11 +387,11 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
     ),
     "ground_facility_cost_from_mw": FormulaSpec(
         formula="anchor_mw x facility_shell_fitout_musd_per_mw",
-        description="Ground facility shell and fit-out allocation.",
+        description="Ground site cost: the building, its cooling, and power to the racks.",
     ),
-    "ground_racked_power_network_from_mw": FormulaSpec(
-        formula="anchor_mw x racked_power_network_musd_per_mw",
-        description="Ground racked-power and networking allocation.",
+    "ground_network_cost_from_mw": FormulaSpec(
+        formula="anchor_mw x network_musd_per_mw",
+        description="Ground network cost.",
     ),
     "ground_energy_cost_from_kw_pue_utilization": FormulaSpec(
         formula=(
@@ -340,10 +399,6 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
             "x usd_per_mwh / 1_000_000"
         ),
         description="Ground electricity cost over the comparison period.",
-    ),
-    "ground_cooling_cost_from_mw": FormulaSpec(
-        formula="anchor_mw x cooling_cost_musd_per_mw",
-        description="Ground cooling infrastructure allocation.",
     ),
     "ground_operations_cost_from_mw_year": FormulaSpec(
         formula="anchor_mw x operations_maintenance_musd_per_mw_year x service_life_years",
@@ -355,7 +410,11 @@ FORMULAS: Final[dict[FormulaName, FormulaSpec]] = {
     ),
     "orbital_total_cost_from_space_node_total": FormulaSpec(
         formula="sum(orbital cohort component costs)",
-        description="Total orbital build and launch reference cost.",
+        description="Everything the orbital cohort costs over its service life.",
+    ),
+    "orbital_lost_hours_from_shadow": FormulaSpec(
+        formula="sum(the other orbital components) x (1 / (1 - shadow_fraction) - 1)",
+        description="What it takes to make up the hours a node is in Earth's shadow.",
     ),
     "total_cost_from_components": FormulaSpec(
         formula="sum(component_costs)",

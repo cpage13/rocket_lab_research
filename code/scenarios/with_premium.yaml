@@ -35,9 +35,23 @@ cadence:
 fleet:
   service_life_years: 5
 
+spacecraft:                        # the default's
+  pue: 1.068
+  solar_w_per_m2: 250.0
+  solar_fade_per_year: 0.054
+  solar_kg_per_kw: 5.0
+  solar_usd_per_kw: 3000.0
+  solar_set_at_m2_per_kw: 4.25
+  radiator_surface_c: 70.0
+  radiator_kg_per_kw: 5.0
+  radiator_usd_per_kw: 1000.0
+  radiator_set_at_m2_per_kw: 0.77917
+  shadow_fraction: 0.0432
+  flying_musd_per_mw_year: 0.9
+
 volume:
-  si_bol_efficiency: 0.20
   stowed_pitch_mm: 6.0
+  radiator_pitch_mm: 25.0
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 80.0
 
@@ -45,14 +59,13 @@ r_band:
   # The one change from the default: a premium-uplifted central R band,
   # 1.65 at FY2026 falling linearly to the default 1.50 at FY2036 (above the
   # default in every earlier year: premium capture). Each cohort keeps its
-  # launch-year R for life. low / high fall to the model defaults, the same
-  # flat 1.20 / 1.80 as the default scenario.
+  # launch-year R for life. low / high fall to the model defaults.
   central:
     - { fy: 2026, r: 1.65 }
     - { fy: 2036, r: 1.50 }
 
 price:
-  basis: ground_cost               # the default: R times the ground's cost of the same GPUs and power
+  basis: higher_cost               # the default: R times whichever costs more, the ground or the node
   ground: ground_default.yaml
 
 launch_cost:
@@ -66,15 +79,9 @@ gospel:
   mass_envelope_t: 12.5
   node_mass_fixed_t: 2.5
   node_volume_fixed_m3: 5.0
-  tjmax_lift_year: 5               # inert: pre == post below
-  radiator_t_per_kw_pre: 0.005     # the default (investor-set 2026-12-29)
-  radiator_t_per_kw_post: 0.005    # held flat, as in the default
-  solar_mass_t_per_kw: 0.005       # the default (investor-set 2026-12-29)
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03
-  solar_cost_musd_per_kw: 0.003    # the default (investor-set 2026-12-24)
-  radiator_cost_musd_per_kw: 0.001 # the default (investor-set 2026-12-24)
   release_cadence_yr: 1.5
 
 slopes:

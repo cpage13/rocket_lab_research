@@ -40,6 +40,7 @@ from data_center.output import (
     BusinessBlock,
     BusinessYear,
     CostBreakdownBlock,
+    MassBreakdownBlock,
     MetaBlock,
     PhysicalBlock,
     PhysicalYear,
@@ -94,7 +95,19 @@ def _make_cost_breakdown() -> CostBreakdownBlock:
         solar=_num_cell(9.0, "MUSD"),
         radiator=_num_cell(9.0, "MUSD"),
         launch=_num_cell(14.0, "MUSD"),
-        node_total=_num_cell(80.0, "MUSD"),
+        build_and_launch=_num_cell(80.0, "MUSD"),
+        flying=_num_cell(4.0, "MUSD"),
+        node_total=_num_cell(84.0, "MUSD"),
+    )
+
+
+def _make_mass_breakdown() -> MassBreakdownBlock:
+    """A minimal :class:`MassBreakdownBlock`, every part a ProvenanceCell."""
+    return MassBreakdownBlock(
+        compute=_num_cell(1.0, "t"),
+        bus=_num_cell(2.5, "t"),
+        solar=_num_cell(4.8, "t"),
+        radiator=_num_cell(4.1, "t"),
     )
 
 
@@ -106,7 +119,12 @@ def _make_physical_year() -> PhysicalYear:
         gpus_per_node=_num_cell(120.0, "count"),
         kw_per_node=_num_cell(300.0, "kW"),
         mass_per_node_t=_num_cell(12.4, "t"),
+        mass_breakdown=_make_mass_breakdown(),
         solar_area_per_pkg_m2=_num_cell(7.5, "m2"),
+        radiator_area_per_pkg_m2=_num_cell(1.2, "m2"),
+        power_over_draw_first_day=_num_cell(1.37, "ratio"),
+        power_over_draw_last_day=_num_cell(1.0, "ratio"),
+        hours_worked_pct=_num_cell(95.7, "percent"),
         volume_per_pkg_m3=_num_cell(0.04, "m3"),
         volume_per_node_m3=_num_cell(5.1, "m3"),
         mass_utilization_pct=_num_cell(99.2, "percent"),
@@ -117,12 +135,16 @@ def _make_physical_year() -> PhysicalYear:
         cost_breakdown=_make_cost_breakdown(),
         cost_annual_per_node_musd=_num_cell(13.0, "MUSD"),
         ground_cost_annual_per_node_musd=_num_cell(13.0, "MUSD"),
+        cost_over_ground=_num_cell(1.04, "ratio"),
         revenue_annual_per_node_musd_central=_num_cell(19.5, "MUSD"),
         revenue_annual_per_node_musd_low=_num_cell(15.6, "MUSD"),
         revenue_annual_per_node_musd_high=_num_cell(23.4, "MUSD"),
         gross_profit_annual_per_node_musd_central=_num_cell(6.5, "MUSD"),
         gross_profit_annual_per_node_musd_low=_num_cell(2.6, "MUSD"),
         gross_profit_annual_per_node_musd_high=_num_cell(10.4, "MUSD"),
+        margin_per_node_pct_central=_num_cell(33.3, "percent"),
+        margin_per_node_pct_low=_num_cell(33.3, "percent"),
+        margin_per_node_pct_high=_num_cell(41.2, "percent"),
     )
 
 
@@ -249,23 +271,24 @@ def test_cycle1_summary_and_decisions_blocks_are_gone() -> None:
         assert cycle1_only not in fields
 
 
-def test_physical_year_has_twenty_one_leaf_fields() -> None:
-    """PhysicalYear carries ``year``, 20 per-node ProvenanceCells and the cost_breakdown block."""
-    assert len(PHYSICAL_YEAR_FIELDS) == 22
+def test_physical_year_is_a_year_two_breakdowns_and_cells() -> None:
+    """Every per-node field is a ProvenanceCell, but the year and the two parts lists."""
+    blocks = {"cost_breakdown": CostBreakdownBlock, "mass_breakdown": MassBreakdownBlock}
     for name, info in PhysicalYear.model_fields.items():
         if name == "year":
             assert info.annotation is int
             continue
-        if name == "cost_breakdown":
-            assert info.annotation is CostBreakdownBlock
+        if name in blocks:
+            assert info.annotation is blocks[name]
             continue
         assert info.annotation is ProvenanceCell, f"{name} is not a ProvenanceCell"
 
 
-def test_cost_breakdown_block_has_six_cell_fields() -> None:
-    """CostBreakdownBlock carries the five cost lines + the node total, all cells."""
+def test_cost_breakdown_block_carries_every_line_and_both_sums() -> None:
+    """The six cost lines, what the node costs up front, and everything over its life."""
     fields = CostBreakdownBlock.model_fields
-    assert set(fields.keys()) == {"compute", "bus", "solar", "radiator", "launch", "node_total"}
+    lines = {"compute", "bus", "solar", "radiator", "launch", "flying"}
+    assert set(fields.keys()) == lines | {"build_and_launch", "node_total"}
     for name, info in fields.items():
         assert info.annotation is ProvenanceCell, f"{name} is not a ProvenanceCell"
 
@@ -329,7 +352,7 @@ def test_run_metadata_carries_schema_version_and_generated_at() -> None:
 def test_minimal_valuation_output_constructs() -> None:
     """A minimum-valid SpaceModelOutput can be built."""
     out = _make_minimal_output()
-    assert out.metadata.schema_version == "v11"
+    assert out.metadata.schema_version == SCHEMA_VERSION
     assert "2026" in out.physical.years
     assert "2026" in out.business.years
     assert len(out.meta.validation.rules) == 1
@@ -404,10 +427,10 @@ def test_engine_stamps_the_current_schema_version(default_output: SpaceModelOutp
     """Objective: the artifact records the schema it follows.
 
     Expected: ``metadata.schema_version`` is :data:`SCHEMA_VERSION`, pinned
-    here to ``v11`` so a schema bump is always a deliberate test change.
+    here to ``v12`` so a schema bump is always a deliberate test change.
     """
     out = default_output
-    assert out.metadata.schema_version == SCHEMA_VERSION == "v11"
+    assert out.metadata.schema_version == SCHEMA_VERSION == "v12"
     assert out.metadata.base_year == 2026
     assert out.metadata.horizon_years == 10
 
@@ -423,7 +446,8 @@ def test_engine_per_year_cells_carry_values_and_provenance(
         if name == "year":
             assert isinstance(field, int)
             continue
-        cells = list(vars(field).values()) if isinstance(field, CostBreakdownBlock) else [field]
+        blocks = (CostBreakdownBlock, MassBreakdownBlock)
+        cells = list(vars(field).values()) if isinstance(field, blocks) else [field]
         for cell in cells:
             assert isinstance(cell, ProvenanceCell), f"{name} is not a ProvenanceCell"
             assert cell.value is not None, f"{name} has a None value"
@@ -588,9 +612,7 @@ def test_engine_output_roundtrips_via_model_validate(default_output: SpaceModelO
     """The engine's space artifact round-trips through JSON."""
     out = default_output
     rebuilt = SpaceModelOutput.model_validate(json.loads(out.model_dump_json()))
-    assert rebuilt.metadata.schema_version == "v11"
-    assert len(rebuilt.physical.years) == 11
-    assert rebuilt.physical.years["2026"].gpus_per_node.value == 253
+    assert rebuilt == out
 
 
 # ---------------------------------------------------------------------------

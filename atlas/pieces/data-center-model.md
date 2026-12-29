@@ -1,8 +1,8 @@
 # Data-center model
 
 **Maturity.** Stable: two recorded ten-year runs lock the base case (the
-default) and the feasibility case, each with its own GPU table and its own
-weights for solar and the radiator. Checked against the working tree of
+default) and the feasibility case, each with its own GPU table, its own
+satellite and its own ground bill. Checked against the working tree of
 2026-12-29.
 
 **Health.** By module; the piece's own Health is open, since its other
@@ -15,16 +15,19 @@ modules were never assessed:
   verdict types published.
 - `config.py`, `generations.py`, `fleet.py`, `volume.py`, `price.py`,
   `ground_config.py`, `input_manifest.py`, `output.py`, `json_output.py`,
-  `query_examples.py`, `text_report.py`, `cli.py`, `constants.py`: open,
+  `query_examples.py`, `text_report.py`, `cli.py`, `constants.py`,
+  `spacecraft.py`, `spacecraft_checks.py`, `bill.py`, `page_figures.py`: open,
   never assessed.
 
 **Role.** Models a Neutron-launched orbital AI-inference data center, year
-by year. Each fiscal year it picks the frontier GPU package generation, fits
-as many packages as the Neutron mass envelope allows, prices the node
-(compute, bus, solar, radiator, launch at the year's cadence), spreads the
-node's full cost over its service life, sells it at the revenue multiple R
-times what the ground pays a year for the same GPUs and power, and rolls the
-year's cohort into the living fleet. The ground reference model prices an
+by year. Each fiscal year it picks the frontier GPU package generation, sizes
+one satellite around each kilowatt of it (a panel that feeds it to its last
+day, a radiator that sheds all of that), fits as many packages as the Neutron
+mass envelope allows, costs the node (compute, bus, solar, radiator, launch at
+the year's cadence, and flying it), spreads that over its service life, sells
+it at the revenue multiple R times whichever costs more, the ground for the
+same work or the node itself, and rolls the year's cohort into the living
+fleet. The ground reference model prices an
 equivalent ground cohort for the anchor year's deployed cohort over its
 service life and reports the orbit-to-ground ratio.
 
@@ -34,8 +37,8 @@ assumption-index entry for every input).
 
 **Edges.**
 - In: `code/scenarios/default.yaml` (blocks `metadata`, `cadence`, `fleet`,
-  `volume`, `r_band`, `price`, `launch_cost`, `gospel`, `slopes`, optional
-  `generations`) and `code/scenarios/ground_default.yaml`, the ground's one
+  `spacecraft`, `volume`, `r_band`, `price`, `launch_cost`, `gospel`, `slopes`,
+  optional `generations`) and `code/scenarios/ground_default.yaml`, the ground's one
   home, which the price (`price.ground` names the file) and the ground
   reference both read (the assumptions page); the defaults in `constants.py`,
   each with a source class; the cadence spine, cohort cliff, cell and
@@ -60,15 +63,19 @@ reference: callers never recreate their internal logic.
 | `engine.py` | the run: `run_valuation`, the per-node math, the cadence year |
 | `generations.py` | the GPU roadmap: `KNOWN_GENS`, extrapolation, `frontier_at` |
 | `fleet.py` | cohorts, R interpolation, the living-fleet rollup |
-| `price.py` | the year's price of a node: the ground's yearly cost of it, and the revenue and profit at each R |
-| `volume.py` | stowed volume against the fairing (reported; mass alone sets the package count) |
+| `spacecraft.py` | the one satellite: its settings (`SpacecraftConfig`), the panel's and the radiator's size, and every weight, cost and hour read off them (`Spacecraft`) |
+| `spacecraft_checks.py` | is a published node one machine, worked back from its own numbers (`problems`) |
+| `bill.py` | who pays for what: each side's jobs, each paid for once (`Job`, `not_paid_once`) |
+| `price.py` | the year's price of a node: the ground's yearly cost of it, the node's cost over that, and the revenue, profit and margin at each R |
+| `volume.py` | stowed volume, both wings folded, against the fairing (reported; mass alone sets the package count) |
 | `input_manifest.py` | the input tree, the `*_SPECS` claim tables, the flat `inputs.assumption_index` |
 | `output.py` | the artifact schema and its `SCHEMA_VERSION` |
 | `json_output.py` | artifact assembly, its data dictionary built by the shared walker in `code/src/common/meta.py` |
-| `validation.py` | `meta.validation_results`: the V-rules, the model invariants and, for the default only, three default guards: the anchor-year capacity band (a fixed range, so a moved default can fail it), the central R, sold on the ground's cost, and the service life (each compared with its code default, so it moves with the default, though its check ID spells the value) |
+| `validation.py` | `meta.validation_results`: the V-rules, the model invariants and, for the default only, three default guards: the anchor-year capacity band (a fixed range, so a moved default can fail it), the central R, sold on the higher cost, and the service life (each compared with its code default, so it moves with the default, though its check ID spells the value) |
 | `query_examples.py` | the worked `jq` examples, addressed to the anchor year |
 | `ground_config.py` | the ground's settings (`GroundReferenceConfig`), their claim table `GROUND_INPUT_SPECS`, and the one home of the ground's sums (`ground_cost_lines`) |
 | `ground.py` | the ground reference: anchor, input manifest, cost lines, comparison |
+| `page_figures.py` | the home of every figure on the data center's pages (`data_center/page_figures.tsv`), and the command that writes them again after a promotion |
 | `text_report.py`, `cli.py`, `constants.py` | the human report, the `rklb-value` command, the defaults (to change one, the assumptions page's checklist) |
 
 **Patterns.** Kept: frozen typed records inside and Pydantic at the
@@ -86,18 +93,23 @@ versus living fleet, revenue multiple (R), feasibility case, margin (see
 
 **State.**
 - The price's basis (`price.basis`) says what R multiplies. The base case
-  takes the ground's cost, so what orbit alone pays (bus, solar, radiator,
-  launch) moves the margin, never the revenue, while a ground value or a GPU
-  price moves the revenue. The feasibility case takes its own cost, so R sets
-  its margin, and it names its own GPU table (`generations:` in the scenario).
-  The low, central and high R bands are trajectories with year anchors, linear
-  between them.
-- The comparison counts building and launching. Flying the fleet and lost
-  hours are a stated estimate outside the model (`RLDC-ORBIT-UNCOUNTED-2036`).
+  takes the higher of two yearly costs, the ground's for the hours the node
+  works and the node's own. A node dearer than the ground keeps exactly a third,
+  whatever it costs; a cheaper one keeps more. The feasibility case takes its own
+  cost, so R sets its margin, and it names its own GPU table (`generations:` in
+  the scenario) and its own ground bill (`price.ground`). The low, central and
+  high R bands are trajectories with year anchors, linear between them; the
+  default's low is its central, since nothing sells under it.
+- There is one count: building, launching and flying a node, and its hours in
+  Earth's shadow, are in every cost, price and margin (`RLDC-ORBIT-FLYING`,
+  `RLDC-ORBIT-SHADOW`). The feasibility case sets both to zero, as July had them.
+- A weight or a cost a kilowatt travels with the area it was set on
+  (`solar_set_at_m2_per_kw`, `radiator_set_at_m2_per_kw`), so it follows the size
+  the node flies. The load both sides run at has one home, the ground file's
+  `utilization`.
 - The default flies the deployed double-sided radiator
   (`metadata.radiator_architecture: deployed_double_sided`). The co-mounted
-  posture (0.012 to 0.013 t/kW) survives as an older, heavier setting the
-  public documents name, and as live dials in the older
+  posture (12 kg a kilowatt) survives as an older, heavier setting in the older
   sensitivities and the volume fixture (the assumptions page).
 - The mass envelope is a block-upgrade scenario value
   (`gospel.mass_envelope_t`, claim `RLDC-PAYLOAD-SSO-UPGRADE`, supported by
@@ -120,17 +132,16 @@ rest under the first.
 - The `gross_profit_*` rename is a charter goal (approved, not executed);
   the word conflict is in `CONTEXT.md`; how far the rename reaches is Q7
   (below).
-- Undecided: a radiator floor for the deployed architecture in rule V17
-  (decision D7 in `.agent/lifecycle/review_fixes_session_state_09_24.md` (local)).
 - The mass envelope sits above Neutron's published SSO curve by more than
   the block-upgrade band the research assumes, per the Flatellite
   experiment's research B, confirmed by its validation D
   (`.agent/other/flatellite_dimensions_09_29/RESEARCH_TRACKER.md` (local));
   the investor has not yet taken it up as a data-center item.
 - The load-bearing uncertainties: launch cost, the payload upgrade, what solar
-  and the radiator weigh and cost, the GPU generation extrapolation. Ground
-  refinements (facility, energy, cooling, operations, utilization, package
-  cost) would move the ground reference and, through the price, the revenue.
+  and the radiator weigh and cost, how fast silicon fades and how hot the
+  radiator runs, the GPU generation extrapolation. Ground refinements (the site,
+  the network, energy, operations, utilization, package cost) would move the
+  comparison and, where the ground is the dearer side, the revenue.
 - The ground-to-orbit link architecture is undecided
   (`data_center/CURRENT_STATE.md`).
 - Low-priority follow-ups from the 09-24 review: per-field citations for the
@@ -256,10 +267,12 @@ both cases' ratios (`test_ground_reference.py`, which also ties the price to
 the ground reference). Around them: the engine, fleet, generations, volume,
 config, constants, cadence, naming, validation, output, query-example,
 text-report, run-window, command and promotion suites,
-`test_input_manifest.py` and `test_provenance_uses.py`, and
+`test_input_manifest.py` and `test_provenance_uses.py`,
+`test_spacecraft.py` (one machine to 2040, a hand calculation beside the
+engine, each planted fault refused), `test_bill.py`, `test_pages.py` (every
+figure on the data center's pages is what its home says), and
 `test_committed_meta.py` (what it holds the committed files to: the promotion
-page). Missed: the committed ground reference's values (the promotion page)
-and the conclusion's numbers (the conclusions page).
+page). Missed: the committed ground reference's values (the promotion page).
 
 **If this changes, update here.** A module added or split; a dial block; the
 artifact's top-level shape; the anchor rule; the price rule.

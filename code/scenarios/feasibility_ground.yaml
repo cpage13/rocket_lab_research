@@ -1,0 +1,20 @@
+# =============================================================================
+# rklb-value: JULY'S GROUND BILL, kept for the feasibility (bear) case
+# =============================================================================
+#
+# What feasibility.yaml is held against, so its 1.28 times the ground stays what
+# it was. It charges two things twice, which ground_default.yaml no longer does:
+# a cooling line of $4M a megawatt on top of the $18M site that already has its
+# cooling in it, and power to the racks, in the site and again with the network.
+# On today's bill the same node costs 1.36 times the ground. Do not move a value.
+# =============================================================================
+
+scenario_name: "July's ground bill, as it stood"
+
+gpu_package_cost_multiplier: 1.0
+facility_shell_fitout_musd_per_mw: 22.0   # the $18M site, and a cooling line of $4M on top of it
+network_musd_per_mw: 7.015                # the network, with power to the racks in it
+energy_price_usd_per_mwh: 85.0
+pue: 1.25
+utilization: 0.85
+operations_maintenance_musd_per_mw_year: 1.5

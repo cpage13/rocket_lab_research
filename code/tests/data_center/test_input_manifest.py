@@ -35,7 +35,7 @@ from data_center.output import SpaceModelOutput
 # Default cell count: 101 scalar and generation cells, the 18 R-band anchor
 # cells (three bands of six anchors), and the price's basis with its eight
 # ground costs.
-_DEFAULT_INDEX_SIZE = 128
+_DEFAULT_INDEX_SIZE = 133
 
 
 type RunScenario = Callable[[str], SpaceModelOutput]
@@ -79,7 +79,7 @@ def test_assumption_index_holds_every_cell_of_the_typed_tree(
 
     Expected: the index keys equal the paths of every cell in the typed
     tree, the central 2026 anchor is indexed, the source-status summary
-    counts every indexed cell, and the default index has 128 entries.
+    counts every indexed cell, and the default index has 133 entries.
     """
     output = run_scenario(name)
     tree_paths = [cell.path for cell in collect_input_cells(output.inputs.config)]
@@ -92,26 +92,28 @@ def test_assumption_index_holds_every_cell_of_the_typed_tree(
         assert len(output.inputs.assumption_index) == _DEFAULT_INDEX_SIZE
 
 
-def test_radiator_dials_describe_the_investor_set_deployed_radiator(
+def test_the_investors_four_wing_values_say_so_and_name_the_area_they_were_set_on(
     run_scenario: RunScenario,
 ) -> None:
-    """Objective: the rebased radiator dials carry current source metadata.
+    """Objective: a weight or a cost a kilowatt never travels without its area.
 
-    Expected: both radiator mass cells cite RLDC-SOLAR-RADIATOR-MASS with
-    status ``scenario`` and an investor-set deployed double-sided rationale;
-    no cell or config description still calls the default the single-face
-    co-mounted 0.012 posture.
+    Expected: the two weights and two costs are ``scenario`` cells the investor
+    set, on their own claims; the two areas they were set at, and every size the
+    model works out, stand on evidence and are nobody's choice.
     """
-    output = run_scenario("default")
-    physical = output.inputs.config.physical
-    for cell in (physical.radiator_t_per_kw_pre, physical.radiator_t_per_kw_post):
-        assert _claims(cell) == {"RLDC-SOLAR-RADIATOR-MASS"}
-        assert cell.source_status == "scenario"
-        assert "deployed double-sided" in cell.rationale
-        assert "Investor-set (2026-12-29)" in cell.rationale
-        assert "lifts this to 0.012" not in cell.description
-        assert "co-mounted radiator dial" not in cell.rationale
-    assert "inert" in physical.tjmax_lift_year.rationale
+    craft = run_scenario("default").inputs.config.spacecraft
+    for cell, claim in (
+        (craft.solar_kg_per_kw, "RLDC-SOLAR-RADIATOR-MASS"),
+        (craft.radiator_kg_per_kw, "RLDC-SOLAR-RADIATOR-MASS"),
+        (craft.solar_usd_per_kw, "RLDC-SOLAR-RADIATOR-COST"),
+        (craft.radiator_usd_per_kw, "RLDC-SOLAR-RADIATOR-COST"),
+    ):
+        assert _primary_rldc_claim(cell) == claim
+        assert cell.source_status == SourceStatus.SCENARIO
+        assert "Investor-set" in (cell.source_refs[0].note or "")
+    for cell in (craft.solar_set_at_m2_per_kw, craft.radiator_set_at_m2_per_kw):
+        assert _claims(cell) == {"THR-021"}
+        assert cell.source_status == SourceStatus.SOURCED_ESTIMATE
 
 
 def test_cadence_ceiling_is_the_horizon_scoped_parameter(run_scenario: RunScenario) -> None:
@@ -133,19 +135,15 @@ def test_fairing_volume_and_solar_mass_dials_cite_their_rldc_claims(
 ) -> None:
     """Objective: the two dials cite the ledger rows that describe them.
 
-    The original trigger: the fairing-volume cell cited NTR-004 (a payload
-    mass claim, no volume evidence) as ``sourced_estimate``, and the
-    solar-mass cell cited THR-006 alone, while ``RLDC-FAIRING-VOLUME-80M3``
-    and ``RLDC-SOLAR-RADIATOR-MASS`` (both ``scenario``) describe the two
-    dials. Expected: each cell cites its RLDC claim first with status
-    ``scenario``; the fairing cell drops NTR-004 and cites the research note
-    behind its envelope estimate; the solar cell cites THR-021, whose areas
-    its weight is counted on, and no longer THR-006, whose array it does not
-    fly; the scenario YAML stays the last reference of both.
+    The original trigger: the fairing-volume cell cited NTR-004, a payload mass
+    claim. Expected: each cell cites its RLDC claim first with status
+    ``scenario``; the fairing cell cites the research note behind its envelope
+    estimate; the solar cell cites THR-021, whose areas its weight is counted
+    on; the scenario YAML stays the last reference of both.
     """
     config = run_scenario("default").inputs.config
     fairing = config.volume.neutron_fairing_usable_volume_m3
-    solar = config.physical.solar_mass_t_per_kw
+    solar = config.spacecraft.solar_kg_per_kw
     assert fairing.source_status == SourceStatus.SCENARIO
     assert solar.source_status == SourceStatus.SCENARIO
     assert [(ref.ref_type, ref.ref) for ref in fairing.source_refs] == [
@@ -180,7 +178,7 @@ def test_rldc_cited_inputs_carry_the_ledger_source_status(
         if (claim := _primary_rldc_claim(cell)) is not None
     }
     assert "inputs.config.volume.neutron_fairing_usable_volume_m3" in cited
-    assert "inputs.config.physical.solar_mass_t_per_kw" in cited
+    assert "inputs.config.spacecraft.solar_kg_per_kw" in cited
     assert cited["inputs.config.physical.bus_base_musd"][0] == "RLDC-BUS-COST"
     mismatched = {
         path: (claim, status, ledger.get(claim))
@@ -214,7 +212,7 @@ def test_default_scenario_publishes_no_override_and_no_calendar_labels(
         ("conservative", "inputs.config.fleet.service_life_years", "RLDC-SERVICE-LIFE-5Y"),
         ("conservative", "inputs.config.revenue.central.2026", "RLDC-REVENUE-MULTIPLE-1_5X"),
         ("ambitious", "inputs.config.cadence.launches_at_year_10", "RLDC-CADENCE-90"),
-        ("ambitious", "inputs.config.physical.radiator_t_per_kw_post", "RLDC-SOLAR-RADIATOR-MASS"),
+        ("ambitious", "inputs.config.spacecraft.radiator_kg_per_kw", "RLDC-SOLAR-RADIATOR-MASS"),
     ],
 )
 def test_overridden_values_do_not_carry_the_default_claim(
@@ -224,7 +222,7 @@ def test_overridden_values_do_not_carry_the_default_claim(
 
     The original trigger: conservative's 3-year life cited
     RLDC-SERVICE-LIFE-5Y (a five-year claim); its 1.40 R and ambitious's
-    120 launches and co-mounted radiator dial cited default-value claims.
+    120 launches and heavier radiator cited default-value claims.
     Expected: each such cell is a ``scenario_override`` with status
     ``scenario``, cites only the scenario YAML, and its rationale names the
     default it replaced.

@@ -109,7 +109,7 @@ read the resume point it names: it holds what is decided but not built.
   that holds a catalog file named LIBRARY.md, at its top or in a wiki folder:
   - `.agent/other/flatellite_dimensions_09_29/` (local): how large a Flatellite (Rocket Lab's flat, stackable satellite, the body the Iridium model's panel stands for) can be, and how many stack per Neutron launch. Answer (validated; the counts derive from estimates, low confidence): a panel of at most 15.4 m^2 (about 4.1 by 4.0 m), which the investor approved as the panel; 15 per launch today, read at 53 degrees (11 to 20; about 12 on the polar shell's lift, `NTR-004`); on a block-upgraded Neutron (11 to 26), 16 with the stack kept in the fairing's cylinder (the investor's approved default; on the polar lift the top of the upgrade's range), 17 to 19 only if it rises into the nose. The published Iridium model flies the approved panel and 16 per launch (the communications page). Start at its LIBRARY.md.
   - `.agent/other/ground_infrastructure_2036/` (local): what a 2036 ground AI data center costs, line by line. Answer so far (its second wave, 2026-12-23): the model charges a whole building to five years; charged for five years of fifteen, the 2036 ground cohort costs $5.92B, not $7.10B (`RLDC-GROUND-COST-BASIS`). Its front page's Status line is stale. Start at its LIBRARY.md.
-  - `.agent/other/feasibility_dc_scale/` (local): whether the orbital data center comes near the ground's cost once solar, the radiator, Neutron and its second stage come off a production line. Answer so far (its conclusion, version 3a): on building and launching, 1.28 to 0.87 times the ground in 2036 (0.82 on the GPU table of 2026-12-25 and the weights of 2026-12-29); about level, 0.97, with flying the fleet and lost hours counted. Its values are the data center's default since 2026-12-24, its weights for solar and the radiator since 2026-12-29. Its catalog is in its wiki folder; start at its README.md.
+  - `.agent/other/feasibility_dc_scale/` (local): whether the orbital data center comes near the ground's cost once solar, the radiator, Neutron and its second stage come off a production line. Answer so far (its conclusion, version 3a): everything counted, a 2036 launch costs about what the ground pays for the same work, 1.01 times it, and from 2037 a little less (2026-12-29). Its values are the data center's default since 2026-12-24, its weights for solar and the radiator since 2026-12-29. Its catalog is in its wiki folder; start at its README.md.
   - `.agent/other/starlink_ai1/` (local): do SpaceX's AI-1 specs match the model's mass and thermal ratios? Answer, on SpaceX's revealed specs: AI-1 matched on silicon and solar and beat the model on the radiator, whose deployed double-sided design the default now flies; published as `data_center/ai1_comparison.md`. Start at its LIBRARY.md.
   - `.agent/other/wiki_rklb_runway/` (local): how many years Rocket Lab could fund itself at its current burn if Neutron slips, with and without Iridium, beside Astra's burn. Answer (closed 2026-10-14, on filings to 2026-06-30): not like Astra; Rocket Lab burns about half its revenue where Astra burned 24 to 29 times its revenue, and its cash covers about 6.4 years of today's burn with Neutron earning nothing (7.0 to 8.5 after the Iridium close). Start at its LIBRARY.md.
   - `.agent/other/wiki_terminal_uplink/` (local): what upload speed the small and mounted terminals get on the modeled network, and whether the upload side carries every seat the download sizes. Answer: see its front page's Status (open). Start at its LIBRARY.md.
@@ -350,16 +350,20 @@ The glossary, `CONTEXT.md`, holds the words; across pieces:
   the living fleet stay separate: rules V14 and V16 and the model invariants
   in `code/src/data_center/validation.py`, tested in `test_validation.py`
   and `test_validation_results.py`.
-- The data center sells at R times what the ground pays a year for the same
-  GPUs and power, because a customer pays what the ground would charge (the
-  investor's rule, `RLDC-PRICE-GROUND-BASIS`): a cheaper node earns a wider
-  margin, and no independent revenue dial exists. The feasibility case sells
-  at R times its own cost. Guards: `test_naming.py` (revenue and profit stay
-  apart), `test_compute_year_revenue_is_r_times_the_basis_cost` and
-  `test_a_scenario_sells_at_its_multiple_of_the_ground_reference`.
+- The data center sells at R times whichever costs more a year, the ground for
+  the same work or the node itself (the investor's rule,
+  `RLDC-PRICE-GROUND-BASIS`): a cheaper node earns a wider margin, a dearer one
+  still keeps a third, and no independent revenue dial exists. The feasibility
+  case sells at R times its own cost. Guards: the rule `a_node_keeps_a_third`,
+  `test_naming.py` (revenue and profit stay apart),
+  `test_compute_year_revenue_is_r_times_the_basis_cost` and
+  `test_a_scenario_sells_at_its_multiple_of_whichever_costs_more`.
+- A node is one satellite: its panel feeds every GPU package to the last day, and
+  no part has two sizes. Each side of the ground comparison pays for each thing
+  once. Guards: the rule `one_satellite` and the ground reference's
+  `each_thing_paid_for_once`, tested in `test_spacecraft.py` and `test_bill.py`.
 - Data-center promotion writes nothing when any check fails
-  (`test_cli_promote.py`); a warning, such as the 25 percent margin floor's,
-  refuses nothing. The two communications commands and the product
+  (`test_cli_promote.py`); a warning refuses nothing. The two communications commands and the product
   case's have no gate of results, and their refusals are listed once, on
   the promotion page: the saturation command writes only a curve that
   passes its completeness check (`check_curve_complete`), the Iridium

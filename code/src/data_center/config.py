@@ -5,8 +5,10 @@ fleet / volume / cadence / R-band blocks:
 
 * :class:`ValuationConfig` carries:
     * ``gospel: GospelInputs``: the locked numeric anchors (mass envelope,
-      bus dynamics, solar/radiator $/kW, radiator t/kW pre/post Tjmax lift,
-      release cadence).
+      bus, release cadence).
+    * ``spacecraft: SpacecraftConfig``: the satellite's panel and radiator,
+      whose sizes set their weight, cost, room and hours
+      (:mod:`data_center.spacecraft`).
     * ``slopes: GenerationSlopes``: post-Feynman per-generation growth
       slopes used to extrapolate generations beyond ``KNOWN_GENS``.
     * ``generations: list[GenerationSpec] | None``: optional per-generation
@@ -83,16 +85,10 @@ from data_center.constants import (
     R_BAND_CENTRAL_ANCHORS_DEFAULT,
     R_BAND_HIGH_ANCHORS_DEFAULT,
     R_BAND_LOW_ANCHORS_DEFAULT,
-    RADIATOR_COST_MUSD_PER_KW,
-    RADIATOR_T_PER_KW_POST,
-    RADIATOR_T_PER_KW_PRE,
+    RADIATOR_PITCH_MM,
     RELEASE_CADENCE_YR,
     SERVICE_LIFE_YEARS,
-    SI_BOL_EFFICIENCY,
-    SOLAR_COST_MUSD_PER_KW,
-    SOLAR_MASS_T_PER_KW,
     STOWED_PITCH_MM,
-    TJMAX_LIFT_YEAR,
 )
 from data_center.generations import (
     FRONTIER_YEAR_TOLERANCE,
@@ -105,6 +101,7 @@ from data_center.generations import (
     validate_generation_order,
 )
 from data_center.ground_config import GroundReferenceConfig
+from data_center.spacecraft import Spacecraft, SpacecraftConfig
 
 logger = logging.getLogger(__name__)
 
@@ -150,15 +147,12 @@ class RadiatorArchitecture(StrEnum):
 
     * ``SINGLE_FACE_CO_MOUNTED``: solar on one side, radiator on the other
       side of the same panel (the D16 lock, 2026-06; one radiating face,
-      cold operation, the conservative 0.010-0.014 t/kW band, V17's floor).
+      cold operation, the conservative 0.010-0.014 t/kW band).
     * ``DEPLOYED_DOUBLE_SIDED``: a dedicated deployed radiator wing, edge-on
       to the sun, radiating from both faces and run hot (the AI-1 class;
       investor decision 2026-07-14 superseding the D16 lock for the default:
       the model semi-copies the AI-1 architecture because a radiator backed
       by the solar array loses a radiating face and absorbs array heat).
-      V17's co-mounted floor does not apply; the default's 0.005 t/kW, the
-      whole wing with its coolant, pumps and boom, is the matching mass
-      posture.
 
     No ``MIXED`` member: one architecture per run.
     """
@@ -212,27 +206,25 @@ class FleetDials(BaseModel):
 
 
 class VolumeDials(BaseModel):
-    """Volume-envelope dials for the stowed solar+radiator volume check.
+    """How thick the wings fold, and the room the rocket has for them.
 
-    All defaults are R1-sourced. Consumed by :mod:`data_center.volume`;
-    the volume check is for transparency and does NOT gate package count
-    (mass-only binding, D6). The stowed array volume is the deployed array
-    area times the stowed panel pitch (a stowed array is a stack of panels),
-    so the block needs no deployed-to-stowed area ratio.
+    Consumed by :mod:`data_center.volume`. The check does NOT gate package
+    count (mass-only binding, D6). A folded wing is a stack of panels, so its
+    volume is its area times the thickness of one, and the areas are the
+    satellite's own (:mod:`data_center.spacecraft`).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    si_bol_efficiency: float = Field(
-        default=SI_BOL_EFFICIENCY,
-        gt=0,
-        lt=1,
-        description="Si beginning-of-life AM0 conversion efficiency.",
-    )
     stowed_pitch_mm: float = Field(
         default=STOWED_PITCH_MM,
         gt=0,
-        description="Per-panel stowed thickness (Si + co-mounted radiator), mm.",
+        description="Thickness of one folded solar panel, mm.",
+    )
+    radiator_pitch_mm: float = Field(
+        default=RADIATOR_PITCH_MM,
+        ge=0,
+        description="Thickness of one folded radiator panel, mm.",
     )
     mounting_overhead_pct: float = Field(
         default=MOUNTING_OVERHEAD_PCT,
@@ -254,10 +246,9 @@ class GospelInputs(BaseModel):
     fields that moved to dedicated v8 blocks** (D18/D24): ``r_revenue_cost``
     (→ :class:`RBand`), ``launch_y0_musd`` / ``launch_y10_musd`` (→
     :class:`LaunchCostDials`), ``service_life_years`` (→ :class:`FleetDials`),
-    and ``base_year`` / ``horizon_years`` (→ :class:`MetadataConfig`). What
-    remains is the genuinely-gospel physical + cost-dial set: the mass and
-    volume envelopes, the Tjmax-lift state, the solar / radiator t/kW, the
-    bus + solar + radiator cost dials, and the generation release cadence.
+    and ``base_year`` / ``horizon_years`` (→ :class:`MetadataConfig`). The
+    panel and radiator live in ``spacecraft``. What remains: the mass envelope,
+    the bus's weight, room and cost, and the generation release cadence.
 
     Defaults reproduce plan § 0's central case exactly, so a config
     constructed with no arguments, or a YAML omitting the ``gospel`` block,
@@ -297,15 +288,6 @@ class GospelInputs(BaseModel):
         ),
         ge=0.0,
     )
-    tjmax_lift_year: int = Field(
-        default=TJMAX_LIFT_YEAR,
-        description=(
-            "Year index (0-based) at which the radiator dial switches from "
-            "'radiator_t_per_kw_pre' to 'radiator_t_per_kw_post' (D11). Inert "
-            "when the two dials are equal, as in the investor-set default."
-        ),
-        ge=0,
-    )
     bus_base_musd: float = Field(
         default=BUS_BASE_MUSD,
         description="Year-0 bus cost (vehicle + avionics + propulsion), $M.",
@@ -326,49 +308,6 @@ class GospelInputs(BaseModel):
             "'bus_flatten_after_yr' (negative = decline)."
         ),
         gt=BUS_GROWTH_PRE_FLOOR,
-    )
-    solar_cost_musd_per_kw: float = Field(
-        default=SOLAR_COST_MUSD_PER_KW,
-        description="Solar-array cost per kilowatt of flown power, $M/kW.",
-        gt=0.0,
-    )
-    radiator_cost_musd_per_kw: float = Field(
-        default=RADIATOR_COST_MUSD_PER_KW,
-        description="Radiator cost per kilowatt of flown power, $M/kW.",
-        gt=0.0,
-    )
-    solar_mass_t_per_kw: float = Field(
-        default=SOLAR_MASS_T_PER_KW,
-        description="Solar-array mass per kilowatt of flown power, t/kW.",
-        gt=0.0,
-    )
-    radiator_t_per_kw_pre: float = Field(
-        default=RADIATOR_T_PER_KW_PRE,
-        description=(
-            "Radiator mass per kW of flown power before the Tjmax lift (model "
-            "years before 'tjmax_lift_year'), t/kW. The investor-set default "
-            "(2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed "
-            "double-sided radiator run hot, 0.005 t/kW with its coolant, "
-            "pumps and boom counted, equal to the "
-            "post-lift dial so the Tjmax step is inert. The single-face "
-            "co-mounted 0.012 to 0.013 t/kW posture is an older, "
-            "heavier setting."
-        ),
-        gt=0.0,
-    )
-    radiator_t_per_kw_post: float = Field(
-        default=RADIATOR_T_PER_KW_POST,
-        description=(
-            "Radiator mass per kW of flown power from the Tjmax lift on "
-            "('tjmax_lift_year' and later), t/kW. The investor-set default "
-            "(2026-12-29, RLDC-SOLAR-RADIATOR-MASS) is a deployed "
-            "double-sided radiator run hot, 0.005 t/kW with its coolant, "
-            "pumps and boom counted; the "
-            "temperature and architecture win is booked here in mass, never "
-            "in the cost dials. The single-face co-mounted 0.012 to 0.013 "
-            "t/kW posture is an older, heavier setting."
-        ),
-        gt=0.0,
     )
     release_cadence_yr: float = Field(
         default=RELEASE_CADENCE_YR,
@@ -553,10 +492,10 @@ def anchor_year(base_year: int, horizon_years: int) -> int:
 
 
 class PriceBasis(StrEnum):
-    """Whose annual cost the multiple R multiplies."""
+    """Which annual cost the multiple R multiplies."""
 
-    GROUND_COST = "ground_cost"
-    """What the ground pays for the same GPUs and power (the default)."""
+    HIGHER_COST = "higher_cost"
+    """Whichever costs more for the same work, the ground or the node (the default)."""
 
     OWN_COST = "own_cost"
     """What the node itself costs (the feasibility case)."""
@@ -572,8 +511,11 @@ class PriceDials(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     basis: PriceBasis = Field(
-        default=PriceBasis.GROUND_COST,
-        description="Whose annual cost R multiplies: the ground's or the node's own.",
+        default=PriceBasis.HIGHER_COST,
+        description=(
+            "Which annual cost R multiplies: the higher of the ground's (for the hours the "
+            "node works) and the node's own, or always the node's own."
+        ),
     )
     ground: GroundReferenceConfig = Field(
         default_factory=GroundReferenceConfig,
@@ -615,11 +557,12 @@ class ValuationConfig(BaseModel):
 
     gospel: GospelInputs = Field(
         default_factory=GospelInputs,
-        description=(
-            "Locked numeric anchors from plan § 0 (mass envelope, R, "
-            "launch endpoints, bus dynamics, solar/radiator $/kW, radiator "
-            "t/kW pre/post Tjmax lift, release cadence, horizon)."
-        ),
+        description=("Locked numeric anchors from plan § 0 (mass envelope, bus, release cadence)."),
+    )
+
+    spacecraft: SpacecraftConfig = Field(
+        default_factory=SpacecraftConfig,
+        description="The satellite's panel and radiator, flying it, and its hours in shadow.",
     )
 
     slopes: GenerationSlopes = Field(
@@ -722,6 +665,24 @@ class ValuationConfig(BaseModel):
             ) from exc
         return self
 
+    def build_spacecraft(self) -> Spacecraft:
+        """The run's one satellite, drawing the load the ground's costs are worked out at.
+
+        Raises:
+            ValueError: If its panel would be dead before the service life is up.
+        """
+        return Spacecraft(
+            config=self.spacecraft,
+            utilization=self.price.ground.utilization,
+            service_life_years=self.fleet.service_life_years,
+        )
+
+    @model_validator(mode="after")
+    def _panel_outlives_service(self) -> ValuationConfig:
+        """Refuse at load a panel that fades to nothing while the node is in service."""
+        self.build_spacecraft()
+        return self
+
     def listed_generations(self) -> list[GenerationSpec]:
         """Return the run's listed generation roadmap, before extrapolation.
 
@@ -763,7 +724,7 @@ def _default_metadata() -> MetadataConfig:
 def config_from_dict(data: dict[str, Any]) -> ValuationConfig:
     """Build a :class:`ValuationConfig` from an already-parsed mapping.
 
-    Top-level keys are the v8 block names: ``gospel``, ``slopes``,
+    Top-level keys are the block names: ``gospel``, ``spacecraft``, ``slopes``,
     ``generations``, ``scenario_name``, ``metadata``, ``cadence``,
     ``fleet``, ``volume``, ``r_band``, ``price``, ``launch_cost``, all optional.
     ``generations`` is a list of per-generation specs (each validated

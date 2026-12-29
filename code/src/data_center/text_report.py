@@ -57,7 +57,7 @@ _KEY_FORMULA_NAMES: Final[tuple[FormulaName, ...]] = (
     "n_packages_from_mass_envelope",
     "kw_per_node_from_n_and_kw_per_pkg",
     "cost_annual_per_node_from_breakdown",
-    "revenue_annual_per_node_from_ground_cost_and_r",
+    "revenue_annual_per_node_from_higher_cost_and_r",
     "revenue_annual_per_node_from_cost_and_r",
     "revenue_annual_fleet_from_cohorts",
     "living_fleet_from_cohort_cliff",
@@ -157,8 +157,8 @@ def _render_provenance_summary(output: SpaceModelOutput) -> list[str]:
 def _render_rband(output: SpaceModelOutput) -> list[str]:
     """The low / central / high R-band revenue trajectory.
 
-    R multiplies the annual cost the scenario's price basis names (the
-    ground's, or the node's own), in three trajectories. This section
+    R multiplies the annual cost the scenario's price basis names (the higher
+    of the ground's and the node's, or the node's own), in three trajectories. This section
     shows, first, the input R anchors per trajectory (the
     source-of-truth dials a sweep would edit), then a per-year table of
     fleet revenue over the fleet's own cost and the fleet annual
@@ -174,8 +174,8 @@ def _render_rband(output: SpaceModelOutput) -> list[str]:
     lines: list[str] = []
     lines += _section_header("R-BAND REVENUE TRAJECTORY")
     lines.append("")
-    on_ground = output.inputs.config.price.basis.value == PriceBasis.GROUND_COST
-    payer = "the ground's" if on_ground else "the node's own"
+    on_higher = output.inputs.config.price.basis.value == PriceBasis.HIGHER_COST
+    payer = "the higher of the ground's and the node's" if on_higher else "the node's own"
     lines.append(f"  Revenue is R times {payer} annual cost, on three trajectories.")
     lines.append("  The x columns are fleet revenue over the fleet's own cost.")
     lines.append("")
@@ -299,17 +299,22 @@ def _render_year_economics(output: SpaceModelOutput) -> list[str]:
     lines += _section_header("PER-YEAR PER-NODE ECONOMICS (annualized, $M/yr)")
     lines.append("")
     lines.append(
-        f"  {'FY':>4} {'cost':>8} {'rev_low':>9} {'rev_ctr':>9} {'rev_high':>9} {'profit_ctr':>11}"
+        f"  {'FY':>4} {'cost':>8} {'over_grnd':>10} {'rev_low':>9} {'rev_ctr':>9} "
+        f"{'rev_high':>9} {'profit_ctr':>11} {'mgn_ctr':>8}"
     )
-    lines.append(f"  {'-' * 4} {'-' * 8} {'-' * 9} {'-' * 9} {'-' * 9} {'-' * 11}")
+    lines.append(
+        f"  {'-' * 4} {'-' * 8} {'-' * 10} {'-' * 9} {'-' * 9} {'-' * 9} {'-' * 11} {'-' * 8}"
+    )
     for fy, py in _sorted_physical(output):
         lines.append(
             f"  {fy:4d} "
             f"{as_float(py.cost_annual_per_node_musd):8.2f} "
+            f"{as_float(py.cost_over_ground):10.3f} "
             f"{as_float(py.revenue_annual_per_node_musd_low):9.2f} "
             f"{as_float(py.revenue_annual_per_node_musd_central):9.2f} "
             f"{as_float(py.revenue_annual_per_node_musd_high):9.2f} "
-            f"{as_float(py.gross_profit_annual_per_node_musd_central):11.2f}"
+            f"{as_float(py.gross_profit_annual_per_node_musd_central):11.2f} "
+            f"{as_float(py.margin_per_node_pct_central):7.1f}%"
         )
     return lines
 
@@ -320,7 +325,7 @@ def _render_fleet(output: SpaceModelOutput) -> list[str]:
     The fleet table is the headline operational view: one row per
     fiscal year carrying the launch cadence, nodes deployed, the living
     fleet under the service-life cliff, kW on orbit, the fleet annual revenue
-    across the full R band (low / central / high), and the gross-margin
+    across the full R band (low / central / high), and the margin
     band. ``mgn l/c/h`` packs the three R-band margins into one column.
     """
     lines: list[str] = []
@@ -446,5 +451,5 @@ def render_headline(output: SpaceModelOutput) -> str:
         f"N {n0} -> {nh} packages/node; "
         f"living fleet {living} nodes; "
         f"fleet annual revenue ${rev:,.0f}M (central R); "
-        f"gross margin {margin:.0f}%"
+        f"margin {margin:.0f}%"
     )

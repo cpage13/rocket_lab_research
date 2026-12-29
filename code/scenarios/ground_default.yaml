@@ -1,5 +1,5 @@
 # =============================================================================
-# rklb-value: DEFAULT ground reference assumptions (artifact schema ground-v3)
+# rklb-value: DEFAULT ground reference assumptions (artifact schema ground-v4)
 # =============================================================================
 #
 # This is a deliberately small terrestrial input with two readers. It sets the
@@ -11,18 +11,18 @@
 # assumptions over that cohort's service life (five years for the default). The
 # comparison period is derived from the space run, not set here. Source statuses
 # are attached in code from research/SOURCE_INDEX.md.
+#
+# Each thing the ground needs is paid for once (code/src/data_center/bill.py
+# checks it): the site has its cooling and the power to its racks in it, so
+# neither has a line of its own.
 # =============================================================================
 
 scenario_name: "Default ground reference scenario"
 
 gpu_package_cost_multiplier: 1.0
-facility_shell_fitout_musd_per_mw: 18.0
-# By the megawatt since 2026-12-25, as its source has it. It is what the earlier
-# $80,000 a GPU package comes to on the 11.4 kW package it was sized on, so 2036
-# does not move; smaller, earlier packages are no longer charged for a big one.
-racked_power_network_musd_per_mw: 7.015
+facility_shell_fitout_musd_per_mw: 18.0    # the building, its cooling, and power to the racks
+network_musd_per_mw: 4.925                 # the network alone (Epoch AI)
 energy_price_usd_per_mwh: 85.0
 pue: 1.25
-utilization: 0.85
-operations_maintenance_musd_per_mw_year: 1.5
-cooling_cost_musd_per_mw: 4.0
+utilization: 0.85                          # of their rating, on both sides: it sizes the satellite's panel too
+operations_maintenance_musd_per_mw_year: 1.5   # upkeep, repairs in it

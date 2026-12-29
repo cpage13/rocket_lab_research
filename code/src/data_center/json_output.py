@@ -207,13 +207,12 @@ def build_output(
         schema_version_notes=(
             f"{SCHEMA_VERSION} space output: the typed input manifest, source-status "
             "summary, formula definitions, validation_results, and query examples. "
-            "New in v11: the ground's racked power and networking are charged by the "
-            "megawatt (inputs.config.price.ground.racked_power_network_musd_per_mw), not "
-            "by the GPU package. "
-            "Since v10 revenue is R times the annual cost inputs.config.price.basis "
-            "names (v9 had only the node's own), by default the ground's cost of the "
-            "same GPUs and power, which physical.years[].ground_cost_annual_per_node_musd "
-            "publishes."
+            "New in v12: one satellite (inputs.config.spacecraft) sets the solar panel's and "
+            "the radiator's weight, cost and room, and no GPU package is short of power on its "
+            "last day; flying a node and its hours in Earth's shadow are inside every cost, "
+            "price and margin; and a node sells at R times whichever costs more, the ground "
+            "for the same work or the node itself (inputs.config.price.basis). "
+            "physical.years[].cost_over_ground is that comparison."
         ),
     )
     pre_output = SpaceModelOutput(

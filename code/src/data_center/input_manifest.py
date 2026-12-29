@@ -32,7 +32,6 @@ from common.input_manifest import (
     SourceRef,
     SourceRefType,
     SourceStatus,
-    SupportingClaim,
     _cell,
     _field_description,
     _research_ref,
@@ -43,6 +42,7 @@ from common.provenance import FieldPath, as_float
 from data_center.config import ValuationConfig, YearRValue
 from data_center.generations import GenerationSpec, SourcingClass
 from data_center.ground_config import GROUND_INPUT_SPECS, GroundAssumptionInputTree
+from data_center.spacecraft import SPACECRAFT_INPUT_SPECS, SPACECRAFT_PATH, SpacecraftInputTree
 
 logger = logging.getLogger(__name__)
 
@@ -53,8 +53,11 @@ MARKET_REFERENCE_CAPACITY_GW: Final[float] = 100.0
 CENTRAL_R_CLAIM_ID: Final[str] = "RLDC-REVENUE-MULTIPLE-1_5X"
 """SOURCE_INDEX claim describing the default central R band."""
 
-SENSITIVITY_R_CLAIM_ID: Final[str] = "REV-008"
-"""SOURCE_INDEX claim describing the default low and high R sensitivity bands."""
+LOW_R_CLAIM_ID: Final[str] = "RLDC-PRICE-GROUND-BASIS"
+"""SOURCE_INDEX claim describing the default low R band: nothing sells under the central one."""
+
+HIGH_R_CLAIM_ID: Final[str] = "RLDC-PRICE-UP-CASE-1_7X"
+"""SOURCE_INDEX claim describing the default high R band."""
 
 REVENUE_PATH_PREFIX: Final[FieldPath] = "inputs.config.revenue"
 """Public path of the R-band input tree; each anchor cell sits at
@@ -174,8 +177,8 @@ class VolumeInputTree(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    si_bol_efficiency: InputCell = Field(..., description="Solar-array BOL efficiency input.")
-    stowed_pitch_mm: InputCell = Field(..., description="Panel stowed-pitch input.")
+    stowed_pitch_mm: InputCell = Field(..., description="Folded solar panel thickness input.")
+    radiator_pitch_mm: InputCell = Field(..., description="Folded radiator thickness input.")
     mounting_overhead_pct: InputCell = Field(..., description="Array mounting overhead input.")
     neutron_fairing_usable_volume_m3: InputCell = Field(..., description="Fairing volume input.")
 
@@ -199,15 +202,9 @@ class PhysicalInputTree(BaseModel):
     mass_envelope_t: InputCell = Field(..., description="Payload mass-envelope input.")
     node_mass_fixed_t: InputCell = Field(..., description="Fixed node mass input.")
     node_volume_fixed_m3: InputCell = Field(..., description="Fixed node stowed-volume input.")
-    tjmax_lift_year: InputCell = Field(..., description="Radiator hot-loop arrival input.")
-    radiator_t_per_kw_pre: InputCell = Field(..., description="Pre-hot-loop radiator mass input.")
-    radiator_t_per_kw_post: InputCell = Field(..., description="Post-hot-loop radiator mass input.")
-    solar_mass_t_per_kw: InputCell = Field(..., description="Solar mass per kW input.")
     bus_base_musd: InputCell = Field(..., description="Year-zero bus cost input.")
     bus_flatten_after_yr: InputCell = Field(..., description="Bus-cost flattening year input.")
     bus_growth_pre: InputCell = Field(..., description="Pre-flattening bus-cost trend input.")
-    solar_cost_musd_per_kw: InputCell = Field(..., description="Solar cost per kW input.")
-    radiator_cost_musd_per_kw: InputCell = Field(..., description="Radiator cost per kW input.")
     release_cadence_yr: InputCell = Field(..., description="GPU generation cadence input.")
 
 
@@ -276,6 +273,7 @@ class TypedInputTree(BaseModel):
     volume: VolumeInputTree = Field(..., description="Stowed volume-envelope inputs.")
     launch: LaunchInputTree = Field(..., description="Launch-cost inputs.")
     physical: PhysicalInputTree = Field(..., description="Physical-envelope and cost inputs.")
+    spacecraft: SpacecraftInputTree = Field(..., description="The satellite's inputs.")
     revenue: RevenueInputTree = Field(..., description="Revenue-multiple inputs.")
     price: PriceInputTree = Field(..., description="Price-basis inputs.")
     generation_slopes: GenerationSlopesInputTree = Field(
@@ -607,85 +605,6 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         source_note="Supports node envelope assumptions.",
         rationale="Fixed volume accounts for bus and structure before packed arrays.",
     ),
-    "tjmax_lift_year": CellSpec(
-        label="Tjmax lift year",
-        unit="model year",
-        role=AssumptionRole.DEFAULT,
-        source_status=SourceStatus.SCENARIO,
-        claim_id="THR-003",
-        source_note="Supports the hot-loop radiator-improvement assumption.",
-        rationale=(
-            "The radiator dial switches from the pre-lift to the post-lift value at "
-            "this model year (D11). The investor-set default holds the two dials "
-            "equal, so the step is inert; it moves the result only in a scenario "
-            "with a heavier pre-lift dial."
-        ),
-    ),
-    "radiator_t_per_kw_pre": CellSpec(
-        label="Radiator mass before the Tjmax lift",
-        unit="t/kW",
-        role=AssumptionRole.DEFAULT,
-        source_status=SourceStatus.SCENARIO,
-        claim_id="RLDC-SOLAR-RADIATOR-MASS",
-        source_note=("Investor-set deployed double-sided run-hot radiator mass (2026-12-29)."),
-        rationale=(
-            "Investor-set (2026-12-29): a deployed double-sided radiator run hot is "
-            "asserted from day one, so the pre-lift dial equals the post-lift dial "
-            "(5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and "
-            "boom, at AI-1's area) and the Tjmax step is inert."
-        ),
-        notes=(
-            "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, "
-            "heavier setting; V17 enforces its floor when that architecture "
-            "is selected."
-        ),
-    ),
-    "radiator_t_per_kw_post": CellSpec(
-        label="Radiator mass after the Tjmax lift",
-        unit="t/kW",
-        role=AssumptionRole.DEFAULT,
-        source_status=SourceStatus.SCENARIO,
-        claim_id="RLDC-SOLAR-RADIATOR-MASS",
-        source_note=("Investor-set deployed double-sided run-hot radiator mass (2026-12-29)."),
-        rationale=(
-            "Investor-set (2026-12-29): a deployed double-sided radiator run hot, "
-            "5 kg/kW: the panel, its coolant, pumps, pipes, valves, shields and "
-            "boom, at AI-1's area. Two project parts lists read 4.7 and 3.0 (4.6 and "
-            "7.0 for solar), both with cooling water hotter than GPUs take today. The "
-            "temperature and architecture win is booked in this mass dial, never in "
-            "the cost dials."
-        ),
-        notes=(
-            "The single-face co-mounted 0.012 to 0.013 t/kW posture is an older, "
-            "heavier setting; V17 enforces its floor when that architecture "
-            "is selected."
-        ),
-    ),
-    "solar_mass_t_per_kw": CellSpec(
-        label="Solar mass per kW",
-        unit="t/kW",
-        role=AssumptionRole.DEFAULT,
-        source_status=SourceStatus.SCENARIO,
-        claim_id="RLDC-SOLAR-RADIATOR-MASS",
-        source_note=(
-            "Public claim for the solar-array mass dial (the row covers the radiator "
-            "and solar mass dials together)."
-        ),
-        rationale=(
-            "Investor-set (2026-12-29): the whole solar wing off a production line, "
-            "5 kg/kW: silicon cells, glass, film, frames, booms and wires, for a "
-            "five-year life, at AI-1's area. Two project parts lists read 4.6 and "
-            "7.0; not a quote, and not a Rocket Lab array specification. Solar mass "
-            "is apportioned per package through node power, so with the radiator's "
-            "it sets how many packages a launch carries."
-        ),
-        supporting_claims=(
-            SupportingClaim(
-                claim_id="THR-021",
-                note="Supports the wing's area, AI-1's proportion; not its weight.",
-            ),
-        ),
-    ),
     "bus_base_musd": CellSpec(
         label="Base bus cost",
         unit="MUSD",
@@ -717,24 +636,6 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         source_note="Public claim for the bus cost curve.",
         rationale="This dial applies modest real cost decline before the flattening year.",
     ),
-    "solar_cost_musd_per_kw": CellSpec(
-        label="Solar cost per kW",
-        unit="MUSD/kW",
-        role=AssumptionRole.DEFAULT,
-        source_status=SourceStatus.SCENARIO,
-        claim_id="RLDC-SOLAR-RADIATOR-COST",
-        source_note="Public claim for solar/radiator cost dials.",
-        rationale="Ordinary silicon on a folding sheet off a production line, AI-1's proportion.",
-    ),
-    "radiator_cost_musd_per_kw": CellSpec(
-        label="Radiator cost per kW",
-        unit="MUSD/kW",
-        role=AssumptionRole.DEFAULT,
-        source_status=SourceStatus.SCENARIO,
-        claim_id="RLDC-SOLAR-RADIATOR-COST",
-        source_note="Public claim for solar/radiator cost dials.",
-        rationale="Aluminum, tubes, coolant and pumps off a production line, AI-1's proportion.",
-    ),
     "release_cadence_yr": CellSpec(
         label="GPU generation cadence",
         unit="years/generation",
@@ -747,23 +648,23 @@ PHYSICAL_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
 }
 
 VOLUME_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
-    "si_bol_efficiency": CellSpec(
-        label="Solar-array BOL efficiency",
-        unit="fraction",
-        role=AssumptionRole.DEFAULT,
-        source_status=SourceStatus.CERTIFIED,
-        claim_id="THR-007",
-        source_note="Supports solar-array technology relevance.",
-        rationale="This efficiency connects node power to required collector area.",
-    ),
     "stowed_pitch_mm": CellSpec(
-        label="Stowed panel pitch",
+        label="Folded solar panel thickness",
         unit="mm",
         role=AssumptionRole.DEFAULT,
         source_status=SourceStatus.SOURCED_ESTIMATE,
         claim_id="THR-006",
         source_note="Supports deployable array packaging assumptions.",
-        rationale="Panel pitch turns deployed area into stowed volume.",
+        rationale="Thickness turns the panel's area into folded volume.",
+    ),
+    "radiator_pitch_mm": CellSpec(
+        label="Folded radiator thickness",
+        unit="mm",
+        role=AssumptionRole.DEFAULT,
+        source_status=SourceStatus.DERIVED_ESTIMATE,
+        claim_id="RLDC-RADIATOR-SIZE",
+        source_note="Project estimate: the tubes and their joints set the thickness.",
+        rationale="Thickness turns the radiator's area into folded volume.",
     ),
     "mounting_overhead_pct": CellSpec(
         label="Mounting overhead",
@@ -802,8 +703,11 @@ PRICE_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         role=AssumptionRole.DEFAULT,
         source_status=SourceStatus.SCENARIO,
         claim_id="RLDC-PRICE-GROUND-BASIS",
-        source_note="Public claim for pricing at the ground's cost times R.",
-        rationale="A customer pays what the ground would charge, so a cheaper node earns more.",
+        source_note="Public claim for pricing on whichever costs more, the ground or the node.",
+        rationale=(
+            "A node cheaper than the ground earns more; a dearer one still keeps the "
+            "investor's multiple of its own cost."
+        ),
     ),
 }
 
@@ -926,7 +830,8 @@ def _revenue_cells(
             claim_id=claim_id,
             source_note="Supports the revenue multiple's trajectory.",
             rationale=(
-                "The central R band is the public default; low/high bands are sensitivities."
+                "The investor's price: the central band leads, the high one sits beside it, "
+                "and nothing sells under the central one."
             ),
             notes="R multiplies the annual cost that inputs.config.price.basis names.",
         )
@@ -962,7 +867,7 @@ def _revenue_tree(
             anchors=config.r_band.low,
             default_anchors=default.r_band.low,
             role=AssumptionRole.SENSITIVITY,
-            claim_id=SENSITIVITY_R_CLAIM_ID,
+            claim_id=LOW_R_CLAIM_ID,
         ),
         high=_revenue_cells(
             scenario_path=scenario_path,
@@ -970,7 +875,7 @@ def _revenue_tree(
             anchors=config.r_band.high,
             default_anchors=default.r_band.high,
             role=AssumptionRole.SENSITIVITY,
-            claim_id=SENSITIVITY_R_CLAIM_ID,
+            claim_id=HIGH_R_CLAIM_ID,
         ),
     )
 
@@ -1159,6 +1064,9 @@ def build_input_manifest(
         ),
         physical=PhysicalInputTree(
             **block("inputs.config.physical", config.gospel, default.gospel, PHYSICAL_SPECS)
+        ),
+        spacecraft=SpacecraftInputTree(
+            **block(SPACECRAFT_PATH, config.spacecraft, default.spacecraft, SPACECRAFT_INPUT_SPECS)
         ),
         revenue=_revenue_tree(config, default, source_scenario_path),
         price=PriceInputTree(

@@ -268,14 +268,17 @@ def test_every_cell_has_nonempty_sources(scenario_doc: dict[str, Any]) -> None:
 
 
 def test_cost_intermediates_are_emitted_as_cells(scenario_doc: dict[str, Any]) -> None:
-    """The five cost lines + per-package volume surface as real cells per year."""
+    """Every cost line, every part's weight and the two wings' areas are real cells per year."""
     years = scenario_doc["physical"]["years"]
     assert years, "no physical years in artifact"
     for fy, year in years.items():
         breakdown = year["cost_breakdown"]
-        for line in ("compute", "bus", "solar", "radiator", "launch", "node_total"):
+        for line in (*_COST_LINES, "build_and_launch", "node_total"):
             assert _is_cell(breakdown[line]), f"{fy}: cost_breakdown.{line} is not a cell"
+        for part in ("compute", "bus", "solar", "radiator"):
+            assert _is_cell(year["mass_breakdown"][part]), f"{fy}: {part} mass is not a cell"
         assert _is_cell(year["solar_area_per_pkg_m2"]), f"{fy}: solar_area not a cell"
+        assert _is_cell(year["radiator_area_per_pkg_m2"]), f"{fy}: radiator_area not a cell"
         assert _is_cell(year["volume_per_pkg_m3"]), f"{fy}: volume_per_pkg not a cell"
 
 
@@ -369,8 +372,6 @@ def test_every_ground_uses_pointer_resolves(
 # Sufficiency: a dial's movements stay inside the closure of the cells citing it
 # --------------------------------------------------------------------------
 
-_HEAVY_PRE_LIFT_RADIATOR: dict[str, Any] = {"gospel": {"radiator_t_per_kw_pre": 0.003}}
-
 # A cadence ceiling far enough from the default 150 to move launches. The
 # logistic ramp is fit through the year-5 and year-10 anchors, so a unit move
 # of the ceiling shifts every other year's fitted rate by well under half a
@@ -378,29 +379,22 @@ _HEAVY_PRE_LIFT_RADIATOR: dict[str, Any] = {"gospel": {"radiator_t_per_kw_pre": 
 # whole launches.
 _MOVING_CADENCE_CEILING = 200
 
-# (dial path, base config mapping, perturbed config mapping). The Tjmax case
-# starts from a heavier pre-lift dial, since the default holds pre == post
-# and the lift year would move nothing.
+# (dial path, base config mapping, perturbed config mapping).
 _PERTURBATIONS: tuple[tuple[str, dict[str, Any], dict[str, Any]], ...] = (
     (
-        "inputs.config.physical.solar_mass_t_per_kw",
+        "inputs.config.spacecraft.solar_kg_per_kw",
         {},
-        {"gospel": {"solar_mass_t_per_kw": 0.0121}},
+        {"spacecraft": {"solar_kg_per_kw": 12.0}},
     ),
     (
-        "inputs.config.physical.radiator_t_per_kw_pre",
+        "inputs.config.spacecraft.solar_fade_per_year",
         {},
-        _HEAVY_PRE_LIFT_RADIATOR,
+        {"spacecraft": {"solar_fade_per_year": 0.02}},
     ),
     (
-        "inputs.config.physical.radiator_t_per_kw_post",
+        "inputs.config.spacecraft.radiator_surface_c",
         {},
-        {"gospel": {"radiator_t_per_kw_post": 0.003}},
-    ),
-    (
-        "inputs.config.physical.tjmax_lift_year",
-        _HEAVY_PRE_LIFT_RADIATOR,
-        {"gospel": {"radiator_t_per_kw_pre": 0.003, "tjmax_lift_year": 3}},
+        {"spacecraft": {"radiator_surface_c": 45.0}},
     ),
     (
         "inputs.config.physical.node_mass_fixed_t",
@@ -460,8 +454,8 @@ def test_a_dial_moves_only_cells_whose_uses_reach_it(
 ) -> None:
     """Objective: every cell a dial moves cites that dial, directly or transitively.
 
-    The original triggers: the solar-mass and radiator dials, the Tjmax lift
-    year, and the bus flattening year appeared in no ``uses`` chain; the
+    The original triggers: the solar-mass and radiator dials and the bus
+    flattening year appeared in no ``uses`` chain; the
     fleet launch cost dropped two launch-cost anchors; fleet rollups cited
     only the current year's per-node cells, and then lost the service life
     that selects the living vintages. Expected: the perturbation moves at
@@ -497,6 +491,7 @@ _CONFIG_BLOCKS: dict[str, str] = {
     "volume": "volume",
     "launch": "launch_cost",
     "physical": "gospel",
+    "spacecraft": "spacecraft",
     "generation_slopes": "slopes",
 }
 
@@ -517,7 +512,6 @@ _REVENUE_ANCHOR = re.compile(r"^(inputs\.config\.revenue\.(?:central|low|high))\
 # Anything else that moves nothing fails the sweep (a silent perturbation
 # would make the closure check vacuous).
 _EXPECTED_INERT_DIALS: dict[str, str] = {
-    "inputs.config.physical.tjmax_lift_year": "the default holds pre == post radiator mass",
     "inputs.config.generations[0].year_available": "B200 is never the frontier",
     "inputs.config.generations[0].usd_per_pkg": "B200 is never the frontier",
     "inputs.config.generations[0].kw_per_pkg": "B200 is never the frontier",
@@ -757,10 +751,10 @@ def test_every_dial_moves_only_cells_that_cite_it_across_both_artifacts(
 _SOURCE_INDEX_PREFIX = "research/SOURCE_INDEX.md#"
 """How a space cell cites a ledger claim (a ground cell names the bare claim ID)."""
 
-_COST_LINES = ("compute", "bus", "solar", "radiator", "launch")
+_COST_LINES = ("compute", "bus", "solar", "radiator", "launch", "flying")
 """The per-node cost lines under ``physical.years.*.cost_breakdown``."""
 
-_CLAIM_CITING_COST_LINES = frozenset({"bus", "solar", "radiator", "launch"})
+_CLAIM_CITING_COST_LINES = frozenset({"bus", "solar", "radiator", "launch", "flying"})
 """The cost lines a ledger claim describes through their cost dials. No row
 describes the node compute cost, so the compute line cites no claim."""
 
@@ -913,10 +907,9 @@ def test_cost_cells_cite_cost_claims_and_mass_cells_mass_claims(
     mass), the radiator line THR-003 (hot-loop radiator area and mass), and
     the bus line THR-011 (node power), and the ground reference re-cited all
     three. Expected: the default artifacts break none of the rules of
-    :func:`_citation_kind_violations`, the ground's copies cover all five
-    anchor-year cost lines (so the re-citation rule is never vacuous), and
-    exactly the bus, solar, radiator, and launch lines cite a claim in every
-    year.
+    :func:`_citation_kind_violations`, the ground's copies cover every
+    anchor-year cost line (so the re-citation rule is never vacuous), and every
+    line but the compute line cites a claim in every year.
     """
     space_doc, ground_doc = default_space_and_ground_docs
     assert _citation_kind_violations(space_doc, ground_doc, ledger_statuses) == []

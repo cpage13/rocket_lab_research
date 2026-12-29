@@ -113,8 +113,8 @@ def test_promote_writes_default_space_and_ground_artifacts(tmp_path: Path) -> No
     ground_text = (models_dir / "ground" / "default.json").read_text(encoding="utf-8")
     space = SpaceModelOutput.model_validate(json.loads(space_text))
     ground = GroundReferenceOutput.model_validate(json.loads(ground_text))
-    assert space.metadata.schema_version == "v11"
-    assert ground.metadata.schema_version == "ground-v3"
+    assert space.metadata.schema_version == "v12"
+    assert ground.metadata.schema_version == "ground-v4"
     assert space.metadata.artifact_role == "promoted_default"
     assert space.inputs.scenario.is_default
     assert ground.metadata.artifact_role == "promoted_ground_default"
@@ -256,35 +256,25 @@ def test_promote_refuses_a_scenario_with_a_failing_validation_check(
     assert not models_dir.exists()
 
 
-def test_a_scenario_that_only_warns_is_promoted_with_its_warning(tmp_path: Path) -> None:
-    """Objective: a thin margin warns, and never stops a promotion.
+def test_a_launch_that_keeps_less_than_a_third_is_never_published(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Objective: the investor's floor stops a promotion, not just a reader.
 
-    Sample: the default's dials on the feasibility case's weights (solar at 11 kg a kilowatt,
-    the radiator at 1.65), which leave the first three launch years under the 25 percent
-    margin floor. Expected: exit 0, and the one published verdict that does not pass is the
-    floor's, a warning that names those years.
+    Sample: the default with a low band that sells at 1.2 times the higher cost. Expected:
+    the promotion fails, names the rule, and writes no file.
     """
     models_dir = tmp_path / "models"
-    scenario = tmp_path / "heavy_solar.yaml"
+    scenario = tmp_path / "cheap.yaml"
     scenario.write_text(
-        'scenario_name: "Heavy solar"\n'
-        "gospel:\n"
-        "  solar_mass_t_per_kw: 0.011\n"
-        "  radiator_t_per_kw_pre: 0.00165\n"
-        "  radiator_t_per_kw_post: 0.00165\n",
+        'scenario_name: "Sold too low"\nr_band:\n  low: [{fy: 2026, r: 1.2}, {fy: 2036, r: 1.2}]\n',
         encoding="utf-8",
     )
 
-    assert _promote(models_dir, str(scenario), "--output-name", "heavy_solar") == EXIT_OK
+    assert _promote(models_dir, str(scenario), "--output-name", "cheap") != EXIT_OK
 
-    published = SpaceModelOutput.model_validate(
-        json.loads((models_dir / "space" / "heavy_solar.json").read_text(encoding="utf-8"))
-    )
-    assert [
-        (r.validation_id, r.severity, r.observed_result)
-        for r in published.meta.validation_results
-        if r.severity != "pass"
-    ] == [("positive_margin_floor", "warn", "failed years: ['2027', '2028', '2029']")]
+    assert "a_node_keeps_a_third" in caplog.text
+    assert not (models_dir / "space" / "cheap.json").exists()
 
 
 def test_an_empty_anchor_cohort_fails_promotion_with_one_clean_error(

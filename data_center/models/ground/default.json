@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "schema_version": "ground-v3",
+    "schema_version": "ground-v4",
     "scenario_name": "Default ground reference scenario",
     "base_year": 2026,
     "horizon_years": 10,
@@ -8,7 +8,7 @@
     "operator_model": "b2b_dedicated_optical_rf",
     "radiator_architecture": "deployed_double_sided",
     "deployment_philosophy": "ground_validated_before_launch",
-    "generated_at": "2026-12-29T18:05:03.503319+00:00",
+    "generated_at": "2026-12-29T22:35:30.372814+00:00",
     "model_package": "rklb-value",
     "model_version": "0.1.0",
     "artifact_role": "promoted_ground_default",
@@ -19,8 +19,8 @@
     "year": 2036,
     "basis": "deployed_this_year",
     "nodes": 90,
-    "gpu_packages": 7020,
-    "kw": 80061.69599999998,
+    "gpu_packages": 6480,
+    "kw": 73903.10399999998,
     "service_life_years": 5,
     "note": "Annual deployment cohort, not living fleet market share.",
     "source_paths": [
@@ -72,10 +72,10 @@
       },
       "facility_shell_fitout_musd_per_mw": {
         "path": "inputs.config.facility_shell_fitout_musd_per_mw",
-        "label": "Facility shell and fit-out",
+        "label": "Site: building, cooling, and power to the racks",
         "value": 18.0,
         "unit": "MUSD/MW",
-        "description": "Facility shell and fit-out allocation per MW.",
+        "description": "Site cost per MW: the building, its cooling, and power to the racks.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -98,28 +98,28 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Captures terrestrial building and AI-hall fit-out costs.",
+        "rationale": "The research note's $18M a megawatt is a whole site, its cooling included.",
         "notes": null
       },
-      "racked_power_network_musd_per_mw": {
-        "path": "inputs.config.racked_power_network_musd_per_mw",
-        "label": "Racked power and networking",
-        "value": 7.015,
+      "network_musd_per_mw": {
+        "path": "inputs.config.network_musd_per_mw",
+        "label": "Network",
+        "value": 4.925,
         "unit": "MUSD/MW",
-        "description": "Racked power and networking allocation per MW.",
+        "description": "Network cost per MW.",
         "assumption_role": "default",
-        "source_status": "scenario",
+        "source_status": "sourced_estimate",
         "source_refs": [
           {
             "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
-            "claim_id": "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-NETWORK-4_9M-MW",
+            "claim_id": "RLDC-GROUND-NETWORK-4_9M-MW",
             "note": "Per-input source ledger entry for the ground reference."
           },
           {
             "ref_type": "research_doc",
             "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
-            "claim_id": "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+            "claim_id": "RLDC-GROUND-NETWORK-4_9M-MW",
             "note": "Research basis for ground infrastructure and electricity costs."
           },
           {
@@ -129,7 +129,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Captures non-GPU rack-side electrical and network integration.",
+        "rationale": "The network alone. Power to the racks is in the site.",
         "notes": null
       },
       "energy_price_usd_per_mwh": {
@@ -199,7 +199,7 @@
         "label": "Utilization",
         "value": 0.85,
         "unit": "fraction",
-        "description": "Average IT-load utilization over the cohort's service life.",
+        "description": "Share of their rating the GPU packages draw, on the ground and in orbit alike: the satellite's panel and radiator are sized on it too.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -222,7 +222,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Energy cost scales with the average utilized IT load.",
+        "rationale": "GPU packages draw the same share of their rating on both sides.",
         "notes": null
       },
       "operations_maintenance_musd_per_mw_year": {
@@ -255,37 +255,6 @@
         ],
         "rationale": "Keeps recurring terrestrial support cost explicit.",
         "notes": "Labor is represented in this line rather than as a separate cost component."
-      },
-      "cooling_cost_musd_per_mw": {
-        "path": "inputs.config.cooling_cost_musd_per_mw",
-        "label": "Cooling infrastructure",
-        "value": 4.0,
-        "unit": "MUSD/MW",
-        "description": "Cooling infrastructure allocation per MW.",
-        "assumption_role": "default",
-        "source_status": "scenario",
-        "source_refs": [
-          {
-            "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-COOLING-4M-MW",
-            "claim_id": "RLDC-GROUND-COOLING-4M-MW",
-            "note": "Per-input source ledger entry for the ground reference."
-          },
-          {
-            "ref_type": "research_doc",
-            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
-            "claim_id": "RLDC-GROUND-COOLING-4M-MW",
-            "note": "Research basis for ground infrastructure and electricity costs."
-          },
-          {
-            "ref_type": "research_doc",
-            "ref": "code/scenarios/ground_default.yaml",
-            "claim_id": null,
-            "note": "Scenario YAML value used for this model run."
-          }
-        ],
-        "rationale": "Represents liquid-cooling and heat-rejection infrastructure.",
-        "notes": null
       }
     },
     "assumption_index": {
@@ -322,10 +291,10 @@
       },
       "inputs.config.facility_shell_fitout_musd_per_mw": {
         "path": "inputs.config.facility_shell_fitout_musd_per_mw",
-        "label": "Facility shell and fit-out",
+        "label": "Site: building, cooling, and power to the racks",
         "value": 18.0,
         "unit": "MUSD/MW",
-        "description": "Facility shell and fit-out allocation per MW.",
+        "description": "Site cost per MW: the building, its cooling, and power to the racks.",
         "assumption_role": "default",
         "source_status": "sourced_estimate",
         "source_refs": [
@@ -348,28 +317,28 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Captures terrestrial building and AI-hall fit-out costs.",
+        "rationale": "The research note's $18M a megawatt is a whole site, its cooling included.",
         "notes": null
       },
-      "inputs.config.racked_power_network_musd_per_mw": {
-        "path": "inputs.config.racked_power_network_musd_per_mw",
-        "label": "Racked power and networking",
-        "value": 7.015,
+      "inputs.config.network_musd_per_mw": {
+        "path": "inputs.config.network_musd_per_mw",
+        "label": "Network",
+        "value": 4.925,
         "unit": "MUSD/MW",
-        "description": "Racked power and networking allocation per MW.",
+        "description": "Network cost per MW.",
         "assumption_role": "default",
-        "source_status": "scenario",
+        "source_status": "sourced_estimate",
         "source_refs": [
           {
             "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
-            "claim_id": "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-NETWORK-4_9M-MW",
+            "claim_id": "RLDC-GROUND-NETWORK-4_9M-MW",
             "note": "Per-input source ledger entry for the ground reference."
           },
           {
             "ref_type": "research_doc",
             "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
-            "claim_id": "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE",
+            "claim_id": "RLDC-GROUND-NETWORK-4_9M-MW",
             "note": "Research basis for ground infrastructure and electricity costs."
           },
           {
@@ -379,7 +348,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Captures non-GPU rack-side electrical and network integration.",
+        "rationale": "The network alone. Power to the racks is in the site.",
         "notes": null
       },
       "inputs.config.energy_price_usd_per_mwh": {
@@ -449,7 +418,7 @@
         "label": "Utilization",
         "value": 0.85,
         "unit": "fraction",
-        "description": "Average IT-load utilization over the cohort's service life.",
+        "description": "Share of their rating the GPU packages draw, on the ground and in orbit alike: the satellite's panel and radiator are sized on it too.",
         "assumption_role": "default",
         "source_status": "scenario",
         "source_refs": [
@@ -472,7 +441,7 @@
             "note": "Scenario YAML value used for this model run."
           }
         ],
-        "rationale": "Energy cost scales with the average utilized IT load.",
+        "rationale": "GPU packages draw the same share of their rating on both sides.",
         "notes": null
       },
       "inputs.config.operations_maintenance_musd_per_mw_year": {
@@ -505,37 +474,6 @@
         ],
         "rationale": "Keeps recurring terrestrial support cost explicit.",
         "notes": "Labor is represented in this line rather than as a separate cost component."
-      },
-      "inputs.config.cooling_cost_musd_per_mw": {
-        "path": "inputs.config.cooling_cost_musd_per_mw",
-        "label": "Cooling infrastructure",
-        "value": 4.0,
-        "unit": "MUSD/MW",
-        "description": "Cooling infrastructure allocation per MW.",
-        "assumption_role": "default",
-        "source_status": "scenario",
-        "source_refs": [
-          {
-            "ref_type": "source_index",
-            "ref": "research/SOURCE_INDEX.md#RLDC-GROUND-COOLING-4M-MW",
-            "claim_id": "RLDC-GROUND-COOLING-4M-MW",
-            "note": "Per-input source ledger entry for the ground reference."
-          },
-          {
-            "ref_type": "research_doc",
-            "ref": "research/economics/ground_infrastructure_electricity_costs_2036.md",
-            "claim_id": "RLDC-GROUND-COOLING-4M-MW",
-            "note": "Research basis for ground infrastructure and electricity costs."
-          },
-          {
-            "ref_type": "research_doc",
-            "ref": "code/scenarios/ground_default.yaml",
-            "claim_id": null,
-            "note": "Scenario YAML value used for this model run."
-          }
-        ],
-        "rationale": "Represents liquid-cooling and heat-rejection infrastructure.",
-        "notes": null
       }
     }
   },
@@ -545,7 +483,7 @@
         "name": "gpu_package_acquisition",
         "label": "GPU/package acquisition",
         "cost": {
-          "value": 3856.1913,
+          "value": 3559.5612,
           "unit": "MUSD",
           "formula": "anchor_gpu_packages x space_package_cost x ground_cost_multiplier",
           "formula_name": "ground_gpu_acquisition_from_space_package_cost",
@@ -564,6 +502,9 @@
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "the GPU packages"
+        ],
         "source_paths": [
           "anchor.gpu_packages",
           "space:physical.years.\"2036\".cost_breakdown.compute",
@@ -573,9 +514,9 @@
       },
       {
         "name": "facility_shell_fitout",
-        "label": "Facility shell / fit-out allocation",
+        "label": "Site: building, cooling, and power to the racks",
         "cost": {
-          "value": 1441.1105279999997,
+          "value": 1330.2558719999995,
           "unit": "MUSD",
           "formula": "anchor_mw x facility_shell_fitout_musd_per_mw",
           "formula_name": "ground_facility_cost_from_mw",
@@ -590,49 +531,57 @@
             "research/economics/ground_infrastructure_electricity_costs_2036.md"
           ],
           "source_status": "derived_estimate",
-          "description": "Ground facility shell and AI-hall fit-out allocation.",
+          "description": "The ground's building, with its cooling and the power to its racks.",
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "the building",
+          "its cooling",
+          "power to the racks"
+        ],
         "source_paths": [
           "anchor.kw",
           "inputs.config.facility_shell_fitout_musd_per_mw"
         ],
-        "notes": "Source-linked facility allocation; not a site-specific construction estimate."
+        "notes": "Source-linked site allocation; not a site-specific construction estimate."
       },
       {
-        "name": "racked_power_networking",
-        "label": "Racked power and networking",
+        "name": "network",
+        "label": "Network",
         "cost": {
-          "value": 561.6327974399999,
+          "value": 363.97278719999986,
           "unit": "MUSD",
-          "formula": "anchor_mw x racked_power_network_musd_per_mw",
-          "formula_name": "ground_racked_power_network_from_mw",
+          "formula": "anchor_mw x network_musd_per_mw",
+          "formula_name": "ground_network_cost_from_mw",
           "uses": [
             "anchor.kw",
             "space:business.years.\"2036\".nodes_deployed_this_year",
             "space:physical.years.\"2036\".kw_per_node",
-            "inputs.config.racked_power_network_musd_per_mw"
+            "inputs.config.network_musd_per_mw"
           ],
           "sources": [
-            "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE"
+            "RLDC-GROUND-NETWORK-4_9M-MW"
           ],
           "source_status": "derived_estimate",
-          "description": "Racked power distribution and networking allocation.",
+          "description": "The ground's network.",
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "the network"
+        ],
         "source_paths": [
           "anchor.kw",
-          "inputs.config.racked_power_network_musd_per_mw"
+          "inputs.config.network_musd_per_mw"
         ],
-        "notes": "Scenario non-GPU rack allocation with sourced support."
+        "notes": "A whole campus's network, by the megawatt."
       },
       {
         "name": "energy",
         "label": "Energy over the comparison period",
         "cost": {
-          "value": 316.69905009599995,
+          "value": 292.3375847039999,
           "unit": "MUSD",
           "formula": "anchor_kw x PUE x utilization x hours_per_year x service_life_years / 1000 x usd_per_mwh / 1_000_000",
           "formula_name": "ground_energy_cost_from_kw_pue_utilization",
@@ -657,6 +606,9 @@
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "electricity"
+        ],
         "source_paths": [
           "anchor.kw",
           "inputs.config.energy_price_usd_per_mwh",
@@ -666,39 +618,10 @@
         "notes": "Energy cost is order-of-magnitude and excludes site-specific tariffs."
       },
       {
-        "name": "cooling",
-        "label": "Cooling infrastructure",
-        "cost": {
-          "value": 320.24678399999993,
-          "unit": "MUSD",
-          "formula": "anchor_mw x cooling_cost_musd_per_mw",
-          "formula_name": "ground_cooling_cost_from_mw",
-          "uses": [
-            "anchor.kw",
-            "space:business.years.\"2036\".nodes_deployed_this_year",
-            "space:physical.years.\"2036\".kw_per_node",
-            "inputs.config.cooling_cost_musd_per_mw"
-          ],
-          "sources": [
-            "RLDC-GROUND-COOLING-4M-MW",
-            "research/economics/ground_infrastructure_electricity_costs_2036.md"
-          ],
-          "source_status": "derived_estimate",
-          "description": "Cooling infrastructure allocation for the ground cohort.",
-          "notes": null
-        },
-        "included": true,
-        "source_paths": [
-          "anchor.kw",
-          "inputs.config.cooling_cost_musd_per_mw"
-        ],
-        "notes": "Water cost is excluded separately rather than included here."
-      },
-      {
         "name": "operations_maintenance_labor",
         "label": "Operations, maintenance, and labor",
         "cost": {
-          "value": 600.4627199999999,
+          "value": 554.2732799999998,
           "unit": "MUSD",
           "formula": "anchor_mw x operations_maintenance_musd_per_mw_year x service_life_years",
           "formula_name": "ground_operations_cost_from_mw_year",
@@ -718,15 +641,18 @@
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "upkeep, repairs in it"
+        ],
         "source_paths": [
           "anchor.kw",
           "inputs.config.operations_maintenance_musd_per_mw_year"
         ],
-        "notes": "Labor is represented in this combined recurring-cost line."
+        "notes": "Labor, and repairing failed GPUs, are in this line."
       }
     ],
     "total_service_life_cost": {
-      "value": 7096.343179535999,
+      "value": 6100.400723903999,
       "unit": "MUSD",
       "formula": "sum(component_costs)",
       "formula_name": "total_cost_from_components",
@@ -735,8 +661,7 @@
         "ground.component_costs[1].cost",
         "ground.component_costs[2].cost",
         "ground.component_costs[3].cost",
-        "ground.component_costs[4].cost",
-        "ground.component_costs[5].cost"
+        "ground.component_costs[4].cost"
       ],
       "sources": [
         "RLDC-GROUND-COST-BASIS"
@@ -746,7 +671,7 @@
       "notes": null
     },
     "annualized_cost": {
-      "value": 1419.2686359072,
+      "value": 1220.0801447807999,
       "unit": "MUSD/year",
       "formula": "total_cost / anchor.service_life_years (the comparison period)",
       "formula_name": "annualized_cost_from_total_and_period",
@@ -763,7 +688,7 @@
       "notes": null
     },
     "cost_per_gpu_package_service_life": {
-      "value": 1.0108750968,
+      "value": 0.9414198647999998,
       "unit": "MUSD/package",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
@@ -781,7 +706,7 @@
       "notes": null
     },
     "cost_per_mw_service_life": {
-      "value": 88.63593371212121,
+      "value": 82.54593371212124,
       "unit": "MUSD/MW",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
@@ -800,10 +725,9 @@
     },
     "included_components": [
       "GPU/package acquisition",
-      "facility shell or fit-out allocation",
-      "racked power and networking",
+      "site: building, cooling, and power to the racks",
+      "network",
       "energy over the comparison period with PUE and utilization",
-      "cooling infrastructure",
       "operations, maintenance, and labor"
     ],
     "excluded_components": [
@@ -821,7 +745,7 @@
         "name": "compute",
         "label": "Compute hardware",
         "cost": {
-          "value": 3856.1913,
+          "value": 3559.5612,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -838,6 +762,9 @@
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "the GPU packages"
+        ],
         "source_paths": [
           "space:physical.years.\"2036\".cost_breakdown.compute"
         ],
@@ -865,6 +792,9 @@
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "the satellite's body"
+        ],
         "source_paths": [
           "space:physical.years.\"2036\".cost_breakdown.bus"
         ],
@@ -874,7 +804,7 @@
         "name": "solar",
         "label": "Solar/power",
         "cost": {
-          "value": 240.18508799999992,
+          "value": 259.4910084558903,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -892,6 +822,9 @@
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "its solar panel"
+        ],
         "source_paths": [
           "space:physical.years.\"2036\".cost_breakdown.solar"
         ],
@@ -901,7 +834,7 @@
         "name": "radiator",
         "label": "Radiator/thermal",
         "cost": {
-          "value": 80.06169599999998,
+          "value": 73.8953655934106,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -919,6 +852,9 @@
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "its radiator"
+        ],
         "source_paths": [
           "space:physical.years.\"2036\".cost_breakdown.radiator"
         ],
@@ -946,14 +882,79 @@
           "notes": null
         },
         "included": true,
+        "pays_for": [
+          "the launch"
+        ],
         "source_paths": [
           "space:physical.years.\"2036\".cost_breakdown.launch"
         ],
         "notes": "Mirrors the promoted space model's per-node component."
+      },
+      {
+        "name": "flying",
+        "label": "Flying the cohort",
+        "cost": {
+          "value": 332.5639679999999,
+          "unit": "MUSD",
+          "formula": "space_per_node_component_cost x anchor_nodes",
+          "formula_name": "orbital_component_cost_from_space_node_component",
+          "uses": [
+            "space:physical.years.\"2036\".cost_breakdown.flying",
+            "anchor.nodes",
+            "space:business.years.\"2036\".nodes_deployed_this_year"
+          ],
+          "sources": [
+            "research/SOURCE_INDEX.md#RLDC-ORBIT-FLYING"
+          ],
+          "source_status": "derived_estimate",
+          "description": "Anchor-cohort orbital flying the cohort cost.",
+          "notes": null
+        },
+        "included": true,
+        "pays_for": [
+          "flying it"
+        ],
+        "source_paths": [
+          "space:physical.years.\"2036\".cost_breakdown.flying"
+        ],
+        "notes": "Mirrors the promoted space model's per-node component."
+      },
+      {
+        "name": "lost_hours",
+        "label": "Hours in Earth's shadow, made up",
+        "cost": {
+          "value": 265.00775551829247,
+          "unit": "MUSD",
+          "formula": "sum(the other orbital components) x (1 / (1 - shadow_fraction) - 1)",
+          "formula_name": "orbital_lost_hours_from_shadow",
+          "uses": [
+            "orbital_reference.component_costs[0].cost",
+            "orbital_reference.component_costs[1].cost",
+            "orbital_reference.component_costs[2].cost",
+            "orbital_reference.component_costs[3].cost",
+            "orbital_reference.component_costs[4].cost",
+            "orbital_reference.component_costs[5].cost",
+            "space:physical.years.\"2036\".hours_worked_pct"
+          ],
+          "sources": [
+            "RLDC-ORBIT-SHADOW"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What it takes to make up the anchor cohort's hours in Earth's shadow.",
+          "notes": null
+        },
+        "included": true,
+        "pays_for": [
+          "its hours in shadow"
+        ],
+        "source_paths": [
+          "space:physical.years.\"2036\".hours_worked_pct"
+        ],
+        "notes": "So both sides are priced for the same work."
       }
     ],
-    "total_build_and_launch_cost": {
-      "value": 5820.357571578055,
+    "total_service_life_cost": {
+      "value": 6134.438785145649,
       "unit": "MUSD",
       "formula": "sum(orbital cohort component costs)",
       "formula_name": "orbital_total_cost_from_space_node_total",
@@ -962,22 +963,24 @@
         "orbital_reference.component_costs[1].cost",
         "orbital_reference.component_costs[2].cost",
         "orbital_reference.component_costs[3].cost",
-        "orbital_reference.component_costs[4].cost"
+        "orbital_reference.component_costs[4].cost",
+        "orbital_reference.component_costs[5].cost",
+        "orbital_reference.component_costs[6].cost"
       ],
       "sources": [
         "space model cost_breakdown"
       ],
       "source_status": "derived_estimate",
-      "description": "Total orbital build and launch cost for the anchor cohort.",
+      "description": "Everything the anchor cohort costs in orbit over the comparison period.",
       "notes": null
     },
     "cost_per_gpu_package_service_life": {
-      "value": 0.8291107651820592,
+      "value": 0.9466726520286495,
       "unit": "MUSD/package",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
       "uses": [
-        "orbital_reference.total_build_and_launch_cost",
+        "orbital_reference.total_service_life_cost",
         "anchor.gpu_packages",
         "space:business.years.\"2036\".nodes_deployed_this_year",
         "space:physical.years.\"2036\".gpus_per_node"
@@ -990,12 +993,12 @@
       "notes": null
     },
     "cost_per_mw_service_life": {
-      "value": 72.69840463507114,
+      "value": 83.00651059454351,
       "unit": "MUSD/MW",
       "formula": "total_cost / denominator",
       "formula_name": "cost_per_unit_from_total",
       "uses": [
-        "orbital_reference.total_build_and_launch_cost",
+        "orbital_reference.total_service_life_cost",
         "anchor.kw",
         "space:business.years.\"2036\".nodes_deployed_this_year",
         "space:physical.years.\"2036\".kw_per_node"
@@ -1008,7 +1011,7 @@
       "notes": null
     },
     "kw": {
-      "value": 80061.69599999998,
+      "value": 73903.10399999998,
       "unit": "kW",
       "formula": "nodes_deployed_this_year x kw_per_node",
       "formula_name": "kw_deployed_this_year_from_nodes",
@@ -1024,7 +1027,7 @@
       "notes": null
     },
     "gpu_packages": {
-      "value": 7020,
+      "value": 6480,
       "unit": "count",
       "formula": "nodes_deployed_this_year x gpus_per_node",
       "formula_name": "ground_anchor_gpu_packages_from_nodes_and_packages",
@@ -1040,29 +1043,30 @@
       "notes": null
     },
     "explicit_exclusions": [
-      "orbital operations beyond modeled build and launch",
       "insurance",
+      "lost launches",
+      "GPU packages that fail in orbit",
+      "what the ground gets for its old GPU packages",
       "financing costs",
-      "taxes",
-      "customer ground-station integration"
+      "taxes"
     ],
     "warnings": [
       {
-        "validation_id": "orbital_reference_scope_build_launch_only",
+        "validation_id": "orbital_reference_scope_stated",
         "severity": "warn",
         "what_tested": "Orbital reference scope.",
         "expected_condition": "The orbital reference states what is excluded.",
-        "observed_result": "The reference mirrors modeled build and launch cost only.",
+        "observed_result": "Building, launching and flying the cohort and its hours in shadow are in; insurance, lost launches and GPU packages that fail in orbit are not.",
         "related_json_paths": [
           "orbital_reference.explicit_exclusions"
         ],
-        "remediation_hint": "Add orbital operating-cost assumptions before using this as a full TCO."
+        "remediation_hint": "Read the exclusions before using this as a full TCO."
       }
     ]
   },
   "comparison": {
     "ground_total_service_life_cost": {
-      "value": 7096.343179535999,
+      "value": 6100.400723903999,
       "unit": "MUSD",
       "formula": "sum(component_costs)",
       "formula_name": "total_cost_from_components",
@@ -1071,8 +1075,7 @@
         "ground.component_costs[1].cost",
         "ground.component_costs[2].cost",
         "ground.component_costs[3].cost",
-        "ground.component_costs[4].cost",
-        "ground.component_costs[5].cost"
+        "ground.component_costs[4].cost"
       ],
       "sources": [
         "RLDC-GROUND-COST-BASIS"
@@ -1082,7 +1085,7 @@
       "notes": null
     },
     "orbital_total_service_life_cost": {
-      "value": 5820.357571578055,
+      "value": 6134.438785145649,
       "unit": "MUSD",
       "formula": "sum(orbital cohort component costs)",
       "formula_name": "orbital_total_cost_from_space_node_total",
@@ -1091,23 +1094,25 @@
         "orbital_reference.component_costs[1].cost",
         "orbital_reference.component_costs[2].cost",
         "orbital_reference.component_costs[3].cost",
-        "orbital_reference.component_costs[4].cost"
+        "orbital_reference.component_costs[4].cost",
+        "orbital_reference.component_costs[5].cost",
+        "orbital_reference.component_costs[6].cost"
       ],
       "sources": [
         "space model cost_breakdown"
       ],
       "source_status": "derived_estimate",
-      "description": "Total orbital build and launch cost for the anchor cohort.",
+      "description": "Everything the anchor cohort costs in orbit over the comparison period.",
       "notes": null
     },
     "absolute_delta": {
-      "value": 1275.985607957944,
+      "value": -34.0380612416493,
       "unit": "MUSD",
       "formula": "ground_cost - orbital_cost",
       "formula_name": "absolute_delta_from_totals",
       "uses": [
         "ground.total_service_life_cost",
-        "orbital_reference.total_build_and_launch_cost"
+        "orbital_reference.total_service_life_cost"
       ],
       "sources": [
         "ground reference comparison arithmetic"
@@ -1117,13 +1122,13 @@
       "notes": null
     },
     "ground_to_orbit_ratio": {
-      "value": 1.2192280443711623,
+      "value": 0.9944513161784136,
       "unit": "ratio",
       "formula": "numerator / denominator",
       "formula_name": "ratio_from_totals",
       "uses": [
         "ground.total_service_life_cost",
-        "orbital_reference.total_build_and_launch_cost"
+        "orbital_reference.total_service_life_cost"
       ],
       "sources": [
         "ground reference comparison arithmetic"
@@ -1133,12 +1138,12 @@
       "notes": null
     },
     "orbit_to_ground_ratio": {
-      "value": 0.8201911074935675,
+      "value": 1.0055796434992006,
       "unit": "ratio",
       "formula": "numerator / denominator",
       "formula_name": "ratio_from_totals",
       "uses": [
-        "orbital_reference.total_build_and_launch_cost",
+        "orbital_reference.total_service_life_cost",
         "ground.total_service_life_cost"
       ],
       "sources": [
@@ -1149,7 +1154,7 @@
       "notes": null
     },
     "cost_per_gpu_package_delta": {
-      "value": 0.1817643316179408,
+      "value": -0.005252787228649636,
       "unit": "MUSD",
       "formula": "ground_cost - orbital_cost",
       "formula_name": "absolute_delta_from_totals",
@@ -1165,7 +1170,7 @@
       "notes": null
     },
     "cost_per_mw_delta": {
-      "value": 15.937529077050073,
+      "value": -0.46057688242227357,
       "unit": "MUSD",
       "formula": "ground_cost - orbital_cost",
       "formula_name": "absolute_delta_from_totals",
@@ -1184,7 +1189,7 @@
       {
         "name": "compute",
         "ground_cost": {
-          "value": 3856.1913,
+          "value": 3559.5612,
           "unit": "MUSD",
           "formula": "anchor_gpu_packages x space_package_cost x ground_cost_multiplier",
           "formula_name": "ground_gpu_acquisition_from_space_package_cost",
@@ -1203,7 +1208,7 @@
           "notes": null
         },
         "orbital_reference_cost": {
-          "value": 3856.1913,
+          "value": 3559.5612,
           "unit": "MUSD",
           "formula": "space_per_node_component_cost x anchor_nodes",
           "formula_name": "orbital_component_cost_from_space_node_component",
@@ -1256,7 +1261,7 @@
       {
         "name": "platform_vs_facility",
         "ground_cost": {
-          "value": 2002.7433254399996,
+          "value": 1694.2286591999994,
           "unit": "MUSD",
           "formula": "sum(component_costs)",
           "formula_name": "total_cost_from_components",
@@ -1268,7 +1273,7 @@
             "ground reference grouped component subtotal"
           ],
           "source_status": "derived_estimate",
-          "description": "Grouped cost subtotal for ground facility plus rack infrastructure.",
+          "description": "Grouped cost subtotal for ground site plus network.",
           "notes": null
         },
         "orbital_reference_cost": {
@@ -1290,7 +1295,7 @@
           "notes": null
         },
         "absolute_delta": {
-          "value": 1384.4548269359998,
+          "value": 1075.9401606959996,
           "unit": "MUSD",
           "formula": "ground_cost - orbital_cost",
           "formula_name": "absolute_delta_from_totals",
@@ -1306,7 +1311,7 @@
           "notes": null
         },
         "ground_to_orbit_ratio": {
-          "value": 3.239172862322043,
+          "value": 2.7401911297061576,
           "unit": "ratio",
           "formula": "numerator / denominator",
           "formula_name": "ratio_from_totals",
@@ -1321,45 +1326,45 @@
           "description": "Ground/orbital ratio for platform_vs_facility.",
           "notes": null
         },
-        "notes": "Compares terrestrial facility/rack integration against orbital bus."
+        "notes": "Compares the ground's site and network against the orbital bus."
       },
       {
         "name": "power_thermal_operations",
         "ground_cost": {
-          "value": 1237.4085540959998,
+          "value": 846.6108647039996,
           "unit": "MUSD",
           "formula": "sum(component_costs)",
           "formula_name": "total_cost_from_components",
           "uses": [
             "ground.component_costs[3].cost",
-            "ground.component_costs[4].cost",
-            "ground.component_costs[5].cost"
+            "ground.component_costs[4].cost"
           ],
           "sources": [
             "ground reference grouped component subtotal"
           ],
           "source_status": "derived_estimate",
-          "description": "Grouped cost subtotal for ground energy plus cooling plus operations.",
+          "description": "Grouped cost subtotal for ground energy plus operations.",
           "notes": null
         },
         "orbital_reference_cost": {
-          "value": 320.24678399999993,
+          "value": 665.9503420493008,
           "unit": "MUSD",
           "formula": "sum(component_costs)",
           "formula_name": "total_cost_from_components",
           "uses": [
             "orbital_reference.component_costs[2].cost",
-            "orbital_reference.component_costs[3].cost"
+            "orbital_reference.component_costs[3].cost",
+            "orbital_reference.component_costs[5].cost"
           ],
           "sources": [
             "ground reference grouped component subtotal"
           ],
           "source_status": "derived_estimate",
-          "description": "Grouped cost subtotal for orbital solar plus radiator.",
+          "description": "Grouped cost subtotal for orbital solar plus radiator plus flying.",
           "notes": null
         },
         "absolute_delta": {
-          "value": 917.1617700959998,
+          "value": 180.66052265469875,
           "unit": "MUSD",
           "formula": "ground_cost - orbital_cost",
           "formula_name": "absolute_delta_from_totals",
@@ -1375,7 +1380,7 @@
           "notes": null
         },
         "ground_to_orbit_ratio": {
-          "value": 3.863921875,
+          "value": 1.271282273237911,
           "unit": "ratio",
           "formula": "numerator / denominator",
           "formula_name": "ratio_from_totals",
@@ -1390,7 +1395,7 @@
           "description": "Ground/orbital ratio for power_thermal_operations.",
           "notes": null
         },
-        "notes": "Compares terrestrial recurring support against orbital power/thermal capex."
+        "notes": "Compares the ground's electricity and upkeep against solar, radiator and flying."
       },
       {
         "name": "launch",
@@ -1458,6 +1463,76 @@
           "notes": null
         },
         "notes": "Launch is an orbital-only cost line."
+      },
+      {
+        "name": "lost_hours",
+        "ground_cost": {
+          "value": 0.0,
+          "unit": "MUSD",
+          "formula": "0 by explicit scope treatment",
+          "formula_name": "explicit_zero_cost_for_excluded_component",
+          "uses": [],
+          "sources": [
+            "ground reference explicit non-applicability"
+          ],
+          "source_status": "scenario",
+          "description": "The ground has no hours in shadow.",
+          "notes": null
+        },
+        "orbital_reference_cost": {
+          "value": 265.00775551829247,
+          "unit": "MUSD",
+          "formula": "sum(the other orbital components) x (1 / (1 - shadow_fraction) - 1)",
+          "formula_name": "orbital_lost_hours_from_shadow",
+          "uses": [
+            "orbital_reference.component_costs[0].cost",
+            "orbital_reference.component_costs[1].cost",
+            "orbital_reference.component_costs[2].cost",
+            "orbital_reference.component_costs[3].cost",
+            "orbital_reference.component_costs[4].cost",
+            "orbital_reference.component_costs[5].cost",
+            "space:physical.years.\"2036\".hours_worked_pct"
+          ],
+          "sources": [
+            "RLDC-ORBIT-SHADOW"
+          ],
+          "source_status": "derived_estimate",
+          "description": "What it takes to make up the anchor cohort's hours in Earth's shadow.",
+          "notes": null
+        },
+        "absolute_delta": {
+          "value": -265.00775551829247,
+          "unit": "MUSD",
+          "formula": "ground_cost - orbital_cost",
+          "formula_name": "absolute_delta_from_totals",
+          "uses": [
+            "comparison.component_deltas[4].ground_cost",
+            "comparison.component_deltas[4].orbital_reference_cost"
+          ],
+          "sources": [
+            "ground reference comparison arithmetic"
+          ],
+          "source_status": "derived_estimate",
+          "description": "Ground minus orbital cost for lost_hours.",
+          "notes": null
+        },
+        "ground_to_orbit_ratio": {
+          "value": 0.0,
+          "unit": "ratio",
+          "formula": "numerator / denominator",
+          "formula_name": "ratio_from_totals",
+          "uses": [
+            "comparison.component_deltas[4].ground_cost",
+            "comparison.component_deltas[4].orbital_reference_cost"
+          ],
+          "sources": [
+            "ground reference comparison arithmetic"
+          ],
+          "source_status": "derived_estimate",
+          "description": "Ground/orbital ratio for lost_hours.",
+          "notes": null
+        },
+        "notes": "Earth's shadow is an orbital-only loss."
       }
     ],
     "conclusion_label": "same_order_of_magnitude",
@@ -1474,15 +1549,15 @@
         "remediation_hint": "Use sourced site-specific inputs before making precise parity claims."
       },
       {
-        "validation_id": "orbital_reference_scope_build_launch_only",
+        "validation_id": "orbital_reference_scope_stated",
         "severity": "warn",
         "what_tested": "Orbital reference scope.",
         "expected_condition": "The orbital reference states what is excluded.",
-        "observed_result": "The reference mirrors modeled build and launch cost only.",
+        "observed_result": "Building, launching and flying the cohort and its hours in shadow are in; insurance, lost launches and GPU packages that fail in orbit are not.",
         "related_json_paths": [
           "orbital_reference.explicit_exclusions"
         ],
-        "remediation_hint": "Add orbital operating-cost assumptions before using this as a full TCO."
+        "remediation_hint": "Read the exclusions before using this as a full TCO."
       }
     ]
   },
@@ -1741,6 +1816,13 @@
         "source_class": "derived"
       },
       {
+        "path": "ground.component_costs[].pays_for",
+        "description": "What this line pays for. No two lines share one.",
+        "unit": "-",
+        "type": "string",
+        "source_class": "derived"
+      },
+      {
         "path": "ground.component_costs[].source_paths",
         "description": "Source JSON paths or input cells.",
         "unit": "",
@@ -1839,13 +1921,6 @@
         "source_class": "input"
       },
       {
-        "path": "inputs.config.cooling_cost_musd_per_mw",
-        "description": "Cooling cost input.",
-        "unit": "MUSD/MW",
-        "type": "cell",
-        "source_class": "input"
-      },
-      {
         "path": "inputs.config.energy_price_usd_per_mwh",
         "description": "Energy-price input.",
         "unit": "USD/MWh",
@@ -1854,7 +1929,7 @@
       },
       {
         "path": "inputs.config.facility_shell_fitout_musd_per_mw",
-        "description": "Facility shell / fit-out allocation input.",
+        "description": "Site cost input.",
         "unit": "MUSD/MW",
         "type": "cell",
         "source_class": "input"
@@ -1863,6 +1938,13 @@
         "path": "inputs.config.gpu_package_cost_multiplier",
         "description": "GPU package cost-basis multiplier.",
         "unit": "ratio",
+        "type": "cell",
+        "source_class": "input"
+      },
+      {
+        "path": "inputs.config.network_musd_per_mw",
+        "description": "Network cost input.",
+        "unit": "MUSD/MW",
         "type": "cell",
         "source_class": "input"
       },
@@ -1877,13 +1959,6 @@
         "path": "inputs.config.pue",
         "description": "Power-usage-effectiveness input.",
         "unit": "ratio",
-        "type": "cell",
-        "source_class": "input"
-      },
-      {
-        "path": "inputs.config.racked_power_network_musd_per_mw",
-        "description": "Racked power and networking allocation input.",
-        "unit": "MUSD/MW",
         "type": "cell",
         "source_class": "input"
       },
@@ -2190,7 +2265,7 @@
       },
       {
         "path": "metadata.schema_version",
-        "description": "The artifact's JSON schema version ('v11' for the space model, 'ground-v3' for the ground reference).",
+        "description": "The artifact's JSON schema version ('v12' for the space model, 'ground-v4' for the ground reference).",
         "unit": "",
         "type": "string",
         "source_class": "constant"
@@ -2245,6 +2320,13 @@
         "source_class": "derived"
       },
       {
+        "path": "orbital_reference.component_costs[].pays_for",
+        "description": "What this line pays for. No two lines share one.",
+        "unit": "-",
+        "type": "string",
+        "source_class": "derived"
+      },
+      {
         "path": "orbital_reference.component_costs[].source_paths",
         "description": "Source JSON paths or input cells.",
         "unit": "",
@@ -2287,8 +2369,8 @@
         "source_class": "derived"
       },
       {
-        "path": "orbital_reference.total_build_and_launch_cost",
-        "description": "Total build and launch cost for the anchor cohort: its orbital cost over the comparison period, since the build and launch cover the cohort's whole service life.",
+        "path": "orbital_reference.total_service_life_cost",
+        "description": "Total orbital cost over the comparison period: built, launched, flown, and the hours in shadow made up.",
         "unit": "MUSD",
         "type": "cell",
         "source_class": "derived"
@@ -2349,7 +2431,7 @@
         "severity": "pass",
         "what_tested": "The ground anchor is the space run's anchor-year deployed-year cohort.",
         "expected_condition": "year=2036, basis=deployed_this_year, and nodes, GPU packages, kW, and service life equal the space output's anchor-year cohort.",
-        "observed_result": "year=2036; basis=deployed_this_year; nodes=90 (space 90); gpu_packages=7020 (space 7020); kw=80061.7 (space 80061.7); service_life_years=5 (space 5).",
+        "observed_result": "year=2036; basis=deployed_this_year; nodes=90 (space 90); gpu_packages=6480 (space 6480); kw=73903.1 (space 73903.1); service_life_years=5 (space 5).",
         "related_json_paths": [
           "anchor.year",
           "anchor.basis",
@@ -2361,15 +2443,27 @@
         "remediation_hint": null
       },
       {
-        "validation_id": "orbital_reference_scope_build_launch_only",
+        "validation_id": "each_thing_paid_for_once",
+        "severity": "pass",
+        "what_tested": "Each side pays for each thing it needs once, and no cost is left off.",
+        "expected_condition": "0 faults on either bill",
+        "observed_result": "0 faults",
+        "related_json_paths": [
+          "ground.component_costs",
+          "orbital_reference.component_costs"
+        ],
+        "remediation_hint": null
+      },
+      {
+        "validation_id": "orbital_reference_scope_stated",
         "severity": "warn",
         "what_tested": "Orbital reference scope.",
         "expected_condition": "The orbital reference states what is excluded.",
-        "observed_result": "The reference mirrors modeled build and launch cost only.",
+        "observed_result": "Building, launching and flying the cohort and its hours in shadow are in; insurance, lost launches and GPU packages that fail in orbit are not.",
         "related_json_paths": [
           "orbital_reference.explicit_exclusions"
         ],
-        "remediation_hint": "Add orbital operating-cost assumptions before using this as a full TCO."
+        "remediation_hint": "Read the exclusions before using this as a full TCO."
       },
       {
         "validation_id": "ground_reference_order_of_magnitude_only",
@@ -2407,11 +2501,11 @@
       {
         "name": "ground_cost_summary",
         "question_answered": "What are the total ground and orbital costs over the comparison period?",
-        "jq_expression": "{ground: .ground.total_service_life_cost, orbital: .orbital_reference.total_build_and_launch_cost}",
+        "jq_expression": "{ground: .ground.total_service_life_cost, orbital: .orbital_reference.total_service_life_cost}",
         "expected_shape": "object with two ProvenanceCell values",
         "important_paths": [
           "ground.total_service_life_cost",
-          "orbital_reference.total_build_and_launch_cost"
+          "orbital_reference.total_service_life_cost"
         ],
         "applies_to": "ground"
       },
@@ -2428,14 +2522,14 @@
     ],
     "source_status_summary": {
       "certified": 0,
-      "sourced_estimate": 2,
+      "sourced_estimate": 3,
       "derived_estimate": 0,
       "projection": 0,
       "extrapolation": 0,
-      "scenario": 6,
+      "scenario": 4,
       "placeholder": 0,
       "stale": 0
     },
-    "schema_version_notes": "ground-v3 reference output anchored to the 2036 deployed-year space-model cohort over its service life; ground assumptions are source-status tagged through the research wiki source ledger. A 'uses' entry prefixed 'space:' resolves in the space artifact at anchor.space_model_path; every other entry resolves in this artifact. New in ground-v3: racked power and networking are charged by the megawatt (inputs.config.racked_power_network_musd_per_mw), not by the GPU package. Since ground-v1 the cost fields over the comparison period are named *_service_life* (they were *_five_year*), the duplicate orbital_reference.five_year_cost_view is gone (read orbital_reference.total_build_and_launch_cost), and the data dictionary's source_class is lowercase."
+    "schema_version_notes": "ground-v4 reference output anchored to the 2036 deployed-year space-model cohort over its service life; ground assumptions are source-status tagged through the research wiki source ledger. A 'uses' entry prefixed 'space:' resolves in the space artifact at anchor.space_model_path; every other entry resolves in this artifact. New in ground-v4: each thing is paid for once, and each line's pays_for says what it covers. The site has its cooling and the power to its racks in it, so the ground's separate cooling line is gone and its network stands alone; orbit's side now carries flying the cohort and its hours in Earth's shadow."
   }
 }

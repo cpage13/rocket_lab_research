@@ -57,17 +57,18 @@ from common.meta import (
     summarize_source_statuses,
 )
 from common.provenance import FieldPath, ProvenanceCell, as_float, as_int, cell
+from data_center.bill import GROUND_NEEDS, ORBIT_NEEDS, Job, not_all_there, not_paid_once
 from data_center.config import anchor_year
+from data_center.constants import PERCENT_PER_FRACTION
 from data_center.ground_config import (
-    GROUND_COOLING_CLAIM_ID,
     GROUND_COST_RESEARCH_PATH,
     GROUND_ENERGY_PRICE_CLAIM_ID,
     GROUND_FACILITY_FITOUT_CLAIM_ID,
     GROUND_GPU_PACKAGE_COST_BOUNDARY_CLAIM_ID,
     GROUND_INPUT_SPECS,
+    GROUND_NETWORK_CLAIM_ID,
     GROUND_OPERATIONS_MAINTENANCE_CLAIM_ID,
     GROUND_PUE_CLAIM_ID,
-    GROUND_RACKED_POWER_NETWORK_CLAIM_ID,
     GROUND_UTILIZATION_CLAIM_ID,
     KW_PER_MW,
     ZERO_COST,
@@ -76,12 +77,25 @@ from data_center.ground_config import (
     ground_cost_lines,
 )
 from data_center.input_manifest import ScenarioIdentity, collect_input_cells
-from data_center.output import YEAR_UNIT, YEARS_UNIT, ArtifactRole, RunMetadata, SpaceModelOutput
+from data_center.output import (
+    YEAR_UNIT,
+    YEARS_UNIT,
+    ArtifactRole,
+    PhysicalYear,
+    RunMetadata,
+    SpaceModelOutput,
+)
 
 logger = logging.getLogger(__name__)
 
-GROUND_SCHEMA_VERSION: Final[str] = "ground-v3"
-"""Public schema version for the ground reference artifact. ``ground-v3``
+GROUND_SCHEMA_VERSION: Final[str] = "ground-v4"
+"""Public schema version for the ground reference artifact. ``ground-v4``
+(2026-12-29) pays for each thing once: the site has its cooling and the power to
+its racks in it, so the ``cooling`` line is gone and ``network`` replaces
+``racked_power_networking``. Orbit's side gains ``flying`` and ``lost_hours``, so
+``orbital_reference.total_service_life_cost`` replaces
+``total_build_and_launch_cost``. Every line names what it pays for
+(``pays_for``). ``ground-v3``
 (2026-12-25) charges racked power and networking by the megawatt:
 ``inputs.config.racked_power_network_musd_per_mw`` replaces
 ``racked_power_network_musd_per_gpu_package``. ``ground-v2``
@@ -94,7 +108,7 @@ which is the anchor cohort's service life (not a fixed five years):
 ``comparison.ground_total_service_life_cost``, and
 ``comparison.orbital_total_service_life_cost`` (each ``*_five_year*`` in
 ``ground-v1``); removes ``orbital_reference.five_year_cost_view``, a duplicate
-of ``orbital_reference.total_build_and_launch_cost`` (the cohort's build and
+of ``orbital_reference.total_service_life_cost`` (the cohort's build and
 launch cost covers its whole service life, so it is the orbital cost over the
 comparison period); and publishes the data dictionary's ``source_class`` in
 lowercase."""
@@ -220,6 +234,7 @@ class CostComponent(BaseModel):
         ..., description="Cost of this component over the comparison period."
     )
     included: bool = Field(..., description="Whether this component is included in totals.")
+    pays_for: list[Job] = Field(..., description="What this line pays for. No two lines share one.")
     source_paths: list[str] = Field(..., description="Source JSON paths or input cells.")
     notes: str | None = Field(default=None, description="Component caveat or treatment note.")
 
@@ -250,17 +265,16 @@ class GroundCostResult(BaseModel):
 
 
 class OrbitalReferenceResult(BaseModel):
-    """Space-model build/launch reference for the same deployed-year cohort."""
+    """What the same deployed-year cohort costs in orbit, everything in."""
 
     model_config = ConfigDict(frozen=True)
 
     component_costs: list[CostComponent] = Field(..., description="Orbital cost components.")
-    total_build_and_launch_cost: ProvenanceCell = Field(
+    total_service_life_cost: ProvenanceCell = Field(
         ...,
         description=(
-            "Total build and launch cost for the anchor cohort: its orbital cost "
-            "over the comparison period, since the build and launch cover the "
-            "cohort's whole service life."
+            "Total orbital cost over the comparison period: built, launched, flown, and "
+            "the hours in shadow made up."
         ),
     )
     cost_per_gpu_package_service_life: ProvenanceCell = Field(
@@ -410,6 +424,7 @@ def build_ground_reference_output(
     )
     validation_results = [
         *_anchor_validation_results(anchor, space_output),
+        _bill_validation_result(anchor, space_output, ground, orbital_reference),
         *orbital_reference.warnings,
         *_comparison_scope_warnings(),
     ]
@@ -427,14 +442,10 @@ def build_ground_reference_output(
             "source-status tagged through the research wiki source ledger. A 'uses' "
             f"entry prefixed '{SPACE_PATH_PREFIX}' resolves in the space artifact at "
             "anchor.space_model_path; every other entry resolves in this artifact. "
-            "New in ground-v3: racked power and networking are charged by the "
-            "megawatt (inputs.config.racked_power_network_musd_per_mw), not by the "
-            "GPU package. "
-            "Since ground-v1 the cost fields over the comparison period are named "
-            "*_service_life* (they were *_five_year*), the duplicate "
-            "orbital_reference.five_year_cost_view is gone (read "
-            "orbital_reference.total_build_and_launch_cost), and the data "
-            "dictionary's source_class is lowercase."
+            "New in ground-v4: each thing is paid for once, and each line's pays_for says "
+            "what it covers. The site has its cooling and the power to its racks in it, so "
+            "the ground's separate cooling line is gone and its network stands alone; "
+            "orbit's side now carries flying the cohort and its hours in Earth's shadow."
         ),
     )
     output = GroundReferenceOutput(
@@ -676,10 +687,9 @@ def _build_ground_cost_result(
         ),
         included_components=[
             "GPU/package acquisition",
-            "facility shell or fit-out allocation",
-            "racked power and networking",
+            "site: building, cooling, and power to the racks",
+            "network",
             "energy over the comparison period with PUE and utilization",
-            "cooling infrastructure",
             "operations, maintenance, and labor",
         ],
         excluded_components=[
@@ -730,11 +740,12 @@ def _ground_components(
                 _space_path(f'physical.years."{key}".cost_breakdown.compute'),
                 "inputs.config.gpu_package_cost_multiplier",
             ],
+            pays_for=[Job.GPU_PACKAGES],
             notes="Uses the space model's same-generation package cost basis.",
         ),
         _component(
             name="facility_shell_fitout",
-            label="Facility shell / fit-out allocation",
+            label="Site: building, cooling, and power to the racks",
             cost=_provenance_cell(
                 value=lines.facility,
                 unit="MUSD",
@@ -745,28 +756,30 @@ def _ground_components(
                 ],
                 sources=[GROUND_FACILITY_FITOUT_CLAIM_ID, GROUND_COST_RESEARCH_PATH],
                 source_status=SourceStatus.DERIVED_ESTIMATE,
-                description="Ground facility shell and AI-hall fit-out allocation.",
+                description="The ground's building, with its cooling and the power to its racks.",
             ),
             source_paths=["anchor.kw", "inputs.config.facility_shell_fitout_musd_per_mw"],
-            notes="Source-linked facility allocation; not a site-specific construction estimate.",
+            pays_for=[Job.BUILDING, Job.COOLING, Job.RACK_POWER],
+            notes="Source-linked site allocation; not a site-specific construction estimate.",
         ),
         _component(
-            name="racked_power_networking",
-            label="Racked power and networking",
+            name="network",
+            label="Network",
             cost=_provenance_cell(
-                value=lines.racked_power_network,
+                value=lines.network,
                 unit="MUSD",
-                formula_name="ground_racked_power_network_from_mw",
+                formula_name="ground_network_cost_from_mw",
                 uses=[
                     *_anchor_uses(anchor, AnchorQuantity.KW),
-                    "inputs.config.racked_power_network_musd_per_mw",
+                    "inputs.config.network_musd_per_mw",
                 ],
-                sources=[GROUND_RACKED_POWER_NETWORK_CLAIM_ID],
+                sources=[GROUND_NETWORK_CLAIM_ID],
                 source_status=SourceStatus.DERIVED_ESTIMATE,
-                description="Racked power distribution and networking allocation.",
+                description="The ground's network.",
             ),
-            source_paths=["anchor.kw", "inputs.config.racked_power_network_musd_per_mw"],
-            notes="Scenario non-GPU rack allocation with sourced support.",
+            source_paths=["anchor.kw", "inputs.config.network_musd_per_mw"],
+            pays_for=[Job.NETWORK],
+            notes="A whole campus's network, by the megawatt.",
         ),
         _component(
             name="energy",
@@ -799,25 +812,8 @@ def _ground_components(
                 "inputs.config.pue",
                 "inputs.config.utilization",
             ],
+            pays_for=[Job.ELECTRICITY],
             notes="Energy cost is order-of-magnitude and excludes site-specific tariffs.",
-        ),
-        _component(
-            name="cooling",
-            label="Cooling infrastructure",
-            cost=_provenance_cell(
-                value=lines.cooling,
-                unit="MUSD",
-                formula_name="ground_cooling_cost_from_mw",
-                uses=[
-                    *_anchor_uses(anchor, AnchorQuantity.KW),
-                    "inputs.config.cooling_cost_musd_per_mw",
-                ],
-                sources=[GROUND_COOLING_CLAIM_ID, GROUND_COST_RESEARCH_PATH],
-                source_status=SourceStatus.DERIVED_ESTIMATE,
-                description="Cooling infrastructure allocation for the ground cohort.",
-            ),
-            source_paths=["anchor.kw", "inputs.config.cooling_cost_musd_per_mw"],
-            notes="Water cost is excluded separately rather than included here.",
         ),
         _component(
             name="operations_maintenance_labor",
@@ -841,7 +837,8 @@ def _ground_components(
                 "anchor.kw",
                 "inputs.config.operations_maintenance_musd_per_mw_year",
             ],
-            notes="Labor is represented in this combined recurring-cost line.",
+            pays_for=[Job.UPKEEP],
+            notes="Labor, and repairing failed GPUs, are in this line.",
         ),
     ]
 
@@ -850,17 +847,23 @@ def _build_orbital_reference_result(
     anchor: GroundComparisonAnchor,
     space_output: SpaceModelOutput,
 ) -> OrbitalReferenceResult:
-    """Mirror the space model's anchor-year build and launch components."""
+    """Mirror the space model's anchor-year cost lines and make up its hours in shadow."""
     key = str(anchor.year)
     physical_year = space_output.physical.years[key]
     breakdown = physical_year.cost_breakdown
     component_costs = [
-        _orbital_component("compute", "Compute hardware", breakdown.compute, anchor),
-        _orbital_component("bus", "Bus/platform", breakdown.bus, anchor),
-        _orbital_component("solar", "Solar/power", breakdown.solar, anchor),
-        _orbital_component("radiator", "Radiator/thermal", breakdown.radiator, anchor),
-        _orbital_component("launch", "Launch allocation", breakdown.launch, anchor),
+        _orbital_component(
+            "compute", "Compute hardware", breakdown.compute, anchor, Job.GPU_PACKAGES
+        ),
+        _orbital_component("bus", "Bus/platform", breakdown.bus, anchor, Job.SATELLITE_BODY),
+        _orbital_component("solar", "Solar/power", breakdown.solar, anchor, Job.SOLAR),
+        _orbital_component(
+            "radiator", "Radiator/thermal", breakdown.radiator, anchor, Job.RADIATOR
+        ),
+        _orbital_component("launch", "Launch allocation", breakdown.launch, anchor, Job.LAUNCH),
+        _orbital_component("flying", "Flying the cohort", breakdown.flying, anchor, Job.FLYING),
     ]
+    component_costs.append(_lost_hours(component_costs, physical_year, key))
     total = _provenance_cell(
         value=sum(as_float(component.cost) for component in component_costs),
         unit="MUSD",
@@ -871,18 +874,18 @@ def _build_orbital_reference_result(
         ],
         sources=["space model cost_breakdown"],
         source_status=SourceStatus.DERIVED_ESTIMATE,
-        description="Total orbital build and launch cost for the anchor cohort.",
+        description="Everything the anchor cohort costs in orbit over the comparison period.",
     )
     anchor_mw = float(anchor.kw) / KW_PER_MW
     warnings = _orbital_scope_warnings()
     return OrbitalReferenceResult(
         component_costs=component_costs,
-        total_build_and_launch_cost=total,
+        total_service_life_cost=total,
         cost_per_gpu_package_service_life=_cost_per_unit_cell(
             value=_safe_ratio(as_float(total), float(anchor.gpu_packages)),
             unit="MUSD/package",
             uses=[
-                "orbital_reference.total_build_and_launch_cost",
+                "orbital_reference.total_service_life_cost",
                 *_anchor_uses(anchor, AnchorQuantity.GPU_PACKAGES),
             ],
             description="Orbital reference cost per GPU package over the comparison period.",
@@ -891,7 +894,7 @@ def _build_orbital_reference_result(
             value=_safe_ratio(as_float(total), anchor_mw),
             unit="MUSD/MW",
             uses=[
-                "orbital_reference.total_build_and_launch_cost",
+                "orbital_reference.total_service_life_cost",
                 *_anchor_uses(anchor, AnchorQuantity.KW),
             ],
             description="Orbital reference cost per MW over the comparison period.",
@@ -921,11 +924,12 @@ def _build_orbital_reference_result(
             description="Anchor cohort GPU packages.",
         ),
         explicit_exclusions=[
-            "orbital operations beyond modeled build and launch",
             "insurance",
+            "lost launches",
+            "GPU packages that fail in orbit",
+            "what the ground gets for its old GPU packages",
             "financing costs",
             "taxes",
-            "customer ground-station integration",
         ],
         warnings=warnings,
     )
@@ -939,7 +943,7 @@ def _build_comparison(
 ) -> GroundSpaceComparison:
     """Build total and component-level ground/orbit deltas."""
     ground_total = as_float(ground.total_service_life_cost)
-    orbital_total = as_float(orbital_reference.total_build_and_launch_cost)
+    orbital_total = as_float(orbital_reference.total_service_life_cost)
     ground_per_package = as_float(ground.cost_per_gpu_package_service_life)
     orbital_per_package = as_float(orbital_reference.cost_per_gpu_package_service_life)
     ground_per_mw = as_float(ground.cost_per_mw_service_life)
@@ -947,12 +951,12 @@ def _build_comparison(
     ratio = _safe_ratio(ground_total, orbital_total)
     return GroundSpaceComparison(
         ground_total_service_life_cost=ground.total_service_life_cost,
-        orbital_total_service_life_cost=orbital_reference.total_build_and_launch_cost,
+        orbital_total_service_life_cost=orbital_reference.total_service_life_cost,
         absolute_delta=_delta_cell(
             value=ground_total - orbital_total,
             uses=[
                 "ground.total_service_life_cost",
-                "orbital_reference.total_build_and_launch_cost",
+                "orbital_reference.total_service_life_cost",
             ],
             description="Ground total minus orbital reference total over the comparison period.",
         ),
@@ -960,14 +964,14 @@ def _build_comparison(
             value=ratio,
             uses=[
                 "ground.total_service_life_cost",
-                "orbital_reference.total_build_and_launch_cost",
+                "orbital_reference.total_service_life_cost",
             ],
             description="Ground total divided by orbital reference total.",
         ),
         orbit_to_ground_ratio=_ratio_cell(
             value=_safe_ratio(orbital_total, ground_total),
             uses=[
-                "orbital_reference.total_build_and_launch_cost",
+                "orbital_reference.total_service_life_cost",
                 "ground.total_service_life_cost",
             ],
             description="Orbital reference total divided by ground total.",
@@ -997,6 +1001,7 @@ def _component(
     label: str,
     cost: ProvenanceCell,
     source_paths: list[str],
+    pays_for: list[Job],
     notes: str,
 ) -> CostComponent:
     """Build one included cost component."""
@@ -1006,12 +1011,51 @@ def _component(
         cost=cost,
         included=True,
         source_paths=source_paths,
+        pays_for=pays_for,
         notes=notes,
     )
 
 
+def _lost_hours(
+    components: list[CostComponent], physical_year: PhysicalYear, year_key: str
+) -> CostComponent:
+    """What it takes to make up the hours the cohort is in Earth's shadow.
+
+    The ground works every hour. A cohort that works a share of them needs that
+    much more of everything to do the same work.
+    """
+    hours_path = _space_path(f'physical.years."{year_key}".hours_worked_pct')
+    share = as_float(physical_year.hours_worked_pct) / PERCENT_PER_FRACTION
+    return _component(
+        name="lost_hours",
+        label="Hours in Earth's shadow, made up",
+        cost=_provenance_cell(
+            value=sum(as_float(component.cost) for component in components) * (1.0 / share - 1.0),
+            unit="MUSD",
+            formula_name="orbital_lost_hours_from_shadow",
+            uses=[
+                *(
+                    f"orbital_reference.component_costs[{index}].cost"
+                    for index in range(len(components))
+                ),
+                hours_path,
+            ],
+            sources=["RLDC-ORBIT-SHADOW"],
+            source_status=SourceStatus.DERIVED_ESTIMATE,
+            description="What it takes to make up the anchor cohort's hours in Earth's shadow.",
+        ),
+        source_paths=[hours_path],
+        pays_for=[Job.LOST_HOURS],
+        notes="So both sides are priced for the same work.",
+    )
+
+
 def _orbital_component(
-    name: str, label: str, per_node_cost: ProvenanceCell, anchor: GroundComparisonAnchor
+    name: str,
+    label: str,
+    per_node_cost: ProvenanceCell,
+    anchor: GroundComparisonAnchor,
+    pays_for: Job,
 ) -> CostComponent:
     """Build one orbital reference component from a per-node space cell.
 
@@ -1036,6 +1080,7 @@ def _orbital_component(
         ),
         included=True,
         source_paths=[_space_path(f'physical.years."{anchor_key}".cost_breakdown.{name}')],
+        pays_for=[pays_for],
         notes="Mirrors the promoted space model's per-node component.",
     )
 
@@ -1076,30 +1121,23 @@ def _component_deltas(
         (
             "platform_vs_facility",
             _sum_group_cell(
-                name="ground facility plus rack infrastructure",
-                costs=[
-                    ground_cells["facility_shell_fitout"],
-                    ground_cells["racked_power_networking"],
-                ],
+                name="ground site plus network",
+                costs=[ground_cells["facility_shell_fitout"], ground_cells["network"]],
             ),
             orbital_cells["bus"].cell,
-            "Compares terrestrial facility/rack integration against orbital bus.",
+            "Compares the ground's site and network against the orbital bus.",
         ),
         (
             "power_thermal_operations",
             _sum_group_cell(
-                name="ground energy plus cooling plus operations",
-                costs=[
-                    ground_cells["energy"],
-                    ground_cells["cooling"],
-                    ground_cells["operations_maintenance_labor"],
-                ],
+                name="ground energy plus operations",
+                costs=[ground_cells["energy"], ground_cells["operations_maintenance_labor"]],
             ),
             _sum_group_cell(
-                name="orbital solar plus radiator",
-                costs=[orbital_cells["solar"], orbital_cells["radiator"]],
+                name="orbital solar plus radiator plus flying",
+                costs=[orbital_cells["solar"], orbital_cells["radiator"], orbital_cells["flying"]],
             ),
-            "Compares terrestrial recurring support against orbital power/thermal capex.",
+            "Compares the ground's electricity and upkeep against solar, radiator and flying.",
         ),
         (
             "launch",
@@ -1114,6 +1152,20 @@ def _component_deltas(
             ),
             orbital_cells["launch"].cell,
             "Launch is an orbital-only cost line.",
+        ),
+        (
+            "lost_hours",
+            _provenance_cell(
+                value=ZERO_COST,
+                unit="MUSD",
+                formula_name="explicit_zero_cost_for_excluded_component",
+                uses=[],
+                sources=["ground reference explicit non-applicability"],
+                source_status=SourceStatus.SCENARIO,
+                description="The ground has no hours in shadow.",
+            ),
+            orbital_cells["lost_hours"].cell,
+            "Earth's shadow is an orbital-only loss.",
         ),
     ]
     return [
@@ -1261,15 +1313,16 @@ def _orbital_scope_warnings() -> list[ValidationResult]:
     """Emit warnings for the orbital reference scope."""
     return [
         ValidationResult(
-            validation_id="orbital_reference_scope_build_launch_only",
+            validation_id="orbital_reference_scope_stated",
             severity=ValidationSeverity.WARN,
             what_tested="Orbital reference scope.",
             expected_condition="The orbital reference states what is excluded.",
-            observed_result="The reference mirrors modeled build and launch cost only.",
-            related_json_paths=["orbital_reference.explicit_exclusions"],
-            remediation_hint=(
-                "Add orbital operating-cost assumptions before using this as a full TCO."
+            observed_result=(
+                "Building, launching and flying the cohort and its hours in shadow are in; "
+                "insurance, lost launches and GPU packages that fail in orbit are not."
             ),
+            related_json_paths=["orbital_reference.explicit_exclusions"],
+            remediation_hint="Read the exclusions before using this as a full TCO.",
         )
     ]
 
@@ -1352,6 +1405,43 @@ def _anchor_validation_results(
     ]
 
 
+def _bill_validation_result(
+    anchor: GroundComparisonAnchor,
+    space_output: SpaceModelOutput,
+    ground: GroundCostResult,
+    orbital_reference: OrbitalReferenceResult,
+) -> ValidationResult:
+    """Check that each side pays for each thing once, and that no cost is left off.
+
+    The lines are held against the space model's own numbers: the ground's
+    against the cost its price multiplies, orbit's against what a node costs.
+    """
+    year = space_output.physical.years[str(anchor.year)]
+    nodes, life = float(anchor.nodes), float(anchor.service_life_years)
+    ground_spends = as_float(year.ground_cost_annual_per_node_musd) * life * nodes
+    share = as_float(year.hours_worked_pct) / PERCENT_PER_FRACTION
+    orbit_spends = as_float(year.cost_breakdown.node_total) * nodes / share
+    found = [
+        *not_paid_once(
+            "the ground", GROUND_NEEDS, {c.name: c.pays_for for c in ground.component_costs}
+        ),
+        *not_paid_once(
+            "orbit", ORBIT_NEEDS, {c.name: c.pays_for for c in orbital_reference.component_costs}
+        ),
+        *not_all_there("the ground", as_float(ground.total_service_life_cost), ground_spends),
+        *not_all_there("orbit", as_float(orbital_reference.total_service_life_cost), orbit_spends),
+    ]
+    return ValidationResult(
+        validation_id="each_thing_paid_for_once",
+        severity=ValidationSeverity.FAIL if found else ValidationSeverity.OK,
+        what_tested="Each side pays for each thing it needs once, and no cost is left off.",
+        expected_condition="0 faults on either bill",
+        observed_result="; ".join(found) if found else "0 faults",
+        related_json_paths=["ground.component_costs", "orbital_reference.component_costs"],
+        remediation_hint="Give each job one line, on the side that needs it." if found else None,
+    )
+
+
 def _conclusion_label(ratio: float | None) -> GroundConclusionLabel:
     """Choose a plain conclusion label for the comparison result."""
     if ratio is None:
@@ -1391,11 +1481,11 @@ def _ground_query_examples() -> list[QueryExample]:
                 "What are the total ground and orbital costs over the comparison period?"
             ),
             jq_expression="{ground: .ground.total_service_life_cost, orbital: "
-            ".orbital_reference.total_build_and_launch_cost}",
+            ".orbital_reference.total_service_life_cost}",
             expected_shape="object with two ProvenanceCell values",
             important_paths=[
                 "ground.total_service_life_cost",
-                "orbital_reference.total_build_and_launch_cost",
+                "orbital_reference.total_service_life_cost",
             ],
             applies_to=QueryAppliesTo.GROUND,
         ),

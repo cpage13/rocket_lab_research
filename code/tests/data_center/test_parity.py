@@ -45,19 +45,19 @@ class RecordedMoney:
 
 
 RECORDED_NODES: dict[str, tuple[RecordedNode, ...]] = {
-    # The GPU table of 2026-12-25, with solar and the radiator at 5 kg a kilowatt each (2026-12-29).
+    # The GPU table of 2026-12-25, on one satellite whose panel lasts its five years (2026-12-29).
     "default": (
-        RecordedNode(253, "B300/GB300", 518.65, 12.4682, 3795.0),
-        RecordedNode(303, "Rubin VR200", 787.8, 12.499, 10302.0),
-        RecordedNode(199, "Rubin Ultra", 829.83, 12.4898, 10348.0),
-        RecordedNode(153, "Feynman", 841.5, 12.445, 15300.0),
-        RecordedNode(153, "Feynman", 841.5, 12.445, 15300.0),
-        RecordedNode(130, "Gen+1(extrap)", 858.0, 12.4775, 21125.0),
-        RecordedNode(110, "Gen+2(extrap)", 871.2, 12.4832, 29046.875),
-        RecordedNode(110, "Gen+2(extrap)", 871.2, 12.4832, 29046.875),
-        RecordedNode(93, "Gen+3(extrap)", 883.872, 12.4941, 39906.4453),
-        RecordedNode(78, "Gen+4(extrap)", 889.5744, 12.4374, 54388.623),
-        RecordedNode(78, "Gen+4(extrap)", 889.5744, 12.4374, 54388.623),
+        RecordedNode(243, "B300/GB300", 498.15, 12.4984, 3645.0),
+        RecordedNode(283, "Rubin VR200", 735.8, 12.4656, 9622.0),
+        RecordedNode(186, "Rubin Ultra", 775.62, 12.4977, 9672.0),
+        RecordedNode(143, "Feynman", 786.5, 12.4647, 14300.0),
+        RecordedNode(143, "Feynman", 786.5, 12.4647, 14300.0),
+        RecordedNode(121, "Gen+1(extrap)", 798.6, 12.4668, 19662.5),
+        RecordedNode(102, "Gen+2(extrap)", 807.84, 12.445, 26934.375),
+        RecordedNode(102, "Gen+2(extrap)", 807.84, 12.445, 26934.375),
+        RecordedNode(86, "Gen+3(extrap)", 817.344, 12.4378, 36902.7344),
+        RecordedNode(72, "Gen+4(extrap)", 821.1456, 12.3722, 50204.8828),
+        RecordedNode(72, "Gen+4(extrap)", 821.1456, 12.3722, 50204.8828),
     ),
     # The table the bear case was recorded on (feasibility_generations.yaml).
     "feasibility": (
@@ -76,21 +76,20 @@ RECORDED_NODES: dict[str, tuple[RecordedNode, ...]] = {
 }
 
 RECORDED_MONEY: dict[str, tuple[RecordedMoney, ...]] = {
-    # Production-line costs, sold at 1.50 times the ground's cost (2026-12-24), on
-    # the GPU table and the ground's racks by the megawatt of 2026-12-25, and the
-    # weights of 2026-12-29.
+    # Everything counted, sold at 1.50 times whichever costs more, the ground (each
+    # thing on its bill once) or the node (2026-12-29).
     "default": (
-        RecordedMoney(10.55692, 11.61004, 0, 0.0),
-        RecordedMoney(13.72704, 19.38204, 2, 38.7641),
-        RecordedMoney(14.3333, 20.82114, 5, 101.2275),
-        RecordedMoney(14.01848, 20.54433, 10, 203.9491),
-        RecordedMoney(13.42136, 20.54433, 19, 388.848),
-        RecordedMoney(13.40365, 21.3859, 33, 688.2507),
-        RecordedMoney(13.41061, 22.17896, 53, 1137.4239),
-        RecordedMoney(12.97354, 22.17896, 85, 1851.2242),
-        RecordedMoney(13.06872, 22.99198, 131, 2921.0937),
-        RecordedMoney(13.1707, 23.65448, 192, 4392.0082),
-        RecordedMoney(12.93413, 23.65448, 268, 6221.5085),
+        RecordedMoney(10.89978, 16.34967, 0, 0.0),
+        RecordedMoney(13.99088, 20.98632, 2, 41.9726),
+        RecordedMoney(14.59928, 21.89892, 5, 107.6694),
+        RecordedMoney(14.31273, 21.46909, 10, 215.0149),
+        RecordedMoney(13.71561, 20.57342, 19, 400.1756),
+        RecordedMoney(13.65026, 20.47539, 33, 686.8311),
+        RecordedMoney(13.60706, 20.41059, 53, 1093.8913),
+        RecordedMoney(13.16999, 19.75498, 85, 1719.6189),
+        RecordedMoney(13.21943, 19.82915, 131, 2623.5601),
+        RecordedMoney(13.27975, 19.91963, 192, 3832.7733),
+        RecordedMoney(13.04318, 19.56477, 268, 5306.9471),
     ),
     # Solar and radiator at $20,000 a kilowatt, sold at 1.50 times its own cost.
     "feasibility": (

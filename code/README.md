@@ -110,7 +110,14 @@ Promotion rules:
 
 Promotion does not rewrite `../data_center/conclusion.md`, static reviewed
 prose tied to the promoted JSON. If a published case changes, promote it,
-inspect the diffs, and update the static conclusion deliberately.
+inspect the diffs, and update the static conclusion deliberately. The figures
+on the data center's pages have their homes in `../data_center/page_figures.tsv`:
+this writes each one again from the promoted files, and prints what changed, for
+a person to read the sentences around it:
+
+```sh
+uv run python -m data_center.page_figures 2>&1 | tee /tmp/rklb_page_figures.txt
+```
 
 The feasibility (bear) case is published beside the default, by name:
 
@@ -240,7 +247,7 @@ five top-level keys:
 |---|---|
 | `metadata` | Scenario identity, schema version, horizon, artifact role, and generated timestamp. |
 | `inputs` | Walkable config inputs plus `inputs.assumption_index` for source-traceable dials. |
-| `physical` | Per-year node sizing, power, mass, volume, and per-node economics: the node's own yearly cost (`cost_annual_per_node_musd`) and the ground's (`ground_cost_annual_per_node_musd`). |
+| `physical` | Per-year node sizing, power, mass, volume, and per-node economics: the node's own yearly cost (`cost_annual_per_node_musd`), the ground's (`ground_cost_annual_per_node_musd`), and one over the other for the same work (`cost_over_ground`). |
 | `business` | Per-year launches, deployed-year cohort, living fleet, revenue, full-cost profit (published under the `gross_profit_*` field names), margin, and cumulative revenue. |
 | `meta` | Data dictionary, formula definitions, validation results (`meta.validation_results`, the complete verdict list), source-status summary, and query examples. |
 
@@ -263,7 +270,7 @@ service life (five years for the default). Key fields:
 | `anchor` | Space-model year, deployed nodes, GPU packages, kW, service life, and source paths. |
 | `inputs` | Ground assumption cells and their source status. |
 | `ground` | Ground cost components and totals over the anchor cohort's service life. |
-| `orbital_reference` | Orbital build-and-launch reference for the same cohort. |
+| `orbital_reference` | What the same cohort costs in orbit: built, launched, flown, and its hours in shadow made up. |
 | `comparison` | Ground/orbit ratio, deltas, component deltas, warnings, and conclusion label. |
 | `meta` | Query examples, validation results, data dictionary, and source-status summary. |
 
@@ -327,6 +334,7 @@ code/
 │   ├── generations.yaml       the base case's GPU table, a copy of the code's
 │   ├── feasibility_generations.yaml  the bear case's own GPU table
 │   ├── ground_default.yaml    the ground's costs
+│   ├── feasibility_ground.yaml  the bear case's own, as July's stood
 │   ├── iridium.yaml
 │   ├── product_case.yaml
 │   └── scenario variants

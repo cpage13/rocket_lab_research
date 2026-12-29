@@ -34,9 +34,24 @@ cadence:
 fleet:
   service_life_years: 3           # hostile reliability-grounded short life
 
+spacecraft:
+  # As this scenario was built: weighed and priced by the kilowatt.
+  pue: 1.1764705882352942          # the panel carries the GPU packages' full rating: 1 / 0.85
+  solar_w_per_m2: 272.2            # the Sun's 1,361 W/m2 at 20 percent
+  solar_fade_per_year: 0.0         # no fade
+  solar_kg_per_kw: 11.0
+  solar_usd_per_kw: 47000.0
+  solar_set_at_m2_per_kw: 3.6737692872887586      # its own panel, so both values above hold as they are
+  radiator_surface_c: 70.0
+  radiator_kg_per_kw: 12.0
+  radiator_usd_per_kw: 47000.0
+  radiator_set_at_m2_per_kw: 0.8582159208821081   # its own radiator, likewise
+  shadow_fraction: 0.0             # no shadow
+  flying_musd_per_mw_year: 0.0     # no cost of flying it
+
 volume:
-  si_bol_efficiency: 0.20
   stowed_pitch_mm: 6.0
+  radiator_pitch_mm: 0.0
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 80.0
 
@@ -51,6 +66,9 @@ r_band:
   central:
     - { fy: 2026, r: 1.40 }
     - { fy: 2036, r: 1.34 }
+  low:
+    - { fy: 2026, r: 1.20 }
+    - { fy: 2036, r: 1.20 }
 
 price:
   basis: own_cost                  # R times the node's own cost, as this scenario was built
@@ -64,19 +82,13 @@ launch_cost:
 
 gospel:
   # Hostile physical + cost dials (preserved from the cycle-1 conservative
-  # scenario). radiator_t_per_kw_post: 0.012 (D17, v8 value).
+  # scenario).
   mass_envelope_t: 11.0           # hostile: expendable Neutron
   node_mass_fixed_t: 2.8          # hostile: heavier fixed node mass
   node_volume_fixed_m3: 5.0
-  tjmax_lift_year: 5
-  radiator_t_per_kw_pre: 0.013
-  radiator_t_per_kw_post: 0.012   # D17 (v8)
-  solar_mass_t_per_kw: 0.011
   bus_base_musd: 9.0              # hostile: costlier bus
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03
-  solar_cost_musd_per_kw: 0.047   # hostile: pricier $/kW
-  radiator_cost_musd_per_kw: 0.047
   release_cadence_yr: 1.5
 
 slopes:

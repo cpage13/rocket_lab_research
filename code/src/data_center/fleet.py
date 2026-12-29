@@ -333,7 +333,7 @@ def compute_fleet_year(
             formula_name="cost_annual_fleet_from_cohorts",
             uses=_vintage_uses(living, "cost_annual_per_node_musd"),
             sources=["cohort rollup of physical.years per-node cost_annual_per_node_musd"],
-            description=f"Fleet annual cost at {year}.",
+            description=f"What the whole fleet at the end of {year} costs a year.",
         ),
         revenue_annual_fleet_musd_central=cell(
             value=rev_c,
@@ -344,7 +344,7 @@ def compute_fleet_year(
                 "research/SOURCE_INDEX.md#REV-008",
                 "cohort rollup of per-node central revenue",
             ],
-            description=f"Fleet annual revenue at {year}, central R.",
+            description=f"What the whole fleet at the end of {year} sells a year, central R.",
         ),
         revenue_annual_fleet_musd_low=cell(
             value=rev_l,
@@ -355,7 +355,7 @@ def compute_fleet_year(
                 "research/SOURCE_INDEX.md#REV-008",
                 "cohort rollup of per-node low revenue",
             ],
-            description=f"Fleet annual revenue at {year}, low R.",
+            description=f"What the whole fleet at the end of {year} sells a year, low R.",
         ),
         revenue_annual_fleet_musd_high=cell(
             value=rev_h,
@@ -366,7 +366,7 @@ def compute_fleet_year(
                 "research/SOURCE_INDEX.md#REV-008",
                 "cohort rollup of per-node high revenue",
             ],
-            description=f"Fleet annual revenue at {year}, high R.",
+            description=f"What the whole fleet at the end of {year} sells a year, high R.",
         ),
         revenue_cumulative_musd_central=cell(
             value=cumul_c,
@@ -401,7 +401,7 @@ def compute_fleet_year(
                 f"{year_path}.cost_annual_fleet_musd",
             ],
             sources=["fleet revenue minus fleet cost (central R)"],
-            description=f"Fleet annual gross profit {year} central.",
+            description=f"What the whole fleet at the end of {year} keeps a year, central R.",
         ),
         gross_profit_annual_fleet_musd_low=cell(
             value=gp_l,
@@ -412,7 +412,7 @@ def compute_fleet_year(
                 f"{year_path}.cost_annual_fleet_musd",
             ],
             sources=["fleet revenue minus fleet cost (low R)"],
-            description=f"Fleet annual gross profit {year} low.",
+            description=f"What the whole fleet at the end of {year} keeps a year, low R.",
         ),
         gross_profit_annual_fleet_musd_high=cell(
             value=gp_h,
@@ -423,7 +423,7 @@ def compute_fleet_year(
                 f"{year_path}.cost_annual_fleet_musd",
             ],
             sources=["fleet revenue minus fleet cost (high R)"],
-            description=f"Fleet annual gross profit {year} high.",
+            description=f"What the whole fleet at the end of {year} keeps a year, high R.",
         ),
         margin_central_pct=cell(
             value=margin_c,
@@ -434,7 +434,7 @@ def compute_fleet_year(
                 f"{year_path}.revenue_annual_fleet_musd_central",
             ],
             sources=["fleet gross profit over fleet revenue (central R)"],
-            description=f"Margin {year} central R.",
+            description=f"The whole fleet's margin at the end of {year}, central R.",
         ),
         margin_low_pct=cell(
             value=margin_l,
@@ -445,7 +445,7 @@ def compute_fleet_year(
                 f"{year_path}.revenue_annual_fleet_musd_low",
             ],
             sources=["fleet gross profit over fleet revenue (low R)"],
-            description=f"Margin {year} low R.",
+            description=f"The whole fleet's margin at the end of {year}, low R.",
         ),
         margin_high_pct=cell(
             value=margin_h,
@@ -456,7 +456,7 @@ def compute_fleet_year(
                 f"{year_path}.revenue_annual_fleet_musd_high",
             ],
             sources=["fleet gross profit over fleet revenue (high R)"],
-            description=f"Margin {year} high R.",
+            description=f"The whole fleet's margin at the end of {year}, high R.",
         ),
     )
 

@@ -81,13 +81,14 @@ A cohort is one year's deployment; the living fleet is the cohorts still in serv
 at once when its life ends (the cohort cliff).
 
 ### revenue multiple (R)
-The data-center price rule: yearly revenue is R times a yearly cost (`price.basis`), the ground's for the same GPUs
-and power (base case: a cheaper node earns a wider margin) or the node's own (feasibility case: R sets the margin).
+The data-center price rule: yearly revenue is R times a yearly cost (`price.basis`), whichever is higher of the
+ground's for the same work and the node's own (base case: a cheaper node earns a wider margin, a dearer one still keeps
+a third), or always the node's own (feasibility case: R sets the margin).
 
-### built and launched, everything counted
-The data center's two counts. Built and launched: the GPU modules, the spacecraft and the launch, as the promoted
-JSON has it. Everything counted: that plus flying the fleet and the hours a node loses to shadow and fading panels,
-two project estimates (`RLDC-ORBIT-UNCOUNTED-2036`). A figure says which, and one table never mixes them unlabeled.
+### one satellite
+The data center's solar panel and radiator, each sized once: the panel to feed every GPU module to its last day in
+service, the radiator to shed all of that as heat. Their weight, cost, room and hours are read off those two sizes.
+- **Avoid:** a weight or a cost a kilowatt without the area it was set on
 
 ### flat point
 Where cheaper solar and radiators stop moving the data center's cost against the ground. It is about what they cost:

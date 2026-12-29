@@ -2,22 +2,13 @@
 # rklb-value, 7-YEAR SERVICE-LIFE UPSIDE scenario (v8)
 # =============================================================================
 #
-# The default dial set (scenarios/default.yaml) with two changes from the
-# default scenario:
-#   1. fleet.service_life_years raised to 7 (the upside end of the honest
-#      3.5 to 7 year service-life band).
-#   2. the central R multiple set to a flat 1.47 (a locked 7-year contract,
-#      about 2% below the 5-year 1.50). R is kept, not removed; it stays a
-#      flat per-cohort multiple with no in-life decay, because a fixed
-#      long-term contract fixes the price.
-# The low / high R brackets and every other dial are identical to the default.
-# Rebased 2026-12-25 onto the current default dials (production-line costs,
-# sold at the ground's price).
+# The default dial set (scenarios/default.yaml) with one change:
+# fleet.service_life_years raised to 7 (the upside end of the honest 3.5 to 7
+# year service-life band). The model sizes the solar panel for its last day in
+# service, so a seven-year node flies a bigger one and fewer GPU packages.
 #
-# Why this scenario: a 7-year cohort life keeps each node revenue-bearing two
-# years longer before the cliff, so the living fleet is larger; the flat 1.47
-# central multiple is the price discount for locking the longer contract. It
-# tests the service-life (and locked-rate) sensitivity.
+# Why this scenario: each node sells for two years longer. It tests what that is
+# worth once the panel lasts as long as the node does.
 #
 # To run:   uv run rklb-value scenarios/upside_7yr.yaml
 # =============================================================================
@@ -39,44 +30,32 @@ cadence:
   first_launch_year: 1
 
 fleet:
-  service_life_years: 7           # change 1 of 2 from the default (the upside)
+  service_life_years: 7           # the one change from the default (the upside)
+
+spacecraft:                        # the default's
+  pue: 1.068
+  solar_w_per_m2: 250.0
+  solar_fade_per_year: 0.054
+  solar_kg_per_kw: 5.0
+  solar_usd_per_kw: 3000.0
+  solar_set_at_m2_per_kw: 4.25
+  radiator_surface_c: 70.0
+  radiator_kg_per_kw: 5.0
+  radiator_usd_per_kw: 1000.0
+  radiator_set_at_m2_per_kw: 0.77917
+  shadow_fraction: 0.0432
+  flying_musd_per_mw_year: 0.9
 
 volume:
-  si_bol_efficiency: 0.20
   stowed_pitch_mm: 6.0
+  radiator_pitch_mm: 25.0
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 80.0
 
-r_band:
-  # Change 2 of 2. Flat, no taper (matches the default's flat-R design). The
-  # 7-year term is a locked long-term contract, so the central multiple is
-  # held flat at 1.47, about 2% below the 5-year 1.50. No in-life decay
-  # curve: a fixed contract fixes the price. Low / high are the same flat
-  # brackets as the default.
-  central:
-    - { fy: 2026, r: 1.47 }
-    - { fy: 2028, r: 1.47 }
-    - { fy: 2030, r: 1.47 }
-    - { fy: 2032, r: 1.47 }
-    - { fy: 2034, r: 1.47 }
-    - { fy: 2036, r: 1.47 }
-  low:
-    - { fy: 2026, r: 1.20 }
-    - { fy: 2028, r: 1.20 }
-    - { fy: 2030, r: 1.20 }
-    - { fy: 2032, r: 1.20 }
-    - { fy: 2034, r: 1.20 }
-    - { fy: 2036, r: 1.20 }
-  high:
-    - { fy: 2026, r: 1.80 }
-    - { fy: 2028, r: 1.80 }
-    - { fy: 2030, r: 1.80 }
-    - { fy: 2032, r: 1.80 }
-    - { fy: 2034, r: 1.80 }
-    - { fy: 2036, r: 1.80 }
+# r_band omitted: the default's.
 
 price:
-  basis: ground_cost               # the default: R times the ground's cost of the same GPUs and power
+  basis: higher_cost               # the default: R times whichever costs more, the ground or the node
   ground: ground_default.yaml
 
 launch_cost:
@@ -90,15 +69,9 @@ gospel:
   mass_envelope_t: 12.5
   node_mass_fixed_t: 2.5
   node_volume_fixed_m3: 5.0
-  tjmax_lift_year: 5               # inert: pre == post below
-  radiator_t_per_kw_pre: 0.005     # the default (investor-set 2026-12-29)
-  radiator_t_per_kw_post: 0.005    # held flat, as in the default
-  solar_mass_t_per_kw: 0.005       # the default (investor-set 2026-12-29)
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03
-  solar_cost_musd_per_kw: 0.003    # the default (investor-set 2026-12-24)
-  radiator_cost_musd_per_kw: 0.001 # the default (investor-set 2026-12-24)
   release_cadence_yr: 1.5
 
 slopes:

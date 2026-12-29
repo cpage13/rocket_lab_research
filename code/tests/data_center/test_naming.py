@@ -37,9 +37,9 @@ _BANNED_FIELD = "annual_rev_per_node_musd"
 # (e.g. `kw`, `_t`, `kg`) constrains the declared unit to one of these.
 # Unit families, spelled as the cells and declared fields spell them (the
 # data dictionary reads each cell's own unit, so "kW/package" not "kW/pkg").
-_KW_UNITS = {"kW", "kW/package", "PFLOPS/kW", "MUSD/kW", "t/kW"}
+_KW_UNITS = {"kW", "kW/package", "PFLOPS/kW", "USD/kW", "kg/kW", "m2/kW"}
 _TONNE_UNITS = {"t"}
-_KG_UNITS = {"kg", "kg/m2", "kg/package"}
+_KG_UNITS = {"kg", "kg/kW", "kg/package"}
 
 # Tolerance for the revenue − profit == cost algebraic identity (floats).
 _REL_TOL = 1e-9
@@ -164,12 +164,14 @@ def test_no_field_name_uses_megawatts(default_output_json: dict[str, Any]) -> No
     """No field name uses an ``mw`` / megawatt token: power is in kW.
 
     The model is power-budgeted in kW per package and per node; an ``mw``
-    token in a field name would be a unit-scale error. The price's ground costs
-    are exempt: a building is priced per megawatt, as the ground reference has it.
+    token in a field name would be a unit-scale error. What is priced per megawatt
+    is exempt: the price's ground costs, and flying the fleet.
     """
     for path in _walk_field_paths(default_output_json):
         leaf = path.rsplit(".", 1)[-1].lower()
         if "generation_slopes" in path or "config.price.ground" in path:
+            continue
+        if leaf == "flying_musd_per_mw_year":
             continue
         tokens = leaf.split("_")
         assert "mw" not in tokens, f"field {path!r} uses a megawatt token"

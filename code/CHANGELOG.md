@@ -3,9 +3,64 @@
 All notable changes to the `code/` model package: the `rklb-value` orbital
 data-center valuation calculator and, from July 2026, the communications model
 families. Versions track each output JSON **schema version** (the data center:
-space v11 and ground reference ground-v3; the communications application: the
+space v12 and ground reference ground-v4; the communications application: the
 saturation curve saturation-v2, the Iridium model iridium-v7 and the product
 case product-case-v1).
+
+## Data center, space schema v12 and ground schema ground-v4 (2026-12-29), one satellite, and the ground paid for once
+
+A node is one satellite now. Its solar panel is big enough to feed every GPU package to its last day
+in service, and its weight, cost, folded room and hours are read off that one size, as the
+radiator's are. The ground's bill pays for each thing once. A node sells at 1.5 times whichever costs
+more, the ground or the node itself, so it never keeps less than a third. Flying the fleet and the
+hours in Earth's shadow are inside the model, so there is one count. None of the feasibility (bear)
+case's 517 yearly numbers moved.
+
+What a reader of the old files must know: in FY2036 a launch carries 72 GPU packages, not 78, and
+821 kW, not 890. The 2036 launches cost 1.0056 times what the ground pays for the same work, where
+0.8202 counted building and launching alone. The living fleet's revenue goes from $6.22B to $5.31B,
+its profit from $2.72B to $1.77B and its margin from 43.7 to 33.3 percent. The launches, the number of
+nodes, the bus, the GPU table and the launch's cost did not move.
+
+### Added
+
+- **`spacecraft`**, a block of settings, and `spacecraft.py`: the panel sized for its last day, the
+  radiator by the heat it sheds at 70 C, the shadow (`shadow_fraction`) and flying the fleet
+  (`flying_musd_per_mw_year`). The investor's weights and costs a kilowatt carry the area they were
+  set on, so a bigger panel weighs and costs more.
+- **What a file is refused for** (each critical, so `--promote` writes nothing): a GPU package short
+  of power, a panel or a radiator of two sizes, parts that do not add up, or hours the satellite does
+  not work (`one_satellite`, `spacecraft_checks.py`); a node that keeps less than a third
+  (`a_node_keeps_a_third`); a side that pays for a thing twice, not at all, or off its bill
+  (`each_thing_paid_for_once` in the ground reference, `bill.py`).
+- **In the space file, each year:** `mass_breakdown`, `radiator_area_per_pkg_m2`,
+  `power_over_draw_first_day` and `_last_day`, `hours_worked_pct`, `cost_over_ground`,
+  `margin_per_node_pct_*`, and `cost_breakdown.build_and_launch` and `.flying` (`node_total` holds
+  the flying).
+- **In the ground file:** `pays_for` on each line, and orbit's `flying` and `lost_hours`.
+- **`page_figures.py`** and `../data_center/page_figures.tsv`: where every dollar, ratio and percent on
+  the data center's pages comes from. `uv run python -m data_center.page_figures` writes them again
+  after a promotion, and `test_pages.py` refuses one that has no home.
+
+### Changed
+
+- **The price's basis** is `higher_cost` in place of `ground_cost`: the higher of the ground's cost for
+  the hours a node works and the node's own. The default's bands are 1.5, 1.5 and 1.7 (they were 1.2,
+  1.5 and 1.8). `own_cost` is as it was.
+- **The ground's bill.** The $18M site has its cooling and the power to its racks in it, so the $4M
+  cooling line is gone, and `network_musd_per_mw` (4.925) replaces `racked_power_network_musd_per_mw`
+  (7.015). `orbital_reference.total_service_life_cost` replaces `total_build_and_launch_cost`.
+- **The feasibility case** names a ground bill of its own, `feasibility_ground.yaml`, as July's stood.
+- **The capacity check** reads 69 to 79 MW a year, and its ID says so:
+  `default_2036_deployed_capacity_around_74mw`.
+- **`upside_7yr.yaml`** changes the service life alone, and flies a panel sized for seven years.
+
+### Removed
+
+- The settings the satellite replaces: `solar_mass_t_per_kw`, `solar_cost_musd_per_kw`,
+  `radiator_t_per_kw_pre`, `radiator_t_per_kw_post`, `radiator_cost_musd_per_kw`, `tjmax_lift_year`,
+  `si_bol_efficiency`; the ground's `cooling_cost_musd_per_mw`; and two checks,
+  `positive_margin_floor` and `radiator_dial_matches_architecture`.
 
 ## Data center, space schema v11 and ground schema ground-v3 (2026-12-29), solar and the radiator by weight
 

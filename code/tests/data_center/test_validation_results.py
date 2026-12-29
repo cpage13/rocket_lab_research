@@ -33,7 +33,7 @@ _JQ: str | None = shutil.which("jq")
 
 # The default guards, emitted only for the canonical default scenario.
 _DEFAULT_GUARD_IDS = {
-    "default_2036_deployed_capacity_around_80mw",
+    "default_2036_deployed_capacity_around_74mw",
     "default_revenue_multiple_is_1_5x",
     "default_service_life_is_five_years",
 }

@@ -1,13 +1,13 @@
-"""Volume model: stowed solar+radiator volume vs Neutron fairing.
+"""Volume model: the folded panel and radiator vs the Neutron fairing.
 
 Volume is computed and surfaced but does NOT gate N (D6 mass-only
 binding). The binding_constraint enum surfaces which envelope is
 active per year.
 
-Stowed-volume physics: a stowed array is a stack of panels, so its stowed
-volume is the deployed array area times the stowed panel pitch. The node
-volume adds the configured fixed bus volume (``gospel.node_volume_fixed_m3``)
-and the mounting overhead.
+Stowed-volume physics: a folded wing is a stack of panels, so its volume is its
+area times how thick one folded panel is. The areas are the satellite's own
+(:class:`data_center.spacecraft.Spacecraft`). The node volume adds the mounting
+overhead and the bus's fixed volume (``gospel.node_volume_fixed_m3``).
 
 Binding rule: the mass envelope binds when the leftover mass budget after
 packing N packages is smaller than one more package (the engine decides this
@@ -27,7 +27,7 @@ from typing import Final
 
 from common.provenance import FieldPath, ProvenanceCell, cell
 from data_center.config import BindingConstraint
-from data_center.constants import MM_PER_M, SOLAR_CONSTANT_W_M2, W_PER_KW
+from data_center.constants import MM_PER_M
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +42,8 @@ class VolumeBreakdown:
     """Volume calculation breakdown per node.
 
     Attributes:
-        solar_area_per_pkg_m2: Solar collector area per package, m2.
+        solar_area_per_pkg_m2: Solar panel area per package, m2.
+        radiator_area_per_pkg_m2: Radiator area per package, m2.
         volume_per_pkg_m3: Stowed volume per package, m3.
         volume_per_node_m3: Total node stowed volume, m3.
         volume_utilization_pct: Volume used as percent of Neutron fairing.
@@ -50,78 +51,45 @@ class VolumeBreakdown:
     """
 
     solar_area_per_pkg_m2: ProvenanceCell
+    radiator_area_per_pkg_m2: ProvenanceCell
     volume_per_pkg_m3: ProvenanceCell
     volume_per_node_m3: ProvenanceCell
     volume_utilization_pct: ProvenanceCell
     binding_constraint: ProvenanceCell
 
 
-def compute_solar_area_per_pkg(
-    kw_per_pkg: float,
-    si_bol_efficiency: float,
-    *,
-    kw_per_pkg_uses: list[FieldPath],
-    efficiency_path: FieldPath,
-) -> ProvenanceCell:
-    """Solar collector area per package required to power it.
-
-    Args:
-        kw_per_pkg: The generation's per-package electrical power, kW.
-        si_bol_efficiency: Si beginning-of-life AM0 conversion efficiency.
-        kw_per_pkg_uses: JSON paths behind the per-package kW figure (the
-            generation's input cell, its derivation when extrapolated, and
-            the frontier choice).
-        efficiency_path: JSON path of the Si BOL efficiency dial.
-
-    Returns:
-        A :class:`ProvenanceCell` carrying the per-package solar area, m2.
-    """
-    value = (kw_per_pkg * W_PER_KW) / (SOLAR_CONSTANT_W_M2 * si_bol_efficiency)
-    return cell(
-        value=value,
-        unit="m2",
-        formula_name="solar_area_per_pkg_from_kw_and_eff",
-        uses=[*kw_per_pkg_uses, efficiency_path],
-        sources=[
-            "research/SOURCE_INDEX.md#THR-002",
-            "research/SOURCE_INDEX.md#THR-007",
-        ],
-        description="Si solar area per package required to supply pkg kW.",
-    )
-
-
 def compute_volume_per_pkg(
     solar_area_m2: float,
-    stowed_pitch_mm: float,
+    solar_pitch_mm: float,
+    radiator_area_m2: float,
+    radiator_pitch_mm: float,
     *,
-    solar_area_path: FieldPath,
-    pitch_path: FieldPath,
+    uses: list[FieldPath],
 ) -> ProvenanceCell:
-    """Stowed volume per package: deployed array area x stowed panel pitch.
-
-    A stowed array is a stack of panels, each panel one pitch thick, so the
-    stack's volume is the deployed area times the pitch.
+    """Folded volume per package: each wing's area times how thick it folds.
 
     Args:
-        solar_area_m2: Deployed solar area per package, m2.
-        stowed_pitch_mm: Per-panel stowed thickness, mm.
-        solar_area_path: JSON path of the upstream solar-area cell.
-        pitch_path: JSON path of the stowed-pitch dial.
+        solar_area_m2: Panel area per package, m2.
+        solar_pitch_mm: Thickness of one folded panel, mm.
+        radiator_area_m2: Radiator area per package, m2.
+        radiator_pitch_mm: Thickness of one folded radiator panel, mm.
+        uses: JSON paths of the two areas and the two pitches.
 
     Returns:
-        A :class:`ProvenanceCell` carrying the per-package stowed volume, m3.
+        A :class:`ProvenanceCell` carrying the per-package folded volume, m3.
     """
-    volume_m3 = solar_area_m2 * (stowed_pitch_mm / MM_PER_M)
+    solar_m3 = solar_area_m2 * (solar_pitch_mm / MM_PER_M)
+    radiator_m3 = radiator_area_m2 * (radiator_pitch_mm / MM_PER_M)
     return cell(
-        value=volume_m3,
+        value=solar_m3 + radiator_m3,
         unit="m3",
         formula_name="volume_per_pkg_stowed",
-        uses=[solar_area_path, pitch_path],
+        uses=uses,
         sources=[
             "research/SOURCE_INDEX.md#THR-006",
             "research/node_design/solar_radiator_trajectory.md",
         ],
-        description="Per-package stowed array volume (deployed area x stowed panel pitch).",
+        description="Folded volume of one package's solar panel and radiator.",
     )
 
 
@@ -142,7 +110,7 @@ def compute_volume_per_node(
         n_packages: Packages per node.
         volume_per_pkg_m3: Stowed volume per package, m3.
         mounting_overhead_pct: Volume overhead from hinges, yokes, motors
-            (a 0-1 fraction of the array volume).
+            (a 0-1 fraction of the wings' volume).
         node_volume_fixed_m3: Fixed per-node stowed volume (bus and
             structure), m3: the configured ``gospel.node_volume_fixed_m3``.
         n_path: JSON path of the upstream package-count cell.
@@ -153,8 +121,8 @@ def compute_volume_per_node(
     Returns:
         A :class:`ProvenanceCell` carrying the total node stowed volume, m3.
     """
-    array_volume = n_packages * volume_per_pkg_m3
-    total = array_volume * (1.0 + mounting_overhead_pct) + node_volume_fixed_m3
+    wings = n_packages * volume_per_pkg_m3
+    total = wings * (1.0 + mounting_overhead_pct) + node_volume_fixed_m3
     return cell(
         value=total,
         unit="m3",
@@ -164,7 +132,7 @@ def compute_volume_per_node(
             "research/SOURCE_INDEX.md#THR-006",
             "research/node_design/node_mass_model.md",
         ],
-        description="Total node stowed volume (array x (1+overhead) + bus).",
+        description="Total node stowed volume: both wings with their overhead, and the bus.",
     )
 
 
@@ -250,7 +218,6 @@ __all__ = [
     "FAIRING_FULL_UTILIZATION_PCT",
     "VolumeBreakdown",
     "compute_binding_constraint",
-    "compute_solar_area_per_pkg",
     "compute_volume_per_node",
     "compute_volume_per_pkg",
     "compute_volume_utilization",

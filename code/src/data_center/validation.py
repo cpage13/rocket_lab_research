@@ -10,11 +10,11 @@ run::
 
     jq '.meta.validation.rules[] | select(.pass_check == false)' artifact.json
 
-and see every flagged anomaly without re-deriving the model. The 17 wired
-rules are V1..V10 and V12..V18 (V11, the legacy scalar-R guard, is retired:
-the config layer's ``extra="forbid"`` already rejects that field at load);
-they are listed in :data:`_RULES` in declaration order and that order is
-the order they appear in the artifact.
+and see every flagged anomaly without re-deriving the model. The wired rules
+are V1..V10 and V12..V18 (V11, the legacy scalar-R guard, is retired: the config
+layer's ``extra="forbid"`` already rejects that field at load); they are listed
+in :data:`_RULES` in declaration order and that order is the order they appear
+in the artifact.
 
 **Cycle-2 re-pathing (Phase 4A).** V1-V10 are the cycle-1 checks
 re-pointed at the cycle-2 output structure (``physical.years`` /
@@ -31,8 +31,9 @@ Phase 5 adds the cross-check rules and may further refine the re-targeted rules.
 :func:`check_cadence_monotonicity` (V14),
 :func:`check_volume_fits_horizon` (V15),
 :func:`check_fleet_cliff_consistency` (V16), and
-:func:`check_radiator_dial_arch_consistency` (V17). V18,
-:func:`check_every_number_is_finite`, guards the published numbers themselves.
+:func:`check_one_satellite` (V17: no GPU package short of power, one panel, one
+radiator, parts that add up). V18, :func:`check_every_number_is_finite`, guards
+the published numbers themselves.
 
 Rules that read one year (V6) read the run's anchor year
 (:func:`data_center.config.anchor_year`); rules that depend on the service
@@ -82,9 +83,10 @@ from common.provenance import (
     as_int,
 )
 
-from .config import OperatorModel, PriceBasis, RadiatorArchitecture, anchor_year
+from .config import OperatorModel, PriceBasis, anchor_year
 from .constants import (
     ANCHOR_MODEL_YEAR,
+    LOWEST_PRICE_OVER_COST,
     PACKAGE_FIT_TOLERANCE,
     PERCENT_PER_FRACTION,
     R_BAND_CENTRAL_ANCHORS_DEFAULT,
@@ -93,6 +95,7 @@ from .constants import (
 from .fleet import interpolate_r
 from .input_manifest import revenue_anchors
 from .output import SpaceModelOutput
+from .spacecraft_checks import problems
 from .volume import FAIRING_FULL_UTILIZATION_PCT
 
 logger = logging.getLogger(__name__)
@@ -133,13 +136,12 @@ MASS_UTIL_FIT_SLACK_PCT: Final[float] = (
 # anything above $5M is fictional / a data-entry mistake).
 USD_PER_PKG_MAX: Final[int] = 5_000_000
 
-# V3: active-fleet margin floor, a warning. On the ground's price the margin
-# falls with every dearer cost line and every lower multiple. The default comes
-# closest to it on its first nodes, when a launch costs most: 29% in 2027. V8 is
-# the rule that stops a year from selling below its cost. The artifact carries
-# margin as a PERCENT (0-100).
-# No-fleet years are ignored because revenue is zero.
-MARGIN_PCT_MIN: Final[float] = 25.0
+# V3: the investor's rule, on every band and launch year of a scenario priced on
+# the higher of the two costs: no node keeps less than this share of its price, a
+# third. A scenario priced on its own cost has R alone set its margin, so there
+# V3 has nothing to add. The artifact carries margin as a PERCENT (0-100).
+MARGIN_PCT_MIN: Final[float] = (1.0 - 1.0 / LOWEST_PRICE_OVER_COST) * PERCENT_PER_FRACTION
+MARGIN_PCT_ROUNDING: Final[float] = 1e-9
 
 # V4: at least one package on the node (a zero-N year means the mass
 # envelope is too small to carry even one frontier-generation GPU).
@@ -157,12 +159,11 @@ PF_PER_KW_MAX_DIP: Final[float] = 2.0
 PF_PER_KW_MIN: Final[float] = 20.0
 PF_PER_KW_MAX: Final[float] = 80.0
 
-# V9: per-node TOTAL build + launch cost sanity band, $M, read on the
-# life-independent node total (physical.years[].cost_breakdown.node_total) so a
-# service-life dial cannot move the verdict (the annualized cost is the total
-# divided by the life). The floor is $40M: the default's cheapest node, 2026's, is
-# $53M, and it falls under $40M when the GPUs or the launch go missing. The bus,
-# solar and the radiator are too small for the band to catch.
+# V9: per-node TOTAL cost sanity band, $M, read on the node total
+# (physical.years[].cost_breakdown.node_total) and not on the annualized cost,
+# which the service life divides. The floor is $40M: the default's cheapest node,
+# 2026's, is $54M, and it falls under $40M when the GPUs or the launch go
+# missing. The bus, solar and the radiator are too small for the band to catch.
 NODE_TOTAL_MIN_MUSD: Final[float] = 40.0
 NODE_TOTAL_MAX_MUSD: Final[float] = 200.0
 
@@ -185,20 +186,13 @@ B2B_R_CENTRAL_FLOOR: Final[float] = 1.40
 # comparing the launch count against it.
 CADENCE_CEILING_EPSILON: Final[float] = 1e-6
 
-# V17: the radiator t/kW lower bound for the single-face co-mounted
-# architecture (D16). R1's sourced band is 0.010-0.014 t/kW; a pre- or
-# post-Tjmax dial below 0.010 would mean a two-face dedicated-radiator value
-# was used with a co-mounted architecture lock: the cycle-1 mistake. (The
-# deployed double-sided architecture has no floor yet: an investor decision.)
-RADIATOR_T_PER_KW_CO_MOUNTED_MIN: Final[float] = 0.010
-
 # Default guard: the promoted default's anchor-year deployed-year cohort sits
 # in this band, kW, which brackets the published claim, MW, so a units slip or a
 # stray default change fails loudly. The claim names the check and its text.
 # Read only for the canonical default scenario.
-DEFAULT_DEPLOYED_MW_CLAIM: Final[int] = 80
-DEFAULT_DEPLOYED_KW_LOWER_BOUND: Final[float] = 75_000.0
-DEFAULT_DEPLOYED_KW_UPPER_BOUND: Final[float] = 90_000.0
+DEFAULT_DEPLOYED_MW_CLAIM: Final[int] = 74
+DEFAULT_DEPLOYED_KW_LOWER_BOUND: Final[float] = 69_000.0
+DEFAULT_DEPLOYED_KW_UPPER_BOUND: Final[float] = 79_000.0
 
 # Default guard: the central R the default band starts at, taken from the
 # code default so the guard and the default cannot drift apart.
@@ -282,46 +276,50 @@ def check_no_trillion_dollar_pkg(output: SpaceModelOutput) -> ValidationCheck:
 
 
 # ---------------------------------------------------------------------------
-# V3: positive_margin_floor (minor: a warning)
+# V3: a_node_keeps_a_third (critical)
 # ---------------------------------------------------------------------------
 
 
-def check_positive_margin_floor(output: SpaceModelOutput) -> ValidationCheck:
-    """Every active year's central margin should be at or above the floor (a warning).
+def check_a_node_keeps_a_third(output: SpaceModelOutput) -> ValidationCheck:
+    """No node, in any launch year and at any band, keeps less than a third of its price.
 
-    Margin = 1 - cost / price, and the price is R times the scenario's basis.
-    At R = 1.50 on the ground's cost, a 25% floor means the fleet costs at most
-    1.125 times the ground; on the node's own cost it means R is at least 4/3.
-    No-fleet years are excluded because their revenue and margin are
-    mechanically zero.
+    The investor's rule: nothing sells for less than
+    :data:`~data_center.constants.LOWEST_PRICE_OVER_COST` times its own cost. It
+    binds a scenario priced on the higher of the two costs, the default's basis.
+    A scenario priced on its own cost chose its own multiple and passes here.
     """
-    years = output.business.years
-    active_years = {
-        fy: by for fy, by in years.items() if as_float(by.revenue_annual_fleet_musd_central) > 0
-    }
-    failing = [
-        fy for fy, by in active_years.items() if as_float(by.margin_central_pct) < MARGIN_PCT_MIN
-    ]
-    if failing:
-        computed = f"failed years: {sorted(failing)}"
-    elif not active_years:
-        computed = "no active revenue years"
-    else:
-        vals = [as_float(by.margin_central_pct) for by in active_years.values()]
-        computed = (
-            f"all {len(active_years)} active years central margin in "
-            f"[{min(vals):.2f}%, {max(vals):.2f}%]"
+    basis = output.inputs.config.price.basis.value
+    applies = basis == PriceBasis.HIGHER_COST
+    margins = {
+        f"FY{fy} {band}": as_float(kept)
+        for fy, py in output.physical.years.items()
+        for band, kept in (
+            ("central", py.margin_per_node_pct_central),
+            ("low", py.margin_per_node_pct_low),
+            ("high", py.margin_per_node_pct_high),
         )
+    }
+    failing = {
+        where: kept
+        for where, kept in margins.items()
+        if applies and kept < MARGIN_PCT_MIN - MARGIN_PCT_ROUNDING
+    }
+    if failing:
+        computed = "too little: " + ", ".join(f"{w} {k:.1f}%" for w, k in sorted(failing.items()))
+    elif applies:
+        computed = f"every node keeps {min(margins.values()):.1f}% or more"
+    else:
+        computed = f"price basis {basis}: priced on its own cost at its own multiple"
     return ValidationCheck(
-        name="positive_margin_floor",
+        name="a_node_keeps_a_third",
         what_it_tests=(
-            f"every active year's business.margin_central_pct >= {MARGIN_PCT_MIN} "
-            "(the fleet's price is at least 4/3 of its cost)"
+            "every launch year's node sells for at least "
+            f"{LOWEST_PRICE_OVER_COST:g} times its own cost, at every band"
         ),
-        expected=f"all active revenue years >= {MARGIN_PCT_MIN}",
+        expected=f"margin per node >= {MARGIN_PCT_MIN:.1f}%",
         computed=computed,
         pass_check=not failing,
-        severity=Severity.MINOR,
+        severity=Severity.CRITICAL,
     )
 
 
@@ -539,12 +537,11 @@ def check_revenue_above_cost_per_node(output: SpaceModelOutput) -> ValidationChe
 
 
 def check_node_total_in_band(output: SpaceModelOutput) -> ValidationCheck:
-    """Every year's per-node total build + launch cost must lie in the sanity band.
+    """Every year's per-node total cost must lie in the sanity band.
 
-    Reads ``physical.years[].cost_breakdown.node_total``, the
-    life-independent per-node cost. (The
-    annualized cost is this total divided by the service life, so banding it
-    instead would flip the verdict on the service-life dial alone.)
+    Reads ``physical.years[].cost_breakdown.node_total``. (The annualized cost
+    is this total divided by the service life, so banding it instead would flip
+    the verdict on the service-life dial alone.)
     """
     years = output.physical.years
     failing = [
@@ -980,75 +977,31 @@ def check_fleet_cliff_consistency(output: SpaceModelOutput) -> ValidationCheck:
 
 
 # ---------------------------------------------------------------------------
-# V17: radiator_dial_matches_architecture (major)
+# V17: one_satellite (critical)
 # ---------------------------------------------------------------------------
 
 
-def check_radiator_dial_arch_consistency(output: SpaceModelOutput) -> ValidationCheck:
-    """Single-face co-mounted architecture implies both radiator dials >= 0.010.
+def check_one_satellite(output: SpaceModelOutput) -> ValidationCheck:
+    """Every launch year's node is one machine, worked back from its published numbers.
 
-    The single-face co-mounted radiator architecture (D16) has an R1-sourced
-    t/kW band of 0.010-0.014. V17 fails if ``metadata.radiator_architecture``
-    is ``SINGLE_FACE_CO_MOUNTED`` while either radiator dial, the pre-lift
-    ``radiator_t_per_kw_pre`` or the post-lift ``radiator_t_per_kw_post``, is
-    below the 0.010 lower bound. Both are checked because the engine flies
-    the pre dial before ``tjmax_lift_year``: a co-mounted scenario that sets
-    only the post dial inherits a light pre dial and packs too many packages
-    in the early years. Either failure means a leaner two-face
-    dedicated-radiator dial was paired with the co-mounted architecture
-    lock, the exact cycle-1 mistake D17 corrects. The deployed double-sided
-    architecture carries no floor here (a floor for it is an open investor
-    decision).
-
-    Args:
-        output: A fully-built space artifact.
-
-    Returns:
-        A :class:`ValidationCheck`; fails (MAJOR) if the architecture is
-        single-face co-mounted and either radiator dial is below the floor.
+    No GPU package is ever short of power; the panel weighed, paid for, folded
+    and making power is one size, and so is the radiator; the parts add up to
+    what was lifted and paid; and the hours are the satellite's own
+    (:func:`data_center.spacecraft_checks.problems`). V1 and V15 check that it
+    lifts and that it fits.
     """
-    architecture = output.metadata.radiator_architecture
-    physical = output.inputs.config.physical
-    radiator_pre = as_float(physical.radiator_t_per_kw_pre)
-    radiator_post = as_float(physical.radiator_t_per_kw_post)
-    is_co_mounted = architecture == RadiatorArchitecture.SINGLE_FACE_CO_MOUNTED
-    below_floor = [
-        f"{name}={value}"
-        for name, value in (
-            ("radiator_t_per_kw_pre", radiator_pre),
-            ("radiator_t_per_kw_post", radiator_post),
-        )
-        if value < RADIATOR_T_PER_KW_CO_MOUNTED_MIN
-    ]
-    failed = is_co_mounted and bool(below_floor)
-    if failed:
-        computed = (
-            f"radiator_architecture={architecture.value}, {', '.join(below_floor)} "
-            f"(< {RADIATOR_T_PER_KW_CO_MOUNTED_MIN} floor)"
-        )
-    elif is_co_mounted:
-        computed = (
-            f"radiator_architecture={architecture.value}, "
-            f"radiator_t_per_kw_pre={radiator_pre}, "
-            f"radiator_t_per_kw_post={radiator_post} "
-            f"(>= {RADIATOR_T_PER_KW_CO_MOUNTED_MIN} floor)"
-        )
-    else:
-        computed = f"radiator_architecture={architecture.value}: co-mounted floor not applicable"
+    years = output.physical.years
+    found = [f"FY{fy}: {fault}" for fy, py in years.items() for fault in problems(output, py)]
     return ValidationCheck(
-        name="radiator_dial_matches_architecture",
+        name="one_satellite",
         what_it_tests=(
-            f"radiator_architecture == SINGLE_FACE_CO_MOUNTED implies "
-            f"inputs.config.physical.radiator_t_per_kw_pre and radiator_t_per_kw_post >= "
-            f"{RADIATOR_T_PER_KW_CO_MOUNTED_MIN} (R1 0.010-0.014 band, D16/D17)"
+            "in every launch year no GPU package is short of power, the panel and the radiator "
+            "each have one size, the parts add up, and the hours sold are the satellite's own"
         ),
-        expected=(
-            f"radiator_t_per_kw_pre and radiator_t_per_kw_post >= "
-            f"{RADIATOR_T_PER_KW_CO_MOUNTED_MIN} when co-mounted"
-        ),
-        computed=computed,
-        pass_check=not failed,
-        severity=Severity.MAJOR,
+        expected="0 faults",
+        computed="; ".join(found) if found else f"0 faults in {len(years)} years",
+        pass_check=not found,
+        severity=Severity.CRITICAL,
     )
 
 
@@ -1227,7 +1180,7 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
     Each compares the promoted default with the code defaults in
     :mod:`data_center.constants` (which ``code/scenarios/default.yaml``
     mirrors): the anchor-year deployed capacity band, the central R at the
-    base year and the ground's cost it multiplies, and the service life. They
+    base year and the cost it multiplies, and the service life. They
     are never emitted for another
     scenario, which differs from the default by design.
 
@@ -1268,14 +1221,15 @@ def _default_guard_results(output: SpaceModelOutput) -> list[ValidationResult]:
             validation_id="default_revenue_multiple_is_1_5x",
             passed=(
                 first_central_r == DEFAULT_CENTRAL_R_AT_BASE_YEAR
-                and basis == PriceBasis.GROUND_COST
+                and basis == PriceBasis.HIGHER_COST
             ),
             what_tested=(
-                f"The default sells at {DEFAULT_CENTRAL_R_AT_BASE_YEAR:g} times the ground's cost."
+                f"The default sells at {DEFAULT_CENTRAL_R_AT_BASE_YEAR:g} times whichever costs "
+                "more, the ground or the node."
             ),
             expected_condition=(
                 f"first central R anchor == {DEFAULT_CENTRAL_R_AT_BASE_YEAR:g} "
-                f"and price basis == {PriceBasis.GROUND_COST}"
+                f"and price basis == {PriceBasis.HIGHER_COST}"
             ),
             observed_result=f"{first_central_r:g}, {basis}",
             related_json_paths=["inputs.config.revenue.central", "inputs.config.price.basis"],
@@ -1316,7 +1270,7 @@ def build_validation_results(output: SpaceModelOutput) -> list[ValidationResult]
 
 
 # ---------------------------------------------------------------------------
-# Top-level: run the 17 wired rules (V1-V10, V12-V18; V11 retired) in order
+# Top-level: run the wired rules (V1-V10, V12-V18; V11 retired) in order
 # ---------------------------------------------------------------------------
 
 
@@ -1324,7 +1278,7 @@ _RULES: Final[tuple[Callable[[SpaceModelOutput], ValidationCheck], ...]] = (
     # V1-V10: cycle-1 rules, re-pathed to the cycle-2 output structure.
     check_mass_utilization_in_band,
     check_no_trillion_dollar_pkg,
-    check_positive_margin_floor,
+    check_a_node_keeps_a_third,
     check_gpu_count_positive,
     check_monotonic_pf_per_kw,
     check_pf_per_kw_in_band,
@@ -1338,22 +1292,22 @@ _RULES: Final[tuple[Callable[[SpaceModelOutput], ValidationCheck], ...]] = (
     check_cadence_monotonicity,
     check_volume_fits_horizon,
     check_fleet_cliff_consistency,
-    check_radiator_dial_arch_consistency,
+    check_one_satellite,
     # V18: the published numbers themselves.
     check_every_number_is_finite,
 )
 
 
 def compute_validation(output: SpaceModelOutput) -> list[ValidationCheck]:
-    """Run all 17 wired rules and return the resulting checks in order.
+    """Run every wired rule and return the resulting checks in order.
 
     Args:
         output: A fully-built space artifact (post-engine).
 
     Returns:
-        A 17-element list of :class:`ValidationCheck` instances in
-        declaration order (V1-V10 cycle-1 re-pathed, V12-V17 cycle-2, V18; V11
-        retired). The engine wires the result into
+        The :class:`ValidationCheck` instances in declaration order
+        (V1-V10 cycle-1 re-pathed, V12-V17 cycle-2, V18; V11 retired). The
+        engine wires the result into
         :attr:`SpaceModelOutput.meta.validation`.
     """
     return [rule(output) for rule in _RULES]
@@ -1378,8 +1332,8 @@ __all__ = [
     "PF_PER_KW_MAX",
     "PF_PER_KW_MAX_DIP",
     "PF_PER_KW_MIN",
-    "RADIATOR_T_PER_KW_CO_MOUNTED_MIN",
     "USD_PER_PKG_MAX",
+    "check_a_node_keeps_a_third",
     "check_cadence_monotonicity",
     "check_data_dictionary_populated",
     "check_every_number_is_finite",
@@ -1390,11 +1344,10 @@ __all__ = [
     "check_monotonic_pf_per_kw",
     "check_no_trillion_dollar_pkg",
     "check_node_total_in_band",
+    "check_one_satellite",
     "check_operator_r_consistency",
     "check_pf_per_kw_in_band",
-    "check_positive_margin_floor",
     "check_provenance_formula_keys",
-    "check_radiator_dial_arch_consistency",
     "check_revenue_above_cost_per_node",
     "check_volume_fits_horizon",
     "build_validation_results",

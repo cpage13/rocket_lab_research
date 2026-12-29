@@ -4,9 +4,10 @@ The volume model (cycle-2 Phase 3) computes the stowed solar+radiator
 volume per node and the Neutron-fairing utilization. Volume is surfaced
 for transparency but does NOT gate package count (mass-only binding, D6).
 
-Stowed-volume physics: a stowed array is a stack of panels, so its stowed
-volume is the deployed area times the stowed panel pitch. The node volume
-adds the configured fixed bus volume and the mounting overhead.
+Stowed-volume physics: a stowed wing is a stack of panels, so its stowed
+volume is its area times how thick it folds, the radiator's as well as the
+solar panel's. The node volume adds the fixed bus volume and the mounting
+overhead.
 
 Unit strings are ASCII (``m2`` / ``m3``) for consistency with the rest of
 the calculator.
@@ -23,34 +24,21 @@ from data_center.config import (
     VolumeDials,
     config_from_dict,
 )
-from data_center.constants import SOLAR_CONSTANT_W_M2
 from data_center.engine import run_valuation
 from data_center.output import SpaceModelOutput
 from data_center.volume import (
     FAIRING_FULL_UTILIZATION_PCT,
     compute_binding_constraint,
-    compute_solar_area_per_pkg,
     compute_volume_per_node,
     compute_volume_per_pkg,
     compute_volume_utilization,
 )
 
 
-def test_solar_area_per_pkg_for_1kw_si_20pct() -> None:
-    """1 kW at 20% Si efficiency -> ~3.67 m2."""
-    c = compute_solar_area_per_pkg(1.0, 0.20, kw_per_pkg_uses=["x"], efficiency_path="y")
-    assert c.value == pytest.approx(1000 / (SOLAR_CONSTANT_W_M2 * 0.20), rel=1e-3)
-    assert c.unit == "m2"
-
-
-def test_volume_per_pkg_is_deployed_area_times_pitch() -> None:
-    """Objective: stowed volume per package is deployed area x panel pitch.
-
-    Expected: 3.65 m2 at a 6 mm pitch stows 0.0219 m3, and the cell cites
-    only the solar-area cell and the pitch dial.
-    """
-    c = compute_volume_per_pkg(3.65, 6.0, solar_area_path="x", pitch_path="z")
-    assert c.value == pytest.approx(3.65 * 0.006, rel=1e-12)
+def test_volume_per_pkg_is_both_wings_area_times_their_fold() -> None:
+    """3.65 m2 of panel at 6 mm and 0.8 m2 of radiator at 25 mm stow 0.0419 m3."""
+    c = compute_volume_per_pkg(3.65, 6.0, 0.8, 25.0, uses=["x", "z"])
+    assert c.value == pytest.approx(3.65 * 0.006 + 0.8 * 0.025, rel=1e-12)
     assert c.uses == ["x", "z"]
 
 
@@ -134,52 +122,18 @@ def test_binding_constraint_volume_threshold_is_a_full_fairing() -> None:
     assert c.value == BindingConstraint.MASS.value
 
 
-def test_volume_sanity_600kw_node_stows_about_22_m3() -> None:
-    """Objective: a 600 kW node's stowed volume follows the stacked-panel physics.
+def test_default_fy2036_node_stows_about_57_7_m3(default_output: SpaceModelOutput) -> None:
+    """Objective: the default FY2036 node's room, worked out by hand.
 
-    100 packages x 6 kW need 22.0 m2 of 20% silicon each; at a 6 mm pitch the
-    array stows 13.2 m3, x 1.3 mounting overhead + 5.0 m3 bus = 22.2 m3.
-    Expected: about 22.2 m3, 27.7% of the 80 m3 Neutron fairing: well inside
-    it, so mass binds first (D6).
-    """
-    solar_area = compute_solar_area_per_pkg(6.0, 0.20, kw_per_pkg_uses=["x"], efficiency_path="y")
-    vol_pkg = compute_volume_per_pkg(
-        as_float(solar_area),
-        6.0,
-        solar_area_path="x",
-        pitch_path="z",
-    )
-    vol_node = compute_volume_per_node(
-        100,
-        as_float(vol_pkg),
-        0.30,
-        5.0,
-        n_path="x",
-        vol_per_pkg_path="y",
-        mounting_path="z",
-        node_volume_fixed_path="w",
-    )
-    assert as_float(vol_node) == pytest.approx(22.19, abs=0.01)
-    util = compute_volume_utilization(
-        as_float(vol_node),
-        80.0,
-        node_volume_path="x",
-        fairing_volume_path="y",
-    )
-    assert as_float(util) == pytest.approx(27.74, abs=0.01)
-
-
-def test_default_fy2036_node_stows_about_30_5_m3(default_output: SpaceModelOutput) -> None:
-    """Objective: the default FY2036 node volume follows the stowed-stack physics.
-
-    78 packages x 41.9 m2 x 6 mm = 19.6 m3 of array, x 1.3 mounting overhead
-    + 5 m3 bus = 30.5 m3, about 38% of the 80 m3 fairing. Expected: FY2036
-    volume per node 30.5 m3, utilization 38.1%, and the node mass-bound.
+    72 packages x 56.73 m2 of panel x 6 mm = 24.51 m3, and x 8.885 m2 of radiator
+    x 25 mm = 15.99 m3; x 1.3 mounting overhead + 5 m3 bus = 57.65 m3, 72% of the
+    80 m3 fairing. Mass still binds first (D6).
     """
     py = default_output.physical.years["2036"]
-    assert as_float(py.gpus_per_node) == 78
-    assert as_float(py.volume_per_node_m3) == pytest.approx(30.49, abs=0.01)
-    assert as_float(py.volume_utilization_pct) == pytest.approx(38.11, abs=0.01)
+    assert as_float(py.gpus_per_node) == 72
+    by_hand = 72 * (56.73 * 0.006 + 8.885 * 0.025) * 1.3 + 5.0
+    assert as_float(py.volume_per_node_m3) == pytest.approx(by_hand, abs=0.01)
+    assert as_float(py.volume_utilization_pct) == pytest.approx(72.06, abs=0.01)
     assert py.binding_constraint.value == "mass"
 
 
@@ -201,10 +155,11 @@ def test_node_volume_fixed_dial_moves_the_reported_node_volume(
 
 
 @pytest.mark.parametrize(
-    "retired", ["si_areal_density_kg_m2", "radiator_solar_area_ratio", "fold_ratio"]
+    "retired",
+    ["si_areal_density_kg_m2", "radiator_solar_area_ratio", "fold_ratio", "si_bol_efficiency"],
 )
-def test_retired_inert_volume_dials_fail_at_load(retired: str) -> None:
-    """Objective: the three volume dials no computation reads are gone.
+def test_retired_volume_dials_fail_at_load(retired: str) -> None:
+    """Objective: no volume dial sizes a part a second time.
 
     Expected: naming any of them in a ``volume`` block fails validation
     (``extra="forbid"``), rather than being accepted and ignored.

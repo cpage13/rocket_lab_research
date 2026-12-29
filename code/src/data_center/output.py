@@ -29,7 +29,7 @@ Per-year data is keyed by a JSON-string year (``YearString``, e.g.
 what a cold agent's ``jq`` queries address (``.physical.years."2036"``).
 
 ``ValidationCheck`` / ``Severity`` are the cycle-1 types, reused verbatim
-for the 17 wired rules (V1-V10 and V12-V18; V11 retired): cycle 2 does
+for the wired rules (:data:`data_center.validation._RULES`): cycle 2 does
 **not** define a new validation type.
 
 References:
@@ -65,9 +65,14 @@ from data_center.input_manifest import InputManifest
 
 logger = logging.getLogger(__name__)
 
-SCHEMA_VERSION: Final[str] = "v11"
+SCHEMA_VERSION: Final[str] = "v12"
 """The space artifact's schema version, the single place it is defined (mirrors
-``GROUND_SCHEMA_VERSION`` in ``ground.py``). ``v11`` (2026-12-25) charges the
+``GROUND_SCHEMA_VERSION`` in ``ground.py``). ``v12`` (2026-12-29) has one
+satellite, ``inputs.config.spacecraft``, in place of six separate solar and
+radiator dials; counts flying a node and its hours in Earth's shadow in every
+cost, price and margin; publishes each part's mass, both areas, the panel's
+power over the draw, a node's cost over the ground's and its margin; and drops
+the ground's separate cooling line. ``v11`` (2026-12-25) charges the
 ground's racked power and networking by the megawatt:
 ``inputs.config.price.ground.racked_power_network_musd_per_mw`` replaces
 ``racked_power_network_musd_per_gpu_package``. ``v10`` (2026-12-24) prices a node
@@ -133,8 +138,8 @@ class RunMetadata(BaseModel):
     schema_version: str = Field(
         ...,
         description=(
-            "The artifact's JSON schema version ('v11' for the space model, "
-            "'ground-v3' for the ground reference)."
+            "The artifact's JSON schema version ('v12' for the space model, "
+            "'ground-v4' for the ground reference)."
         ),
     )
     scenario_name: str = Field(
@@ -205,7 +210,7 @@ class RunMetadata(BaseModel):
 
 
 class CostBreakdownBlock(BaseModel):
-    """The per-node cost decomposition: the five build/launch lines + total.
+    """The per-node cost decomposition: six lines, what is paid up front, and the total.
 
     Surfaces the cost intermediates the engine's
     :class:`data_center.engine.CostBreakdown` computes, so a cold agent can
@@ -235,10 +240,29 @@ class CostBreakdownBlock(BaseModel):
         ...,
         description="Per-node launch cost, cadence-indexed, $M.",
     )
+    build_and_launch: ProvenanceCell = Field(
+        ...,
+        description="What one node costs up front, the sum of the five lines above, $M.",
+    )
+    flying: ProvenanceCell = Field(
+        ...,
+        description="Flying one node for its whole service life, $M.",
+    )
     node_total: ProvenanceCell = Field(
         ...,
-        description="Total per-node build + launch cost, the sum of the five lines, $M.",
+        description="Everything one node costs over its service life, $M.",
     )
+
+
+class MassBreakdownBlock(BaseModel):
+    """What each part of one node weighs. The parts sum to ``mass_per_node_t``."""
+
+    model_config = ConfigDict(frozen=True)
+
+    compute: ProvenanceCell = Field(..., description="One node's GPU packages, t.")
+    bus: ProvenanceCell = Field(..., description="One node's bus, t.")
+    solar: ProvenanceCell = Field(..., description="One node's solar panel, t.")
+    radiator: ProvenanceCell = Field(..., description="One node's radiator, t.")
 
 
 class PhysicalYear(BaseModel):
@@ -246,7 +270,7 @@ class PhysicalYear(BaseModel):
 
     Every field is a :class:`ProvenanceCell` (value plus the formula,
     units, upstream paths, and sources that produced it) except
-    ``cost_breakdown``, which is a :class:`CostBreakdownBlock` of six cells.
+    ``mass_breakdown`` and ``cost_breakdown``, which are blocks of them.
     The per-node revenue / gross-profit lines are split into explicit
     ``_central`` / ``_low`` / ``_high`` fields (one per R-band trajectory).
     The cycle-1 ``annual_rev_per_node_musd`` field (which conflated
@@ -276,9 +300,29 @@ class PhysicalYear(BaseModel):
         ...,
         description="Total flown node mass, tonnes.",
     )
+    mass_breakdown: MassBreakdownBlock = Field(
+        ...,
+        description="What each part of the node weighs.",
+    )
     solar_area_per_pkg_m2: ProvenanceCell = Field(
         ...,
-        description="Solar collector area per package, m2.",
+        description="Solar panel area per package, m2.",
+    )
+    radiator_area_per_pkg_m2: ProvenanceCell = Field(
+        ...,
+        description="Radiator area per package, m2.",
+    )
+    power_over_draw_first_day: ProvenanceCell = Field(
+        ...,
+        description="What the new panel gives over what the node draws.",
+    )
+    power_over_draw_last_day: ProvenanceCell = Field(
+        ...,
+        description="The same on the last day in service: never under 1.",
+    )
+    hours_worked_pct: ProvenanceCell = Field(
+        ...,
+        description="Share of the ground's hours the node works, percent.",
     )
     volume_per_pkg_m3: ProvenanceCell = Field(
         ...,
@@ -310,15 +354,19 @@ class PhysicalYear(BaseModel):
     )
     cost_breakdown: CostBreakdownBlock = Field(
         ...,
-        description="Per-node cost decomposition: the five build/launch lines + total.",
+        description="Per-node cost decomposition: six lines, the up-front sum and the total.",
     )
     cost_annual_per_node_musd: ProvenanceCell = Field(
         ...,
-        description="Annualized cost per node over the service life, $M/yr.",
+        description="Everything the node costs, a year of its service life, $M/yr.",
     )
     ground_cost_annual_per_node_musd: ProvenanceCell = Field(
         ...,
         description="What the ground pays a year for the same GPUs and power, $M/yr.",
+    )
+    cost_over_ground: ProvenanceCell = Field(
+        ...,
+        description="The node's cost over what the ground pays for the same work.",
     )
     revenue_annual_per_node_musd_central: ProvenanceCell = Field(
         ...,
@@ -343,6 +391,18 @@ class PhysicalYear(BaseModel):
     gross_profit_annual_per_node_musd_high: ProvenanceCell = Field(
         ...,
         description="Annual gross profit per node at high R, $M/yr.",
+    )
+    margin_per_node_pct_central: ProvenanceCell = Field(
+        ...,
+        description="Share of its price one node keeps at central R, percent.",
+    )
+    margin_per_node_pct_low: ProvenanceCell = Field(
+        ...,
+        description="Share of its price one node keeps at low R, percent.",
+    )
+    margin_per_node_pct_high: ProvenanceCell = Field(
+        ...,
+        description="Share of its price one node keeps at high R, percent.",
     )
 
 

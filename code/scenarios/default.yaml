@@ -4,18 +4,21 @@
 #
 # What is reasonable by 2036: solar, the radiator, Neutron and its second stage
 # off production lines, at the full launch cadence, sold at the ground's price
-# (investor-set 2026-12-24). The case before it, whose node costs 1.28 times the
-# ground's, is scenarios/feasibility.yaml. Everything is overridable; this file
+# (investor-set 2026-12-24), and never under 1.5 times a node's own cost. The
+# case before it, whose node costs 1.28 times the ground's, is
+# scenarios/feasibility.yaml. Everything is overridable; this file
 # makes every value explicit as a self-documenting record.
 #
 # Model: each fiscal year picks a frontier GPU generation (latest with
 # year_available <= FY); derives N packages that fit under the selected
 # Neutron SSO mass-envelope scenario; computes per-node economics; the fleet
 # rollup vintages each cohort and applies a 5-year cliff. Revenue is R (low /
-# central / high) times what the ground pays for the same GPUs and power.
+# central / high) times whichever costs more, the ground for the same work or
+# the node itself. Flying the node and its hours in shadow are in every number.
 #
 # v8 schema (clean break from v7, no back-compat shim). Top-level blocks:
-# metadata, cadence, fleet, volume, r_band, price, launch_cost, gospel, slopes.
+# metadata, cadence, fleet, spacecraft, volume, r_band, price, launch_cost,
+# gospel, slopes.
 #
 # To run:   uv run rklb-value scenarios/default.yaml
 # To sweep: copy this file into this folder (price.ground names the file beside
@@ -51,18 +54,36 @@ cadence:
 fleet:
   service_life_years: 5            # node operating life, hard cliff (D1)
 
+spacecraft:
+  # One satellite around the GPU packages. The model works out how much panel and
+  # radiator it needs, once, and reads their weight, cost, folded room and hours
+  # off those two sizes (code/src/data_center/spacecraft.py). The GPU packages
+  # draw the load ground_default.yaml sets, on both sides.
+  pue: 1.068                       # what the whole node draws for each kW its GPU packages draw
+  solar_w_per_m2: 250.0            # a new panel, AI-1's own figure
+  solar_fade_per_year: 0.054       # 27 percent over five years; the panel is sized for its last day
+  solar_kg_per_kw: 5.0             # investor-set 2026-12-29 (RLDC-SOLAR-RADIATOR-MASS) ...
+  solar_usd_per_kw: 3000.0         # investor-set 2026-12-24 (RLDC-SOLAR-RADIATOR-COST) ...
+  solar_set_at_m2_per_kw: 4.25     # ... both on AI-1's panel: 600 m2 for 120 kW at 85 percent load
+  radiator_surface_c: 70.0         # how hot the radiator runs; it decides how big it is
+  radiator_kg_per_kw: 5.0          # investor-set 2026-12-29, the coolant, pumps, pipes and boom counted ...
+  radiator_usd_per_kw: 1000.0      # investor-set 2026-12-24 ...
+  radiator_set_at_m2_per_kw: 0.77917  # ... both on AI-1's radiator: 110 m2 for 120 kW at 85 percent load
+  shadow_fraction: 0.0432          # of a year, at 600 km; investor's ruling 2026-12-29: taken, no battery for it
+  flying_musd_per_mw_year: 0.9     # ground stations, crews and links
+
 volume:
-  # Stowed solar+radiator volume-envelope dials: R1-sourced.
-  si_bol_efficiency: 0.20
+  # How thick each wing folds, and the room the rocket has for them.
   stowed_pitch_mm: 6.0
+  radiator_pitch_mm: 25.0          # its tubes and their joints, not its sheet
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 80.0
 
 r_band:
-  # The three R trajectories (scenario assumptions tied to SOURCE_INDEX REV-008).
-  # R multiplies the annual cost the price block names, the ground's. Flat by
-  # design: each cohort launches fresh, so within the 5-year window the multiple
-  # does not taper. R=1.50 is what an owner-operator on the ground would charge.
+  # The investor's price (2026-12-24, 2026-12-29): 1.5 leads, 1.7 sits beside it
+  # as the high band, and nothing sells under 1.5, so the low band is 1.5 too.
+  # R multiplies the cost the price block names. Flat by design: each cohort
+  # launches fresh, so within the 5-year window the multiple does not taper.
   # Kept as a dial so any band can be re-shaped per year.
   central:
     - { fy: 2026, r: 1.50 }
@@ -72,24 +93,25 @@ r_band:
     - { fy: 2034, r: 1.50 }
     - { fy: 2036, r: 1.50 }
   low:
-    - { fy: 2026, r: 1.20 }
-    - { fy: 2028, r: 1.20 }
-    - { fy: 2030, r: 1.20 }
-    - { fy: 2032, r: 1.20 }
-    - { fy: 2034, r: 1.20 }
-    - { fy: 2036, r: 1.20 }
+    - { fy: 2026, r: 1.50 }
+    - { fy: 2028, r: 1.50 }
+    - { fy: 2030, r: 1.50 }
+    - { fy: 2032, r: 1.50 }
+    - { fy: 2034, r: 1.50 }
+    - { fy: 2036, r: 1.50 }
   high:
-    - { fy: 2026, r: 1.80 }
-    - { fy: 2028, r: 1.80 }
-    - { fy: 2030, r: 1.80 }
-    - { fy: 2032, r: 1.80 }
-    - { fy: 2034, r: 1.80 }
-    - { fy: 2036, r: 1.80 }
+    - { fy: 2026, r: 1.70 }
+    - { fy: 2028, r: 1.70 }
+    - { fy: 2030, r: 1.70 }
+    - { fy: 2032, r: 1.70 }
+    - { fy: 2034, r: 1.70 }
+    - { fy: 2036, r: 1.70 }
 
 price:
-  # Investor-set 2026-12-24: the price is the ground's, so a cheaper node earns
-  # more. The ground's costs are read from their one home.
-  basis: ground_cost               # ground_cost | own_cost
+  # The investor's rule: R times whichever costs more, the ground (for the hours a
+  # node works) or the node itself. A cheaper node earns more; a dearer one still
+  # keeps a third. The ground's costs are read from their one home.
+  basis: higher_cost               # higher_cost | own_cost
   ground: ground_default.yaml
 
 launch_cost:
@@ -101,34 +123,15 @@ launch_cost:
   high_cadence_launches: 100.0
 
 gospel:
-  # v8 gospel, rebased 2026-07-14 (investor decision): the radiator moves to
-  # the AI-1-class deployed double-sided run-hot architecture (supersedes the
-  # D16/D17 co-mounted posture, which stays available as an older, heavier
-  # setting). On 2026-12-29 the investor set solar and the radiator at 5 kg a
-  # kilowatt each, every part of both wings counted at AI-1's areas
-  # (RLDC-SOLAR-RADIATOR-MASS); until then they were 11 and 1.65, which the
-  # feasibility case keeps. The two cost dials moved to 0.02 $M/kW each on
-  # 2026-07-14 and to production-line costs on 2026-12-24: $3,000 a kilowatt for
-  # solar and $1,000 for the radiator, built up from materials and hours in
-  # AI-1's proportion (RLDC-SOLAR-RADIATOR-COST). The MASS dials carry what each
-  # wing weighs, the COST dials what it costs, never the same gain twice. Other
-  # notes: r_revenue_cost, launch_y0/y10_musd, service_life_years, base_year,
-  # horizon_years live in their own blocks in v8; node_mass_fixed_t stays 2.5
-  # (cycle-1 value).
+  # The bus (its weight, room and cost), the rocket's lift, and the GPU cadence.
   # Block-upgraded reusable SSO scenario (SOURCE_INDEX NTR-007), not an
   # official Rocket Lab SSO payload figure.
   mass_envelope_t: 12.5            # block-upgrade SSO baseline (ALWAYS the baseline; 12.5 t to SSO, RLDC-PAYLOAD-SSO-UPGRADE / NTR-007)
   node_mass_fixed_t: 2.5
   node_volume_fixed_m3: 5.0
-  tjmax_lift_year: 5               # inert: pre == post below (the hot radiator is asserted now, AI-1 style)
-  radiator_t_per_kw_pre: 0.005     # investor-set 2026-12-29 (was 0.00165): the coolant, pumps, pipes and boom counted
-  radiator_t_per_kw_post: 0.005    # held flat; the old 0.012 co-mounted dial is an older, heavier setting
-  solar_mass_t_per_kw: 0.005       # investor-set 2026-12-29 (was 0.011): silicon off a production line, five-year life
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03
-  solar_cost_musd_per_kw: 0.003    # investor-set 2026-12-24 (was 0.02); RLDC-SOLAR-RADIATOR-COST
-  radiator_cost_musd_per_kw: 0.001 # investor-set 2026-12-24 (was 0.02); RLDC-SOLAR-RADIATOR-COST
   release_cadence_yr: 1.5         # GENERATION cadence (18 months, D6)
 
 slopes:

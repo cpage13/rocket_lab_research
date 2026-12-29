@@ -22,10 +22,10 @@ the cycle-2 output structure (``physical.years`` / ``business.years`` /
 dropped the ``compute_share`` and ``decisions`` blocks, so they are
 re-targeted: V5 to PF/kW monotonicity, V10 to the data-dictionary block.
 
-**Cycle-2 new rules (V12-V17).** Six cross-check rules: V12 operator/R
+**Cycle-2 new rules (V12-V16).** Five cross-check rules: V12 operator/R
 consistency, V13 provenance formula keys, V14 cadence monotonicity, V15
-volume fits horizon, V16 fleet-cliff consistency, V17
-radiator-dial-matches-architecture (strategy § 5.1).
+volume fits horizon, V16 fleet-cliff consistency (strategy § 5.1). V17, one
+satellite, is tested with the satellite in ``test_spacecraft.py``.
 
 The tripping fixtures use Pydantic's ``model_copy(update=...)`` to build a
 ProvenanceCell with an out-of-band value and re-key the per-year map,
@@ -38,14 +38,9 @@ from pathlib import Path
 
 import pytest
 
-from common.input_manifest import InputCell, InputPath
 from common.meta import Severity, ValidationSeverity
 from common.provenance import ProvenanceCell, as_int
-from data_center.config import (
-    RadiatorArchitecture,
-    config_from_dict,
-    load_config,
-)
+from data_center.config import config_from_dict, load_config
 from data_center.constants import PACKAGE_FIT_TOLERANCE
 from data_center.engine import compute_mass_util, compute_n_packages, run_valuation
 from data_center.output import PhysicalYear, SpaceModelOutput
@@ -56,9 +51,9 @@ from data_center.validation import (
     MASS_UTIL_MIN_PCT,
     PF_PER_KW_MAX,
     PF_PER_KW_MIN,
-    RADIATOR_T_PER_KW_CO_MOUNTED_MIN,
     USD_PER_PKG_MAX,
     build_validation_results,
+    check_a_node_keeps_a_third,
     check_cadence_monotonicity,
     check_data_dictionary_populated,
     check_every_number_is_finite,
@@ -71,9 +66,7 @@ from data_center.validation import (
     check_node_total_in_band,
     check_operator_r_consistency,
     check_pf_per_kw_in_band,
-    check_positive_margin_floor,
     check_provenance_formula_keys,
-    check_radiator_dial_arch_consistency,
     check_revenue_above_cost_per_node,
     check_volume_fits_horizon,
     compute_validation,
@@ -138,27 +131,6 @@ def _last_fy(output: SpaceModelOutput) -> str:
     return max(output.physical.years, key=int)
 
 
-def _mutate_gospel(output: SpaceModelOutput, key: str, value: float | int) -> SpaceModelOutput:
-    """Return a new output with one ``inputs.config.physical`` cell set or added."""
-    path = InputPath(f"inputs.config.physical.{key}")
-    if hasattr(output.inputs.config.physical, key):
-        current = getattr(output.inputs.config.physical, key)
-        assert isinstance(current, InputCell)
-        new_cell = current.model_copy(update={"value": value})
-        new_physical = output.inputs.config.physical.model_copy(update={key: new_cell})
-        new_config = output.inputs.config.model_copy(update={"physical": new_physical})
-    else:
-        template = output.inputs.config.physical.mass_envelope_t
-        new_cell = template.model_copy(update={"path": str(path), "label": key, "value": value})
-        new_config = output.inputs.config
-    new_index = dict(output.inputs.assumption_index)
-    new_index[path] = new_cell
-    new_inputs = output.inputs.model_copy(
-        update={"config": new_config, "assumption_index": new_index}
-    )
-    return output.model_copy(update={"inputs": new_inputs})
-
-
 def _mutate_physical_cell_attr(
     output: SpaceModelOutput, fy: str, field: str, attr: str, value: str
 ) -> SpaceModelOutput:
@@ -205,7 +177,7 @@ def test_compute_validation_preserves_declaration_order(
     expected = [
         "mass_utilization_in_band",
         "no_trillion_dollar_pkg",
-        "positive_margin_floor",
+        "a_node_keeps_a_third",
         "gpu_count_positive",
         "monotonic_pf_per_kw",
         "pf_per_kw_in_band",
@@ -218,7 +190,7 @@ def test_compute_validation_preserves_declaration_order(
         "cadence_monotonicity",
         "volume_fits_horizon",
         "fleet_cliff_consistency",
-        "radiator_dial_matches_architecture",
+        "one_satellite",
         "every_number_is_finite",
     ]
     assert [c.name for c in checks] == expected
@@ -229,7 +201,7 @@ def test_severity_classifications(default_output: SpaceModelOutput) -> None:
     by_name = {c.name: c for c in compute_validation(default_output)}
     assert by_name["mass_utilization_in_band"].severity == Severity.CRITICAL
     assert by_name["no_trillion_dollar_pkg"].severity == Severity.CRITICAL
-    assert by_name["positive_margin_floor"].severity == Severity.MINOR
+    assert by_name["a_node_keeps_a_third"].severity == Severity.CRITICAL
     assert by_name["gpu_count_positive"].severity == Severity.CRITICAL
     assert by_name["monotonic_pf_per_kw"].severity == Severity.MAJOR
     assert by_name["pf_per_kw_in_band"].severity == Severity.MAJOR
@@ -237,13 +209,13 @@ def test_severity_classifications(default_output: SpaceModelOutput) -> None:
     assert by_name["revenue_above_cost_per_node"].severity == Severity.CRITICAL
     assert by_name["node_total_in_band"].severity == Severity.MAJOR
     assert by_name["data_dictionary_populated"].severity == Severity.MAJOR
-    # V12-V17: all MAJOR (cycle-2 consistency / cross-check rules).
+    # V12-V16: all MAJOR (cycle-2 consistency / cross-check rules).
     assert by_name["operator_r_consistency"].severity == Severity.MAJOR
     assert by_name["provenance_formula_keys"].severity == Severity.MAJOR
     assert by_name["cadence_monotonicity"].severity == Severity.MAJOR
     assert by_name["volume_fits_horizon"].severity == Severity.MAJOR
     assert by_name["fleet_cliff_consistency"].severity == Severity.MAJOR
-    assert by_name["radiator_dial_matches_architecture"].severity == Severity.MAJOR
+    assert by_name["one_satellite"].severity == Severity.CRITICAL
     assert by_name["every_number_is_finite"].severity == Severity.CRITICAL
 
 
@@ -368,25 +340,33 @@ def test_v2_usd_per_pkg_max_constant() -> None:
 
 
 # ---------------------------------------------------------------------------
-# V3: positive_margin_floor
+# V3: a_node_keeps_a_third
 # ---------------------------------------------------------------------------
 
 
-def test_v3_default_scenario_passes(default_output: SpaceModelOutput) -> None:
-    """The default's margin is over the 25% floor in every launch year, the thin first ones too."""
-    check = check_positive_margin_floor(default_output)
-    assert check.pass_check
-    assert check.severity == Severity.MINOR
-
-
-def test_v3_names_the_year_whose_margin_is_under_the_floor(
+def test_v3_the_default_keeps_a_third_in_every_launch_year(
     default_output: SpaceModelOutput,
 ) -> None:
-    """An active year below the margin floor trips V3, by name."""
-    mutated = _mutate_business(default_output, "2030", "margin_central_pct", 24.0)
-    check = check_positive_margin_floor(mutated)
+    """A node dearer than the ground still keeps a third: the first launch years do."""
+    check = check_a_node_keeps_a_third(default_output)
+    assert check.pass_check
+    assert check.computed == "every node keeps 33.3% or more"
+
+
+def test_v3_names_the_launch_year_and_band_that_keep_too_little(
+    default_output: SpaceModelOutput,
+) -> None:
+    """One node at 13.4%, the margin of the plan the investor turned down, is refused by name."""
+    mutated = _mutate_physical(default_output, "2036", "margin_per_node_pct_low", 13.4)
+    check = check_a_node_keeps_a_third(mutated)
     assert not check.pass_check
-    assert check.computed == "failed years: ['2030']"
+    assert check.computed == "too little: FY2036 low 13.4%"
+
+
+def test_v3_leaves_a_scenario_priced_on_its_own_cost_alone(scenarios_dir: Path) -> None:
+    """``conservative.yaml`` chose to sell at 1.34 times its own cost: its multiple is its own."""
+    output = run_valuation(load_config(scenarios_dir / "conservative.yaml"))
+    assert check_a_node_keeps_a_third(output).pass_check
 
 
 # ---------------------------------------------------------------------------
@@ -538,13 +518,14 @@ def test_v9_trips_when_node_total_too_low(default_output: SpaceModelOutput) -> N
     assert not check_node_total_in_band(mutated).pass_check
 
 
-@pytest.mark.parametrize("service_life_years", [1, 3, 7, 20])
+@pytest.mark.parametrize("service_life_years", [1, 3, 7, 12])
 def test_v9_verdict_does_not_depend_on_service_life(service_life_years: int) -> None:
     """Objective: the service-life dial alone cannot flip V9.
 
-    The annualized cost moves with the life (1 year multiplies it by five,
-    20 years divides it by four) but the node total does not. Expected: V9
-    passes at every life from 1 to 20 years on otherwise-default dials.
+    The annualized cost is the node's total over its life, so it moves by the
+    life (1 year multiplies it by five). The total moves only by the bigger panel
+    and the longer flying. Expected: V9 passes at every life from 1 to 12 years
+    on otherwise-default dials.
     """
     cfg = config_from_dict({"fleet": {"service_life_years": service_life_years}})
     assert check_node_total_in_band(run_valuation(cfg)).pass_check
@@ -590,7 +571,8 @@ def test_v12_trips_when_b2b_central_r_below_floor() -> None:
                 "central": [
                     {"fy": 2026, "r": 1.25},
                     {"fy": 2036, "r": 1.20},
-                ]
+                ],
+                "low": [{"fy": 2026, "r": 1.20}, {"fy": 2036, "r": 1.20}],
             },
         }
     )
@@ -608,7 +590,8 @@ def test_v12_passes_when_b2b_central_r_exactly_at_floor() -> None:
                 "central": [
                     {"fy": 2026, "r": B2B_R_CENTRAL_FLOOR},
                     {"fy": 2036, "r": 1.40},
-                ]
+                ],
+                "low": [{"fy": 2026, "r": 1.20}, {"fy": 2036, "r": 1.20}],
             },
         }
     )
@@ -640,9 +623,9 @@ def test_v13_trips_on_unknown_formula_name(default_output: SpaceModelOutput) -> 
 def test_v13_counts_every_cell(default_output: SpaceModelOutput) -> None:
     """V13's computed string reports the number of cells walked."""
     check = check_provenance_formula_keys(default_output)
-    # 11 years x (26 physical + 21 business) cells = 517; physical has 20
-    # standalone per-node cells and the 6-cell cost_breakdown.
-    assert "517 cells" in check.computed
+    # 11 years x (40 physical + 21 business) cells = 671; physical has 28
+    # standalone per-node cells, 8 in cost_breakdown and 4 in mass_breakdown.
+    assert "671 cells" in check.computed
 
 
 # ---------------------------------------------------------------------------
@@ -816,71 +799,6 @@ def test_v16_follows_the_configured_service_life(
     check = check_fleet_cliff_consistency(output)
     assert check.pass_check, check.computed
     assert f"[Y-{service_life_years - 1}, Y]" in check.what_it_tests
-
-
-# ---------------------------------------------------------------------------
-# V17: radiator_dial_matches_architecture
-# ---------------------------------------------------------------------------
-
-
-def _force_co_mounted(output: SpaceModelOutput) -> SpaceModelOutput:
-    """Return a copy with the co-mounted architecture (to exercise V17's floor)."""
-    new_md = output.metadata.model_copy(
-        update={"radiator_architecture": RadiatorArchitecture.SINGLE_FACE_CO_MOUNTED}
-    )
-    return output.model_copy(update={"metadata": new_md})
-
-
-def test_v17_default_scenario_passes(default_output: SpaceModelOutput) -> None:
-    """The deployed double-sided default takes V17's not-applicable pass path."""
-    check = check_radiator_dial_arch_consistency(default_output)
-    assert check.pass_check
-    assert check.severity == Severity.MAJOR
-    assert "not applicable" in check.computed
-
-
-def test_v17_trips_when_radiator_dial_below_floor(
-    default_output: SpaceModelOutput,
-) -> None:
-    """A co-mounted run with radiator_t_per_kw_post below 0.010 trips V17."""
-    mutated = _force_co_mounted(_mutate_gospel(default_output, "radiator_t_per_kw_post", 0.005))
-    check = check_radiator_dial_arch_consistency(mutated)
-    assert not check.pass_check
-    assert "0.005" in check.computed
-
-
-def test_v17_passes_at_exact_floor(default_output: SpaceModelOutput) -> None:
-    """Co-mounted radiator dials exactly at the 0.010 floor pass V17."""
-    at_floor_post = _mutate_gospel(
-        default_output, "radiator_t_per_kw_post", RADIATOR_T_PER_KW_CO_MOUNTED_MIN
-    )
-    at_floor_both = _mutate_gospel(
-        at_floor_post, "radiator_t_per_kw_pre", RADIATOR_T_PER_KW_CO_MOUNTED_MIN
-    )
-    assert check_radiator_dial_arch_consistency(_force_co_mounted(at_floor_both)).pass_check
-
-
-def test_v17_trips_when_only_the_pre_lift_dial_is_below_floor() -> None:
-    """Objective: a co-mounted run that sets only the post dial is caught.
-
-    The engine flies ``radiator_t_per_kw_pre`` before ``tjmax_lift_year``, so
-    a co-mounted scenario that sets post = 0.012 but inherits the lighter
-    0.005 default pre dial packs too many packages in the early years.
-    Expected: V17 fails and names the pre dial.
-    """
-    cfg = config_from_dict(
-        {
-            "metadata": {
-                "base_year": 2026,
-                "horizon_years": 10,
-                "radiator_architecture": "single_face_co_mounted",
-            },
-            "gospel": {"radiator_t_per_kw_post": 0.012},
-        }
-    )
-    check = check_radiator_dial_arch_consistency(run_valuation(cfg))
-    assert not check.pass_check
-    assert "radiator_t_per_kw_pre=0.005" in check.computed
 
 
 # ---------------------------------------------------------------------------

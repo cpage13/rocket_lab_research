@@ -12,18 +12,16 @@ The GPU-first per-node formulas (the heart of the model):
             N    = floor((mass_envelope − node_mass_fixed) / mass_per_pkg + ε)
        node_kW   = N × kW/pkg
    compute_cost  = N × $/pkg
-    node_total   = compute + bus + solar + radiator + launch_cost(cadence)
+    node_total   = compute + bus + solar + radiator + launch_cost(cadence) + flying
   cost_annual    = node_total / service_life
-   price base    = the ground's annual cost of the same GPUs and power (data_center.price)
+   price base    = the higher of the ground's cost for the node's hours and cost_annual (price)
    revenue_R     = price base × R(launch_year, band)
 
-The radiator t/kW switches from the pre-lift to the post-lift dial at the
-Tjmax-lift year (D11). The investor-set default (2026-07-14) holds the two dials
-equal, the deployed double-sided radiator asserted from day one, so the step is
-inert by default; it moves the result only in a scenario with a heavier
-pre-lift dial. Launch cost is cadence-indexed (SOURCE_INDEX NTR-009): a log-linear curve over
-the launches-per-year the logistic cadence ramp produces. Bus cost compounds
-at `bus_growth_pre` through `bus_flatten_after_yr`, then holds flat (D12).
+The panel's and the radiator's weight, cost and room all come from one satellite
+(:class:`data_center.spacecraft.Spacecraft`), which sizes each part once. Launch
+cost is cadence-indexed (SOURCE_INDEX NTR-009): a log-linear curve over the
+launches-per-year the logistic cadence ramp produces. Bus cost compounds at
+`bus_growth_pre` through `bus_flatten_after_yr`, then holds flat (D12).
 
 (ε is :data:`~data_center.constants.PACKAGE_FIT_TOLERANCE`, so an exact fit
 keeps its last package despite float rounding.) Mass binds when the leftover budget after N
@@ -68,6 +66,7 @@ from .constants import (
     GENERATION_EXTENSION_LOOKAHEAD_YEARS,
     KG_PER_T,
     PACKAGE_FIT_TOLERANCE,
+    PERCENT_PER_FRACTION,
     USD_PER_MUSD,
 )
 from .fleet import (
@@ -86,14 +85,24 @@ from .output import (
     ArtifactRole,
     BusinessYear,
     CostBreakdownBlock,
+    MassBreakdownBlock,
     PhysicalYear,
     SpaceModelOutput,
 )
 from .price import compute_price_year
+from .spacecraft import (
+    RADIATOR_AREA_USES,
+    RADIATOR_COST_USES,
+    RADIATOR_MASS_USES,
+    SOLAR_AREA_USES,
+    SOLAR_COST_USES,
+    SOLAR_MASS_USES,
+    SPACECRAFT_PATH,
+    Spacecraft,
+)
 from .volume import (
     VolumeBreakdown,
     compute_binding_constraint,
-    compute_solar_area_per_pkg,
     compute_volume_per_node,
     compute_volume_per_pkg,
     compute_volume_utilization,
@@ -106,15 +115,6 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 
-RADIATOR_PRE_DIAL_PATH: Final[FieldPath] = "inputs.config.physical.radiator_t_per_kw_pre"
-"""Public path of the radiator mass dial in force before the Tjmax lift."""
-
-RADIATOR_POST_DIAL_PATH: Final[FieldPath] = "inputs.config.physical.radiator_t_per_kw_post"
-"""Public path of the radiator mass dial in force from the Tjmax lift on."""
-
-TJMAX_LIFT_YEAR_PATH: Final[FieldPath] = "inputs.config.physical.tjmax_lift_year"
-"""Public path of the dial that decides which radiator mass dial is in force."""
-
 GEN_YEAR_AVAILABLE_PATH: Final[FieldPath] = "inputs.config.generations[].year_available"
 """Public list-form path of the generations' availability years (the frontier rule reads
 every entry, so one ``[]`` path cites them all)."""
@@ -123,47 +123,6 @@ every entry, so one ``[]`` path cites them all)."""
 def _unique(paths: list[FieldPath]) -> list[FieldPath]:
     """Drop repeated paths from a ``uses`` list, keeping first-seen order."""
     return list(dict.fromkeys(paths))
-
-
-def _post_lift(year_idx: int, gospel: GospelInputs) -> bool:
-    """True from the Tjmax-lift year on, when the post-lift radiator dial is in force."""
-    return year_idx >= gospel.tjmax_lift_year
-
-
-def radiator_t_per_kw_for_year(year_idx: int, gospel: GospelInputs) -> float:
-    """Return the radiator t/kW prevailing in a given model year (D11).
-
-    Switches from `radiator_t_per_kw_pre` to `radiator_t_per_kw_post` at
-    `tjmax_lift_year`. The investor-set default holds the two equal, so the
-    switch is inert unless a scenario sets a heavier pre-lift dial.
-
-    Args:
-        year_idx: Zero-based model year index.
-        gospel: The locked gospel anchors (provides the pre/post dials).
-
-    Returns:
-        The radiator t/kW in effect for the year.
-    """
-    if _post_lift(year_idx, gospel):
-        return gospel.radiator_t_per_kw_post
-    return gospel.radiator_t_per_kw_pre
-
-
-def radiator_dial_path_for_year(year_idx: int, gospel: GospelInputs) -> FieldPath:
-    """Return the public path of the radiator mass dial in force in a model year.
-
-    The provenance counterpart of :func:`radiator_t_per_kw_for_year`: cells
-    that depend on the year's radiator mass cite this dial (plus
-    ``tjmax_lift_year``, which selects it).
-
-    Args:
-        year_idx: Zero-based model year index.
-        gospel: The locked gospel anchors (provides ``tjmax_lift_year``).
-
-    Returns:
-        The pre-lift or post-lift radiator dial path.
-    """
-    return RADIATOR_POST_DIAL_PATH if _post_lift(year_idx, gospel) else RADIATOR_PRE_DIAL_PATH
 
 
 def bus_cost_for_year(year_idx: int, gospel: GospelInputs) -> float:
@@ -212,18 +171,14 @@ class PackageMass:
 def compute_mass_per_pkg(
     gen_pkg_mass_t: float,
     kw_per_pkg: float,
-    solar_t_per_kw: float,
-    radiator_t_per_kw_active: float,
+    craft: Spacecraft,
     *,
     gen_mass_uses: list[FieldPath],
     kw_per_pkg_uses: list[FieldPath],
-    solar_dial_path: FieldPath,
-    radiator_dial_path: FieldPath,
-    radiator_selector_path: FieldPath,
 ) -> PackageMass:
     """Per-package effective mass including apportioned solar + radiator.
 
-    ``gen_pkg_mass_t + kw_per_pkg x (solar_t_per_kw + radiator_t_per_kw_active)``.
+    ``gen_pkg_mass_t + kw_per_pkg x (solar_t_per_kw + radiator_t_per_kw)``.
     Not an output cell: the formula text is carried by the cells that consume
     the mass (``n_packages_from_mass_envelope`` and
     ``mass_per_node_from_n_and_mass_per_pkg``), and its inputs by their ``uses``.
@@ -231,34 +186,19 @@ def compute_mass_per_pkg(
     Args:
         gen_pkg_mass_t: The generation's per-package mass, tonnes.
         kw_per_pkg: The generation's per-package electrical power, kW.
-        solar_t_per_kw: Solar-array mass per kW, t/kW.
-        radiator_t_per_kw_active: Radiator mass per kW prevailing this year
-            (the pre-lift or post-lift dial, D11), t/kW.
+        craft: The satellite, for its panel's and radiator's weight a kilowatt.
         gen_mass_uses: JSON paths behind the generation's package mass
             (:func:`data_center.input_manifest.generation_field_uses`, plus
             the year's frontier-generation cell).
         kw_per_pkg_uses: JSON paths behind the generation's package power.
-        solar_dial_path: JSON path of the solar-mass dial.
-        radiator_dial_path: JSON path of the radiator-mass dial in force
-            this year (:func:`radiator_dial_path_for_year`).
-        radiator_selector_path: JSON path of the dial that selects the
-            radiator dial in force (``tjmax_lift_year``).
 
     Returns:
         The :class:`PackageMass`: the per-package mass in tonnes and the
         de-duplicated input paths behind it.
     """
     return PackageMass(
-        mass_t=gen_pkg_mass_t + kw_per_pkg * (solar_t_per_kw + radiator_t_per_kw_active),
-        uses=_unique(
-            [
-                *gen_mass_uses,
-                *kw_per_pkg_uses,
-                solar_dial_path,
-                radiator_dial_path,
-                radiator_selector_path,
-            ]
-        ),
+        mass_t=gen_pkg_mass_t + kw_per_pkg * (craft.solar_t_per_kw + craft.radiator_t_per_kw),
+        uses=_unique([*gen_mass_uses, *kw_per_pkg_uses, *SOLAR_MASS_USES, *RADIATOR_MASS_USES]),
     )
 
 
@@ -457,7 +397,7 @@ def compute_pf_per_kw(
 
 @dataclass(frozen=True)
 class CostBreakdown:
-    """The five per-node build/launch cost lines, each a :class:`ProvenanceCell`.
+    """The per-node cost lines, each a :class:`ProvenanceCell`.
 
     Attributes:
         compute: Compute (all packages) build cost.
@@ -465,6 +405,7 @@ class CostBreakdown:
         solar: Solar-array build cost.
         radiator: Radiator build cost.
         launch: Launch cost (cadence-indexed).
+        flying: Flying the node for its service life.
     """
 
     compute: ProvenanceCell
@@ -472,29 +413,23 @@ class CostBreakdown:
     solar: ProvenanceCell
     radiator: ProvenanceCell
     launch: ProvenanceCell
+    flying: ProvenanceCell
 
 
 def compute_cost_per_node_breakdown(
     n_packages: int,
     usd_per_pkg: int,
+    kw_per_node: float,
+    craft: Spacecraft,
     bus_musd: float,
-    solar_musd: float,
-    radiator_musd: float,
     launch_musd: float,
     *,
     n_packages_path: FieldPath,
     usd_per_pkg_uses: list[FieldPath],
     kw_per_node_path: FieldPath,
-    solar_cost_dial_path: FieldPath,
-    radiator_cost_dial_path: FieldPath,
     launch_cost_path: FieldPath,
 ) -> CostBreakdown:
-    """The five per-node cost lines as provenance cells.
-
-    ``bus_musd`` / ``solar_musd`` / ``radiator_musd`` / ``launch_musd`` are
-    pre-computed by the engine's per-year cost helpers and passed in; this
-    function wraps each line (plus the compute line, derived from N x $/pkg)
-    in a :class:`ProvenanceCell`.
+    """The six per-node cost lines as provenance cells.
 
     Each dial-set line cites first the SOURCE_INDEX claim of the cost dial
     that sets it (a claim about that cost, never a mass or power claim), then
@@ -505,20 +440,17 @@ def compute_cost_per_node_breakdown(
     Args:
         n_packages: Packages per node.
         usd_per_pkg: The generation's per-package price, $.
+        kw_per_node: Total node power, kW (solar, radiator and flying scale off it).
+        craft: The satellite, for its panel's and radiator's cost and its flying.
         bus_musd: Bus build cost this year, $M (from ``bus_cost_for_year``).
-        solar_musd: Solar-array build cost, $M.
-        radiator_musd: Radiator build cost, $M.
         launch_musd: Launch cost this year, $M (cadence-indexed).
         n_packages_path: JSON path of the upstream package-count cell.
         usd_per_pkg_uses: JSON paths behind the generation's package price.
-        kw_per_node_path: JSON path of the upstream node-kW cell (solar +
-            radiator costs scale off it).
-        solar_cost_dial_path: JSON path of the solar-cost dial.
-        radiator_cost_dial_path: JSON path of the radiator-cost dial.
+        kw_per_node_path: JSON path of the upstream node-kW cell.
         launch_cost_path: JSON path of the upstream cadence launch-cost cell.
 
     Returns:
-        A :class:`CostBreakdown` of five provenance cells, all in $M.
+        A :class:`CostBreakdown` of six provenance cells, all in $M.
     """
     compute_musd = n_packages * usd_per_pkg / USD_PER_MUSD
     return CostBreakdown(
@@ -543,10 +475,10 @@ def compute_cost_per_node_breakdown(
             description="Per-node bus build cost (declines then flattens).",
         ),
         solar=cell(
-            value=solar_musd,
+            value=craft.solar_musd_per_kw * kw_per_node,
             unit="MUSD",
-            formula_name="solar_cost_from_kw_and_dial",
-            uses=[kw_per_node_path, solar_cost_dial_path],
+            formula_name="solar_cost_from_kw_and_area",
+            uses=[kw_per_node_path, *SOLAR_COST_USES],
             sources=[
                 "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-COST",
                 "research/SOURCE_INDEX.md#THR-013",
@@ -554,10 +486,10 @@ def compute_cost_per_node_breakdown(
             description="Per-node solar-array build cost.",
         ),
         radiator=cell(
-            value=radiator_musd,
+            value=craft.radiator_musd_per_kw * kw_per_node,
             unit="MUSD",
-            formula_name="radiator_cost_from_kw_and_dial",
-            uses=[kw_per_node_path, radiator_cost_dial_path],
+            formula_name="radiator_cost_from_kw_and_area",
+            uses=[kw_per_node_path, *RADIATOR_COST_USES],
             sources=[
                 "research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-COST",
                 "research/SOURCE_INDEX.md#THR-016",
@@ -575,24 +507,32 @@ def compute_cost_per_node_breakdown(
             ],
             description="Per-node launch cost (cadence-indexed log-linear curve).",
         ),
+        flying=cell(
+            value=craft.flying_musd(kw_per_node),
+            unit="MUSD",
+            formula_name="flying_cost_from_kw_and_life",
+            uses=[
+                kw_per_node_path,
+                f"{SPACECRAFT_PATH}.flying_musd_per_mw_year",
+                "inputs.config.fleet.service_life_years",
+            ],
+            sources=["research/SOURCE_INDEX.md#RLDC-ORBIT-FLYING"],
+            description="Flying one node for its whole service life.",
+        ),
     )
 
 
-def compute_node_total_cost(
+def compute_build_and_launch_cost(
     breakdown: CostBreakdown,
     *,
     cost_breakdown_path: FieldPath,
 ) -> ProvenanceCell:
-    """Total per-node build + launch cost: the sum of the five lines.
+    """What one node costs before it earns anything: every line but flying.
 
     Args:
-        breakdown: The five-line :class:`CostBreakdown`.
+        breakdown: The year's :class:`CostBreakdown`.
         cost_breakdown_path: JSON path of this year's ``cost_breakdown``
-            sub-object. The five component cells it sums are addressed
-            under it (``{cost_breakdown_path}.compute`` etc.).
-
-    Returns:
-        A :class:`ProvenanceCell` carrying the total per-node cost in $M.
+            sub-object, under which the lines summed are addressed.
     """
     total = (
         as_float(breakdown.compute)
@@ -604,7 +544,7 @@ def compute_node_total_cost(
     return cell(
         value=total,
         unit="MUSD",
-        formula_name="node_total_cost_from_breakdown",
+        formula_name="build_and_launch_cost_from_breakdown",
         uses=[
             f"{cost_breakdown_path}.compute",
             f"{cost_breakdown_path}.bus",
@@ -613,7 +553,30 @@ def compute_node_total_cost(
             f"{cost_breakdown_path}.launch",
         ],
         sources=["cycle-1 engine formula"],
-        description="Total per-node build + launch cost (sum of the five lines).",
+        description="What one node costs up front: its GPU packages, satellite and launch.",
+    )
+
+
+def compute_node_total_cost(
+    build_and_launch_musd: float,
+    flying_musd: float,
+    *,
+    cost_breakdown_path: FieldPath,
+) -> ProvenanceCell:
+    """Everything one node costs over its service life: built, launched and flown.
+
+    Args:
+        build_and_launch_musd: What the node costs up front, $M.
+        flying_musd: Flying it for its service life, $M.
+        cost_breakdown_path: JSON path of this year's ``cost_breakdown``.
+    """
+    return cell(
+        value=build_and_launch_musd + flying_musd,
+        unit="MUSD",
+        formula_name="node_total_cost_from_breakdown",
+        uses=[f"{cost_breakdown_path}.build_and_launch", f"{cost_breakdown_path}.flying"],
+        sources=["cycle-1 engine formula"],
+        description="Everything one node costs over its service life: built, launched and flown.",
     )
 
 
@@ -627,7 +590,7 @@ def compute_cost_annual_per_node(
     """Annualized per-node cost: total node cost spread over the service life.
 
     Args:
-        node_total_musd: Total per-node build + launch cost, $M.
+        node_total_musd: Everything one node costs over its service life, $M.
         service_life_years: Node operating life in years (D1 cliff).
         node_total_path: JSON path of the upstream node-total cell.
         service_life_path: JSON path of the service-life dial.
@@ -709,16 +672,18 @@ def compute_volume_year(
     mass_bound: bool,
     kw_per_pkg: float,
     config: ValuationConfig,
+    craft: Spacecraft,
     *,
     fy_path: FieldPath,
     kw_per_pkg_uses: list[FieldPath],
 ) -> VolumeBreakdown:
     """Compute one year's stowed-volume breakdown and binding constraint.
 
-    Chains the volume-model cell producers: solar area per package, stowed
-    volume per package, total node volume, fairing utilization, and the
-    mass-vs-volume binding constraint. Reads dials from ``config.volume``
-    and the fixed node volume from ``config.gospel.node_volume_fixed_m3``.
+    Chains the volume-model cell producers: the two wings' areas per package,
+    their folded volume, total node volume, fairing utilization, and the
+    mass-vs-volume binding constraint. Reads the areas from the satellite, the
+    folds from ``config.volume`` and the fixed node volume from
+    ``config.gospel.node_volume_fixed_m3``.
 
     Args:
         n_packages: Packages per node this year (the mass-bound N).
@@ -728,6 +693,7 @@ def compute_volume_year(
         kw_per_pkg: The frontier generation's per-package kW this year.
         config: The valuation config (provides the ``volume`` dial block and
             the fixed node volume).
+        craft: The satellite, for its two areas.
         fy_path: JSON path of this fiscal year's physical block, e.g.
             ``physical.years."2036"``, used to build the cell-to-cell
             ``uses`` back-pointers so they resolve to real cells.
@@ -739,17 +705,33 @@ def compute_volume_year(
         A :class:`VolumeBreakdown` of provenance cells.
     """
     vol = config.volume
-    solar_area_cell = compute_solar_area_per_pkg(
-        kw_per_pkg,
-        vol.si_bol_efficiency,
-        kw_per_pkg_uses=kw_per_pkg_uses,
-        efficiency_path="inputs.config.volume.si_bol_efficiency",
+    solar_area_cell = cell(
+        value=kw_per_pkg * craft.solar_m2_per_kw,
+        unit="m2",
+        formula_name="solar_area_per_pkg_from_last_day_draw",
+        uses=[*kw_per_pkg_uses, *SOLAR_AREA_USES],
+        sources=["research/SOURCE_INDEX.md#RLDC-SOLAR-PANEL-SIZE"],
+        description="Solar panel one package needs to have its power on its last day in service.",
+    )
+    radiator_area_cell = cell(
+        value=kw_per_pkg * craft.radiator_m2_per_kw,
+        unit="m2",
+        formula_name="radiator_area_per_pkg_from_heat",
+        uses=[*kw_per_pkg_uses, *RADIATOR_AREA_USES],
+        sources=["research/SOURCE_INDEX.md#RLDC-RADIATOR-SIZE"],
+        description="Radiator one package needs to shed everything its panel feeds in.",
     )
     volume_per_pkg_cell = compute_volume_per_pkg(
         as_float(solar_area_cell),
         vol.stowed_pitch_mm,
-        solar_area_path=f"{fy_path}.solar_area_per_pkg_m2",
-        pitch_path="inputs.config.volume.stowed_pitch_mm",
+        as_float(radiator_area_cell),
+        vol.radiator_pitch_mm,
+        uses=[
+            f"{fy_path}.solar_area_per_pkg_m2",
+            "inputs.config.volume.stowed_pitch_mm",
+            f"{fy_path}.radiator_area_per_pkg_m2",
+            "inputs.config.volume.radiator_pitch_mm",
+        ],
     )
     volume_per_node_cell = compute_volume_per_node(
         n_packages,
@@ -779,10 +761,69 @@ def compute_volume_year(
     )
     return VolumeBreakdown(
         solar_area_per_pkg_m2=solar_area_cell,
+        radiator_area_per_pkg_m2=radiator_area_cell,
         volume_per_pkg_m3=volume_per_pkg_cell,
         volume_per_node_m3=volume_per_node_cell,
         volume_utilization_pct=volume_util_cell,
         binding_constraint=binding_cell,
+    )
+
+
+def compute_mass_breakdown(
+    n_packages: int,
+    gen_pkg_mass_t: float,
+    kw_per_node: float,
+    bus_t: float,
+    craft: Spacecraft,
+    *,
+    fy_path: FieldPath,
+    gen_mass_uses: list[FieldPath],
+) -> MassBreakdownBlock:
+    """What each part of one node weighs, tonnes.
+
+    Args:
+        n_packages: Packages per node.
+        gen_pkg_mass_t: The generation's per-package mass, tonnes.
+        kw_per_node: Total node power, kW.
+        bus_t: The bus's fixed mass, tonnes.
+        craft: The satellite, for its panel's and radiator's weight a kilowatt.
+        fy_path: JSON path of this fiscal year's physical block.
+        gen_mass_uses: JSON paths behind the generation's package mass.
+    """
+    kw_path = f"{fy_path}.kw_per_node"
+    return MassBreakdownBlock(
+        compute=cell(
+            value=n_packages * gen_pkg_mass_t,
+            unit="t",
+            formula_name="compute_mass_from_n_and_kg_per_pkg",
+            uses=[f"{fy_path}.gpus_per_node", *gen_mass_uses],
+            sources=["cycle-1 engine formula"],
+            description="What one node's GPU packages weigh.",
+        ),
+        bus=cell(
+            value=bus_t,
+            unit="t",
+            formula_name="bus_mass_from_dial",
+            uses=["inputs.config.physical.node_mass_fixed_t"],
+            sources=["research/SOURCE_INDEX.md#THR-011"],
+            description="What one node's bus weighs.",
+        ),
+        solar=cell(
+            value=kw_per_node * craft.solar_t_per_kw,
+            unit="t",
+            formula_name="solar_mass_from_kw_and_area",
+            uses=[kw_path, *SOLAR_MASS_USES],
+            sources=["research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS"],
+            description="What one node's solar panel weighs.",
+        ),
+        radiator=cell(
+            value=kw_per_node * craft.radiator_t_per_kw,
+            unit="t",
+            formula_name="radiator_mass_from_kw_and_area",
+            uses=[kw_path, *RADIATOR_MASS_USES],
+            sources=["research/SOURCE_INDEX.md#RLDC-SOLAR-RADIATOR-MASS"],
+            description="What one node's radiator weighs.",
+        ),
     )
 
 
@@ -810,7 +851,7 @@ class YearComputation:
         physical: The per-node :class:`PhysicalYear` of provenance cells.
         n_packages: Packages per node (the mass-bound N), unwrapped.
         node_kw: Total node electrical power, kW, unwrapped.
-        node_total_musd: Total per-node build + launch cost, $M, unwrapped.
+        node_total_musd: Everything one node costs over its life, $M, unwrapped.
         cost_annual_musd: Annualized per-node cost, $M/yr, unwrapped.
     """
 
@@ -862,19 +903,15 @@ def compute_year(
         """Cite the frontier choice and the chosen generation's field."""
         return [frontier_path, *generation_field_uses(front_index, field, listed_count)]
 
-    # The radiator and mass terms (D11 Tjmax step). The per-package mass is
-    # not an output field; its inputs ride on the cells that consume it.
-    radiator_t_per_kw = radiator_t_per_kw_for_year(year_idx, gospel)
+    # The per-package mass is not an output field; its inputs ride on the
+    # cells that consume it.
+    craft = config.build_spacecraft()
     package_mass = compute_mass_per_pkg(
         front.kg_per_pkg / KG_PER_T,
         front.kw_per_pkg,
-        gospel.solar_mass_t_per_kw,
-        radiator_t_per_kw,
+        craft,
         gen_mass_uses=spec_uses(GenerationField.KG_PER_PKG),
         kw_per_pkg_uses=spec_uses(GenerationField.KW_PER_PKG),
-        solar_dial_path="inputs.config.physical.solar_mass_t_per_kw",
-        radiator_dial_path=radiator_dial_path_for_year(year_idx, gospel),
-        radiator_selector_path=TJMAX_LIFT_YEAR_PATH,
     )
     mass_per_pkg_t = package_mass.mass_t
     mass_budget_t = gospel.mass_envelope_t - gospel.node_mass_fixed_t
@@ -934,29 +971,33 @@ def compute_year(
         mass_bound,
         front.kw_per_pkg,
         config,
+        craft,
         fy_path=fy_path,
         kw_per_pkg_uses=spec_uses(GenerationField.KW_PER_PKG),
     )
 
-    # The cost decomposition: five build lines + total + annualized.
+    # The cost decomposition: six lines + the up-front sum + total + annualized.
     cadence_year = compute_cadence_year(year_idx, config)
     launch_musd = as_float(cadence_year.launch_cost_musd)
     breakdown = compute_cost_per_node_breakdown(
         n,
         front.usd_per_pkg,
+        node_kw,
+        craft,
         bus_cost_for_year(year_idx, gospel),
-        gospel.solar_cost_musd_per_kw * node_kw,
-        gospel.radiator_cost_musd_per_kw * node_kw,
         launch_musd,
         n_packages_path=f"{fy_path}.gpus_per_node",
         usd_per_pkg_uses=spec_uses(GenerationField.USD_PER_PKG),
         kw_per_node_path=f"{fy_path}.kw_per_node",
-        solar_cost_dial_path="inputs.config.physical.solar_cost_musd_per_kw",
-        radiator_cost_dial_path="inputs.config.physical.radiator_cost_musd_per_kw",
         launch_cost_path=f"{business_year_path(fy_calendar)}.launch_cost_this_year_musd",
     )
-    node_total_cell = compute_node_total_cost(
+    build_and_launch_cell = compute_build_and_launch_cost(
         breakdown, cost_breakdown_path=f"{fy_path}.cost_breakdown"
+    )
+    node_total_cell = compute_node_total_cost(
+        as_float(build_and_launch_cell),
+        as_float(breakdown.flying),
+        cost_breakdown_path=f"{fy_path}.cost_breakdown",
     )
     node_total_musd = as_float(node_total_cell)
     service_life = config.fleet.service_life_years
@@ -975,6 +1016,7 @@ def compute_year(
         kw=node_kw,
         compute_cost_musd=as_float(breakdown.compute),
         cost_annual_musd=cost_annual_musd,
+        hours_worked=craft.hours_worked,
     )
 
     # The frontier rule reads every generation's availability year; the
@@ -998,8 +1040,21 @@ def compute_year(
         solar=breakdown.solar,
         radiator=breakdown.radiator,
         launch=breakdown.launch,
+        build_and_launch=build_and_launch_cell,
+        flying=breakdown.flying,
         node_total=node_total_cell,
     )
+
+    def power_over_draw(age_years: int, when: str) -> ProvenanceCell:
+        """What the panel gives over what the node draws, at one age."""
+        return cell(
+            value=craft.power_over_draw(age_years),
+            unit="ratio",
+            formula_name="power_over_draw_from_panel_and_fade",
+            uses=[f"{fy_path}.solar_area_per_pkg_m2", *SOLAR_AREA_USES],
+            sources=["research/SOURCE_INDEX.md#RLDC-SOLAR-PANEL-SIZE"],
+            description=f"What the panel gives over what the node draws, {when}.",
+        )
 
     physical = PhysicalYear(
         year=fy_calendar,
@@ -1007,7 +1062,27 @@ def compute_year(
         gpus_per_node=n_cell,
         kw_per_node=kw_cell,
         mass_per_node_t=node_mass_cell,
+        mass_breakdown=compute_mass_breakdown(
+            n,
+            front.kg_per_pkg / KG_PER_T,
+            node_kw,
+            gospel.node_mass_fixed_t,
+            craft,
+            fy_path=fy_path,
+            gen_mass_uses=spec_uses(GenerationField.KG_PER_PKG),
+        ),
         solar_area_per_pkg_m2=volume.solar_area_per_pkg_m2,
+        radiator_area_per_pkg_m2=volume.radiator_area_per_pkg_m2,
+        power_over_draw_first_day=power_over_draw(0, "new"),
+        power_over_draw_last_day=power_over_draw(service_life, "on its last day in service"),
+        hours_worked_pct=cell(
+            value=craft.hours_worked * PERCENT_PER_FRACTION,
+            unit="percent",
+            formula_name="hours_worked_from_shadow",
+            uses=[f"{SPACECRAFT_PATH}.shadow_fraction"],
+            sources=["research/SOURCE_INDEX.md#RLDC-ORBIT-SHADOW"],
+            description="The share of the ground's hours one node works: all but Earth's shadow.",
+        ),
         volume_per_pkg_m3=volume.volume_per_pkg_m3,
         volume_per_node_m3=volume.volume_per_node_m3,
         mass_utilization_pct=mass_util_cell,
@@ -1018,12 +1093,16 @@ def compute_year(
         cost_breakdown=cost_breakdown,
         cost_annual_per_node_musd=cost_annual_cell,
         ground_cost_annual_per_node_musd=price.ground_cost_annual,
+        cost_over_ground=price.cost_over_ground,
         revenue_annual_per_node_musd_central=price.revenue.central,
         revenue_annual_per_node_musd_low=price.revenue.low,
         revenue_annual_per_node_musd_high=price.revenue.high,
         gross_profit_annual_per_node_musd_central=price.profit.central,
         gross_profit_annual_per_node_musd_low=price.profit.low,
         gross_profit_annual_per_node_musd_high=price.profit.high,
+        margin_per_node_pct_central=price.margin.central,
+        margin_per_node_pct_low=price.margin.low,
+        margin_per_node_pct_high=price.margin.high,
     )
 
     return YearComputation(
@@ -1203,11 +1282,13 @@ __all__ = [
     "PackageMass",
     "YearComputation",
     "bus_cost_for_year",
+    "compute_build_and_launch_cost",
     "compute_cadence_year",
     "compute_cost_annual_per_node",
     "compute_cost_per_node_breakdown",
     "compute_fleet_trajectory",
     "compute_kw_per_node",
+    "compute_mass_breakdown",
     "compute_mass_per_node",
     "compute_mass_per_pkg",
     "compute_mass_util",
@@ -1217,7 +1298,5 @@ __all__ = [
     "compute_pf_per_node",
     "compute_volume_year",
     "compute_year",
-    "radiator_dial_path_for_year",
-    "radiator_t_per_kw_for_year",
     "run_valuation",
 ]

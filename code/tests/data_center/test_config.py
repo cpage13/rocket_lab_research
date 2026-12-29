@@ -86,12 +86,12 @@ def test_fleet_dials_rejects_out_of_range_service_life() -> None:
 def test_volume_dials_defaults() -> None:
     v = VolumeDials()
     assert v.stowed_pitch_mm > 0
-    assert 0 < v.si_bol_efficiency < 1
+    assert v.radiator_pitch_mm > 0
 
 
 def test_volume_dials_rejects_efficiency_above_one() -> None:
     with pytest.raises(ValidationError):
-        VolumeDials(si_bol_efficiency=1.5)
+        VolumeDials(mounting_overhead_pct=-0.5)
 
 
 def test_volume_dials_rejects_unknown_field() -> None:
@@ -117,9 +117,10 @@ def test_rband_default_central_starts_at_1_50() -> None:
     assert rb.central[-1].r == pytest.approx(1.50)
 
 
-def test_rband_default_high_above_central_above_low() -> None:
+def test_nothing_sells_under_the_default_central_band() -> None:
+    """The investor's price: 1.5 leads, 1.7 sits beside it, and there is no lower one."""
     rb = RBand()
-    assert rb.high[0].r > rb.central[0].r > rb.low[0].r
+    assert (rb.low[0].r, rb.central[0].r, rb.high[0].r) == (1.5, 1.5, 1.7)
 
 
 def test_rband_rejects_single_anchor() -> None:
@@ -211,7 +212,7 @@ def test_valuation_config_accepts_v8_blocks_from_dict() -> None:
             "r_band": {
                 "central": [
                     {"fy": 2026, "r": 1.5},
-                    {"fy": 2036, "r": 1.3},
+                    {"fy": 2036, "r": 1.6},
                 ]
             },
         }

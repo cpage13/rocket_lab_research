@@ -1,8 +1,8 @@
 """Tests for the GPU-first valuation engine.
 
 Locks the GPU-first per-node formulas, the frontier-generation picker, the
-Tjmax step at year 5, the cadence-indexed launch cost, the bus-cost
-decline-then-flatten, the cadence / volume / fleet wiring, and the
+cadence-indexed launch cost, the bus-cost decline-then-flatten, the
+cadence / volume / fleet wiring, and the
 ``run_valuation`` entry point that produces the five-block
 :class:`data_center.output.SpaceModelOutput`.
 """
@@ -27,6 +27,7 @@ from data_center.engine import (
     PackageMass,
     YearComputation,
     bus_cost_for_year,
+    compute_build_and_launch_cost,
     compute_cadence_year,
     compute_cost_per_node_breakdown,
     compute_fleet_trajectory,
@@ -40,7 +41,6 @@ from data_center.engine import (
     compute_pf_per_node,
     compute_volume_year,
     compute_year,
-    radiator_t_per_kw_for_year,
     run_valuation,
 )
 from data_center.generations import (
@@ -53,10 +53,15 @@ from data_center.output import (
     SCHEMA_VERSION,
     BusinessYear,
     CostBreakdownBlock,
+    MassBreakdownBlock,
     PhysicalYear,
     SpaceModelOutput,
 )
+from data_center.spacecraft import Spacecraft, SpacecraftConfig
 from data_center.volume import VolumeBreakdown
+
+CRAFT = ValuationConfig().build_spacecraft()
+"""The default's satellite."""
 
 
 def _default_gens() -> list[GenerationSpec]:
@@ -77,19 +82,16 @@ def test_default_config_matches_plan_section_zero_anchors() -> None:
     assert g.mass_envelope_t == pytest.approx(12.5)
     assert g.node_mass_fixed_t == pytest.approx(2.5)
     assert g.node_volume_fixed_m3 == pytest.approx(5.0)
-    assert g.tjmax_lift_year == 5
     assert g.bus_base_musd == pytest.approx(8.0)
     assert g.bus_flatten_after_yr == 5
     assert g.bus_growth_pre == pytest.approx(-0.03)
-    # The investor's production-line costs (2026-12-24), at the ground's price.
-    assert g.solar_cost_musd_per_kw == pytest.approx(0.003)
-    assert g.radiator_cost_musd_per_kw == pytest.approx(0.001)
+    # The investor's production-line costs (2026-12-24) and weights (2026-12-29).
+    c = cfg.spacecraft
+    assert (c.solar_usd_per_kw, c.radiator_usd_per_kw) == (3000.0, 1000.0)
+    assert (c.solar_kg_per_kw, c.radiator_kg_per_kw) == (5.0, 5.0)
     assert cfg.launch_cost.high_cadence_cost_musd == pytest.approx(10.9)
-    assert cfg.price.basis is PriceBasis.GROUND_COST
-    # The investor's weights of both wings, every part counted (2026-12-29).
-    assert g.solar_mass_t_per_kw == pytest.approx(0.005)
-    assert g.radiator_t_per_kw_pre == pytest.approx(0.005)
-    assert g.radiator_t_per_kw_post == pytest.approx(0.005)
+    # The investor's price: a multiple of whichever costs more, the ground or the node.
+    assert cfg.price.basis is PriceBasis.HIGHER_COST
     assert g.release_cadence_yr == pytest.approx(1.5)
     # base_year / horizon_years moved to metadata; service_life to fleet.
     assert cfg.metadata.base_year == 2026
@@ -132,22 +134,6 @@ def test_config_rejects_negative_envelope() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_radiator_t_per_kw_flat_on_default_and_steps_when_dials_differ() -> None:
-    """The default is flat (pre == post, the Tjmax step inert); the step
-    mechanism still works when a scenario sets distinct pre/post dials (the
-    co-mounted, older and heavier setting)."""
-    cfg = ValuationConfig()
-    for y in range(11):
-        assert radiator_t_per_kw_for_year(y, cfg.gospel) == pytest.approx(0.005)
-    stepped = cfg.gospel.model_copy(
-        update={"radiator_t_per_kw_pre": 0.013, "radiator_t_per_kw_post": 0.012}
-    )
-    for y in range(5):
-        assert radiator_t_per_kw_for_year(y, stepped) == pytest.approx(0.013)
-    for y in range(5, 11):
-        assert radiator_t_per_kw_for_year(y, stepped) == pytest.approx(0.012)
-
-
 def test_bus_cost_compounds_then_flattens() -> None:
     """Bus declines at -0.03/yr through year 5, then holds flat."""
     cfg = ValuationConfig()
@@ -166,23 +152,18 @@ def test_compute_mass_per_pkg_returns_mass_and_its_inputs() -> None:
     """Objective: the per-package mass and the inputs it cites, without an output cell.
 
     Expected: a :class:`PackageMass` whose tonnes value is the generation mass
-    plus kW x (solar + radiator) t/kW, and whose ``uses`` list every input
-    path once, in first-seen order (the repeated ``"a"`` is kept once).
+    plus kW x the satellite's (solar + radiator) t/kW, and whose ``uses`` list
+    every input path once, in first-seen order (the repeated ``"a"`` is kept once).
     """
     mass = compute_mass_per_pkg(
-        0.0189,
-        2.05,
-        0.011,
-        0.012,
-        gen_mass_uses=["a"],
-        kw_per_pkg_uses=["b", "a"],
-        solar_dial_path="c",
-        radiator_dial_path="d",
-        radiator_selector_path="e",
+        0.0189, 2.05, CRAFT, gen_mass_uses=["a"], kw_per_pkg_uses=["b", "a"]
     )
     assert isinstance(mass, PackageMass)
-    assert mass.mass_t == pytest.approx(0.0189 + 2.05 * (0.011 + 0.012))
-    assert mass.uses == ["a", "b", "c", "d", "e"]
+    assert mass.mass_t == pytest.approx(
+        0.0189 + 2.05 * (CRAFT.solar_t_per_kw + CRAFT.radiator_t_per_kw)
+    )
+    assert mass.uses[:2] == ["a", "b"]
+    assert len(mass.uses) == len(set(mass.uses))
 
 
 def test_compute_n_packages_is_mass_bound_floor() -> None:
@@ -221,12 +202,17 @@ def test_compute_n_packages_keeps_the_last_package_at_an_exact_fit() -> None:
 def test_exact_fit_scenario_packs_140_and_passes_every_rule(scenarios_dir: Path) -> None:
     """Objective: the exact-fit trigger end to end (envelope 12.5 t, fixed 2.0 t).
 
-    With solar and radiator both at 0.010 t/kW, FY2027's Rubin VR200 fills
-    the 10.5 t budget with exactly 140 packages. Expected: N = 140, the year
-    is mass-bound, and no validation rule fails (V1 tolerates the exact
-    fit's float rounding of the node mass). It sells on its own cost, so this
-    heavy a node's margin is not in question.
+    With solar and radiator both at 10 kg/kW on the areas this node flies,
+    FY2027's Rubin VR200 fills the 10.5 t budget with exactly 140 packages.
+    Expected: N = 140, the year is mass-bound, and no validation rule fails (V1
+    tolerates the exact fit's float rounding of the node mass).
     """
+    heavy = SpacecraftConfig(
+        solar_kg_per_kw=10.0,
+        solar_set_at_m2_per_kw=CRAFT.solar_m2_per_kw,
+        radiator_kg_per_kw=10.0,
+        radiator_set_at_m2_per_kw=CRAFT.radiator_m2_per_kw,
+    )
     cfg = config_from_dict(
         {
             "price": {"basis": "own_cost"},
@@ -234,13 +220,8 @@ def test_exact_fit_scenario_packs_140_and_passes_every_rule(scenarios_dir: Path)
                 g.model_dump(mode="json")
                 for g in load_generations_yaml(scenarios_dir / "feasibility_generations.yaml")
             ],
-            "gospel": {
-                "mass_envelope_t": 12.5,
-                "node_mass_fixed_t": 2.0,
-                "solar_mass_t_per_kw": 0.010,
-                "radiator_t_per_kw_pre": 0.010,
-                "radiator_t_per_kw_post": 0.010,
-            },
+            "gospel": {"mass_envelope_t": 12.5, "node_mass_fixed_t": 2.0},
+            "spacecraft": heavy.model_dump(),
         }
     )
     out = run_valuation(cfg)
@@ -261,7 +242,7 @@ def test_default_package_counts_are_unchanged_by_the_fit_tolerance(
     """
     out = default_output
     counts = [as_int(py.gpus_per_node) for py in out.physical.years.values()]
-    assert counts == [253, 303, 199, 153, 153, 130, 110, 110, 93, 78, 78]
+    assert counts == [243, 283, 186, 143, 143, 121, 102, 102, 86, 72, 72]
 
 
 def test_compute_kw_per_node_is_n_times_kw_per_pkg() -> None:
@@ -303,50 +284,48 @@ def test_compute_pf_per_kw_is_pf_over_kw() -> None:
     assert c.value == pytest.approx(1500.0 / 205.0)
 
 
-def test_compute_cost_per_node_breakdown_returns_five_cells() -> None:
-    """The cost breakdown has five $M-valued ProvenanceCells."""
-    bd = compute_cost_per_node_breakdown(
+def _breakdown(craft: Spacecraft = CRAFT) -> CostBreakdown:
+    """100 packages of $70,000 on a 500 kW node: an $8M bus, a $20M launch."""
+    return compute_cost_per_node_breakdown(
         100,
         70_000,
+        500.0,
+        craft,
         8.0,
-        12.0,
-        12.0,
         20.0,
         n_packages_path="a",
         usd_per_pkg_uses=["b"],
         kw_per_node_path="c",
-        solar_cost_dial_path="d",
-        radiator_cost_dial_path="e",
         launch_cost_path="f",
     )
-    assert isinstance(bd, CostBreakdown)
-    for c in (bd.compute, bd.bus, bd.solar, bd.radiator, bd.launch):
+
+
+def test_compute_cost_per_node_breakdown_is_six_lines_off_one_satellite() -> None:
+    """Six $M-valued cells: solar, radiator and flying are the satellite's own."""
+    bd = _breakdown()
+    for c in (bd.compute, bd.bus, bd.solar, bd.radiator, bd.launch, bd.flying):
         assert isinstance(c, ProvenanceCell)
         assert c.unit == "MUSD"
     assert bd.compute.value == pytest.approx(100 * 70_000 / 1_000_000)
+    assert bd.solar.value == pytest.approx(500.0 * CRAFT.solar_musd_per_kw)
+    assert bd.radiator.value == pytest.approx(500.0 * CRAFT.radiator_musd_per_kw)
+    assert bd.flying.value == pytest.approx(0.9 * 0.5 * 5)
 
 
-def test_compute_node_total_cost_sums_the_breakdown() -> None:
-    """node_total = compute + bus + solar + radiator + launch."""
-    bd = compute_cost_per_node_breakdown(
-        100,
-        70_000,
-        8.0,
-        12.0,
-        12.0,
-        20.0,
-        n_packages_path="a",
-        usd_per_pkg_uses=["b"],
-        kw_per_node_path="c",
-        solar_cost_dial_path="d",
-        radiator_cost_dial_path="e",
-        launch_cost_path="f",
+def test_node_total_is_built_launched_and_flown() -> None:
+    """The up-front sum is the five lines bought before launch; the total adds the flying."""
+    bd = _breakdown()
+    up_front = compute_build_and_launch_cost(bd, cost_breakdown_path="x")
+    bought = ("compute", "bus", "solar", "radiator", "launch")
+    assert as_float(up_front) == pytest.approx(sum(as_float(getattr(bd, k)) for k in bought))
+    # A sum cites the cells under the cost_breakdown sub-object, never the bare
+    # sub-object, never itself.
+    assert up_front.uses == [f"x.{line}" for line in bought]
+    total = compute_node_total_cost(
+        as_float(up_front), as_float(bd.flying), cost_breakdown_path="x"
     )
-    total = compute_node_total_cost(bd, cost_breakdown_path="x")
-    assert total.value == pytest.approx(7.0 + 8.0 + 12.0 + 12.0 + 20.0)
-    # node_total cites the five component cells under the cost_breakdown
-    # sub-object, never the bare sub-object, never itself.
-    assert total.uses == [f"x.{line}" for line in ("compute", "bus", "solar", "radiator", "launch")]
+    assert as_float(total) == pytest.approx(as_float(up_front) + as_float(bd.flying))
+    assert total.uses == ["x.build_and_launch", "x.flying"]
 
 
 # ---------------------------------------------------------------------------
@@ -354,24 +333,24 @@ def test_compute_node_total_cost_sums_the_breakdown() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_compute_year_zero_picks_b300_and_yields_253_packages() -> None:
-    """FY2026 picks B300/GB300 and packs 253 packages (the weights of 2026-12-29)."""
+def test_compute_year_zero_picks_b300_and_yields_243_packages() -> None:
+    """FY2026 picks B300/GB300 and packs 243 packages."""
     yc = compute_year(0, ValuationConfig(), _default_gens())
     assert isinstance(yc, YearComputation)
     assert yc.fy == 2026
     assert yc.frontier.name == "B300/GB300"
-    assert yc.n_packages == 253
+    assert yc.n_packages == 243
 
 
-def test_compute_year_ten_yields_78_packages() -> None:
-    """FY2036 packs 78 packages (the weights of 2026-12-29; 63 before them)."""
+def test_compute_year_ten_yields_72_packages() -> None:
+    """FY2036 packs 72 packages: the panel that lasts five years weighs what 6 more would."""
     yc = compute_year(10, ValuationConfig(), _default_gens())
     assert yc.fy == 2036
-    assert yc.n_packages == 78
+    assert yc.n_packages == 72
 
 
 def test_compute_year_produces_a_full_physical_year() -> None:
-    """compute_year assembles a PhysicalYear of cells + a cost_breakdown block."""
+    """compute_year assembles a PhysicalYear of cells + the cost and mass breakdowns."""
     yc = compute_year(3, ValuationConfig(), _default_gens())
     assert isinstance(yc.physical, PhysicalYear)
     for name in PhysicalYear.model_fields:
@@ -379,9 +358,9 @@ def test_compute_year_produces_a_full_physical_year() -> None:
         if name == "year":
             assert isinstance(field, int)
             continue
-        if name == "cost_breakdown":
-            assert isinstance(field, CostBreakdownBlock)
-            for line in CostBreakdownBlock.model_fields:
+        if name in ("cost_breakdown", "mass_breakdown"):
+            assert isinstance(field, (CostBreakdownBlock, MassBreakdownBlock))
+            for line in type(field).model_fields:
                 line_cell = getattr(field, line)
                 assert isinstance(line_cell, ProvenanceCell)
                 assert line_cell.value is not None
@@ -410,16 +389,17 @@ def test_compute_year_cost_annual_is_total_over_service_life() -> None:
 
 @pytest.mark.parametrize("basis", list(PriceBasis))
 def test_compute_year_revenue_is_r_times_the_basis_cost(basis: PriceBasis) -> None:
-    """Per-node revenue is 1.20, 1.50 and 1.80 times the cost the basis names."""
+    """Per-node revenue is 1.50, 1.50 and 1.70 times the cost the basis names."""
     cfg = config_from_dict({"price": {"basis": basis.value}})
     yc = compute_year(0, cfg, _default_gens())
     py = yc.physical
-    ground = as_float(py.ground_cost_annual_per_node_musd)
-    base = ground if basis is PriceBasis.GROUND_COST else yc.cost_annual_musd
-    assert ground != pytest.approx(yc.cost_annual_musd)
-    assert as_float(py.revenue_annual_per_node_musd_low) == pytest.approx(base * 1.20)
+    same_work = as_float(py.ground_cost_annual_per_node_musd) * CRAFT.hours_worked
+    own = yc.cost_annual_musd
+    base = max(same_work, own) if basis is PriceBasis.HIGHER_COST else own
+    assert same_work != pytest.approx(own)
+    assert as_float(py.revenue_annual_per_node_musd_low) == pytest.approx(base * 1.50)
     assert as_float(py.revenue_annual_per_node_musd_central) == pytest.approx(base * 1.50)
-    assert as_float(py.revenue_annual_per_node_musd_high) == pytest.approx(base * 1.80)
+    assert as_float(py.revenue_annual_per_node_musd_high) == pytest.approx(base * 1.70)
 
 
 def test_compute_year_gross_profit_is_revenue_minus_cost() -> None:
@@ -430,19 +410,6 @@ def test_compute_year_gross_profit_is_revenue_minus_cost() -> None:
         rev = as_float(getattr(py, f"revenue_annual_per_node_musd_{band}"))
         gp = as_float(getattr(py, f"gross_profit_annual_per_node_musd_{band}"))
         assert gp == pytest.approx(rev - yc.cost_annual_musd, rel=1e-9)
-
-
-def test_compute_year_tjmax_lift_changes_radiator_dial() -> None:
-    """The radiator dial used at year 5+ is the post-Tjmax 0.012 (D17)."""
-    gens = _default_gens()
-    cfg = ValuationConfig()
-    # Year 0-4 use 0.013, year 5+ uses 0.012. N at year 5+ is correspondingly
-    # smaller than it would be at 0.013. We check the dial via mass: a heavier
-    # radiator means a heavier per-package mass, so check N drops over the
-    # horizon as the heavier dial bites.
-    n_year_5 = compute_year(5, cfg, gens).n_packages
-    n_year_10 = compute_year(10, cfg, gens).n_packages
-    assert n_year_10 <= n_year_5
 
 
 def test_compute_year_mass_util_close_to_one() -> None:
@@ -488,11 +455,22 @@ def test_compute_cadence_year_launch_cost_falls_with_cadence() -> None:
 # ---------------------------------------------------------------------------
 
 
+def _volume() -> VolumeBreakdown:
+    """100 packages of 2.05 kW in the default fairing, mass-bound."""
+    return compute_volume_year(
+        100,
+        True,
+        2.05,
+        ValuationConfig(),
+        CRAFT,
+        fy_path='physical.years."2026"',
+        kw_per_pkg_uses=["k"],
+    )
+
+
 def test_compute_volume_year_returns_breakdown() -> None:
     """compute_volume_year returns a VolumeBreakdown of cells."""
-    vb = compute_volume_year(
-        100, True, 2.05, ValuationConfig(), fy_path='physical.years."2026"', kw_per_pkg_uses=["k"]
-    )
+    vb = _volume()
     assert isinstance(vb, VolumeBreakdown)
     assert isinstance(vb.volume_per_node_m3, ProvenanceCell)
     assert isinstance(vb.binding_constraint, ProvenanceCell)
@@ -504,10 +482,7 @@ def test_compute_volume_year_returns_breakdown() -> None:
 
 def test_compute_volume_year_binding_is_mass_at_full_envelope() -> None:
     """A mass-bound year with slack fairing volume reports the mass constraint."""
-    vb = compute_volume_year(
-        100, True, 2.05, ValuationConfig(), fy_path='physical.years."2026"', kw_per_pkg_uses=["k"]
-    )
-    assert vb.binding_constraint.value == "mass"
+    assert _volume().binding_constraint.value == "mass"
 
 
 def test_default_binding_constraint_is_mass_every_year(default_output: SpaceModelOutput) -> None:
@@ -657,18 +632,6 @@ def test_run_valuation_data_dictionary_is_introspected(default_output: SpaceMode
         assert path in dd, f"data_dictionary missing {path}"
 
 
-def test_run_valuation_year_zero_n_is_253(default_output: SpaceModelOutput) -> None:
-    """Year 0 (FY2026) packs 253 packages (the weights of 2026-12-29)."""
-    out = default_output
-    assert as_int(out.physical.years["2026"].gpus_per_node) == 253
-
-
-def test_run_valuation_year_ten_n_is_78(default_output: SpaceModelOutput) -> None:
-    """Year 10 (FY2036) packs 78 packages (the weights of 2026-12-29)."""
-    out = default_output
-    assert as_int(out.physical.years["2036"].gpus_per_node) == 78
-
-
 def test_run_valuation_uses_integer_launch_counts_for_business_math(
     default_output: SpaceModelOutput,
 ) -> None:
@@ -698,7 +661,7 @@ def test_default_yaml_loads_and_runs(default_output: SpaceModelOutput) -> None:
     """The repository's default scenario loads and runs end-to-end."""
     out = default_output
     assert len(out.physical.years) == 11
-    assert out.metadata.schema_version == "v11"
+    assert out.metadata.schema_version == SCHEMA_VERSION
 
 
 def test_all_five_scenarios_load_and_run(scenarios_dir: Path) -> None:

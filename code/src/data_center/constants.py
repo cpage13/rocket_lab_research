@@ -97,15 +97,6 @@ PERCENT_PER_FRACTION: Final[float] = 100.0
 """SOURCED_FACT (arithmetic). Conversion from a 0-1 fraction to a percent."""
 
 # ============================================================
-# Physics constants
-# ============================================================
-
-SOLAR_CONSTANT_W_M2: Final[float] = 1361.0
-"""SOURCED_FACT (THR-002). Solar irradiance at Earth's orbit (AM0).
-Used in solar-area-from-kW calculations before array efficiency,
-attitude, degradation, and packing losses."""
-
-# ============================================================
 # Service life + cadence (D-decisions)
 # ============================================================
 
@@ -160,62 +151,12 @@ year."""
 BUS_FLATTEN_AFTER_YR: Final[int] = 5
 """ESTIMATE (cycle-1). Year after which bus cost flattens."""
 
-SOLAR_COST_MUSD_PER_KW: Final[float] = 0.003
-"""INVESTOR_SET (2026-12-24; was 0.02, now the feasibility case). Solar cost
-per kW of node power: $3,000. A square meter of ordinary silicon cells, thin
-glass and folding hardware off a 2036 production line is about $650, and
-SpaceX's AI-1 gives the proportion, about 4.3 square meters an installed
-kilowatt (RLDC-SOLAR-RADIATOR-COST). Range $1,500 to $7,500."""
-
-RADIATOR_COST_MUSD_PER_KW: Final[float] = 0.001
-"""INVESTOR_SET (2026-12-24; was 0.02, now the feasibility case). Radiator
-cost per kW of node power: $1,000. A square meter of aluminum, tubes, coolant
-and pumps off the same line is about $1,300, and AI-1 gives the proportion,
-about 0.8 square meters an installed kilowatt (RLDC-SOLAR-RADIATOR-COST).
-Range $500 to $3,000."""
-
 HIGH_CADENCE_LAUNCH_COST_MUSD: Final[float] = 10.9
 """INVESTOR_SET (2026-12-24; was 13.5, now the feasibility case). The launch
 curve's cost at 100 launches a year, $M. It puts a 2036 launch, at 90 a year,
 at $11.4M: $4.7M of Neutron and $6.7M of its second stage
 (RLDC-LAUNCH-COST-2036). The data center's own: the shared curve's default,
 which communications inherits, does not move."""
-
-# ============================================================
-# Solar + radiator MASS dials (each whole wing, at AI-1's areas)
-# ============================================================
-
-SOLAR_MASS_T_PER_KW: Final[float] = 0.005
-"""INVESTOR_SET (2026-12-29; was 0.011, now the feasibility case).
-RLDC-SOLAR-RADIATOR-MASS. The whole solar wing: silicon cells, glass, film,
-frames, booms and wires off a production line, built for a five-year life,
-at AI-1's area (THR-021). Two project parts lists read 0.0046 and 0.0070;
-not a quote, and not a Rocket Lab array specification."""
-
-RADIATOR_T_PER_KW_PRE: Final[float] = 0.005
-"""INVESTOR_SET (2026-12-29; was 0.00165, now the feasibility case).
-RLDC-SOLAR-RADIATOR-MASS. The whole radiator: a separate double-sided wing
-run hot, at AI-1's area (THR-021), with the coolant, pumps, pipes, valves,
-shields and boom counted. The same two parts lists read 0.0047 and 0.0030,
-both with water hotter than GPUs take today. Held flat with the post dial,
-so the Tjmax step is inert. Pairs with
-RadiatorArchitecture.DEPLOYED_DOUBLE_SIDED; the old co-mounted 0.013/0.012
-posture (R1 band 0.010-0.014, D16/D17) stays an older, heavier setting, and
-V17 still enforces its floor whenever the co-mounted architecture is
-selected."""
-
-RADIATOR_T_PER_KW_POST: Final[float] = 0.005
-"""INVESTOR_SET (2026-12-29). Radiator specific mass post-Tjmax, equal to
-the pre dial (see RADIATOR_T_PER_KW_PRE: the hot radiator is asserted now,
-AI-1 style, not deferred to a year-5 step). The temperature/architecture
-win is booked HERE in mass, never in the cost dials (the decomposition
-discipline in research/node_design/gpu_temperature_cooling_limits.md)."""
-
-TJMAX_LIFT_YEAR: Final[int] = 5
-"""SOURCED_DECISION (D11). Year at which the radiator dial transitions
-from pre-Tjmax to post-Tjmax value. Inert under the 2026-07-14 posture
-(pre == post); kept for the conservative-exception scenario where the
-step is real."""
 
 # ============================================================
 # Slopes (D12)
@@ -262,13 +203,12 @@ pure speculation."""
 # Volume dials (R1 sourced)
 # ============================================================
 
-SI_BOL_EFFICIENCY: Final[float] = 0.20
-"""SOURCED (THR-007). Si BOL AM0 efficiency planning dial for Rocket
-Lab/Solestial-class silicon arrays."""
-
 STOWED_PITCH_MM: Final[float] = 6.0
-"""ESTIMATE (R1 build-up; not published). Per-panel stowed
-thickness with Si + co-mounted radiator."""
+"""ESTIMATE (R1 build-up; not published). How thick a folded panel is."""
+
+RADIATOR_PITCH_MM: Final[float] = 25.0
+"""ESTIMATE (project build-up, 2026-12-29). How thick a folded radiator is:
+its tubes and their joints set it, not the sheet."""
 
 MOUNTING_OVERHEAD_PCT: Final[float] = 0.30
 """SOURCED/ESTIMATE (THR-006). Mass/volume overhead from hinges,
@@ -285,38 +225,42 @@ Section 7)."""
 # R-band defaults (scenario trajectories of the revenue multiple)
 # ============================================================
 
+LOWEST_PRICE_OVER_COST: Final[float] = 1.5
+"""INVESTOR_SET (RLDC-PRICE-GROUND-BASIS). No node sells for less than this many
+times its own cost, so a launch always keeps at least a third of its price."""
+
 R_BAND_CENTRAL_ANCHORS_DEFAULT: Final[tuple[tuple[int, float], ...]] = (
-    (2026, 1.50),
-    (2028, 1.50),
-    (2030, 1.50),
-    (2032, 1.50),
-    (2034, 1.50),
-    (2036, 1.50),
+    (2026, LOWEST_PRICE_OVER_COST),
+    (2028, LOWEST_PRICE_OVER_COST),
+    (2030, LOWEST_PRICE_OVER_COST),
+    (2032, LOWEST_PRICE_OVER_COST),
+    (2034, LOWEST_PRICE_OVER_COST),
+    (2036, LOWEST_PRICE_OVER_COST),
 )
-"""ESTIMATE/SCENARIO (REV-008). Central R trajectory anchors (6
+"""INVESTOR_SET (RLDC-REVENUE-MULTIPLE-1_5X). Central R trajectory anchors (6
 anchors). Engine linearly interpolates between adjacent anchors. Flat at
 R=1.50 with no taper: each cohort launches fresh and keeps its launch year's
 price for life. Kept as six anchors so any year can be re-shaped per scenario
 (see scenarios/default.yaml)."""
 
 R_BAND_LOW_ANCHORS_DEFAULT: Final[tuple[tuple[int, float], ...]] = (
-    (2026, 1.20),
-    (2028, 1.20),
-    (2030, 1.20),
-    (2032, 1.20),
-    (2034, 1.20),
-    (2036, 1.20),
+    (2026, LOWEST_PRICE_OVER_COST),
+    (2028, LOWEST_PRICE_OVER_COST),
+    (2030, LOWEST_PRICE_OVER_COST),
+    (2032, LOWEST_PRICE_OVER_COST),
+    (2034, LOWEST_PRICE_OVER_COST),
+    (2036, LOWEST_PRICE_OVER_COST),
 )
-"""ESTIMATE/SCENARIO (REV-008). Low R trajectory (6 anchors, flat at
-1.20). Bear case sits near the neocloud post-depreciation survival floor."""
+"""INVESTOR_SET (RLDC-PRICE-GROUND-BASIS). Low R trajectory: the central one.
+Nothing sells under it."""
 
 R_BAND_HIGH_ANCHORS_DEFAULT: Final[tuple[tuple[int, float], ...]] = (
-    (2026, 1.80),
-    (2028, 1.80),
-    (2030, 1.80),
-    (2032, 1.80),
-    (2034, 1.80),
-    (2036, 1.80),
+    (2026, 1.70),
+    (2028, 1.70),
+    (2030, 1.70),
+    (2032, 1.70),
+    (2034, 1.70),
+    (2036, 1.70),
 )
-"""ESTIMATE/SCENARIO (REV-008). High R trajectory (6 anchors, flat at
-1.80). Bull case holds a durable premium with no modeled taper."""
+"""INVESTOR_SET (RLDC-PRICE-UP-CASE-1_7X). High R trajectory: the top of the
+investor's range, flat."""

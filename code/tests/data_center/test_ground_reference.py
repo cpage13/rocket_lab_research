@@ -37,18 +37,17 @@ SPACE_MODEL_PATH = "data_center/models/space/default.json"
 # The 2036 cohort's recorded five-year totals, the ground's and orbit's, $M, and
 # orbit over the ground.
 RECORDED_COMPARISON: dict[str, tuple[float, float, float]] = {
-    "default": (7096.343179535999, 5820.357571578055, 0.8201911074935675),
+    "default": (6100.400723903999, 6134.438785145649, 1.0055796434992006),
     "feasibility": (6558.841654991999, 8396.644819805533, 1.2802023987596596),
 }
 REQUIRED_GROUND_INPUTS = {
     "inputs.config.gpu_package_cost_multiplier",
     "inputs.config.facility_shell_fitout_musd_per_mw",
-    "inputs.config.racked_power_network_musd_per_mw",
+    "inputs.config.network_musd_per_mw",
     "inputs.config.energy_price_usd_per_mwh",
     "inputs.config.pue",
     "inputs.config.utilization",
     "inputs.config.operations_maintenance_musd_per_mw_year",
-    "inputs.config.cooling_cost_musd_per_mw",
 }
 
 
@@ -124,7 +123,7 @@ def test_ground_reference_contract_is_complete(
     }
     assert set(rebuilt.inputs.assumption_index) == REQUIRED_GROUND_INPUTS
     assert rebuilt.ground.total_service_life_cost.value is not None
-    assert rebuilt.orbital_reference.total_build_and_launch_cost.value is not None
+    assert rebuilt.orbital_reference.total_service_life_cost.value is not None
     assert rebuilt.comparison.ground_to_orbit_ratio.value is not None
     assert rebuilt.ground.included_components
     assert rebuilt.ground.excluded_components
@@ -134,8 +133,8 @@ def test_ground_reference_contract_is_complete(
     assert "water costs" in rebuilt.ground.excluded_components
     assert "depreciation accounting" in rebuilt.ground.excluded_components
     assert rebuilt.meta.source_status_summary.placeholder == 0
-    assert rebuilt.meta.source_status_summary.sourced_estimate == 2
-    assert rebuilt.meta.source_status_summary.scenario == 6
+    assert rebuilt.meta.source_status_summary.sourced_estimate == 3
+    assert rebuilt.meta.source_status_summary.scenario == 4
     assert "source_status_summary" not in dumped["ground"]
     assert not rebuilt.ground.warnings
     assert rebuilt.comparison.conclusion_label == "same_order_of_magnitude"
@@ -203,39 +202,46 @@ def _ground_for(
 
 
 @pytest.mark.parametrize("scenario", sorted(RECORDED_COMPARISON))
-def test_the_ground_comparison_reproduces_the_record(
-    scenario: str, scenarios_dir: Path, default_ground_config: GroundReferenceConfig
-) -> None:
-    """The default reads 0.82 times the ground and the feasibility case 1.28, over five years."""
+def test_the_ground_comparison_reproduces_the_record(scenario: str, scenarios_dir: Path) -> None:
+    """The default reads 1.01 times the ground, the feasibility case 1.28, each on its own bill."""
     ground_total, orbital_total, orbit_to_ground = RECORDED_COMPARISON[scenario]
-    space = run_valuation(load_config(scenarios_dir / f"{scenario}.yaml"))
-    reference = _ground_for(space, default_ground_config)
+    config = load_config(scenarios_dir / f"{scenario}.yaml")
+    space = run_valuation(config)
+    reference = _ground_for(space, config.price.ground)
     comparison = reference.comparison
     assert comparison.ground_total_service_life_cost.value == pytest.approx(ground_total, rel=1e-12)
     assert comparison.orbital_total_service_life_cost.value == pytest.approx(
         orbital_total, rel=1e-12
     )
     assert comparison.orbit_to_ground_ratio.value == pytest.approx(orbit_to_ground, rel=1e-12)
+    # The two files say one ratio: the price's and the comparison's.
+    assert as_float(space.physical.years[ANCHOR_YEAR_KEY].cost_over_ground) == pytest.approx(
+        orbit_to_ground, rel=1e-12
+    )
     assert reference.anchor.service_life_years == 5
     assert comparison.conclusion_label == "same_order_of_magnitude"
 
 
-@pytest.mark.parametrize(("scenario", "central_r"), [("default", 1.50), ("upside_7yr", 1.47)])
-def test_a_scenario_sells_at_its_multiple_of_the_ground_reference(
+@pytest.mark.parametrize("scenario", ["default", "upside_7yr"])
+def test_a_scenario_sells_at_its_multiple_of_whichever_costs_more(
     scenario: str,
-    central_r: float,
     scenarios_dir: Path,
     default_ground_config: GroundReferenceConfig,
 ) -> None:
     """One ground on both sides, over the run's own life (five years, and seven).
 
-    Every year's price is the flat central R times the ground's cost, and the anchor
-    year's cost is the ground reference's own total for that life.
+    Every year's price is 1.5 times the higher of the ground's cost for the hours
+    the node works and the node's own, and the anchor year's ground cost is the
+    ground reference's own total for that life.
     """
-    space = run_valuation(load_config(scenarios_dir / f"{scenario}.yaml"))
+    config = load_config(scenarios_dir / f"{scenario}.yaml")
+    space = run_valuation(config)
+    hours = 1.0 - config.spacecraft.shadow_fraction
     for year in space.physical.years.values():
+        same_work = as_float(year.ground_cost_annual_per_node_musd) * hours
+        own = as_float(year.cost_annual_per_node_musd)
         assert as_float(year.revenue_annual_per_node_musd_central) == pytest.approx(
-            central_r * as_float(year.ground_cost_annual_per_node_musd)
+            1.5 * max(same_work, own)
         )
     reference = _ground_for(space, default_ground_config)
     anchor = reference.anchor
@@ -246,10 +252,13 @@ def test_a_scenario_sells_at_its_multiple_of_the_ground_reference(
 
 
 def test_a_scenario_reads_the_grounds_costs_from_the_file_it_names(tmp_path: Path) -> None:
-    """``price.ground`` is a path beside the scenario: dearer ground power raises the price."""
-    (tmp_path / "dear_power.yaml").write_text("energy_price_usd_per_mwh: 170.0\n")
+    """``price.ground`` is a path beside the scenario: dearer ground power raises the price.
+
+    Ten times the default's price of electricity, so the ground costs more than the node.
+    """
+    (tmp_path / "dear_power.yaml").write_text("energy_price_usd_per_mwh: 850.0\n")
     scenario = tmp_path / "scenario.yaml"
-    scenario.write_text("price: {basis: ground_cost, ground: dear_power.yaml}\n")
+    scenario.write_text("price: {basis: higher_cost, ground: dear_power.yaml}\n")
     dear = run_valuation(load_config(scenario)).physical.years[ANCHOR_YEAR_KEY]
     base = run_valuation(ValuationConfig()).physical.years[ANCHOR_YEAR_KEY]
     assert as_float(dear.revenue_annual_per_node_musd_central) > as_float(

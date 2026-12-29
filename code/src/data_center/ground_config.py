@@ -35,8 +35,8 @@ GROUND_GPU_PACKAGE_COST_BOUNDARY_CLAIM_ID: Final[str] = "RLDC-GROUND-GPU-PACKAGE
 GROUND_FACILITY_FITOUT_CLAIM_ID: Final[str] = "RLDC-GROUND-FACILITY-FITOUT-18M-MW"
 """SOURCE_INDEX claim for facility shell and fit-out cost."""
 
-GROUND_RACKED_POWER_NETWORK_CLAIM_ID: Final[str] = "RLDC-GROUND-RACKED-POWER-NETWORK-80K-PACKAGE"
-"""SOURCE_INDEX claim for racked power and networking cost."""
+GROUND_NETWORK_CLAIM_ID: Final[str] = "RLDC-GROUND-NETWORK-4_9M-MW"
+"""SOURCE_INDEX claim for networking cost."""
 
 GROUND_ENERGY_PRICE_CLAIM_ID: Final[str] = "RLDC-GROUND-ENERGY-PRICE-85-MWH"
 """SOURCE_INDEX claim for delivered electricity price."""
@@ -50,18 +50,14 @@ GROUND_UTILIZATION_CLAIM_ID: Final[str] = "RLDC-GROUND-UTILIZATION-0_85"
 GROUND_OPERATIONS_MAINTENANCE_CLAIM_ID: Final[str] = "RLDC-GROUND-O_AND_M-1_5M-MW-YR"
 """SOURCE_INDEX claim for operations, maintenance, and labor."""
 
-GROUND_COOLING_CLAIM_ID: Final[str] = "RLDC-GROUND-COOLING-4M-MW"
-"""SOURCE_INDEX claim for cooling infrastructure."""
-
 DEFAULT_GPU_PACKAGE_COST_MULTIPLIER: Final[float] = 1.0
 """Ground GPU package cost multiplier; `1.0` means same package cost as space."""
 
 DEFAULT_FACILITY_SHELL_FITOUT_MUSD_PER_MW: Final[float] = 18.0
-"""Source-linked facility shell / fit-out allocation per MW."""
+"""Source-linked site cost per MW: the building, its cooling, and power to the racks."""
 
-DEFAULT_RACKED_POWER_NETWORK_MUSD_PER_MW: Final[float] = 7.015
-"""Scenario racked-power and networking allocation per MW: $80,000 on the
-11.4 kW package of 2036 it was sized on."""
+DEFAULT_NETWORK_MUSD_PER_MW: Final[float] = 4.925
+"""Source-linked network cost per MW, and nothing else: power to the racks is in the site."""
 
 DEFAULT_ENERGY_PRICE_USD_PER_MWH: Final[float] = 85.0
 """Source-linked delivered electricity price in USD per MWh."""
@@ -86,9 +82,6 @@ period the IT load runs at full power cannot exceed one."""
 
 DEFAULT_OPERATIONS_MAINTENANCE_MUSD_PER_MW_YEAR: Final[float] = 1.5
 """Scenario annual operations, maintenance, and labor allocation per MW."""
-
-DEFAULT_COOLING_COST_MUSD_PER_MW: Final[float] = 4.0
-"""Scenario liquid-cooling infrastructure allocation per MW."""
 
 GROUND_RESEARCH_NOTE: Final[str] = "Research basis for ground infrastructure and electricity costs."
 """What the ground research note supports, cited on every default ground input."""
@@ -141,13 +134,13 @@ class GroundReferenceConfig(BaseModel):
         default=DEFAULT_FACILITY_SHELL_FITOUT_MUSD_PER_MW,
         strict=True,
         ge=ZERO_COST,
-        description="Facility shell and fit-out allocation per MW.",
+        description="Site cost per MW: the building, its cooling, and power to the racks.",
     )
-    racked_power_network_musd_per_mw: float = Field(
-        default=DEFAULT_RACKED_POWER_NETWORK_MUSD_PER_MW,
+    network_musd_per_mw: float = Field(
+        default=DEFAULT_NETWORK_MUSD_PER_MW,
         strict=True,
         ge=ZERO_COST,
-        description="Racked power and networking allocation per MW.",
+        description="Network cost per MW.",
     )
     energy_price_usd_per_mwh: float = Field(
         default=DEFAULT_ENERGY_PRICE_USD_PER_MWH,
@@ -166,19 +159,16 @@ class GroundReferenceConfig(BaseModel):
         strict=True,
         ge=MIN_UTILIZATION,
         le=MAX_UTILIZATION,
-        description="Average IT-load utilization over the cohort's service life.",
+        description=(
+            "Share of their rating the GPU packages draw, on the ground and in orbit alike: "
+            "the satellite's panel and radiator are sized on it too."
+        ),
     )
     operations_maintenance_musd_per_mw_year: float = Field(
         default=DEFAULT_OPERATIONS_MAINTENANCE_MUSD_PER_MW_YEAR,
         strict=True,
         ge=ZERO_COST,
         description="Annual operations, maintenance, and labor allocation per MW.",
-    )
-    cooling_cost_musd_per_mw: float = Field(
-        default=DEFAULT_COOLING_COST_MUSD_PER_MW,
-        strict=True,
-        ge=ZERO_COST,
-        description="Cooling infrastructure allocation per MW.",
     )
 
 
@@ -190,19 +180,14 @@ class GroundAssumptionInputTree(BaseModel):
     gpu_package_cost_multiplier: InputCell = Field(
         ..., description="GPU package cost-basis multiplier."
     )
-    facility_shell_fitout_musd_per_mw: InputCell = Field(
-        ..., description="Facility shell / fit-out allocation input."
-    )
-    racked_power_network_musd_per_mw: InputCell = Field(
-        ..., description="Racked power and networking allocation input."
-    )
+    facility_shell_fitout_musd_per_mw: InputCell = Field(..., description="Site cost input.")
+    network_musd_per_mw: InputCell = Field(..., description="Network cost input.")
     energy_price_usd_per_mwh: InputCell = Field(..., description="Energy-price input.")
     pue: InputCell = Field(..., description="Power-usage-effectiveness input.")
     utilization: InputCell = Field(..., description="Average utilization input.")
     operations_maintenance_musd_per_mw_year: InputCell = Field(
         ..., description="Operations, maintenance, and labor input."
     )
-    cooling_cost_musd_per_mw: InputCell = Field(..., description="Cooling cost input.")
 
 
 @dataclass(frozen=True)
@@ -211,22 +196,14 @@ class GroundCostLines:
 
     gpu_packages: float
     facility: float
-    racked_power_network: float
+    network: float
     energy: float
-    cooling: float
     operations: float
 
     @property
     def total(self) -> float:
         """The lines' sum, $M over the service life."""
-        return (
-            self.gpu_packages
-            + self.facility
-            + self.racked_power_network
-            + self.energy
-            + self.cooling
-            + self.operations
-        )
+        return self.gpu_packages + self.facility + self.network + self.energy + self.operations
 
 
 def ground_cost_lines(
@@ -251,7 +228,7 @@ def ground_cost_lines(
     return GroundCostLines(
         gpu_packages=compute_cost_musd * config.gpu_package_cost_multiplier,
         facility=mw * config.facility_shell_fitout_musd_per_mw,
-        racked_power_network=mw * config.racked_power_network_musd_per_mw,
+        network=mw * config.network_musd_per_mw,
         energy=(
             kw
             * config.pue
@@ -262,7 +239,6 @@ def ground_cost_lines(
             * config.energy_price_usd_per_mwh
             / MUSD_PER_USD
         ),
-        cooling=mw * config.cooling_cost_musd_per_mw,
         operations=mw * config.operations_maintenance_musd_per_mw_year * service_life_years,
     )
 
@@ -305,18 +281,18 @@ GROUND_INPUT_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         notes="A value of 1.0 means ground and orbital compute hardware share the same price.",
     ),
     "facility_shell_fitout_musd_per_mw": _ground_spec(
-        label="Facility shell and fit-out",
+        label="Site: building, cooling, and power to the racks",
         unit="MUSD/MW",
-        rationale="Captures terrestrial building and AI-hall fit-out costs.",
+        rationale="The research note's $18M a megawatt is a whole site, its cooling included.",
         claim_id=GROUND_FACILITY_FITOUT_CLAIM_ID,
         source_status=SourceStatus.SOURCED_ESTIMATE,
     ),
-    "racked_power_network_musd_per_mw": _ground_spec(
-        label="Racked power and networking",
+    "network_musd_per_mw": _ground_spec(
+        label="Network",
         unit="MUSD/MW",
-        rationale="Captures non-GPU rack-side electrical and network integration.",
-        claim_id=GROUND_RACKED_POWER_NETWORK_CLAIM_ID,
-        source_status=SourceStatus.SCENARIO,
+        rationale="The network alone. Power to the racks is in the site.",
+        claim_id=GROUND_NETWORK_CLAIM_ID,
+        source_status=SourceStatus.SOURCED_ESTIMATE,
     ),
     "energy_price_usd_per_mwh": _ground_spec(
         label="Energy price",
@@ -337,7 +313,7 @@ GROUND_INPUT_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
     "utilization": _ground_spec(
         label="Utilization",
         unit="fraction",
-        rationale="Energy cost scales with the average utilized IT load.",
+        rationale="GPU packages draw the same share of their rating on both sides.",
         claim_id=GROUND_UTILIZATION_CLAIM_ID,
         source_status=SourceStatus.SCENARIO,
     ),
@@ -348,13 +324,6 @@ GROUND_INPUT_SPECS: Final[dict[ConfigFieldName, CellSpec]] = {
         claim_id=GROUND_OPERATIONS_MAINTENANCE_CLAIM_ID,
         source_status=SourceStatus.SCENARIO,
         notes="Labor is represented in this line rather than as a separate cost component.",
-    ),
-    "cooling_cost_musd_per_mw": _ground_spec(
-        label="Cooling infrastructure",
-        unit="MUSD/MW",
-        rationale="Represents liquid-cooling and heat-rejection infrastructure.",
-        claim_id=GROUND_COOLING_CLAIM_ID,
-        source_status=SourceStatus.SCENARIO,
     ),
 }
 """Default-value source metadata for each ground input, keyed by config field."""

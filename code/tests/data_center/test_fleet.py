@@ -93,7 +93,7 @@ def test_r_at_year_clamps_after_last_anchor() -> None:
 def test_r_at_year_band_returns_triple() -> None:
     """r_at_year returns (central, low, high) from the default R band."""
     central, low, high = r_at_year(RBand(), 2026)
-    assert (central, low, high) == (1.50, 1.20, 1.80)
+    assert (central, low, high) == (1.50, 1.50, 1.70)
 
 
 # -- Fleet-year rollup ------------------------------------------------

@@ -6,8 +6,10 @@
 # labeled feasibility (bear) case: solar and the radiator at $20,000 a kilowatt
 # each, a $13.9M launch in 2036, its own GPU table
 # (feasibility_generations.yaml), and a price of 1.5 times the node's own cost,
-# so its margin is 33.3% in every year. Its recorded numbers are held by
-# code/tests/data_center/test_parity.py. Do not move a value here.
+# so its margin is 33.3% in every year. It counts building and launching a node,
+# not flying it or its hours in shadow, and it is held against the ground's bill
+# as that stood in July (feasibility_ground.yaml). Its recorded numbers are held
+# by code/tests/data_center/test_parity.py. Do not move a value here.
 #
 # Model: each fiscal year picks a frontier GPU generation (latest with
 # year_available <= FY); derives N packages that fit under the selected
@@ -16,7 +18,8 @@
 # to cost via the R band (low / central / high trajectories).
 #
 # v8 schema (clean break from v7, no back-compat shim). Top-level blocks:
-# metadata, cadence, fleet, volume, r_band, price, launch_cost, gospel, slopes.
+# metadata, cadence, fleet, spacecraft, volume, r_band, price, launch_cost,
+# gospel, slopes.
 #
 # To run:     uv run rklb-value scenarios/feasibility.yaml
 # To publish: uv run rklb-value scenarios/feasibility.yaml --promote --output-name feasibility
@@ -53,10 +56,27 @@ cadence:
 fleet:
   service_life_years: 5            # node operating life, hard cliff (D1)
 
+spacecraft:
+  # July's satellite, with July's simplifications: 11 kg and $20,000 a kilowatt of
+  # solar and 1.65 kg and $20,000 of radiator (investor-set 2026-07-14, THR-013,
+  # THR-016), weighed and priced by the kilowatt.
+  pue: 1.1764705882352942          # the panel carries the GPU packages' full rating: 1 / 0.85
+  solar_w_per_m2: 272.2            # the Sun's 1,361 W/m2 at 20 percent
+  solar_fade_per_year: 0.0         # no fade
+  solar_kg_per_kw: 11.0
+  solar_usd_per_kw: 20000.0
+  solar_set_at_m2_per_kw: 3.6737692872887586      # its own panel, so both values above hold as they are
+  radiator_surface_c: 70.0
+  radiator_kg_per_kw: 1.65
+  radiator_usd_per_kw: 20000.0
+  radiator_set_at_m2_per_kw: 0.8582159208821081   # its own radiator, likewise
+  shadow_fraction: 0.0             # no shadow
+  flying_musd_per_mw_year: 0.0     # no cost of flying it
+
 volume:
   # Stowed solar+radiator volume-envelope dials: R1-sourced.
-  si_bol_efficiency: 0.20
   stowed_pitch_mm: 6.0
+  radiator_pitch_mm: 0.0           # July left the radiator's room out
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 80.0
 
@@ -89,7 +109,7 @@ r_band:
 
 price:
   basis: own_cost                  # R times the node's own cost: the margin never moves
-  ground: ground_default.yaml      # read for the published ground cost, never for the price
+  ground: feasibility_ground.yaml  # read for the published ground cost, never for the price
 
 launch_cost:
   # Cadence-indexed launch cost (log-linear curve): SOURCE_INDEX NTR-009.
@@ -99,34 +119,14 @@ launch_cost:
   high_cadence_launches: 100.0
 
 gospel:
-  # v8 gospel, rebased 2026-07-14 (investor decision): the radiator moves to
-  # the AI-1-class deployed double-sided run-hot architecture at 0.00165 t/kW
-  # (within 10 percent of AI-1's implied 0.0015; supersedes the D16/D17
-  # co-mounted posture, which stays available as an older, heavier
-  # setting), and the two cost dials move to 0.02 $M/kW each (THR-013 /
-  # THR-016 territory; investor-set, considered conservative at assembly-line
-  # manufacturing scale with in-house production and a five-year life). The
-  # two moves are booked through two distinct channels, never double-counted:
-  # the MASS dial carries the temperature/architecture win, the COST dials
-  # carry the manufacturing-scale win (vertical integration, internalized
-  # supplier margin, productized repetition). A refreshed cost analysis is
-  # tracked in research/node_design/. Other notes: r_revenue_cost,
-  # launch_y0/y10_musd, service_life_years, base_year, horizon_years live in
-  # their own blocks in v8; node_mass_fixed_t stays 2.5 (cycle-1 value).
   # Block-upgraded reusable SSO scenario (SOURCE_INDEX NTR-007), not an
   # official Rocket Lab SSO payload figure.
   mass_envelope_t: 12.5            # block-upgrade SSO baseline (ALWAYS the baseline; 12.5 t to SSO, RLDC-PAYLOAD-SSO-UPGRADE / NTR-007)
   node_mass_fixed_t: 2.5
   node_volume_fixed_m3: 5.0
-  tjmax_lift_year: 5               # inert: pre == post below (the hot radiator is asserted now, AI-1 style)
-  radiator_t_per_kw_pre: 0.00165   # AI-1-class light radiator, investor-set 2026-07-14 (was 0.013)
-  radiator_t_per_kw_post: 0.00165  # held flat; the old 0.012 co-mounted dial is an older, heavier setting
-  solar_mass_t_per_kw: 0.011
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03
-  solar_cost_musd_per_kw: 0.02     # investor-set 2026-07-14 (was 0.04); THR-013, RKLB silicon-array direction
-  radiator_cost_musd_per_kw: 0.02  # investor-set 2026-07-14 (was 0.04); THR-016, productized-repetition rationale
   release_cadence_yr: 1.5         # GENERATION cadence (18 months, D6)
 
 slopes:

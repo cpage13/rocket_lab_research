@@ -110,7 +110,7 @@ def build_query_examples(anchor_fy: int) -> list[QueryExample]:
         ),
         QueryExample(
             name=f"headline_{year}_profit_central",
-            question_answered=f"What is {year} fleet annual gross profit, central R case?",
+            question_answered=f"What does the {year} fleet keep a year, central R case?",
             jq_expression=(
                 f'.business.years."{year}".gross_profit_annual_fleet_musd_central.value'
             ),
@@ -120,7 +120,7 @@ def build_query_examples(anchor_fy: int) -> list[QueryExample]:
         ),
         QueryExample(
             name=f"margin_band_{year}",
-            question_answered=f"What is {year} gross margin under low, central, and high R?",
+            question_answered=f"What is the {year} fleet's margin under low, central, and high R?",
             jq_expression=(
                 f'.business.years."{year}" | '
                 "{central: .margin_central_pct.value, low: .margin_low_pct.value, "

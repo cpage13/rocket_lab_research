@@ -9,9 +9,8 @@
 #
 # How it trips V15. V15 reads every year's physical.volume_utilization_pct
 # directly and fails on any year above 100 percent (the stowed node overfills
-# the usable fairing volume). The stowed node volume is the deployed
-# solar-array area times the stowed panel pitch (a stowed array is a stack of
-# panels), times one plus the mounting overhead, plus the fixed bus volume
+# the usable fairing volume). The stowed node volume is each wing's area times
+# how thick it folds, times one plus the mounting overhead, plus the bus volume
 # (gospel.node_volume_fixed_m3, 5 m3). The bus volume alone fills a 5 m3
 # fairing, so the one artificial dial,
 #     volume.neutron_fairing_usable_volume_m3: 5.0   (vs 80.0 in default.yaml),
@@ -21,8 +20,8 @@
 # behaviour this fixture demonstrates; it is not a model regression.
 #
 # Every other value is an ordinary dial: the 12.5 t default mass envelope
-# and the co-mounted conservative posture (single_face_co_mounted,
-# 0.013/0.012 t/kW radiator, 0.04 $M/kW solar and radiator cost). None of it
+# and the co-mounted conservative posture (single_face_co_mounted, a 12 kg
+# radiator, $40,000 a kilowatt of solar and of radiator). None of it
 # is needed to trip V15.
 #
 # To run:   uv run rklb-value scenarios/volume_stress.yaml
@@ -48,12 +47,27 @@ cadence:
 fleet:
   service_life_years: 5            # node operating life, hard cliff (D1)
 
+spacecraft:
+  # As this scenario was built: weighed and priced by the kilowatt.
+  pue: 1.1764705882352942          # the panel carries the GPU packages' full rating: 1 / 0.85
+  solar_w_per_m2: 272.2            # the Sun's 1,361 W/m2 at 20 percent
+  solar_fade_per_year: 0.0         # no fade
+  solar_kg_per_kw: 11.0
+  solar_usd_per_kw: 40000.0
+  solar_set_at_m2_per_kw: 3.6737692872887586      # its own panel, so both values above hold as they are
+  radiator_surface_c: 70.0
+  radiator_kg_per_kw: 12.0
+  radiator_usd_per_kw: 40000.0
+  radiator_set_at_m2_per_kw: 0.8582159208821081   # its own radiator, likewise
+  shadow_fraction: 0.0             # no shadow
+  flying_musd_per_mw_year: 0.0     # no cost of flying it
+
 volume:
   # Stowed solar+radiator volume-envelope dials: R1-sourced, except
   # neutron_fairing_usable_volume_m3, ARTIFICIALLY cut from 80.0 to 5.0 as the
   # V15 trigger (see the file header), NOT a real dial value.
-  si_bol_efficiency: 0.20
   stowed_pitch_mm: 6.0
+  radiator_pitch_mm: 0.0
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 5.0   # <-- ARTIFICIAL: V15 trigger (see header)
 
@@ -92,22 +106,15 @@ launch_cost:
   high_cadence_launches: 100.0
 
 gospel:
-  # The co-mounted conservative posture: cycle-1 gospel verbatim except the
-  # radiator dial 0.007 -> 0.012 (D17) and the node_volume_fixed_m3 bus
-  # volume. The mass envelope is the default 12.5 t block-upgrade SSO scenario
+  # The cycle-1 gospel, with the node_volume_fixed_m3 bus volume. The mass
+  # envelope is the default 12.5 t block-upgrade SSO scenario
   # (SOURCE_INDEX NTR-007), not a V15 lever.
   mass_envelope_t: 12.5
   node_mass_fixed_t: 2.5
   node_volume_fixed_m3: 5.0
-  tjmax_lift_year: 5
-  radiator_t_per_kw_pre: 0.013
-  radiator_t_per_kw_post: 0.012   # <-- changed from cycle-1 0.007 (D17)
-  solar_mass_t_per_kw: 0.011
   bus_base_musd: 8.0
   bus_flatten_after_yr: 5
   bus_growth_pre: -0.03
-  solar_cost_musd_per_kw: 0.04
-  radiator_cost_musd_per_kw: 0.04
   release_cadence_yr: 1.5         # GENERATION cadence (18 months, D6)
 
 slopes:

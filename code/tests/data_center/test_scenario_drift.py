@@ -1,10 +1,8 @@
 """Drift guard: a scenario carries the dials its header claims.
 
 ``scenarios/with_premium.yaml`` and ``scenarios/upside_7yr.yaml`` each describe
-themselves as the default dial set plus stated changes. Before their 2026-09-23
-rebase they still carried the dials ``scenarios/default.yaml`` had dropped on
-2026-07-14 (the co-mounted radiator at 0.013 and 0.012 t/kW, solar and radiator
-cost at 0.04 $M/kW), so every comparison against the default was confounded.
+themselves as the default dial set plus stated changes. A file that still
+carries dials the default has dropped confounds every comparison against it.
 This module loads each scenario and the default through the real loader,
 :func:`data_center.config.load_config`, and compares every dial, so a change to
 ``default.yaml`` that is not mirrored into these files fails here, naming the
@@ -14,13 +12,11 @@ The stated changes come from each file's own header:
 
 * ``with_premium.yaml``: the premium-uplifted central R band
   (``r_band.central``); its low and high bands fall to the model defaults.
-* ``upside_7yr.yaml``: the 7-year service life (``fleet.service_life_years``)
-  and its flat 1.47 central R (``r_band.central``).
+* ``upside_7yr.yaml``: the 7-year service life (``fleet.service_life_years``).
 * ``ai1_equivalent.yaml``: AI-1's mass dials and its pinned silicon.
 
 Each file may also carry its own label, ``scenario_name``. The ``metadata``
-block is NOT exempt: it holds the radiator-architecture dial, one of the dials
-the rebase restored.
+block is NOT exempt: it holds the radiator-architecture dial.
 
 ``ambitious.yaml``, ``conservative.yaml`` and ``volume_stress.yaml`` are not
 rebased: each keeps the feasibility case's GPU table and slopes. A file that lost
@@ -43,14 +39,13 @@ _SCENARIO_LABEL: DialPath = "scenario_name"
 
 _STATED_CHANGES: dict[str, tuple[DialPath, ...]] = {
     "with_premium": ("r_band.central",),
-    "upside_7yr": ("fleet.service_life_years", "r_band.central"),
+    "upside_7yr": ("fleet.service_life_years",),
     "ai1_equivalent": (
         "generations",
         "gospel.node_mass_fixed_t",
-        "gospel.radiator_t_per_kw_pre",
-        "gospel.radiator_t_per_kw_post",
-        "gospel.solar_mass_t_per_kw",
         "slopes",
+        "spacecraft.radiator_kg_per_kw",
+        "spacecraft.solar_kg_per_kw",
     ),
 }
 """Each rebased scenario's stated changes from the default, keyed by file stem, per its header."""

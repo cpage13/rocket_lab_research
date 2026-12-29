@@ -148,7 +148,7 @@ def test_provenance_summary_cites_key_formulas(default_report: str) -> None:
     """The provenance banner cites the load-bearing formula names."""
     banner = default_report.split("PROVENANCE SUMMARY", 1)[1].split("PER-GENERATION", 1)[0]
     assert "n_packages_from_mass_envelope" in banner
-    assert "revenue_annual_per_node_from_ground_cost_and_r" in banner
+    assert "revenue_annual_per_node_from_higher_cost_and_r" in banner
 
 
 # ---------------------------------------------------------------------------
@@ -307,4 +307,5 @@ def test_render_headline_reports_fleet_revenue(default_output: SpaceModelOutput)
     """The headline reports the horizon-year fleet revenue and margin."""
     headline = render_headline(default_output)
     assert "fleet annual revenue" in headline
-    assert "gross margin" in headline
+    assert "margin" in headline
+    assert "gross" not in headline

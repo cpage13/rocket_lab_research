@@ -1,7 +1,7 @@
 # Assumptions
 
 **Maturity.** Stable. Checked against `main` at 5449106, 2026-10-14; its
-data-center lines against the working tree of 2026-12-29 (the two weights).
+data-center lines against the working tree of 2026-12-29 (one satellite).
 
 **Role.** Where every assumption lives, in three forms. The machine form:
 the scenario files in `code/scenarios/` and the defaults behind them in
@@ -36,8 +36,9 @@ objective 2 (each input traces to a claim ID or says investor-set).
 | File | Role |
 |---|---|
 | `default.yaml` | the data-center default, the base case, promoted as `default` |
-| `feasibility.yaml` | the feasibility (bear) case, whole, promoted as `feasibility`: it prices on its own cost, names its own GPU table, and no value in it moves |
+| `feasibility.yaml` | the feasibility (bear) case, whole, promoted as `feasibility`: it prices on its own cost, names its own GPU table and ground bill, and no value in it moves |
 | `ground_default.yaml` | the ground's costs, read by the ground reference and, where a scenario's `price.ground` names it, by the price; its defaults also live in `ground_config.py` |
+| `feasibility_ground.yaml` | July's ground bill, whole, which charges cooling and power to the racks twice; the feasibility case names it, and no value in it moves |
 | `generations.yaml` | the committed copy of the code's bundled GPU roadmap (`KNOWN_GENS`); a scenario that omits `generations:` uses the bundled list |
 | `feasibility_generations.yaml` | the older GPU table, whole: the feasibility case and the three scenarios built on it name it, and no value in it moves |
 | `with_premium.yaml`, `upside_7yr.yaml` | rebased sensitivities: the default plus their stated changes |
