@@ -313,15 +313,16 @@ jq '.meta.validation_results[]? | select(.severity=="fail")' ../data_center/mode
 
 The complete space verdict list is `meta.validation_results`: the 17 V-rules,
 the model invariants that hold for any scenario, and, for the canonical default
-scenario only, the default guards (23 checks in the default artifact), each
+scenario only, the default guards (24 checks in the default artifact), each
 with a `severity` of `pass`, `warn`, or `fail`. Read it first; the text report
 and the embedded `validation_warnings` query read the same list.
 `meta.validation.rules[]` mirrors the V-rules alone (`pass_check`). `--promote`
 refuses any scenario with a `fail` in `meta.validation_results`.
 
 Ground validation keeps the deployed-year anchor. Warnings are acceptable when
-they describe scope limits, such as the orbital reference mirroring
-build-and-launch cost only. A ground `fail` blocks promotion until fixed.
+they describe scope limits, such as the orbital reference excluding insurance,
+lost launches, and in-orbit GPU failures, or the comparison serving as an
+order-of-magnitude screen. A ground `fail` blocks promotion until fixed.
 
 ## Package Layout
 
@@ -359,6 +360,7 @@ code/
 │   │   └── saturation_curve.py  the curve's contract, loader, identity check, readings
 │   ├── product_case/          the product case: its config, offers, Monte Carlo (numpy), artifact
 │   └── data_center/
+│       ├── bill.py            who pays for what on each side's bill
 │       ├── cli.py             the rklb-value command
 │       ├── config.py
 │       ├── constants.py
@@ -370,8 +372,11 @@ code/
 │       ├── input_manifest.py
 │       ├── json_output.py
 │       ├── output.py
+│       ├── page_figures.py    the home of every figure on the data center's pages
 │       ├── price.py           what a node sells for, and what it earns
 │       ├── query_examples.py
+│       ├── spacecraft.py      one physical satellite: sizing, weights, costs, and hours
+│       ├── spacecraft_checks.py  coherence checks working back from a published node
 │       ├── text_report.py
 │       ├── validation.py
 │       └── volume.py

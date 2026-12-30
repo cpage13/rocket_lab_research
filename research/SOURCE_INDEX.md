@@ -3,7 +3,7 @@
 **Status:** draft public claim ledger
 **Created:** 2026-05-25
 **Updated:** 2026-12-29
-**Scope:** Rocket Lab Research source ledger: the data-center investigation, the communications application (the Iridium model) and the Electron study (Electron at 100 to 400 launches a year)
+**Scope:** Rocket Lab Research source ledger: the data-center investigation, the communications application (the Iridium model), the Neutron launch-scale study, and the Electron study (Electron at 100 to 400 launches a year)
 
 This file is the query surface for hard-number source status. It does not
 replace the topic documents. It records which claims are externally certified,

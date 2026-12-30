@@ -1,28 +1,34 @@
 # Direct Communications Workstream
 
-*A second workstream in the Rocket Lab space-business feasibility project,
-opened 2026-05-18. Sibling to the orbital data-center workstream
-(`data_center/`); both share the project's research wiki.*
+*Opened 2026-05-18 as the communications research track beside the orbital data
+center (`data_center/`). Both share this research wiki and source ledger.*
 
-## The question
+## Where The Research Landed
 
-Can Rocket Lab build a **space communications** business (selling connectivity
-to customers using a combination of **laser (optical)** and **broadband (RF)**
-links) as a feasible standalone revenue line?
+This folder began by testing whether Rocket Lab could build a standalone space
+communications business combining optical (laser) and RF links. Nine research
+waves (2026-06-11 to 2026-07-08) plus the saturation build (2026-10-05 to
+2026-10-12) separated satellite communications into three lanes:
 
-## The idea
+- **MSS (active focus):** Iridium's globally coordinated L-band spectrum
+  (acquisition closed 2026-12-17, `COMM-606`), rebuilt on Neutron as a
+  next-generation flat-panel fleet modeled in both an engineering case and a
+  product case.
+- **Cellular (on hold):** Direct-to-cell phones on leased or bought carrier
+  spectrum (High-Bandwidth Cellular Pure Play model).
+- **Broadband (out of scope):** Dish broadband on Ku/Ka spectrum.
 
-- Orbital data centers (and other customers) need to move data. Rather than
-  optical-over-terrestrial-fiber, route it **laser-to-laser in space**.
-- Or: broadband uplink → laser relay in space → broadband downlink,
-  connectivity that bypasses terrestrial constraints.
-- Rocket Lab already owns relevant pieces, notably Mynaric optical terminals.
-- This pairs naturally with the data-center workstream: data centers in orbit
-  are a built-in customer for orbital communications, and vice versa.
+## Navigation
 
-## Status
-
-**Research underway.** Four research waves (1 through 4) now live in the shared
-wiki, with `COMM-*` claim IDs in `research/SOURCE_INDEX.md`. Source docs sit under
-`economics/`, `direct_communication/`, `laser_comms/`, `competitors/`, and `rocket_lab/neutron/`;
-syntheses are `synthesis/comms_baseline_synthesis.md` and `synthesis/comms_framework_synthesis.md`; thesis is `vision/comms_thesis.md`.
+- **Live verdict, story, and technical companion:**
+  [communications/conclusion.md](../../communications/conclusion.md),
+  [communications/how_it_works.md](../../communications/how_it_works.md), and
+  [communications/README.md](../../communications/README.md).
+- **Versioned thesis:** [vision/comms_thesis.md](../vision/comms_thesis.md)
+  (through Revision 5a).
+- **Saturation and panel notes:**
+  [iridium_saturation_module.md](iridium_saturation_module.md) and
+  [rocket_lab/flatellite_panel_and_stack.md](../rocket_lab/flatellite_panel_and_stack.md).
+- **Claim ledger and catalog:** `COMM-*` rows in
+  [SOURCE_INDEX.md](../SOURCE_INDEX.md) and the full wave catalog in
+  [LIBRARY.md](../LIBRARY.md).

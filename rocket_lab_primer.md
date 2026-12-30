@@ -1,6 +1,6 @@
 # Rocket Lab: A Quick Primer
 
-*Last updated: June 2026 (the Iridium section: October 2026). Written for readers who are new to the company. Years and specs are verified against current sources; targets that have not yet happened are flagged as targets.*
+*Last updated: December 2026. Written for readers who are new to the company. Years and specs are verified against current sources; targets that have not yet happened are flagged as targets.*
 
 If you arrived here wondering what "Rocket Lab," "Electron," and "Neutron" are, this page is your catch-up. It explains who the company is and why the two applications this repository studies, an orbital data center and a modernized Iridium communications network, both launched on Rocket Lab rockets, are serious ideas rather than science fiction.
 

@@ -2,12 +2,13 @@
 
 The `research/` directory is the research-wiki source base for both of the
 repository's applications on Neutron: the Rocket Lab orbital AI-inference data
-center and communications (the Iridium model); and for the Electron study,
-apart from them. It contains source notes, reasoning, synthesis, peer review,
-historical debates, open questions, and the Electron study's research
-measurements (scripts with their outputs). It does not contain generated model
-output or the current conclusions; those live under `data_center/`,
-`communications/` and `electron/`.
+center and communications (the Iridium model); and for the supporting launch
+studies (Neutron at scale and Electron at scale), apart from them. It contains
+source notes, reasoning, synthesis, peer review, historical debates, open
+questions, and the Electron study's research measurements (scripts with their
+outputs). It does not contain generated model output or the current
+conclusions; those live under `data_center/`, `communications/`, `neutron/`,
+and `electron/`.
 
 ## Navigation
 
@@ -28,6 +29,15 @@ output or the current conclusions; those live under `data_center/`,
   model's saturation module are `rocket_lab/flatellite_panel_and_stack.md`
   (the panel and satellites per launch) and
   `direct_communication/iridium_saturation_module.md`.
+- The Neutron study (2026-12-21, with its data-center cross-checks refreshed
+  2026-12-29), a supporting launch-economics study apart from the two orbital
+  markets, asks how Neutron's expendable second stage and full launch cost
+  scale from 25 to 300 launches a year and compares Neutron like for like
+  against Starship. Its public overview, conclusion, and tables live under
+  `neutron/` (`neutron/README.md`, `neutron/conclusion.md`, `neutron/tables.md`);
+  its published vehicle specs and launch-cost notes in this folder sit under
+  `rocket_lab/neutron/` with `NTR-*` claim IDs in `SOURCE_INDEX.md` (the
+  supporting table script and local research remain outside the repository).
 - The Electron study (2026-12-08), a feasibility study apart from the two
   applications, asks whether Electron at about 100, then 200 to 400 launches a
   year brings its price a kilogram down to SpaceX's rideshare price, and whether
