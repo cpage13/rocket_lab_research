@@ -244,7 +244,7 @@ Taking solar and the radiator from `$20,000` a kilowatt each to a production lin
 | Radiator cost, per kilowatt | $20,000 | $1,000 |
 | Solar weight, per kilowatt, as flown | 11 kg | 5.9 kg |
 | Radiator weight, per kilowatt | 1.65 kg | 5 kg |
-| Solar panel, sized for | its first day | its last day |
+| Solar panel, sized for | full power, on its first day | average power, to its last day |
 | Flying it, and the hours in shadow | left out | counted |
 | Price | 1.5x its own cost | 1.5x the ground's or its own, whichever is higher |
 | Neutron launch (2036) | $13.9M | $11.4M |

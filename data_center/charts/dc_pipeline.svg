@@ -35,7 +35,6 @@
   <polygon points="290,232 282.8,235.5 282.8,228.5" fill="#64748b"/>
   <line x1="238" y1="208" x2="287.28" y2="154.93" stroke="#64748b" stroke-width="2"/>
   <polygon points="290,152 287.67,159.66 282.54,154.89" fill="#64748b"/>
-  <rect x="247" y="171.5" width="34" height="15" rx="3" fill="#ffffff"/>
   <text x="269" y="203" font-size="10.5" font-weight="600" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">price</text>
   <line x1="403" y1="168" x2="403" y2="194" stroke="#64748b" stroke-width="2"/>
   <polygon points="403,198 399.5,190.8 406.5,190.8" fill="#64748b"/>
