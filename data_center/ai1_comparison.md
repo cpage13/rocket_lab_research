@@ -2,7 +2,7 @@
 
 *Companion to the [conclusion](conclusion.md) (the numbers) and the [structural case](structural_case.md) (the why), source-linked through the [assumptions](assumptions.md). On June 8, 2026, SpaceX revealed AI-1, its orbital AI data-center satellite. AI-1 is an unflown design revealed three days before SpaceX's IPO; the AI-1 figures here are SpaceX's, the press's or our arithmetic on them ([sources](../research/competitors/starship_addendum.md)), and this page takes the design as real. Said once, not repeated.*
 
-**The short version: AI-1 gives us the proportions.** It is the best public look at an orbital data center designed by a company that already builds satellites by the thousand. We use it for proportion, not as a blueprint: how much solar and how much radiator a kilowatt of compute needs. On those proportions, solar and a radiator off a production line come to about $3,000 and $1,000 a kilowatt. By our own parts lists, not SpaceX's, they weigh about 5 kg a kilowatt each. That is most of what took the model from July's **1.28x** the ground to **1.01x**. Scale a Neutron node to AI-1's published 70 kW a tonne, with today's GPUs, and the same model reads **0.98x**.
+**The short version: AI-1 gives us the proportions.** It is the best public look at an orbital data center designed by a company that already builds satellites by the thousand. We use it for proportion, not as a blueprint: how much solar and how much radiator a kilowatt of compute needs. On those proportions, solar and a radiator off a production line come to about $3,000 and $1,000 a kilowatt. By our own parts lists, not SpaceX's, they weigh about 5 kg a kilowatt each. That is most of what took the model from July's **1.28x** the ground to **1.01x** for a 2036 launch. Launches before that cost more. Scale a Neutron node to AI-1's published 70 kW a tonne, with today's GPUs, and the same model reads **0.98x**.
 
 ## What AI-1 Says About Size
 
@@ -51,8 +51,8 @@ The two start level. The base case then pulls ahead, to 14 percent more in 2036,
 | Cost over the ground | 1.01x | 0.98x |
 | 2036 launches: revenue / yr | $1.76B | $1.54B |
 | 2036 launches: profit / yr | $0.59B | $0.54B |
-| Living fleet (268 nodes): revenue / yr | $5.31B | $4.68B |
-| Living fleet: margin | 33.3% | 33.8% |
+| Fleet at the end of 2036 (268 nodes): revenue / yr | $5.31B | $4.68B |
+| That fleet's margin | 33.3% | 33.8% |
 
 The AI-1 sizes read lower for two reasons. The node is lighter for each kilowatt, so more compute shares one launch and one bus. And today's GPUs cost less a megawatt than 2036's, so what is saved around them counts for more. The base case flies about 66 kW a tonne, and AI-1 70 in June and 75 in December. Part of that gap is our bigger panel.
 
@@ -63,11 +63,10 @@ How the model got here, each step one it tracks:
 | Until July 2026: a heavy radiator, and solar and the radiator at twice July's price | 1.92x |
 | AI-1's light radiator, at the same prices | 1.69x |
 | The feasibility (bear) case: $20,000 a kilowatt each | 1.28x |
-| Until 2026-12-29: both off a production line, in price and in weight, and an $11.4M launch | 0.82x |
 | **The base case: enough solar to the last day, flying and the shadow counted, and a ground bill that pays for each thing once** | **1.01x** |
 | AI-1's sizes and today's GPUs, on the base case's count | 0.98x |
 
-*The first four count building and launching alone, against a ground bill that had its cooling, and the power to its racks, in it twice ([the conclusion](conclusion.md#what-changed-since-july)).*
+*The first three count building and launching alone, against a ground bill that had its cooling, and the power to its racks, in it twice ([the conclusion](conclusion.md#what-changed-since-july)).*
 
 ## Ten Years Out
 
@@ -101,7 +100,7 @@ Two readings matter. The headline power is compute power, the same basis as our 
 
 ## The Radiator: The Bet We Now Share
 
-Our original node-mass write-up assumed the radiator co-mounts on the back of the solar array ([node_mass_model.md](../research/node_design/node_mass_model.md) Section 4; the model's `single_face_co_mounted` architecture, kept as an older, heavier setting). AI-1 flies a separate, double-sided, knife-edge radiator run hot instead, and since 2026-07-14 so does the model: a radiator backed by the solar array loses a radiating face and absorbs array heat, so the separated wing is simply the better architecture. The physics is one line: radiated flux scales as temperature to the fourth power, so a hotter loop sheds more heat from less area.
+Our original node-mass write-up assumed the radiator co-mounts on the back of the solar array ([node_mass_model.md](../research/node_design/node_mass_model.md) Section 4; the model's own design until July 2026, since removed). AI-1 flies a separate, double-sided, knife-edge radiator run hot instead, and since 2026-07-14 so does the model: a radiator backed by the solar array loses a radiating face and absorbs array heat, so the separated wing is simply the better architecture. The physics is one line: radiated flux scales as temperature to the fourth power, so a hotter loop sheds more heat from less area.
 
 | Radiator | Heat It Sheds | What Buys It |
 |---|---:|---|

@@ -42,9 +42,9 @@ objective 2 (each input traces to a claim ID or says investor-set).
 | `generations.yaml` | the committed copy of the code's bundled GPU roadmap (`KNOWN_GENS`); a scenario that omits `generations:` uses the bundled list |
 | `feasibility_generations.yaml` | the older GPU table, whole: the feasibility case and the three scenarios built on it name it, and no value in it moves |
 | `with_premium.yaml`, `upside_7yr.yaml` | rebased sensitivities: the default plus their stated changes |
-| `ambitious.yaml`, `conservative.yaml` | older sensitivities, not rebased: they still fly the co-mounted radiator, the pre-rebase cost dials and the older GPU table, and price on their own cost |
+| `ambitious.yaml`, `conservative.yaml` | older sensitivities, not rebased: they weigh the radiator at the older, heavier value and keep the pre-rebase cost dials and the older GPU table, and price on their own cost |
 | `ai1_equivalent.yaml` | AI-1's specs on the model's dials, its silicon pinned, on the ground's file like the default; it fails the `pf_per_kw_in_band` rule by design, so it cannot be promoted |
-| `volume_stress.yaml` | a fixture on the co-mounted radiator and the older GPU table that trips validation rule V15; quote nothing from it |
+| `volume_stress.yaml` | a fixture on the older, heavier radiator and the older GPU table that trips validation rule V15; quote nothing from it |
 | `iridium.yaml` | the Iridium default, promoted as `communications/models/iridium/default.json`; the saturation command reads its held spectrum |
 | `product_case.yaml` | the product case's shipped scenario (the investor's prices held flat and FY2036 usage), equal to its code defaults; promoted as `communications/models/product_case/default.json`, the one path reserved for it |
 

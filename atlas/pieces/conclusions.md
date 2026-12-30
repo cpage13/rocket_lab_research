@@ -95,11 +95,16 @@ Quality bar; these add the claim boundaries:
   (thermal path, derating, packaging, learning on the bus) is a future design
   argument, never a hidden input to the default.
 - The ground comparison is a cost comparison, never proof or market
-  validation. There is one count, with everything in it: a 2036 launch costs
-  about what the ground pays, 1.01x (`RLDC-GROUND-ORBIT-RATIO-2036`). Say with it
-  that every launch before 2036 costs more, and sells for more.
-- The feasibility (bear) case, 1.28x (`RLDC-FEASIBILITY-CASE-1_28X`), stays
-  visible, labeled, and never leads.
+  validation. There is one count, building, launching, flying and the hours in
+  shadow: a 2036 launch costs about what the ground pays, 1.01x
+  (`RLDC-GROUND-ORBIT-RATIO-2036`). Say with it that every launch before 2036
+  costs more, and sells for more. Never write that everything is counted: name
+  what is not (insurance, financing, taxes, overhead, lost launches, GPU modules
+  that fail in orbit, what the ground gets for its old ones).
+- A node's panel feeds its GPU modules' average draw, 85 percent of their rating,
+  to the last day (`RLDC-SOLAR-PANEL-SIZE`). Never write that they have full power.
+- The feasibility (bear) case, 1.28x on July's own count
+  (`RLDC-FEASIBILITY-CASE-1_28X`), stays visible, labeled so, and never leads.
 - The data center's story answers first why Rocket Lab would build nodes and not
   just sell the launches. Say with it what the nodes cost up front, that their
   compute has to sell too, and the launch price at which selling wins, before
@@ -111,13 +116,16 @@ Quality bar; these add the claim boundaries:
 - The data center has three price cases: bear (July 2026's own rule and count),
   base (1.5 times whichever costs more, the ground or the node) and up (1.7,
   `RLDC-PRICE-UP-CASE-1_7X`). Between base and up only the price moves. No price
-  under 1.5 is shown for a launch: nobody sells one to keep less than a third.
+  under 1.5 is shown for a launch: nobody sells one to keep less than a third. The
+  one exception is the price at which the case fails, about 1.2 times what the
+  ground pays (`RLDC-LAUNCH-SALE-MARGIN`).
 - The same-margin token price, the solar and radiator cost sensitivity and the
   superseded thermal package-density sensitivity are separate claims.
 - Launch cost and cadence are scenario assumptions, not Rocket Lab guidance.
 - Lead the data-center headline with cadence and scale (that year's
   launches, new nodes and newly deployed megawatts); the living fleet's
-  revenue run-rate goes in a separate sentence.
+  revenue run-rate goes in a separate sentence, said as the pace at the end of the
+  year and never as the year's own sales.
 - Tell the vertical-integration story in its strong form: Rocket Lab is its
   own customer for the bus, solar, radiator and thermal, integration,
   launch, operations and possibly communications; GPUs and some networking

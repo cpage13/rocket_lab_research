@@ -13,7 +13,7 @@ Two Neutron-launched orbital businesses are modeled here: **Communications** (Ir
 | Application | Vehicle | FY2036 Headline (Published Model) | Conclusion |
 |---|---|---|---|
 | **Communications (Iridium L-band)** | Neutron | $10.10B/yr revenue, $8.55B/yr profit (84.6% margin) | [communications/conclusion.md](communications/conclusion.md) |
-| **Orbital AI-inference data center** | Neutron | $5.31B/yr revenue, $1.77B/yr profit (33.3% margin) from 268 living nodes; a 2036 launch costs 1.01x what the ground pays for the same work | [data_center/conclusion.md](data_center/conclusion.md) |
+| **Orbital AI-inference data center** | Neutron | $5.31B/yr revenue, $1.77B/yr profit (33.3% margin) from the 268 nodes in orbit at the end of 2036; a 2036 launch costs 1.01x what the ground pays for the same work | [data_center/conclusion.md](data_center/conclusion.md) |
 
 ![Rocket Lab Research: Two Orbital Applications at FY2036](charts/rklb_applications_fy2036.svg)
 
@@ -68,12 +68,12 @@ Each year's launches earn for five years, so revenue stacks like enterprise subs
 | FY2036 (Base Case) | Amount | Notes |
 |---|---:|---|
 | 2036's launches | **90 launches, ~74 MW** | 90 new nodes (6,480 GPU modules), earning for five years |
-| Living fleet revenue a year | **$5.31B** | 268 nodes (~219 MW) at `1.5x` cost; `$6.01B` at `1.7x`, the high end of the investor's range |
-| Living fleet profit a year | **$1.77B** | **33.3% margin**; `$2.48B` and 41.2% at `1.7x` |
+| Living fleet revenue a year, at the end of 2036 | **$5.31B** | 268 nodes (~219 MW) at `1.5x` cost; `$6.01B` at `1.7x`, the high end of the investor's range |
+| Living fleet profit a year, at the end of 2036 | **$1.77B** | **33.3% margin**; `$2.48B` and 41.2% at `1.7x` |
 | Orbit against the ground, five years | **1.01x** | `$6.13B` in orbit, `$6.10B` on the ground, for the same GPU modules doing the same work |
-| Feasibility (bear) case | **1.28x** | July 2026's case (solar and the radiator at `$20,000/kW` each); `$7.42B/yr` at `33.3%` |
+| Feasibility (bear) case | **1.28x** | July 2026's case, on July's own count (solar and the radiator at `$20,000/kW` each); `$7.42B/yr` at `33.3%` |
 
-*Everything is counted: the GPU modules, the satellite, the launch, flying it, and the hours in Earth's shadow. Launches before 2036 cost more than the ground, and sell for more; the [conclusion](data_center/conclusion.md#launches-by-year-2027-to-2036) has each year. Until 2026-12-29 this page read lower: [why](data_center/conclusion.md#what-changed-since-july).*
+*Counted: the GPU modules, the satellite, the launch, flying it, and the hours in Earth's shadow. Not counted: insurance, financing, taxes, overhead, lost launches, GPU modules that fail in orbit, and what the ground gets for its old ones. Launches before 2036 cost more than the ground, and sell for more; the [conclusion](data_center/conclusion.md#launches-by-year-2027-to-2036) has each year. None of this has flown. From 2026-12-24 to 2026-12-29 this page said orbit was cheaper than the ground. That was wrong: [what changed](data_center/conclusion.md#what-changed-since-july).*
 
 The base case takes solar and the radiator off a production line (`$3,000` and `$1,000` a kilowatt, and 5 kg a kilowatt each at AI-1's sizes, investor-set, built up from parts), flies enough solar to run every GPU module to its last day, and takes a 2036 Neutron launch at `$11.4M`. For the unpriced upside (vertical-integration headroom, a lighter bus, no grid queue or local permit fight, and the 2040 runway), read [the structural case](data_center/structural_case.md).
 

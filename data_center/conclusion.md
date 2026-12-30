@@ -1,14 +1,16 @@
 # Orbital AI Data Center: Conclusion
 
-Think of Rocket Lab as an advanced manufacturing lab with rockets. That is why space can win here: it turns construction into an assembly line.
+Think of Rocket Lab as an advanced manufacturing lab with rockets. That is why space can compete here: it turns construction into an assembly line.
 
 On the ground, every AI data center is its own building project: land, permits, water, and a grid hookup that can take years. In orbit, it is a product. GPU modules, dense blocks of silicon and memory, are built straight into Rocket Lab's own satellites. They come off the line, ride a Neutron up, and the next launch is already behind them. We call one launch's worth a **node**: the GPU modules and the satellite around them. It sells AI inference: running models for customers, not training the largest new ones.
 
-By 2036, in our scenario (not Rocket Lab's guidance), Neutron flies **90 times a year** and puts up **90 new nodes**, about **74 MW** of fresh compute. Build a node, launch it, and fly it for five years, and it costs what the same compute costs on the ground, to within 1 percent: **1.01x**. Launches before that cost more. Launches after it cost a little less.
+By 2036, in our scenario (not Rocket Lab's guidance), Neutron flies **90 times a year** and puts up **90 new nodes**, about **74 MW** of fresh compute. Build a node, launch it, and fly it for five years, and it costs what the same compute costs on the ground, to within 1 percent: **1.01x**. Launches before it cost more. Launches after it stay about level.
 
-The whole fleet in orbit that year is **268 nodes**, the last five years of launches. It brings in **$5.31B a year** and keeps **$1.77B** of it, a **33.3% margin**. Nothing in it sells for less than `1.5x` what it costs, so every launch keeps at least a third. At `1.7x`, the high end of the investor's range, the fleet brings in **$6.01B** and keeps 41.2%.
+At the end of 2036 the fleet in orbit is **268 nodes**, the last five years of launches. It brings in **$5.31B a year** and keeps **$1.77B** of it, a **33.3% margin**. (What it sells during 2036 is less, about `$4.57B`, since that year's launches work for only part of it.) Nothing in it sells for less than `1.5x` what it costs, so every launch keeps at least a third. At `1.7x`, the high end of the investor's range, the fleet brings in **$6.01B** and keeps 41.2%.
 
-This is the base case: solar and the radiator, priced and weighed the way a production line would build them, with enough solar to run every GPU module to its last day. The more cautious July 2026 [feasibility (bear) case](#the-one-hedge-the-feasibility-bear-case) stays whole beside it, at **1.28x** the ground.
+This is the base case: solar and the radiator, priced and weighed the way a production line would build them, with enough solar to run every GPU module to its last day. The more cautious July 2026 [feasibility (bear) case](#the-one-hedge-the-feasibility-bear-case) stays whole beside it, at **1.28x** the ground on July's own count.
+
+*From 2026-12-24 to 2026-12-29 this page said orbit was cheaper than the ground. That was wrong: [what changed](#what-changed-since-july).*
 
 ## Why Do This Instead Of Just Selling Launches?
 
@@ -31,7 +33,7 @@ Here are the same 90 launches of 2036, sold or filled:
 | Sell all 90, at a 45% to 50% margin | $1.03B | $1.86B to $2.05B, at once | $0.84B to $1.03B |
 | Fill all 90 with its own nodes, at `1.5x` their cost | $5.54B | $8.80B, over five years | **$2.93B** |
 
-The nodes' profit is after everything, the `$0.33B` it takes to fly them too. That is about three times what the sold launches make. It is also about what the same GPU modules would make on the ground at the same price, `$3.05B`. But on the ground they would not fill a single rocket.
+The nodes' profit is after building them, launching them, and the `$0.33B` it takes to fly them. That is about three times what the sold launches make. It is also about what the same GPU modules would make on the ground at `1.5x` their cost there, `$3.05B`. But on the ground they would not fill a single rocket.
 
 **It takes more money, and Rocket Lab might not have to put up all of it.** The nodes cost more than five times as much up front. Nearly two thirds of that, `$3.56B`, is GPU modules, and others already borrow to buy those. SpaceX announced `$40B` of debt for GPUs in October 2026. Banks typically lend 70% to 80% of what the GPUs are worth, once a strong customer has signed (`RLDC-GPU-LENDING`). Nobody has lent against GPUs in orbit, which a lender could not take back and sell. No interest is in our numbers.
 
@@ -43,17 +45,17 @@ So it is not one or the other. Rocket Lab would sell the launches it can, becaus
 
 ## The Bottom Line (FY2036)
 
-*There is one count on this page: the GPU modules, the satellite, the launch, flying it for five years, and the hours it spends in Earth's shadow. The bear case alone keeps July's own.*
+*Counted: the GPU modules, the satellite, the launch, flying it for five years, and the hours it spends in Earth's shadow. The bear case keeps July's own, shorter count.*
 
 | Metric (FY2036) | Figure | What It Means |
 |---|---:|---|
 | **2036's launches** | **90 launches, ~74 MW** | 90 new nodes and 6,480 GPU modules, earning $1.76B a year for five years |
-| **Living fleet revenue** | **$5.31B a year** | 268 nodes in orbit, about 219 MW; about 9 times Rocket Lab's FY2025 revenue ($602M) |
-| **Living fleet profit** | **$1.77B a year** | A **33.3% margin** after everything above |
+| **Living fleet revenue, at the end of 2036** | **$5.31B a year** | 268 nodes in orbit, about 219 MW. A pace about 9 times Rocket Lab's FY2025 revenue ($602M) |
+| **Living fleet profit, at the end of 2036** | **$1.77B a year** | A **33.3% margin** after everything counted above |
 | **Cost against the ground** | **1.01x** ($6.13B vs. $6.10B) | The same GPU modules doing the same work for five years (`RLDC-GROUND-ORBIT-RATIO-2036`) |
 | **2040, at 300 launches a year** | **$18.8B a year** ($6.3B profit) | 898 nodes, about 753 MW (`RLDC-FORWARD-WINDOW-2040`) |
 
-*Scope note: this is a ballpark built from source-linked assumptions, in constant dollars. It is not a forecast or a DCF. A node's cost is spread evenly over its five years. Insurance, financing, taxes, and company overhead are left out.*
+*Scope note: this is a ballpark built from source-linked assumptions, in constant dollars. It is not a forecast or a DCF. A node's cost is spread evenly over its five years. Not counted: insurance, financing, taxes, company overhead, lost launches, GPU modules that fail in orbit, and what the ground gets for its old ones.*
 
 ![Living Fleet Annual Revenue and Profit (2030, 2033, 2036)](charts/dc_living_fleet_economics.svg)
 
@@ -69,13 +71,13 @@ So a node sells at `1.5x` whichever costs more, the ground or the node itself. W
 - **Base** charges `1.5x`, the low end of the range.
 - **Up** charges `1.7x`, the high end. Only the price moves (`RLDC-PRICE-UP-CASE-1_7X`).
 
-| The 2036 Living Fleet, A Year | A 2036 Launch Sells At, Times The Ground's Cost | Comes In | Kept |
-|---|---:|---:|---:|
-| Bear | 1.92x | $7.42B | $2.47B, 33.3% |
-| **Base** | **1.51x** | **$5.31B** | **$1.77B, 33.3%** |
-| **Up** | **1.71x** | **$6.01B** | **$2.48B, 41.2%** |
+| The Fleet At The End Of 2036, A Year | Price | Comes In | Kept |
+|---|---|---:|---:|
+| Bear | 1.5x its own cost | $7.42B | $2.47B, 33.3% |
+| **Base** | **1.5x whichever costs more** | **$5.31B** | **$1.77B, 33.3%** |
+| **Up** | **1.7x whichever costs more** | **$6.01B** | **$2.48B, 41.2%** |
 
-**Why the base case brings in less than July:** July charged for its own expensive hardware, almost twice what the ground pays. The base case sells the same kind of compute for far less, and keeps the same third.
+**Why the base case brings in less than July:** July charged for its own expensive hardware, 1.92x what the ground pays. The base case sells the same kind of compute for far less, and keeps the same third.
 
 **Good years and bad.** GPU compute runs in cycles. NVIDIA's H100 rented for `$7` to `$10` an hour in the 2023 shortage. The market then fell about 64% from peak to trough, and rose again in 2026 ([rental rates](../research/economics/gpu_hour_rental_rates.md)). In early 2026 the biggest clouds kept about 33% to 45% of their cloud revenue, after overhead, and the clouds that mainly rent out GPUs far less ([operating margins](../research/economics/operating_margins_and_revenue_multiple_2026.md)). A fleet that launches every year sells through good years and bad, so read the range, not one year.
 
@@ -102,6 +104,8 @@ Once everything around the compute comes off a production line, what dominates t
 
 *Source: `data_center/models/space/default.json` (`physical.years."2036".cost_breakdown`); lines are rounded, the total is not their sum.*
 
+To do the same work as the ground, the nodes also have to make up their hours in shadow. That adds `$0.27B`, and makes the `$6.13B` we [set against the ground](#space-vs-ground).
+
 ![What The 90 Nodes Launched In 2036 Cost Over Five Years](charts/dc_node_cost_shares.svg)
 
 *[Open full-size chart](charts/dc_node_cost_shares.svg)*
@@ -112,9 +116,9 @@ Once everything around the compute comes off a production line, what dominates t
 
 The GPU modules are most of the bill and only 8% of the weight. Of the `12.5 t` we have Neutron lift, all 72 GPU modules weigh about one ton. Solar takes 39%, the radiator 33%, and the bus 20%.
 
-That looks wrong until you look at one module. It weighs 13 kg and draws `11.4 kW`, so it needs about 57 square meters of solar panel to feed it and 9 of radiator to cool it. Those sizes start from the proportions of SpaceX's AI-1 ([the AI-1 page](ai1_comparison.md#what-ai-1-says-about-size)). SpaceX has published no weight for either part, so we added it up ourselves, [part by part](assumptions.md#what-a-square-meter-weighs). Three things came out of it:
+That looks wrong until you look at one module. It weighs 13 kg. It is rated at `11.4 kW` and draws 85% of that on average, as it would on the ground. So it needs about 57 square meters of solar panel to feed it and 9 of radiator to cool it. Those sizes start from the proportions of SpaceX's AI-1 ([the AI-1 page](ai1_comparison.md#what-ai-1-says-about-size)). SpaceX has published no weight for either part, so we added it up ourselves, [part by part](assumptions.md#what-a-square-meter-weighs). Three things came out of it:
 
-- **The panel is sized for its last day.** Solar panels fade in orbit, about 27% over five years on our estimate. So a node flies 17% more panel for each kilowatt than AI-1 does. Every GPU module has power on its last day, and no hour is lost to a fading panel.
+- **The panel is sized for its last day.** Solar panels fade in orbit, about 27% over five years on our estimate. So a node flies 17% more panel for each kilowatt than AI-1 does. Every GPU module still gets its average power on its last day, and no hour is lost to a fading panel.
 - **The solar can be cheap and light.** A node works for five years, not fifteen. Plain silicon off a production line will do, and at AI-1's size the whole wing weighs **5 kg** a kilowatt, not July's 11.
 - **The radiator can be small. It is not light.** Run it hot, let it shed heat from both sides, and it does not need to be big. But there is weight inside. July counted about a bare metal sheet, `1.65 kg` a kilowatt. Count the coolant, the pumps, the pipes, and the boom, and it is **5 kg**. (How hot is the first thing to [hold against this case](#six-things-to-hold-against-the-base-case).)
 
@@ -150,7 +154,7 @@ Everything in an orbital data center except the GPU modules is advanced assembly
 - **It builds almost everything around the GPU modules.** The bus, solar, optical links, avionics, and integration are already in-house, at the size of today's spacecraft ([the inventory](../research/rocket_lab/vertical_integration_stack_2026.md)). Two pieces are not products yet at a node's size: a large deployable radiator, and power electronics for hundreds of kilowatts. GPU modules and some networking are the main outside purchases.
 - **Its own margin on the bus is not counted.** The bus is priced at our estimate of an outsider's rate, `$6.9M` a node, with no quote behind it. Rocket Lab builds its own, so part of that is its to keep. Solar and the radiator already sit at a line's own cost, so nothing is claimed twice ([the structural case](structural_case.md#what-the-numbers-refuse-to-count)).
 
-**What about Starship?** It will probably carry most of what goes to orbit, and at a lower price a kilogram. For AI compute that matters far less than for bulk cargo. The launch is **17.5%** of what a 2036 node costs. The GPU modules are **60.6%**, and a rival has to buy those too. So take the hardest case, and hand a rival its ride for free. At the same price it keeps 45% against Rocket Lab's 33%. If it gives all of the saving to its customers instead, it charges 12% less. That is the most a free ride can do, and no ride is free. Neutron only has to be competitive, and once its booster lands, only the second stage is thrown away.
+**What about Starship?** It will probably carry most of what goes to orbit, and at a lower price a kilogram. For AI compute that matters far less than for bulk cargo. The launch is **17.5%** of what a 2036 node costs. The GPU modules are **60.6%**, and a rival has to buy those too. So take the hardest case, and hand a rival its ride for free. At the same price it keeps 45% against Rocket Lab's 33%. If it keeps only a third, as we do, it charges 17.5% less. That is the launch's whole share of the bill, and no ride is free. Neutron only has to be competitive, and once its booster lands, only the second stage is thrown away.
 
 ---
 
@@ -185,9 +189,9 @@ Each year's launches, and the fleet they add up to:
 | 2035 | 70 (192) | 1.02x | $1.39B | $3.83B |
 | **2036** | **90 (268)** | **1.01x** | **$1.76B** | **$5.31B** |
 
-*Every launch keeps a third at `1.5x`. The first years are thin: a launch costs `$25M` through 2029. They are flattered too, since the hardware's prices and weights are a full production line's from the first node. Only 19 of the 301 launches fly by 2030. Communications is modeled on the same ramp, each as if it had it to itself, so their headlines never add.*
+*Every launch keeps a third at `1.5x`. The first years cost the most: a launch is `$25M` through 2029. They are flattered too, since the hardware's prices and weights are a full production line's from the first node. Only 19 of the 301 launches fly by 2030. Communications is modeled on the same ramp, each as if it had it to itself, so their headlines never add.*
 
-**Before 2036 a node costs more than the ground, so it sells for more.** To keep its third, a 2031 launch has to charge 16% more than a ground operator would, and a 2035 launch 2% more. The early nodes need customers who want what [only orbit has](#the-upside-not-priced-why-a-customer-might-care). From 2037 orbit is the cheaper side, by a little.
+**Before 2036 a node costs more than the ground, so it sells for more.** To keep its third, a 2031 launch has to charge 16% more than a ground operator would, and a 2035 launch 2% more. The early nodes need customers who want what [only orbit has](#the-upside-not-priced-why-a-customer-might-care). From 2037 the two stay about level.
 
 ![Newly Deployed Orbital Compute Power per Year (MW, 2027 to 2036)](charts/dc_deployed_mw.svg)
 
@@ -201,9 +205,9 @@ Each year's launches, and the fleet they add up to:
 
 ## The Engine: How The Numbers Are Built
 
-Each year the model picks the newest GPU generation. It sizes one satellite around each kilowatt: enough solar to feed it on its last day, enough radiator to cool it. It fits as many GPU modules as Neutron can lift that way. It adds up what that node costs to build, launch, and fly. Then it works out what the ground pays for the same work, and charges `1.5x` whichever is higher. In 2036 a node costs `$13.04M` a year over its five years, the ground pays `$12.97M` for the same work, and the price is `$19.56M`. Each launch keeps its first year's price for its five years, as a contract signed at launch would.
+Each year the model picks the newest GPU generation. It sizes one satellite around each kilowatt: enough solar to feed it on its last day, enough radiator to cool it. It fits as many GPU modules as Neutron can lift that way. It adds up what that node costs to build, launch, and fly. Then it works out what the ground pays for the same work, and charges `1.5x` whichever is higher. In 2036 a node costs `$13.04M` a year over its five years, the ground pays `$12.97M` for the hours that node works, and the price is `$19.56M`. Each launch keeps its first year's price for its five years, as a contract signed at launch would.
 
-The model checks itself before it publishes. It refuses if a GPU module is short of power on any day, if a part has two sizes, if either side pays for one thing twice, or if a launch keeps less than a third.
+The model checks itself before it publishes. It refuses if the panel ever gives less than the node draws on average, if a part has two sizes, if either side pays for one thing twice, or if a launch keeps less than a third.
 
 ![How Each 2036 Node's Cost and Margin Are Built](charts/dc_node_engine.svg)
 
@@ -213,14 +217,14 @@ The model checks itself before it publishes. It refuses if a GPU module is short
 
 ## The Upside Not Priced: Why A Customer Might Care
 
-None of what makes orbital compute structurally different is priced into the revenue above:
+A 2036 launch charges next to nothing for what makes orbital compute different. The launches before it already lean on it: they have to charge 2% to 31% more than a ground operator would. What a customer gets for it:
 
 - **No grid queue and no local permit fight:** no land, water, transmission substation, or local approval to wait for. (Launches and radio links still need licenses.)
-- **Its own power:** once deployed, no utility bill or regional power cap.
+- **Its own power:** once deployed, no regional power cap.
 - **Physical isolation:** sovereign, defense, and high-security workloads separated physically from terrestrial infrastructure.
 - **Already in orbit:** direct optical links to satellites and space-based sensors.
 
-**Saved for later:** a longer life, and refueling in orbit once that is cheap. Seven years on its own does not pay yet: the panel has to be bigger to last, and 90 launches make `$2.87B` where five years make `$2.93B`. We have not tested whether refueling pays.
+**Saved for later:** a longer life, and refueling in orbit once that is cheap. Neither is in these numbers.
 
 **What would sharpen this next:** a maker's quote for solar and for the radiator, how hot GPU makers will let the cooling water run, what a node is still worth after its five years, and what the ground costs, and how long it waits, in 2036.
 
@@ -228,17 +232,17 @@ None of what makes orbital compute structurally different is priced into the rev
 
 ## The One Hedge: The Feasibility (Bear) Case
 
-This is the model as published until 2026-12-24, preserved whole, with the ground's bill as it stood then. In it, solar and the radiator stay at `$20,000/kW` each. For solar, that is about what space panels sell for today. For the radiator, it is a cautious figure, well above what we find its parts add up to. A 2036 launch then costs **28% more** than the ground (**1.28x**, `RLDC-FEASIBILITY-CASE-1_28X`), counting building and launching, as July did. At its own dearer price, that fleet still makes `$2.47B` a year, a 33.3% margin.
+This is the model as published until 2026-12-24, preserved whole, with the ground's bill as it stood then. In it, solar and the radiator stay at `$20,000/kW` each. For solar, that is about what space panels sell for today. For the radiator, it is a cautious figure, well above what we find its parts add up to. A 2036 launch then costs **28% more** than the ground (**1.28x**, `RLDC-FEASIBILITY-CASE-1_28X`). That is July's own count: building and launching alone, against a ground bill that paid for two things twice. On this page's count it would be about **1.48x**. At its own dearer price, that fleet still makes `$2.47B` a year, a 33.3% margin.
 
 ### What Changed Since July
 
-Taking solar and the radiator from `$20,000` a kilowatt each to a production line's `$3,000` and `$1,000` did the heavy lifting ([what a square meter costs](assumptions.md#what-a-square-meter-costs)).
+Taking solar and the radiator from `$20,000` a kilowatt each to a production line's `$3,000` and `$1,000` did the heavy lifting ([what a square meter costs](assumptions.md#what-a-square-meter-costs)). The table has solar as flown, on a panel bigger than the one its price was set on.
 
 | What Changed From July | July's Feasibility Case | Today's Base Case |
 |---|---:|---:|
-| Solar cost, per kilowatt | $20,000 | $3,000 |
+| Solar cost, per kilowatt, as flown | $20,000 | $3,511 |
 | Radiator cost, per kilowatt | $20,000 | $1,000 |
-| Solar weight, per kilowatt | 11 kg | 5 kg |
+| Solar weight, per kilowatt, as flown | 11 kg | 5.9 kg |
 | Radiator weight, per kilowatt | 1.65 kg | 5 kg |
 | Solar panel, sized for | its first day | its last day |
 | Flying it, and the hours in shadow | left out | counted |
@@ -248,14 +252,14 @@ Taking solar and the radiator from `$20,000` a kilowatt each to a production lin
 | GPU module weight (2036) | 6.6 kg | 13.4 kg |
 | The ground's cooling, and power to its racks | paid for twice | paid for once |
 
-*A correction. Until 2026-12-29 this page read lower, last at 0.82x the ground, or 0.97x with flying and lost hours added on. The solar panel was too small to feed its GPU modules from their third year on, and the ground's bill had its cooling, and the power to its racks, in it twice. Both are put right in the base case. The bear case keeps July's bill as it stood.*
+*A correction. From 2026-12-24 to 2026-12-29 this page said orbit was cheaper than the ground: last 0.82x, or 0.97x with flying and lost hours added on. That was wrong. The solar panel was too small to feed its GPU modules from their third year on, and the ground's bill had its cooling, and the power to its racks, in it twice. Both are put right in the base case. The bear case keeps July's bill as it stood.*
 
 ### Six Things To Hold Against The Base Case
 
 1. **The radiator needs hot water.** It runs at 70 C. Today's GPUs take water at 45 C (`THR-018`). We expect about 55 C by 2036, with low confidence. A radiator run at 55 C is bigger and heavier: a launch carries 66 GPU modules and costs 1.03x the ground. SpaceX has not said how hot AI-1 runs its water.
-2. **Flying a node, its hours in shadow, and how fast its panel fades are our own estimates.** If flying costs as much as upkeep does on the ground, a 2036 launch comes to 1.04x (`RLDC-ORBIT-FLYING`, `RLDC-ORBIT-SHADOW`, `RLDC-SOLAR-PANEL-SIZE`).
-3. **The ground could be cheaper.** It is charged its whole building in these five years, though a building lasts longer. Over ten, orbit reads 1.13x. Three more things on its bill lean our way ([the ledger](assumptions.md#ground-reference-boundary) counts them).
-4. **What solar and the radiator cost and weigh is built up from parts, not vendor quotes.** At the high end of both cost ranges (`$7,500` and `$3,000/kW`), orbit reads **1.10x**. [Our July 2026 research](../research/node_design/solar_radiator_cost_refresh_2026_07.md) read higher still: about `$20,000` for solar, from what space panels sell for, and about `$5,400` for the radiator. At those, orbit reads about **1.31x**. If solar weighed twice as much, a launch would carry 49 GPU modules; if the radiator did, 51 GPU modules.
+2. **Flying a node, its hours in shadow, and how fast its panel fades are our own estimates.** If flying costs as much as upkeep does on the ground, a 2036 launch comes to 1.04x (`RLDC-ORBIT-FLYING`, `RLDC-ORBIT-SHADOW`, `RLDC-SOLAR-PANEL-SIZE`). GPU modules that fail in orbit stay failed, and their lost hours are not counted ([how much that could be](assumptions.md#ground-reference-boundary)).
+3. **The ground could be cheaper.** It is charged its whole building in these five years, though a building lasts longer. Over ten, orbit reads 1.13x. Three more things on its bill lean our way: repairs to its GPUs, a whole campus's network, and a building sized for full power. With all three out, orbit reads 1.19x ([the ledger](assumptions.md#ground-reference-boundary)).
+4. **What solar and the radiator cost and weigh is built up from parts, not vendor quotes.** At the high end of both cost ranges (`$7,500` and `$3,000/kW`), orbit reads **1.10x**. [Our July 2026 research](../research/node_design/solar_radiator_cost_refresh_2026_07.md) read higher still: about `$20,000` for solar, from what space panels sell for, and about `$5,400` for the radiator. At those, orbit reads about **1.31x**. If solar weighed twice as much, a launch would carry 49 GPU modules and cost 1.14x the ground; if the radiator did, 51 GPU modules and 1.12x.
 5. **Rental prices may come in lower.** A 2036 GPU module rents for about `$32` an hour if every hour it works sells. Owning and running one costs the ground about `$21`. Our own [rental research](../research/economics/gpu_hour_rental_rates.md) expects `$8` to `$20` by 2036, which would not cover even that. If it is right, GPU modules must cost less than the model has them, on both sides, and revenue here falls with them.
 6. **Nothing here has flown.** Not Neutron, not an orbital compute node, and not a hot-running radiator this large. The `12.5 t` lift takes a block upgrade Rocket Lab has not announced. Without it, at about `9.7 t`, a launch would carry 52 GPU modules and cost 1.11x the ground (`RLDC-PAYLOAD-SSO-UPGRADE`). Moving GPU heat into a hot thermal loop remains open engineering ([the AI-1 page](ai1_comparison.md#the-radiator-the-bet-we-now-share)).
 
@@ -272,8 +276,10 @@ Taking solar and the radiator from `$20,000` a kilowatt each to a production lin
 | GPU module costs 25% more and weighs 7.5% more each generation after Feynman | Investor-set (2026-12-25) | `RLDC-GPU-PACKAGE-PRICE`, `RLDC-GPU-PACKAGE-MASS` |
 | Solar `$3,000` and radiator `$1,000` a kilowatt, at AI-1's sizes | Investor-set (2026-12-24), built up from parts | `RLDC-SOLAR-RADIATOR-COST` |
 | Solar `5 kg` and radiator `5 kg` a kilowatt, at AI-1's sizes | Investor-set (2026-12-29), built up from parts | `RLDC-SOLAR-RADIATOR-MASS` |
-| Enough solar for every GPU module to its last day | Investor-set (2026-12-29); how fast a panel fades is our estimate | `RLDC-SOLAR-PANEL-SIZE` |
+| GPU modules draw 85% of their rating on average, in orbit as on the ground | Scenario input | `RLDC-GROUND-UTILIZATION-0_85` |
+| Enough solar to meet that draw on a node's last day | Investor-set (2026-12-29); how fast a panel fades is our estimate | `RLDC-SOLAR-PANEL-SIZE` |
 | 4.3% of the year lost in Earth's shadow, with no battery for it | Investor-set (2026-12-29); how much is our calculation | `RLDC-ORBIT-SHADOW` |
+| Flying costs `$0.9M` a megawatt a year | Our own estimate | `RLDC-ORBIT-FLYING` |
 | A Neutron launch at `$11.4M` in 2036 | Investor-set (2026-12-24) | `RLDC-LAUNCH-COST-2036` |
 | Selling price `1.5x` whichever costs more, the ground or the node (`1.7x` in the Up case) | Investor-set (2026-12-24, 2026-12-25, 2026-12-29) | `RLDC-PRICE-GROUND-BASIS`, `RLDC-PRICE-UP-CASE-1_7X` |
 

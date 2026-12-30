@@ -35,12 +35,14 @@ under realistic launch cadence, customer pricing, service life, and hardware
 mass assumptions.
 
 The base case in 2036 is mass-bound: 72 GPU modules and about 821 kW a node, 90
-launches in the year, 268 living nodes, about $5.31B of annual living-fleet
-revenue and a 33.3 percent margin ($6.01B and 41.2 percent at the high end of
+launches in the year, and 268 living nodes at its end, which sell about $5.31B
+a year at a 33.3 percent margin ($6.01B and 41.2 percent at the high end of
 the investor's price). A 2036 launch costs 1.01x what the ground pays for the same
-work over five years. Launches before 2036 cost more (1.16x in 2031), launches
-after it a little less. There is one count: the GPU modules, the satellite, the
-launch, flying it, and the hours in Earth's shadow.
+work over five years. Launches before 2036 cost more (1.16x in 2031), and
+launches after it stay about level. Counted: the GPU modules, the satellite, the
+launch, flying it, and the hours in Earth's shadow. Not counted: insurance,
+financing, taxes, overhead, lost launches, GPU modules that fail in orbit, and what
+the ground gets for its old ones.
 
 What the investor has set, and when: solar at $3,000 a kilowatt, the radiator at
 $1,000, and a Neutron launch at $11.4M (2026-12-24); the GPU table, and the

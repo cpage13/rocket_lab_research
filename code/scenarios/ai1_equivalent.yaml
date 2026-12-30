@@ -56,7 +56,6 @@ spacecraft:                        # AI1-EQUIV: two weights; the rest is the def
 
 volume:             # UNCHANGED from default (note: model volume math never binds;
   stowed_pitch_mm: 6.0
-  radiator_pitch_mm: 25.0
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 80.0
 

@@ -9,8 +9,8 @@ case product-case-v1).
 
 ## Data center, space schema v12 and ground schema ground-v4 (2026-12-29), one satellite, and the ground paid for once
 
-A node is one satellite now. Its solar panel is big enough to feed every GPU package to its last day
-in service, and its weight, cost and folded room are read off that one size, as the radiator's are. The ground's bill pays for each thing once. A node sells at 1.5 times whichever costs
+A node is one satellite now. Its solar panel is big enough to meet its GPU packages' average draw, 85
+percent of their rating, to its last day in service, and its weight, cost and folded room are read off that one size, as the radiator's are. The ground's bill pays for each thing once. A node sells at 1.5 times whichever costs
 more, the ground or the node itself, so it never keeps less than a third. Flying the fleet and the
 hours in Earth's shadow are inside the model, so there is one count. None of the feasibility (bear)
 case's 517 yearly numbers moved.
@@ -26,7 +26,9 @@ nodes, the bus, the GPU table and the launch's cost did not move.
 - **`spacecraft`**, a block of settings, and `spacecraft.py`: the panel sized for its last day, the
   radiator by the heat it sheds at 70 C, the shadow (`shadow_fraction`) and flying the fleet
   (`flying_musd_per_mw_year`). The investor's weights and costs a kilowatt carry the area they were
-  set on, so a bigger panel weighs and costs more.
+  set on, so a bigger panel weighs and costs more. How hot the radiator runs, the area its values were
+  set on and how thick it folds move no package and no dollar here, so they are the code's defaults and
+  `default.yaml` does not list them.
 - **What a file is refused for** (`--promote` then writes nothing): a panel that falls short of the
   node's draw on its last day, a panel or a radiator of two sizes, a radiator too small for its heat,
   parts that do not come to the weight, the cost or the year's cost, or hours the satellite does not

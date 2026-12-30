@@ -6,8 +6,10 @@
 # off production lines, at the full launch cadence, sold at the ground's price
 # (investor-set 2026-12-24), and never under 1.5 times a node's own cost. The
 # case before it, whose node costs 1.28 times the ground's, is
-# scenarios/feasibility.yaml. Everything is overridable; this file
-# makes every value explicit as a self-documenting record.
+# scenarios/feasibility.yaml. Everything is overridable. Three facts about the
+# radiator are not listed, because here they move no GPU package and no dollar:
+# how hot it runs, the size its values were set on and how thick it folds. They
+# are the code's defaults (RLDC-RADIATOR-SIZE).
 #
 # Model: each fiscal year picks a frontier GPU generation (latest with
 # year_available <= FY); derives N packages that fit under the selected
@@ -64,17 +66,14 @@ spacecraft:
   solar_kg_per_kw: 5.0             # investor-set 2026-12-29 (RLDC-SOLAR-RADIATOR-MASS) ...
   solar_usd_per_kw: 3000.0         # investor-set 2026-12-24 (RLDC-SOLAR-RADIATOR-COST) ...
   solar_set_at_m2_per_kw: 4.25     # ... both on AI-1's panel: 600 m2 for 120 kW at 85 percent load
-  radiator_surface_c: 70.0         # how hot the radiator runs; it decides how big it is
   radiator_kg_per_kw: 5.0          # investor-set 2026-12-29, the coolant, pumps, pipes and boom counted ...
-  radiator_usd_per_kw: 1000.0      # investor-set 2026-12-24 ...
-  radiator_set_at_m2_per_kw: 0.77917  # ... both on AI-1's radiator: 110 m2 for 120 kW at 85 percent load
+  radiator_usd_per_kw: 1000.0      # investor-set 2026-12-24; both on AI-1's radiator, 110 m2 for 120 kW
   shadow_fraction: 0.0432          # of a year, at 600 km; investor's ruling 2026-12-29: taken, no battery for it
   flying_musd_per_mw_year: 0.9     # ground stations, crews and links
 
 volume:
-  # How thick each wing folds, and the room the rocket has for them.
+  # How thick the solar wing folds, and the room the rocket has.
   stowed_pitch_mm: 6.0
-  radiator_pitch_mm: 25.0          # its tubes and their joints, not its sheet
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 80.0
 

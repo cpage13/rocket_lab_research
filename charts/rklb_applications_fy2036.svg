@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Rocket Lab Research: Two Orbital Applications at FY2036 (Never Summed)">
   <title>Rocket Lab Research: Two Orbital Applications at FY2036 (Never Summed)</title>
-  <desc>Fiscal 2036, two separate cases that are never added. Communications: $10.10B a year of revenue, $8.55B of profit, an 84.6% margin. Orbital AI data center, base case: $5.31B a year of revenue, $1.77B of profit, a 33.3% margin, at 1.01x the ground's cost with everything counted (1.28x in the bear case, on its own count).</desc>
+  <desc>Fiscal 2036, two separate cases that are never added. Communications: $10.10B a year of revenue, $8.55B of profit, an 84.6% margin. Orbital AI data center, base case: $5.31B a year of revenue, $1.77B of profit, a 33.3% margin, at the pace of the 268 nodes in orbit at the end of the year; a 2036 launch costs 1.01x the ground (1.28x in July's bear case, on its own count).</desc>
   <rect x="1" y="1" width="818" height="338" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Rocket Lab Research: Two Orbital Applications (FY2036, Never Summed)</text>
   <text x="28" y="55" font-size="12" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Both share the same 301-launch Neutron ramp through FY2036; each runs as if it had the ramp to itself.</text>
@@ -23,11 +23,11 @@
   <rect x="422" y="112" width="370" height="12" fill="#ea580c"/>
   <text x="607" y="110" font-size="14" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">2. Orbital AI Data Center</text>
   <text x="607" y="156" font-size="26" font-weight="800" fill="#ea580c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$5.31B / yr</text>
-  <text x="607" y="177" font-size="12" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">FY2036 Base Case Revenue (268 orbital nodes)</text>
+  <text x="607" y="177" font-size="12" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Base Case Revenue, End Of FY2036 (268 nodes)</text>
   <line x1="446" y1="193" x2="768" y2="193" stroke="#fed7aa"/>
   <text x="607" y="218" font-size="15" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">$1.77B / yr Profit (33.3% Margin)</text>
   <text x="607" y="241" font-size="11.5" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Launched in 2036: 90 nodes, 74 MW, $1.76B/yr revenue</text>
-  <text x="607" y="262" font-size="11.5" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Costs 1.01x the ground, everything counted (bear case 1.28x)</text>
+  <text x="607" y="262" font-size="11.5" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Costs 1.01x the ground (July's bear case, its own count: 1.28x)</text>
   <text x="607" y="283" font-size="11.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">At 300 launches a year in 2040: $18.8B/yr revenue</text>
 
   <text x="28" y="324" font-size="10.8" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Sources: product_case/default.json, space/default.json, ground/default.json, space/feasibility.json, assumptions.md (2040)</text>

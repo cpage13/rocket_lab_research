@@ -3,7 +3,7 @@
   <desc>Base case, one node launched in 2036. GPU modules $39.55M, Neutron launch $11.40M, Spacecraft body (bus) $6.87M, Flying it, five years $3.70M, Solar panels $2.88M, Radiator $0.82M: $65.2M to build, launch and fly, or $13.04M a year over five years. The ground pays $12.97M a year for the same work. The price is 1.5 times the higher of the two: $19.56M a year. What is left is $6.52M a year, a 33.3% margin.</desc>
   <rect x="1" y="1" width="818" height="326" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">How Each 2036 Node's Cost and Margin Are Built</text>
-  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Base case, everything counted. The price follows whichever costs more, the node or the ground.</text>
+  <text x="28" y="55" font-size="12.5" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Base case: build, launch and fly. The price follows whichever costs more, the node or the ground.</text>
   <line x1="28" y1="68" x2="792" y2="68" stroke="#e2e8f0" stroke-width="1"/>
   <rect x="28" y="82" width="220" height="114" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
   <text x="138" y="100" font-size="12.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Build, Launch and Fly One Node</text>

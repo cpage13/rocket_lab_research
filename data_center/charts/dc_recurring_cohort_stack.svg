@@ -3,7 +3,7 @@
   <desc>Base case fleet revenue a year at 1.5 times the cost: $0.7B in 2031, $1.1B in 2032, $1.7B in 2033, $2.6B in 2034, $3.8B in 2035, $5.3B in 2036, $7.3B in 2037, $10.1B in 2038, $13.7B in 2039, $18.8B in 2040. At 1.7 times, $6.0B in 2036 and $21.3B in 2040.</desc>
   <rect x="0" y="0" width="1040" height="560" rx="0" fill="#ffffff"/>
   <text x="78" y="34" font-size="19" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">How Orbital AI Revenue Stacks Like Enterprise Subscriptions (2031 to 2040)</text>
-  <text x="78" y="54" font-size="12.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Revenue a year, everything counted, and every working hour sold. Each launch year keeps its first price and earns for five years.</text>
+  <text x="78" y="54" font-size="12.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">What the fleet at each year's end sells a year, every working hour sold. Each launch year keeps its first price for five years.</text>
   <text x="78" y="72" font-size="12.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Bars: a price of 1.5 times the cost, the base case. Green diamonds: 1.7 times, the up case.</text>
   <rect x="630" y="92" width="368" height="350" rx="0" fill="#f8fafc"/>
   <line x1="630" y1="92" x2="630" y2="442" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>

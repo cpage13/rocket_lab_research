@@ -1,20 +1,22 @@
 # =============================================================================
-# rklb-value, 7-YEAR SERVICE-LIFE UPSIDE scenario (v8)
+# rklb-value, 7-YEAR SERVICE-LIFE scenario (v8), a test and quoted nowhere
 # =============================================================================
 #
 # The default dial set (scenarios/default.yaml) with one change:
-# fleet.service_life_years raised to 7 (the upside end of the honest 3.5 to 7
-# year service-life band). The model sizes the solar panel for its last day in
+# fleet.service_life_years raised to 7 (the long end of the 3.5 to 7 year
+# service-life band). The model sizes the solar panel for its last day in
 # service, so a seven-year node flies a bigger one and fewer GPU packages. A block
 # left out here is the default's.
 #
-# Why this scenario: each node sells for two years longer. It tests what that is
-# worth once the panel lasts as long as the node does.
+# Why this scenario: each node sells for two years longer, on a panel that lasts as
+# long. The model spreads both sides' costs over the seven years, the ground's
+# building among them, so the price a year falls too. Do not read the result as
+# what two more years are worth at today's price.
 #
 # To run:   uv run rklb-value scenarios/upside_7yr.yaml
 # =============================================================================
 
-scenario_name: "Upside: v8 default dials with 7-year service life"
+scenario_name: "Seven years: the default with a 7-year service life"
 
 metadata:
   workload_type: inference
@@ -30,11 +32,10 @@ cadence:
   first_launch_year: 1
 
 fleet:
-  service_life_years: 7           # the one change from the default (the upside)
+  service_life_years: 7           # the one change from the default
 
 volume:
   stowed_pitch_mm: 6.0
-  radiator_pitch_mm: 25.0
   mounting_overhead_pct: 0.30
   neutron_fairing_usable_volume_m3: 80.0
 

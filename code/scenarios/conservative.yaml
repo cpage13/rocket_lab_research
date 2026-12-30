@@ -63,13 +63,13 @@ r_band:
   # staying above the 25% active-fleet margin floor. It sells under the 1.5
   # times its own cost the investor holds every price to (2026-12-29), so it
   # fails a_node_keeps_a_third and cannot be promoted.
-  # low / high fall to the model defaults.
+  # low is the central band; high falls to the model default.
   central:
     - { fy: 2026, r: 1.40 }
     - { fy: 2036, r: 1.34 }
   low:
-    - { fy: 2026, r: 1.20 }
-    - { fy: 2036, r: 1.20 }
+    - { fy: 2026, r: 1.40 }
+    - { fy: 2036, r: 1.34 }
 
 price:
   basis: own_cost                  # R times the node's own cost, as this scenario was built

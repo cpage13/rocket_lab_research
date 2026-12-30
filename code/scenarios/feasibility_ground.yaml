@@ -6,7 +6,7 @@
 # it was. It charges two things twice, which ground_default.yaml no longer does:
 # a cooling line of $4M a megawatt on top of the $18M site that already has its
 # cooling in it, and power to the racks, in the site and again with the network.
-# On today's bill the same node costs 1.37 times the ground. Do not move a value.
+# Do not move a value.
 # =============================================================================
 
 scenario_name: "July's ground bill, as it stood"
